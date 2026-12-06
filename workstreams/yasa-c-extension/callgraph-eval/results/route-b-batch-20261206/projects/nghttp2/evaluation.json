@@ -1,0 +1,207 @@
+{
+  "benchmark": {
+    "root": "/mnt/d/yasa_new/benchmark/projects/nghttp2",
+    "translation_units": 26,
+    "phase_timings_ms": {
+      "preprocessMs": 10067,
+      "uastConversionMs": 10115,
+      "callgraphBuildMs": 230,
+      "workerWallMs": 27509,
+      "totalMs": 50146,
+      "precompileUnitTotals": {
+        "dependencySnapshotMs": 4260,
+        "clangPreprocessMs": 4039,
+        "astDumpMs": 13914,
+        "declarationReadMs": 11899,
+        "totalMs": 38012
+      },
+      "uastConversionUnitTotals": {
+        "inputPreparationMs": 268,
+        "clangUastMs": 5230,
+        "bindSymbolsMs": 169,
+        "processAstMs": 882,
+        "mapLocationsMs": 459,
+        "writeUastMs": 2850,
+        "totalMs": 9859
+      }
+    },
+    "function_names": 670,
+    "function_definition_occurrences": 908,
+    "uast_function_occurrences": 908,
+    "raw_direct_call_occurrences": 1809,
+    "uast_direct_call_occurrences": 1805,
+    "function_definition_retention": 1.0,
+    "direct_call_retention": 0.9977888336097291,
+    "gold_project_pairs": 1145,
+    "external_or_unresolved_target_occurrences": 209,
+    "ambiguous_target_occurrences": 0
+  },
+  "yasa": {
+    "graph_nodes": 928,
+    "graph_edges": 1805,
+    "project_pairs": 1145,
+    "tp": 1145,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positives": [],
+    "false_negatives": []
+  },
+  "codegraph": {
+    "function_nodes": 1195,
+    "raw_call_edges": 1820,
+    "project_pairs": 1128,
+    "tp": 1119,
+    "fp": 9,
+    "fn": 26,
+    "precision": 0.9920212765957447,
+    "recall": 0.977292576419214,
+    "f1": 0.9846018477782666,
+    "false_positives": [
+      [
+        "lib/nghttp2_hd.c::nghttp2_hd_inflate_hd_nv",
+        "lib/nghttp2_helper.c::nghttp2_strerror"
+      ],
+      [
+        "lib/nghttp2_mem.c::nghttp2_mem_calloc",
+        "lib/nghttp2_mem.c::default_calloc"
+      ],
+      [
+        "lib/nghttp2_mem.c::nghttp2_mem_free",
+        "lib/nghttp2_mem.c::default_free"
+      ],
+      [
+        "lib/nghttp2_mem.c::nghttp2_mem_malloc",
+        "lib/nghttp2_mem.c::default_malloc"
+      ],
+      [
+        "lib/nghttp2_mem.c::nghttp2_mem_realloc",
+        "lib/nghttp2_mem.c::default_realloc"
+      ],
+      [
+        "lib/nghttp2_session.c::nghttp2_session_mem_send_internal",
+        "lib/nghttp2_helper.c::nghttp2_strerror"
+      ],
+      [
+        "lib/nghttp2_session.c::nghttp2_session_pack_data",
+        "lib/nghttp2_helper.c::nghttp2_strerror"
+      ],
+      [
+        "lib/nghttp2_session.c::session_mem_recv",
+        "lib/nghttp2_helper.c::nghttp2_get_uint32"
+      ],
+      [
+        "lib/nghttp2_session.c::session_prep_frame",
+        "lib/nghttp2_buf.c::nghttp2_bufs_len"
+      ]
+    ],
+    "false_negatives": [
+      [
+        "lib/nghttp2_buf.c::nghttp2_bufs_add",
+        "lib/nghttp2_helper.h::nghttp2_min_size"
+      ],
+      [
+        "lib/nghttp2_frame.c::nghttp2_frame_headers_init",
+        "lib/nghttp2_priority_spec.c::nghttp2_priority_spec_default_init"
+      ],
+      [
+        "lib/nghttp2_frame.c::nghttp2_frame_unpack_headers_payload",
+        "lib/nghttp2_priority_spec.c::nghttp2_priority_spec_default_init"
+      ],
+      [
+        "lib/nghttp2_frame.c::nghttp2_frame_unpack_priority_spec",
+        "lib/nghttp2_priority_spec.c::nghttp2_priority_spec_init"
+      ],
+      [
+        "lib/nghttp2_hd.c::hd_inflate_read",
+        "lib/nghttp2_helper.h::nghttp2_min_size"
+      ],
+      [
+        "lib/nghttp2_hd.c::nghttp2_hd_deflate_change_table_size",
+        "lib/nghttp2_helper.h::nghttp2_min_size"
+      ],
+      [
+        "lib/nghttp2_hd.c::nghttp2_hd_inflate_hd_nv",
+        "lib/nghttp2_helper.h::nghttp2_min_size"
+      ],
+      [
+        "lib/nghttp2_helper.c::nghttp2_adjust_local_window_size",
+        "lib/nghttp2_helper.h::nghttp2_max_int32"
+      ],
+      [
+        "lib/nghttp2_helper.c::nghttp2_adjust_local_window_size",
+        "lib/nghttp2_helper.h::nghttp2_min_int32"
+      ],
+      [
+        "lib/nghttp2_helper.c::nghttp2_increase_local_window_size",
+        "lib/nghttp2_helper.h::nghttp2_min_int32"
+      ],
+      [
+        "lib/nghttp2_http.c::http_response_on_header",
+        "lib/nghttp2_http.c::memieq"
+      ],
+      [
+        "lib/nghttp2_pq.c::nghttp2_pq_push",
+        "lib/nghttp2_helper.h::nghttp2_max_size"
+      ],
+      [
+        "lib/nghttp2_ratelim.c::nghttp2_ratelim_update",
+        "lib/nghttp2_helper.h::nghttp2_min_uint64"
+      ],
+      [
+        "lib/nghttp2_session.c::inbound_frame_buf_read",
+        "lib/nghttp2_helper.h::nghttp2_min_size"
+      ],
+      [
+        "lib/nghttp2_session.c::inbound_frame_payload_readlen",
+        "lib/nghttp2_helper.h::nghttp2_min_size"
+      ],
+      [
+        "lib/nghttp2_session.c::nghttp2_session_add_goaway",
+        "lib/nghttp2_helper.h::nghttp2_min_int32"
+      ],
+      [
+        "lib/nghttp2_session.c::nghttp2_session_enforce_flow_control_limits",
+        "lib/nghttp2_helper.h::nghttp2_min_int32"
+      ],
+      [
+        "lib/nghttp2_session.c::nghttp2_session_get_stream_remote_window_size",
+        "lib/nghttp2_helper.h::nghttp2_max_int32"
+      ],
+      [
+        "lib/nghttp2_session.c::nghttp2_session_pack_data",
+        "lib/nghttp2_helper.h::nghttp2_min_size"
+      ],
+      [
+        "lib/nghttp2_session.c::nghttp2_session_update_local_settings",
+        "lib/nghttp2_helper.h::nghttp2_min_uint32"
+      ],
+      [
+        "lib/nghttp2_session.c::session_call_select_padding",
+        "lib/nghttp2_helper.h::nghttp2_min_size"
+      ],
+      [
+        "lib/nghttp2_session.c::session_headers_add_pad",
+        "lib/nghttp2_helper.h::nghttp2_min_size"
+      ],
+      [
+        "lib/nghttp2_session.c::session_mem_recv",
+        "lib/nghttp2_helper.h::nghttp2_min_size"
+      ],
+      [
+        "lib/nghttp2_session.c::session_pack_extension",
+        "lib/nghttp2_helper.h::nghttp2_min_size"
+      ],
+      [
+        "lib/nghttp2_session.c::session_update_consumed_size",
+        "lib/nghttp2_helper.h::nghttp2_min_int32"
+      ],
+      [
+        "lib/nghttp2_submit.c::nghttp2_submit_window_update",
+        "lib/nghttp2_helper.h::nghttp2_max_int32"
+      ]
+    ]
+  }
+}

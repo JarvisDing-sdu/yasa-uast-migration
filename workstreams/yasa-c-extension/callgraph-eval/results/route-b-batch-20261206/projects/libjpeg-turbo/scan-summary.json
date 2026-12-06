@@ -1,0 +1,31 @@
+{
+  "language": "c-cpp",
+  "status": "complete",
+  "findingCount": 0,
+  "fileCount": 101,
+  "entryPointCount": 0,
+  "analyzedUnits": 101,
+  "phaseTimings": {
+    "preprocessMs": 38139,
+    "uastConversionMs": 44142,
+    "callgraphBuildMs": 829,
+    "workerWallMs": 117982,
+    "totalMs": 207645,
+    "precompileUnitTotals": {
+      "dependencySnapshotMs": 9575,
+      "clangPreprocessMs": 9536,
+      "astDumpMs": 64796,
+      "declarationReadMs": 48355,
+      "totalMs": 146100
+    },
+    "uastConversionUnitTotals": {
+      "inputPreparationMs": 1016,
+      "clangUastMs": 22079,
+      "bindSymbolsMs": 680,
+      "processAstMs": 4064,
+      "mapLocationsMs": 2150,
+      "writeUastMs": 13071,
+      "totalMs": 43064
+    }
+  }
+}

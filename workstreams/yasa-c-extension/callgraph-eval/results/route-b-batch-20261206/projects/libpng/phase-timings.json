@@ -1,0 +1,23 @@
+{
+  "preprocessMs": 14946,
+  "uastConversionMs": 15010,
+  "callgraphBuildMs": 286,
+  "workerWallMs": 29431,
+  "totalMs": 61391,
+  "precompileUnitTotals": {
+    "dependencySnapshotMs": 2498,
+    "clangPreprocessMs": 2373,
+    "astDumpMs": 20953,
+    "declarationReadMs": 12972,
+    "totalMs": 42273
+  },
+  "uastConversionUnitTotals": {
+    "inputPreparationMs": 547,
+    "clangUastMs": 9563,
+    "bindSymbolsMs": 209,
+    "processAstMs": 893,
+    "mapLocationsMs": 612,
+    "writeUastMs": 3012,
+    "totalMs": 14838
+  }
+}

@@ -1,0 +1,491 @@
+{
+  "benchmark": {
+    "root": "/mnt/d/yasa_new/benchmark/projects/lz4",
+    "translation_units": 5,
+    "phase_timings_ms": {
+      "preprocessMs": 2625,
+      "uastConversionMs": 3711,
+      "callgraphBuildMs": 236,
+      "workerWallMs": 22621,
+      "totalMs": 29418,
+      "precompileUnitTotals": {
+        "dependencySnapshotMs": 695,
+        "clangPreprocessMs": 667,
+        "astDumpMs": 3966,
+        "declarationReadMs": 2748,
+        "totalMs": 8802
+      },
+      "uastConversionUnitTotals": {
+        "inputPreparationMs": 64,
+        "clangUastMs": 1915,
+        "bindSymbolsMs": 82,
+        "processAstMs": 363,
+        "mapLocationsMs": 212,
+        "writeUastMs": 1012,
+        "totalMs": 3650
+      }
+    },
+    "function_names": 400,
+    "function_definition_occurrences": 417,
+    "uast_function_occurrences": 417,
+    "raw_direct_call_occurrences": 1424,
+    "uast_direct_call_occurrences": 1322,
+    "function_definition_retention": 1.0,
+    "direct_call_retention": 0.9283707865168539,
+    "gold_project_pairs": 726,
+    "external_or_unresolved_target_occurrences": 235,
+    "ambiguous_target_occurrences": 0
+  },
+  "yasa": {
+    "graph_nodes": 446,
+    "graph_edges": 1322,
+    "project_pairs": 726,
+    "tp": 726,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positives": [],
+    "false_negatives": []
+  },
+  "codegraph": {
+    "function_nodes": 434,
+    "raw_call_edges": 1021,
+    "project_pairs": 628,
+    "tp": 624,
+    "fp": 4,
+    "fn": 102,
+    "precision": 0.9936305732484076,
+    "recall": 0.859504132231405,
+    "f1": 0.9217134416543574,
+    "false_positives": [
+      [
+        "lib/lz4frame.c::LZ4F_compressFrame",
+        "lib/lz4frame.c::LZ4F_createCompressionContext_advanced"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_compressFrame",
+        "lib/lz4frame.c::LZ4F_freeCompressionContext"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_mt_emitPartial",
+        "lib/lz4frame.c::LZ4F_pool_isDone"
+      ],
+      [
+        "lib/lz4hc.c::LZ4_compress_HC",
+        "lib/lz4hc.c::LZ4_compress_HC_extStateHC"
+      ]
+    ],
+    "false_negatives": [
+      [
+        "lib/lz4file.c::LZ4F_read",
+        "lib/lz4file.c::returnErrorCode"
+      ],
+      [
+        "lib/lz4file.c::LZ4F_readClose",
+        "lib/lz4file.c::returnErrorCode"
+      ],
+      [
+        "lib/lz4file.c::LZ4F_readOpen_advanced",
+        "lib/lz4file.c::returnErrorCode"
+      ],
+      [
+        "lib/lz4file.c::LZ4F_seek",
+        "lib/lz4file.c::returnErrorCode"
+      ],
+      [
+        "lib/lz4file.c::LZ4F_writeOpen_advanced",
+        "lib/lz4file.c::returnErrorCode"
+      ],
+      [
+        "lib/lz4file.c::readAndParseHeader",
+        "lib/lz4file.c::returnErrorCode"
+      ],
+      [
+        "lib/lz4file.c::restartFrom",
+        "lib/lz4file.c::returnErrorCode"
+      ],
+      [
+        "lib/lz4file.c::writeHeader",
+        "lib/lz4file.c::returnErrorCode"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_compressBegin_internal",
+        "lib/lz4frame.c::LZ4F_isError"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_compressBegin_internal",
+        "lib/lz4frame.c::LZ4F_returnErrorCode"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_compressBegin_internal",
+        "lib/xxhash.c::LZ4_XXH32_reset"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_compressBlocks_internal",
+        "lib/lz4frame.c::LZ4F_isError"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_compressEnd",
+        "lib/lz4frame.c::LZ4F_isError"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_compressEnd",
+        "lib/lz4frame.c::LZ4F_returnErrorCode"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_compressEnd",
+        "lib/xxhash.c::LZ4_XXH32_digest"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_createCompressionContext",
+        "lib/lz4frame.c::LZ4F_returnErrorCode"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_createDecompressionContext",
+        "lib/lz4frame.c::LZ4F_returnErrorCode"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_decodeBlock",
+        "lib/lz4frame.c::LZ4F_returnErrorCode"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_decodeBlock",
+        "lib/xxhash.c::LZ4_XXH32_update"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_decodeHeader",
+        "lib/lz4frame.c::LZ4F_returnErrorCode"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_decompress",
+        "lib/xxhash.c::LZ4_XXH32"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_decompress",
+        "lib/xxhash.c::LZ4_XXH32_digest"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_decompress",
+        "lib/xxhash.c::LZ4_XXH32_reset"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_decompress",
+        "lib/xxhash.c::LZ4_XXH32_update"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_emitPending",
+        "lib/lz4frame.c::LZ4F_invalidateFrame"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_emitPending",
+        "lib/lz4frame.c::LZ4F_isError"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_emitPendingWhole",
+        "lib/lz4frame.c::LZ4F_returnErrorCode"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_flush",
+        "lib/lz4frame.c::LZ4F_isError"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_flush",
+        "lib/lz4frame.c::LZ4F_returnErrorCode"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_flushBlock",
+        "lib/lz4frame.c::LZ4F_invalidateFrame"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_flushBlock",
+        "lib/lz4frame.c::LZ4F_isError"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_flushBlockPartial",
+        "lib/lz4frame.c::LZ4F_invalidateFrame"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_flushBlockPartial",
+        "lib/lz4frame.c::LZ4F_isError"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_getBlockSize",
+        "lib/lz4frame.c::LZ4F_returnErrorCode"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_getFrameInfo",
+        "lib/lz4frame.c::LZ4F_returnErrorCode"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_headerChecksum",
+        "lib/xxhash.c::LZ4_XXH32"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_headerSize",
+        "lib/lz4frame.c::LZ4F_returnErrorCode"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_makeBlock",
+        "lib/lz4frame.c::LZ4F_returnErrorCode"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_makeBlock",
+        "lib/xxhash.c::LZ4_XXH32"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_mt_begin",
+        "lib/lz4frame.c::LZ4F_returnErrorCode"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_mt_emit",
+        "lib/lz4frame.c::LZ4F_isError"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_mt_emitOldest",
+        "lib/lz4frame.c::LZ4F_isError"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_mt_emitOldest",
+        "lib/lz4frame.c::LZ4F_returnErrorCode"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_mt_emitPartial",
+        "lib/lz4frame.c::LZ4F_isError"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_mt_hashJob",
+        "lib/xxhash.c::LZ4_XXH32_update"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_mt_update",
+        "lib/lz4frame.c::LZ4F_isError"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_mt_update",
+        "lib/lz4frame.c::LZ4F_returnErrorCode"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_reserveStage",
+        "lib/lz4frame.c::LZ4F_returnErrorCode"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_resumeFrame",
+        "lib/lz4frame.c::LZ4F_returnErrorCode"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_st_update",
+        "lib/lz4frame.c::LZ4F_invalidateFrame"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_st_update",
+        "lib/lz4frame.c::LZ4F_isError"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_st_update",
+        "lib/lz4frame.c::LZ4F_returnErrorCode"
+      ],
+      [
+        "lib/lz4frame.c::LZ4F_st_update",
+        "lib/xxhash.c::LZ4_XXH32_update"
+      ],
+      [
+        "lib/lz4hc.c::LZ4HC_InsertAndGetWiderMatch",
+        "lib/lz4.c::LZ4_read16"
+      ],
+      [
+        "lib/lz4hc.c::LZ4HC_InsertAndGetWiderMatch",
+        "lib/lz4.c::LZ4_read32"
+      ],
+      [
+        "lib/lz4hc.c::LZ4HC_NbCommonBytes32",
+        "lib/lz4.c::LZ4_isLittleEndian"
+      ],
+      [
+        "lib/lz4hc.c::LZ4HC_countBack",
+        "lib/lz4.c::LZ4_read32"
+      ],
+      [
+        "lib/lz4hc.c::LZ4HC_countPattern",
+        "lib/lz4.c::LZ4_NbCommonBytes"
+      ],
+      [
+        "lib/lz4hc.c::LZ4HC_countPattern",
+        "lib/lz4.c::LZ4_isLittleEndian"
+      ],
+      [
+        "lib/lz4hc.c::LZ4HC_countPattern",
+        "lib/lz4.c::LZ4_read_ARCH"
+      ],
+      [
+        "lib/lz4hc.c::LZ4HC_encodeSequence",
+        "lib/lz4.c::LZ4_writeLE16"
+      ],
+      [
+        "lib/lz4hc.c::LZ4HC_hashPtr",
+        "lib/lz4.c::LZ4_read32"
+      ],
+      [
+        "lib/lz4hc.c::LZ4HC_patternSegment",
+        "lib/lz4.c::LZ4_read32"
+      ],
+      [
+        "lib/lz4hc.c::LZ4HC_reverseCountPattern",
+        "lib/lz4.c::LZ4_read32"
+      ],
+      [
+        "lib/lz4hc.c::LZ4HC_searchExtDict",
+        "lib/lz4.c::LZ4_read32"
+      ],
+      [
+        "lib/lz4hc.c::LZ4MID_fillHTable",
+        "lib/lz4hc.c::LZ4MID_addPosition"
+      ],
+      [
+        "lib/lz4hc.c::LZ4MID_fillHTable",
+        "lib/lz4hc.c::LZ4MID_hash4Ptr"
+      ],
+      [
+        "lib/lz4hc.c::LZ4MID_fillHTable",
+        "lib/lz4hc.c::LZ4MID_hash8Ptr"
+      ],
+      [
+        "lib/lz4hc.c::LZ4MID_hash4Ptr",
+        "lib/lz4.c::LZ4_read32"
+      ],
+      [
+        "lib/lz4hc.c::LZ4_compress_HC_extStateHC_fastReset",
+        "lib/lz4.c::LZ4_isAligned"
+      ],
+      [
+        "lib/lz4hc.c::LZ4_initStreamHC",
+        "lib/lz4.c::LZ4_isAligned"
+      ],
+      [
+        "lib/lz4hc.c::LZ4_readLE64",
+        "lib/lz4.c::LZ4_isLittleEndian"
+      ],
+      [
+        "lib/xxhash.c::LZ4_XXH32",
+        "lib/xxhash.c::XXH32_endian_align"
+      ],
+      [
+        "lib/xxhash.c::LZ4_XXH32",
+        "lib/xxhash.c::XXH_isLittleEndian"
+      ],
+      [
+        "lib/xxhash.c::LZ4_XXH32_canonicalFromHash",
+        "lib/xxhash.c::XXH_isLittleEndian"
+      ],
+      [
+        "lib/xxhash.c::LZ4_XXH32_canonicalFromHash",
+        "lib/xxhash.c::XXH_swap32"
+      ],
+      [
+        "lib/xxhash.c::LZ4_XXH32_createState",
+        "lib/xxhash.c::XXH_malloc"
+      ],
+      [
+        "lib/xxhash.c::LZ4_XXH32_digest",
+        "lib/xxhash.c::XXH32_digest_endian"
+      ],
+      [
+        "lib/xxhash.c::LZ4_XXH32_digest",
+        "lib/xxhash.c::XXH_isLittleEndian"
+      ],
+      [
+        "lib/xxhash.c::LZ4_XXH32_freeState",
+        "lib/xxhash.c::XXH_free"
+      ],
+      [
+        "lib/xxhash.c::LZ4_XXH32_hashFromCanonical",
+        "lib/xxhash.c::XXH_readBE32"
+      ],
+      [
+        "lib/xxhash.c::LZ4_XXH32_update",
+        "lib/xxhash.c::XXH32_update_endian"
+      ],
+      [
+        "lib/xxhash.c::LZ4_XXH32_update",
+        "lib/xxhash.c::XXH_isLittleEndian"
+      ],
+      [
+        "lib/xxhash.c::LZ4_XXH64",
+        "lib/xxhash.c::XXH64_endian_align"
+      ],
+      [
+        "lib/xxhash.c::LZ4_XXH64",
+        "lib/xxhash.c::XXH_isLittleEndian"
+      ],
+      [
+        "lib/xxhash.c::LZ4_XXH64_canonicalFromHash",
+        "lib/xxhash.c::XXH_isLittleEndian"
+      ],
+      [
+        "lib/xxhash.c::LZ4_XXH64_canonicalFromHash",
+        "lib/xxhash.c::XXH_swap64"
+      ],
+      [
+        "lib/xxhash.c::LZ4_XXH64_createState",
+        "lib/xxhash.c::XXH_malloc"
+      ],
+      [
+        "lib/xxhash.c::LZ4_XXH64_digest",
+        "lib/xxhash.c::XXH64_digest_endian"
+      ],
+      [
+        "lib/xxhash.c::LZ4_XXH64_digest",
+        "lib/xxhash.c::XXH_isLittleEndian"
+      ],
+      [
+        "lib/xxhash.c::LZ4_XXH64_freeState",
+        "lib/xxhash.c::XXH_free"
+      ],
+      [
+        "lib/xxhash.c::LZ4_XXH64_hashFromCanonical",
+        "lib/xxhash.c::XXH_readBE64"
+      ],
+      [
+        "lib/xxhash.c::LZ4_XXH64_update",
+        "lib/xxhash.c::XXH64_update_endian"
+      ],
+      [
+        "lib/xxhash.c::LZ4_XXH64_update",
+        "lib/xxhash.c::XXH_isLittleEndian"
+      ],
+      [
+        "lib/xxhash.c::XXH32_endian_align",
+        "lib/xxhash.c::XXH_readLE32_align"
+      ],
+      [
+        "lib/xxhash.c::XXH32_finalize",
+        "lib/xxhash.c::XXH_readLE32_align"
+      ],
+      [
+        "lib/xxhash.c::XXH64_endian_align",
+        "lib/xxhash.c::XXH_readLE64_align"
+      ],
+      [
+        "lib/xxhash.c::XXH64_finalize",
+        "lib/xxhash.c::XXH64_round"
+      ],
+      [
+        "lib/xxhash.c::XXH64_finalize",
+        "lib/xxhash.c::XXH_readLE32_align"
+      ],
+      [
+        "lib/xxhash.c::XXH64_finalize",
+        "lib/xxhash.c::XXH_readLE64_align"
+      ],
+      [
+        "lib/xxhash.c::XXH_readBE32",
+        "lib/xxhash.c::XXH_isLittleEndian"
+      ],
+      [
+        "lib/xxhash.c::XXH_readBE64",
+        "lib/xxhash.c::XXH_isLittleEndian"
+      ]
+    ]
+  }
+}

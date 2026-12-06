@@ -12,6 +12,7 @@
 | [02-curl-protocol.md](reports/02-curl-protocol.md) | curl 对比的评分口径 |
 | [03-curl-callback-fix-retest.md](reports/03-curl-callback-fix-retest.md) | 回调解析修复后在 curl 上的复测 |
 | [04-callback-edge-audit.md](reports/04-callback-edge-audit.md) | 回调修复新增调用边的精确率审计（clang 类型核对 + 人工抽样） |
+| [05-c-family-route-b-batch-20261206.md](reports/05-c-family-route-b-batch-20261206.md) | 20 个 C/C++ 项目的 Clang 路线 B、UAST 转换和 CodeGraph 批量评测 |
 
 报告中“未提交的修复候选”等描述是撰写时的状态。对应的代码已随本次更新提交：
 

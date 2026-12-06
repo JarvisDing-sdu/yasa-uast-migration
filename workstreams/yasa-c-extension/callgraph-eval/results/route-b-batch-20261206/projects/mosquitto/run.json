@@ -1,0 +1,455 @@
+{
+  "project": "mosquitto",
+  "source_root": "D:\\yasa_new\\benchmark\\projects\\mosquitto",
+  "compile_database": "D:\\yasa_new\\benchmark\\projects\\mosquitto\\cmake-build\\compile_commands.json",
+  "selected_translation_units": 56,
+  "yasa_exit": 0,
+  "yasa_elapsed_seconds": 181.468,
+  "yasa_time": {
+    "wall": "2:58.33",
+    "max_rss_kb": 1804544,
+    "cpu_percent": 69
+  },
+  "codegraph_exit": 0,
+  "codegraph_elapsed_seconds": 17.687,
+  "codegraph_time": {
+    "wall": "0:17.29",
+    "max_rss_kb": 644560,
+    "cpu_percent": 43
+  },
+  "codegraph_db_exists": true,
+  "evaluation_exit": 0,
+  "evaluation_stdout": "{\n  \"units\": 56,\n  \"gold_pairs\": 683,\n  \"timings_ms\": {\n    \"preprocessMs\": 62964,\n    \"uastConversionMs\": 44071,\n    \"callgraphBuildMs\": 252,\n    \"workerWallMs\": 36204,\n    \"totalMs\": 161513,\n    \"precompileUnitTotals\": {\n      \"dependencySnapshotMs\": 25006,\n      \"clangPreprocessMs\": 24489,\n      \"astDumpMs\": 88006,\n      \"declarationReadMs\": 84987,\n      \"totalMs\": 247349\n    },\n    \"uastConversionUnitTotals\": {\n      \"inputPreparationMs\": 3344,\n      \"clangUastMs\": 33669,\n      \"bindSymbolsMs\": 475,\n      \"processAstMs\": 1331,\n      \"mapLocationsMs\": 584,\n      \"writeUastMs\": 3954,\n      \"totalMs\": 43358\n    }\n  },\n  \"yasa\": {\n    \"tp\": 683,\n    \"fp\": 0,\n    \"fn\": 0,\n    \"precision\": 1.0,\n    \"recall\": 1.0,\n    \"f1\": 1.0\n  },\n  \"codegraph\": {\n    \"tp\": 618,\n    \"fp\": 26,\n    \"fn\": 65,\n    \"precision\": 0.9596273291925466,\n    \"recall\": 0.9048316251830161,\n    \"f1\": 0.9314242652599849\n  }\n}\n",
+  "evaluation_stderr": "",
+  "evaluation": {
+    "benchmark": {
+      "root": "/mnt/d/yasa_new/benchmark/projects/mosquitto",
+      "translation_units": 56,
+      "phase_timings_ms": {
+        "preprocessMs": 62964,
+        "uastConversionMs": 44071,
+        "callgraphBuildMs": 252,
+        "workerWallMs": 36204,
+        "totalMs": 161513,
+        "precompileUnitTotals": {
+          "dependencySnapshotMs": 25006,
+          "clangPreprocessMs": 24489,
+          "astDumpMs": 88006,
+          "declarationReadMs": 84987,
+          "totalMs": 247349
+        },
+        "uastConversionUnitTotals": {
+          "inputPreparationMs": 3344,
+          "clangUastMs": 33669,
+          "bindSymbolsMs": 475,
+          "processAstMs": 1331,
+          "mapLocationsMs": 584,
+          "writeUastMs": 3954,
+          "totalMs": 43358
+        }
+      },
+      "function_names": 352,
+      "function_definition_occurrences": 352,
+      "uast_function_occurrences": 352,
+      "raw_direct_call_occurrences": 1724,
+      "uast_direct_call_occurrences": 1699,
+      "function_definition_retention": 1.0,
+      "direct_call_retention": 0.9854988399071926,
+      "gold_project_pairs": 683,
+      "external_or_unresolved_target_occurrences": 736,
+      "ambiguous_target_occurrences": 0
+    },
+    "yasa": {
+      "graph_nodes": 540,
+      "graph_edges": 1699,
+      "project_pairs": 683,
+      "tp": 683,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positives": [],
+      "false_negatives": []
+    },
+    "codegraph": {
+      "function_nodes": 386,
+      "raw_call_edges": 1022,
+      "project_pairs": 644,
+      "tp": 618,
+      "fp": 26,
+      "fn": 65,
+      "precision": 0.9596273291925466,
+      "recall": 0.9048316251830161,
+      "f1": 0.9314242652599849,
+      "false_positives": [
+        [
+          "deps/picohttpparser/picohttpparser.c::get_token_to_eol",
+          "deps/picohttpparser/picohttpparser.c::findchar_fast"
+        ],
+        [
+          "lib/handle_ping.c::handle__pingreq",
+          "lib/logging_mosq.c::log__printf"
+        ],
+        [
+          "lib/handle_ping.c::handle__pingreq",
+          "lib/send_mosq.c::send__pingresp"
+        ],
+        [
+          "lib/loop.c::mosquitto_loop",
+          "lib/util_mosq.c::mosquitto__get_state"
+        ],
+        [
+          "lib/net_mosq.c::net__socket_close",
+          "lib/util_mosq.c::mosquitto__set_state"
+        ],
+        [
+          "lib/packet_mosq.c::packet__queue_append",
+          "lib/logging_mosq.c::log__printf"
+        ],
+        [
+          "lib/packet_mosq.c::packet__queue_append",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/packet_mosq.c::packet__read_single",
+          "lib/logging_mosq.c::log__printf"
+        ],
+        [
+          "lib/packet_mosq.c::packet__read_single",
+          "lib/send_disconnect.c::send__disconnect"
+        ],
+        [
+          "lib/property_mosq.c::property__read",
+          "lib/logging_mosq.c::log__printf"
+        ],
+        [
+          "lib/property_mosq.c::property__write",
+          "lib/logging_mosq.c::log__printf"
+        ],
+        [
+          "lib/send_publish.c::send__publish",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/send_publish.c::send__publish",
+          "libcommon/memory_common.c::mosquitto_malloc"
+        ],
+        [
+          "lib/send_publish.c::send__publish",
+          "libcommon/memory_common.c::mosquitto_strdup"
+        ],
+        [
+          "lib/send_publish.c::send__publish",
+          "libcommon/property_common.c::mosquitto_property_free_all"
+        ],
+        [
+          "lib/send_publish.c::send__publish",
+          "libcommon/topic_common.c::mosquitto_topic_matches_sub"
+        ],
+        [
+          "lib/send_publish.c::send__real_publish",
+          "lib/alias_mosq.c::alias__add_l2r"
+        ],
+        [
+          "lib/send_publish.c::send__real_publish",
+          "lib/alias_mosq.c::alias__find_by_topic"
+        ],
+        [
+          "lib/srv_mosq.c::mosquitto_connect_srv",
+          "lib/util_mosq.c::mosquitto__set_state"
+        ],
+        [
+          "lib/srv_mosq.c::mosquitto_connect_srv",
+          "libcommon/memory_common.c::mosquitto_malloc"
+        ],
+        [
+          "lib/util_mosq.c::mosquitto__check_keepalive",
+          "lib/logging_mosq.c::log__printf"
+        ],
+        [
+          "libcommon/password_common.c::pw__create_argon2id",
+          "libcommon/memory_common.c::mosquitto_calloc"
+        ],
+        [
+          "libcommon/password_common.c::pw__create_argon2id",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "libcommon/password_common.c::pw__create_argon2id",
+          "libcommon/random_common.c::mosquitto_getrandom"
+        ],
+        [
+          "libcommon/password_common.c::pw__decode_argon2id",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "libcommon/password_common.c::pw__decode_argon2id",
+          "libcommon/memory_common.c::mosquitto_strdup"
+        ]
+      ],
+      "false_negatives": [
+        [
+          "deps/picohttpparser/picohttpparser.c::parse_request",
+          "deps/picohttpparser/picohttpparser.c::findchar_fast"
+        ],
+        [
+          "lib/alias_mosq.c::alias__add_r2l",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/alias_mosq.c::alias__free_l2r",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/alias_mosq.c::alias__free_r2l",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/connect.c::mosquitto__connect_init",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/connect.c::mosquitto__reconnect",
+          "lib/send_connect.c::send__connect"
+        ],
+        [
+          "lib/handle_connack.c::handle__connack",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/handle_publish.c::property__process_publish",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/handle_suback.c::handle__suback",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/handle_unsuback.c::handle__unsuback",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/helpers.c::mosquitto_subscribe_simple",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/http_client.c::http_c__context_cleanup",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/http_client.c::http_c__context_init",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/http_client.c::http_c__read",
+          "lib/send_connect.c::send__connect"
+        ],
+        [
+          "lib/http_client.c::http_c__read",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/libmosquitto.c::mosquitto__destroy",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/libmosquitto.c::mosquitto_destroy",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/logging_mosq.c::log__printf",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/messages_mosq.c::message__cleanup",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/messages_mosq.c::mosquitto_message_copy",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/messages_mosq.c::mosquitto_message_free",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/messages_mosq.c::mosquitto_message_free_contents",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/net_ws.c::net__read_ws",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/options.c::mosquitto_string_option",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/options.c::mosquitto_tls_opts_set",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/options.c::mosquitto_tls_psk_set",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/options.c::mosquitto_tls_set",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/options.c::mosquitto_username_pw_set",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/packet_datatypes.c::packet__read_string",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/packet_mosq.c::packet__cleanup",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/packet_mosq.c::packet__cleanup_all_no_locks",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/packet_mosq.c::packet__write",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/property_mosq.c::property__read",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/property_mosq.c::property__read_all",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/send_connect.c::send__connect",
+          "lib/logging_mosq.c::log__printf"
+        ],
+        [
+          "lib/send_connect.c::send__connect",
+          "lib/packet_datatypes.c::packet__write_byte"
+        ],
+        [
+          "lib/send_connect.c::send__connect",
+          "lib/packet_datatypes.c::packet__write_string"
+        ],
+        [
+          "lib/send_connect.c::send__connect",
+          "lib/packet_datatypes.c::packet__write_uint16"
+        ],
+        [
+          "lib/send_connect.c::send__connect",
+          "lib/packet_datatypes.c::packet__write_varint"
+        ],
+        [
+          "lib/send_connect.c::send__connect",
+          "lib/packet_mosq.c::packet__alloc"
+        ],
+        [
+          "lib/send_connect.c::send__connect",
+          "lib/packet_mosq.c::packet__queue"
+        ],
+        [
+          "lib/send_connect.c::send__connect",
+          "lib/property_mosq.c::property__write_all"
+        ],
+        [
+          "lib/send_connect.c::send__connect",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/send_connect.c::send__connect",
+          "libcommon/mqtt_common.c::mosquitto_varint_bytes"
+        ],
+        [
+          "lib/send_connect.c::send__connect",
+          "libcommon/property_common.c::mosquitto_property_add_int16"
+        ],
+        [
+          "lib/send_connect.c::send__connect",
+          "libcommon/property_common.c::mosquitto_property_free_all"
+        ],
+        [
+          "lib/send_connect.c::send__connect",
+          "libcommon/property_common.c::mosquitto_property_get_length_all"
+        ],
+        [
+          "lib/send_connect.c::send__connect",
+          "libcommon/property_common.c::mosquitto_property_get_remaining_length"
+        ],
+        [
+          "lib/send_connect.c::send__connect",
+          "libcommon/property_common.c::mosquitto_property_read_int16"
+        ],
+        [
+          "lib/send_disconnect.c::send__disconnect",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/send_subscribe.c::send__subscribe",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/socks_mosq.c::mosquitto_socks5_set",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/socks_mosq.c::socks5__read",
+          "lib/send_connect.c::send__connect"
+        ],
+        [
+          "lib/socks_mosq.c::socks5__send",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/will_mosq.c::will__clear",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "lib/will_mosq.c::will__set",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "libcommon/file_common.c::mosquitto_read_file",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "libcommon/password_common.c::mosquitto_pw_decode",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "libcommon/property_common.c::mosquitto_property_add_binary",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "libcommon/property_common.c::mosquitto_property_add_string",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "libcommon/property_common.c::mosquitto_property_add_string_pair",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "libcommon/property_common.c::mosquitto_property_free",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "libcommon/property_common.c::mosquitto_property_read_string_pair",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "libcommon/topic_common.c::mosquitto_sub_topic_tokenise",
+          "libcommon/memory_common.c::mosquitto_free"
+        ],
+        [
+          "libcommon/topic_common.c::mosquitto_sub_topic_tokens_free",
+          "libcommon/memory_common.c::mosquitto_free"
+        ]
+      ]
+    }
+  }
+}
