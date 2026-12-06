@@ -1,0 +1,251 @@
+{
+  "project": "libsrtp",
+  "source_root": "D:\\yasa_new\\benchmark\\projects\\libsrtp",
+  "compile_database": "D:\\yasa_new\\benchmark\\projects\\libsrtp\\cmake-build\\compile_commands.json",
+  "selected_translation_units": 19,
+  "yasa_exit": 2,
+  "yasa_elapsed_seconds": 66.297,
+  "yasa_time": {
+    "wall": "1:02.69",
+    "max_rss_kb": 413452,
+    "cpu_percent": 55
+  },
+  "codegraph_exit": 0,
+  "codegraph_elapsed_seconds": 12.562,
+  "codegraph_time": {
+    "wall": "0:11.86",
+    "max_rss_kb": 589916,
+    "cpu_percent": 67
+  },
+  "codegraph_db_exists": true,
+  "evaluation_exit": 0,
+  "evaluation_stdout": "{\n  \"units\": 19,\n  \"gold_pairs\": 456,\n  \"timings_ms\": {\n    \"preprocessMs\": 13942,\n    \"uastConversionMs\": 10687,\n    \"callgraphBuildMs\": 215,\n    \"workerWallMs\": 22954,\n    \"totalMs\": 49619,\n    \"precompileUnitTotals\": {\n      \"dependencySnapshotMs\": 3568,\n      \"clangPreprocessMs\": 4090,\n      \"astDumpMs\": 22238,\n      \"declarationReadMs\": 19082,\n      \"totalMs\": 53071\n    },\n    \"uastConversionUnitTotals\": {\n      \"inputPreparationMs\": 525,\n      \"clangUastMs\": 8065,\n      \"bindSymbolsMs\": 108,\n      \"processAstMs\": 418,\n      \"mapLocationsMs\": 190,\n      \"writeUastMs\": 1152,\n      \"totalMs\": 10460\n    }\n  },\n  \"yasa\": {\n    \"tp\": 456,\n    \"fp\": 0,\n    \"fn\": 0,\n    \"precision\": 1.0,\n    \"recall\": 1.0,\n    \"f1\": 1.0\n  },\n  \"codegraph\": {\n    \"tp\": 421,\n    \"fp\": 5,\n    \"fn\": 35,\n    \"precision\": 0.9882629107981221,\n    \"recall\": 0.9232456140350878,\n    \"f1\": 0.9546485260770975\n  }\n}\n",
+  "evaluation_stderr": "",
+  "evaluation": {
+    "benchmark": {
+      "root": "/mnt/d/yasa_new/benchmark/projects/libsrtp",
+      "translation_units": 19,
+      "phase_timings_ms": {
+        "preprocessMs": 13942,
+        "uastConversionMs": 10687,
+        "callgraphBuildMs": 215,
+        "workerWallMs": 22954,
+        "totalMs": 49619,
+        "precompileUnitTotals": {
+          "dependencySnapshotMs": 3568,
+          "clangPreprocessMs": 4090,
+          "astDumpMs": 22238,
+          "declarationReadMs": 19082,
+          "totalMs": 53071
+        },
+        "uastConversionUnitTotals": {
+          "inputPreparationMs": 525,
+          "clangUastMs": 8065,
+          "bindSymbolsMs": 108,
+          "processAstMs": 418,
+          "mapLocationsMs": 190,
+          "writeUastMs": 1152,
+          "totalMs": 10460
+        }
+      },
+      "function_names": 245,
+      "function_definition_occurrences": 247,
+      "uast_function_occurrences": 247,
+      "raw_direct_call_occurrences": 1024,
+      "uast_direct_call_occurrences": 1019,
+      "function_definition_retention": 1.0,
+      "direct_call_retention": 0.9951171875,
+      "gold_project_pairs": 456,
+      "external_or_unresolved_target_occurrences": 245,
+      "ambiguous_target_occurrences": 0
+    },
+    "yasa": {
+      "graph_nodes": 312,
+      "graph_edges": 1019,
+      "project_pairs": 456,
+      "tp": 456,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positives": [],
+      "false_negatives": []
+    },
+    "codegraph": {
+      "function_nodes": 260,
+      "raw_call_edges": 689,
+      "project_pairs": 426,
+      "tp": 421,
+      "fp": 5,
+      "fn": 35,
+      "precision": 0.9882629107981221,
+      "recall": 0.9232456140350878,
+      "f1": 0.9546485260770975,
+      "false_positives": [
+        [
+          "crypto/cipher/cipher.c::srtp_cipher_init",
+          "crypto/cipher/aes_gcm_ossl.c::srtp_aes_gcm_openssl_context_init"
+        ],
+        [
+          "crypto/cipher/cipher.c::srtp_cipher_init",
+          "crypto/cipher/aes_icm_ossl.c::srtp_aes_icm_openssl_context_init"
+        ],
+        [
+          "crypto/cipher/cipher.c::srtp_cipher_init",
+          "crypto/cipher/null_cipher.c::srtp_null_cipher_init"
+        ],
+        [
+          "crypto/math/datatypes.c::octet_string_set_to_zero",
+          "crypto/math/datatypes.c::srtp_cleanse"
+        ],
+        [
+          "srtp/srtp.c::srtp_kdf_clear",
+          "crypto/math/datatypes.c::octet_string_set_to_zero"
+        ]
+      ],
+      "false_negatives": [
+        [
+          "crypto/cipher/aes_gcm_ossl.c::srtp_aes_gcm_openssl_alloc",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "crypto/cipher/aes_gcm_ossl.c::srtp_aes_gcm_openssl_context_init",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "crypto/cipher/aes_gcm_ossl.c::srtp_aes_gcm_openssl_set_aad",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "crypto/cipher/aes_gcm_ossl.c::srtp_aes_gcm_openssl_set_iv",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "crypto/cipher/aes_icm_ossl.c::srtp_aes_icm_openssl_alloc",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "crypto/cipher/aes_icm_ossl.c::srtp_aes_icm_openssl_context_init",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "crypto/cipher/aes_icm_ossl.c::srtp_aes_icm_openssl_encrypt",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "crypto/cipher/aes_icm_ossl.c::srtp_aes_icm_openssl_set_iv",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "crypto/cipher/cipher.c::srtp_cipher_type_test",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "crypto/cipher/null_cipher.c::srtp_null_cipher_alloc",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "crypto/cipher/null_cipher.c::srtp_null_cipher_init",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "crypto/hash/auth.c::srtp_auth_type_test",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "crypto/hash/hmac_ossl.c::srtp_hmac_alloc",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "crypto/hash/hmac_ossl.c::srtp_hmac_compute",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "crypto/hash/hmac_ossl.c::srtp_hmac_update",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "crypto/hash/null_auth.c::srtp_null_auth_alloc",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "crypto/kernel/alloc.c::srtp_crypto_alloc",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "crypto/kernel/alloc.c::srtp_crypto_free",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "crypto/kernel/crypto_kernel.c::srtp_crypto_kernel_shutdown",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "srtp/srtp.c::srtp_calc_aead_iv",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "srtp/srtp.c::srtp_calc_aead_iv_srtcp",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "srtp/srtp.c::srtp_get_est_pkt_index",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "srtp/srtp.c::srtp_protect",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "srtp/srtp.c::srtp_protect_aead",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "srtp/srtp.c::srtp_protect_rtcp",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "srtp/srtp.c::srtp_protect_rtcp_aead",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "srtp/srtp.c::srtp_stream_clone",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "srtp/srtp.c::srtp_stream_init",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "srtp/srtp.c::srtp_stream_init_keys",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "srtp/srtp.c::srtp_unprotect",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "srtp/srtp.c::srtp_unprotect_aead",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "srtp/srtp.c::srtp_unprotect_rtcp",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "srtp/srtp.c::srtp_unprotect_rtcp_aead",
+          "crypto/kernel/err.c::srtp_err_report"
+        ],
+        [
+          "srtp/srtp_policy.c::srtp_crypto_policy_set_from_profile_for_rtcp",
+          "srtp/srtp_policy.c::srtp_crypto_policy_set_rtp_default"
+        ],
+        [
+          "srtp/srtp_policy.c::srtp_crypto_policy_set_from_profile_for_rtp",
+          "srtp/srtp_policy.c::srtp_crypto_policy_set_rtp_default"
+        ]
+      ]
+    }
+  }
+}

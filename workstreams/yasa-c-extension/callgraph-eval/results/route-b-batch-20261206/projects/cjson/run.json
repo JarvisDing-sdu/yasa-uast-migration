@@ -1,0 +1,574 @@
+{
+  "project": "cjson",
+  "source_root": "D:\\yasa_new\\benchmark\\projects\\cjson",
+  "compile_database": "D:\\yasa_new\\benchmark\\projects\\cjson\\cmake-build\\compile_commands.json",
+  "selected_translation_units": 1,
+  "yasa_exit": 0,
+  "yasa_elapsed_seconds": 38.312,
+  "yasa_time": {
+    "wall": "0:32.78",
+    "max_rss_kb": 225196,
+    "cpu_percent": 18
+  },
+  "codegraph_exit": 0,
+  "codegraph_elapsed_seconds": 7.485,
+  "codegraph_time": {
+    "wall": "0:07.07",
+    "max_rss_kb": 570380,
+    "cpu_percent": 67
+  },
+  "codegraph_db_exists": true,
+  "evaluation_exit": 0,
+  "evaluation_stdout": "{\n  \"units\": 1,\n  \"gold_pairs\": 165,\n  \"timings_ms\": {\n    \"preprocessMs\": 1906,\n    \"uastConversionMs\": 926,\n    \"callgraphBuildMs\": 170,\n    \"workerWallMs\": 17804,\n    \"totalMs\": 20995,\n    \"precompileUnitTotals\": {\n      \"dependencySnapshotMs\": 102,\n      \"clangPreprocessMs\": 56,\n      \"astDumpMs\": 1280,\n      \"declarationReadMs\": 275,\n      \"totalMs\": 1893\n    },\n    \"uastConversionUnitTotals\": {\n      \"inputPreparationMs\": 9,\n      \"clangUastMs\": 501,\n      \"bindSymbolsMs\": 20,\n      \"processAstMs\": 88,\n      \"mapLocationsMs\": 41,\n      \"writeUastMs\": 255,\n      \"totalMs\": 915\n    }\n  },\n  \"yasa\": {\n    \"tp\": 165,\n    \"fp\": 0,\n    \"fn\": 0,\n    \"precision\": 1.0,\n    \"recall\": 1.0,\n    \"f1\": 1.0\n  },\n  \"codegraph\": {\n    \"tp\": 44,\n    \"fp\": 0,\n    \"fn\": 121,\n    \"precision\": 1.0,\n    \"recall\": 0.26666666666666666,\n    \"f1\": 0.42105263157894735\n  }\n}\n",
+  "evaluation_stderr": "",
+  "evaluation": {
+    "benchmark": {
+      "root": "/mnt/d/yasa_new/benchmark/projects/cjson",
+      "translation_units": 1,
+      "phase_timings_ms": {
+        "preprocessMs": 1906,
+        "uastConversionMs": 926,
+        "callgraphBuildMs": 170,
+        "workerWallMs": 17804,
+        "totalMs": 20995,
+        "precompileUnitTotals": {
+          "dependencySnapshotMs": 102,
+          "clangPreprocessMs": 56,
+          "astDumpMs": 1280,
+          "declarationReadMs": 275,
+          "totalMs": 1893
+        },
+        "uastConversionUnitTotals": {
+          "inputPreparationMs": 9,
+          "clangUastMs": 501,
+          "bindSymbolsMs": 20,
+          "processAstMs": 88,
+          "mapLocationsMs": 41,
+          "writeUastMs": 255,
+          "totalMs": 915
+        }
+      },
+      "function_names": 113,
+      "function_definition_occurrences": 113,
+      "uast_function_occurrences": 113,
+      "raw_direct_call_occurrences": 244,
+      "uast_direct_call_occurrences": 241,
+      "function_definition_retention": 1.0,
+      "direct_call_retention": 0.9877049180327869,
+      "gold_project_pairs": 165,
+      "external_or_unresolved_target_occurrences": 56,
+      "ambiguous_target_occurrences": 0
+    },
+    "yasa": {
+      "graph_nodes": 126,
+      "graph_edges": 241,
+      "project_pairs": 165,
+      "tp": 165,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positives": [],
+      "false_negatives": []
+    },
+    "codegraph": {
+      "function_nodes": 45,
+      "raw_call_edges": 118,
+      "project_pairs": 44,
+      "tp": 44,
+      "fp": 0,
+      "fn": 121,
+      "precision": 1.0,
+      "recall": 0.26666666666666666,
+      "f1": 0.42105263157894735,
+      "false_positives": [],
+      "false_negatives": [
+        [
+          "cJSON.c::cJSON_AddArrayToObject",
+          "cJSON.c::add_item_to_object"
+        ],
+        [
+          "cJSON.c::cJSON_AddArrayToObject",
+          "cJSON.c::cJSON_CreateArray"
+        ],
+        [
+          "cJSON.c::cJSON_AddArrayToObject",
+          "cJSON.c::cJSON_Delete"
+        ],
+        [
+          "cJSON.c::cJSON_AddBoolToObject",
+          "cJSON.c::add_item_to_object"
+        ],
+        [
+          "cJSON.c::cJSON_AddBoolToObject",
+          "cJSON.c::cJSON_CreateBool"
+        ],
+        [
+          "cJSON.c::cJSON_AddBoolToObject",
+          "cJSON.c::cJSON_Delete"
+        ],
+        [
+          "cJSON.c::cJSON_AddFalseToObject",
+          "cJSON.c::add_item_to_object"
+        ],
+        [
+          "cJSON.c::cJSON_AddFalseToObject",
+          "cJSON.c::cJSON_CreateFalse"
+        ],
+        [
+          "cJSON.c::cJSON_AddFalseToObject",
+          "cJSON.c::cJSON_Delete"
+        ],
+        [
+          "cJSON.c::cJSON_AddItemReferenceToArray",
+          "cJSON.c::add_item_to_array"
+        ],
+        [
+          "cJSON.c::cJSON_AddItemReferenceToArray",
+          "cJSON.c::create_reference"
+        ],
+        [
+          "cJSON.c::cJSON_AddItemReferenceToObject",
+          "cJSON.c::add_item_to_object"
+        ],
+        [
+          "cJSON.c::cJSON_AddItemReferenceToObject",
+          "cJSON.c::create_reference"
+        ],
+        [
+          "cJSON.c::cJSON_AddItemToArray",
+          "cJSON.c::add_item_to_array"
+        ],
+        [
+          "cJSON.c::cJSON_AddItemToObject",
+          "cJSON.c::add_item_to_object"
+        ],
+        [
+          "cJSON.c::cJSON_AddItemToObjectCS",
+          "cJSON.c::add_item_to_object"
+        ],
+        [
+          "cJSON.c::cJSON_AddNullToObject",
+          "cJSON.c::add_item_to_object"
+        ],
+        [
+          "cJSON.c::cJSON_AddNullToObject",
+          "cJSON.c::cJSON_CreateNull"
+        ],
+        [
+          "cJSON.c::cJSON_AddNullToObject",
+          "cJSON.c::cJSON_Delete"
+        ],
+        [
+          "cJSON.c::cJSON_AddNumberToObject",
+          "cJSON.c::add_item_to_object"
+        ],
+        [
+          "cJSON.c::cJSON_AddNumberToObject",
+          "cJSON.c::cJSON_CreateNumber"
+        ],
+        [
+          "cJSON.c::cJSON_AddNumberToObject",
+          "cJSON.c::cJSON_Delete"
+        ],
+        [
+          "cJSON.c::cJSON_AddObjectToObject",
+          "cJSON.c::add_item_to_object"
+        ],
+        [
+          "cJSON.c::cJSON_AddObjectToObject",
+          "cJSON.c::cJSON_CreateObject"
+        ],
+        [
+          "cJSON.c::cJSON_AddObjectToObject",
+          "cJSON.c::cJSON_Delete"
+        ],
+        [
+          "cJSON.c::cJSON_AddRawToObject",
+          "cJSON.c::add_item_to_object"
+        ],
+        [
+          "cJSON.c::cJSON_AddRawToObject",
+          "cJSON.c::cJSON_CreateRaw"
+        ],
+        [
+          "cJSON.c::cJSON_AddRawToObject",
+          "cJSON.c::cJSON_Delete"
+        ],
+        [
+          "cJSON.c::cJSON_AddStringToObject",
+          "cJSON.c::add_item_to_object"
+        ],
+        [
+          "cJSON.c::cJSON_AddStringToObject",
+          "cJSON.c::cJSON_CreateString"
+        ],
+        [
+          "cJSON.c::cJSON_AddStringToObject",
+          "cJSON.c::cJSON_Delete"
+        ],
+        [
+          "cJSON.c::cJSON_AddTrueToObject",
+          "cJSON.c::add_item_to_object"
+        ],
+        [
+          "cJSON.c::cJSON_AddTrueToObject",
+          "cJSON.c::cJSON_CreateTrue"
+        ],
+        [
+          "cJSON.c::cJSON_AddTrueToObject",
+          "cJSON.c::cJSON_Delete"
+        ],
+        [
+          "cJSON.c::cJSON_Compare",
+          "cJSON.c::cJSON_Compare"
+        ],
+        [
+          "cJSON.c::cJSON_Compare",
+          "cJSON.c::compare_double"
+        ],
+        [
+          "cJSON.c::cJSON_Compare",
+          "cJSON.c::get_object_item"
+        ],
+        [
+          "cJSON.c::cJSON_CreateArray",
+          "cJSON.c::cJSON_New_Item"
+        ],
+        [
+          "cJSON.c::cJSON_CreateArrayReference",
+          "cJSON.c::cJSON_New_Item"
+        ],
+        [
+          "cJSON.c::cJSON_CreateArrayReference",
+          "cJSON.c::cast_away_const"
+        ],
+        [
+          "cJSON.c::cJSON_CreateBool",
+          "cJSON.c::cJSON_New_Item"
+        ],
+        [
+          "cJSON.c::cJSON_CreateDoubleArray",
+          "cJSON.c::cJSON_CreateArray"
+        ],
+        [
+          "cJSON.c::cJSON_CreateDoubleArray",
+          "cJSON.c::cJSON_CreateNumber"
+        ],
+        [
+          "cJSON.c::cJSON_CreateDoubleArray",
+          "cJSON.c::cJSON_Delete"
+        ],
+        [
+          "cJSON.c::cJSON_CreateDoubleArray",
+          "cJSON.c::suffix_object"
+        ],
+        [
+          "cJSON.c::cJSON_CreateFalse",
+          "cJSON.c::cJSON_New_Item"
+        ],
+        [
+          "cJSON.c::cJSON_CreateFloatArray",
+          "cJSON.c::cJSON_CreateArray"
+        ],
+        [
+          "cJSON.c::cJSON_CreateFloatArray",
+          "cJSON.c::cJSON_CreateNumber"
+        ],
+        [
+          "cJSON.c::cJSON_CreateFloatArray",
+          "cJSON.c::cJSON_Delete"
+        ],
+        [
+          "cJSON.c::cJSON_CreateFloatArray",
+          "cJSON.c::suffix_object"
+        ],
+        [
+          "cJSON.c::cJSON_CreateIntArray",
+          "cJSON.c::cJSON_CreateArray"
+        ],
+        [
+          "cJSON.c::cJSON_CreateIntArray",
+          "cJSON.c::cJSON_CreateNumber"
+        ],
+        [
+          "cJSON.c::cJSON_CreateIntArray",
+          "cJSON.c::cJSON_Delete"
+        ],
+        [
+          "cJSON.c::cJSON_CreateIntArray",
+          "cJSON.c::suffix_object"
+        ],
+        [
+          "cJSON.c::cJSON_CreateNull",
+          "cJSON.c::cJSON_New_Item"
+        ],
+        [
+          "cJSON.c::cJSON_CreateNumber",
+          "cJSON.c::cJSON_New_Item"
+        ],
+        [
+          "cJSON.c::cJSON_CreateObject",
+          "cJSON.c::cJSON_New_Item"
+        ],
+        [
+          "cJSON.c::cJSON_CreateObjectReference",
+          "cJSON.c::cJSON_New_Item"
+        ],
+        [
+          "cJSON.c::cJSON_CreateObjectReference",
+          "cJSON.c::cast_away_const"
+        ],
+        [
+          "cJSON.c::cJSON_CreateRaw",
+          "cJSON.c::cJSON_Delete"
+        ],
+        [
+          "cJSON.c::cJSON_CreateRaw",
+          "cJSON.c::cJSON_New_Item"
+        ],
+        [
+          "cJSON.c::cJSON_CreateRaw",
+          "cJSON.c::cJSON_strdup"
+        ],
+        [
+          "cJSON.c::cJSON_CreateString",
+          "cJSON.c::cJSON_Delete"
+        ],
+        [
+          "cJSON.c::cJSON_CreateString",
+          "cJSON.c::cJSON_New_Item"
+        ],
+        [
+          "cJSON.c::cJSON_CreateString",
+          "cJSON.c::cJSON_strdup"
+        ],
+        [
+          "cJSON.c::cJSON_CreateStringArray",
+          "cJSON.c::cJSON_CreateArray"
+        ],
+        [
+          "cJSON.c::cJSON_CreateStringArray",
+          "cJSON.c::cJSON_CreateString"
+        ],
+        [
+          "cJSON.c::cJSON_CreateStringArray",
+          "cJSON.c::cJSON_Delete"
+        ],
+        [
+          "cJSON.c::cJSON_CreateStringArray",
+          "cJSON.c::suffix_object"
+        ],
+        [
+          "cJSON.c::cJSON_CreateStringReference",
+          "cJSON.c::cJSON_New_Item"
+        ],
+        [
+          "cJSON.c::cJSON_CreateStringReference",
+          "cJSON.c::cast_away_const"
+        ],
+        [
+          "cJSON.c::cJSON_CreateTrue",
+          "cJSON.c::cJSON_New_Item"
+        ],
+        [
+          "cJSON.c::cJSON_Delete",
+          "cJSON.c::cJSON_Delete"
+        ],
+        [
+          "cJSON.c::cJSON_DeleteItemFromArray",
+          "cJSON.c::cJSON_Delete"
+        ],
+        [
+          "cJSON.c::cJSON_DeleteItemFromArray",
+          "cJSON.c::cJSON_DetachItemFromArray"
+        ],
+        [
+          "cJSON.c::cJSON_DeleteItemFromObject",
+          "cJSON.c::cJSON_Delete"
+        ],
+        [
+          "cJSON.c::cJSON_DeleteItemFromObject",
+          "cJSON.c::cJSON_DetachItemFromObject"
+        ],
+        [
+          "cJSON.c::cJSON_DeleteItemFromObjectCaseSensitive",
+          "cJSON.c::cJSON_Delete"
+        ],
+        [
+          "cJSON.c::cJSON_DeleteItemFromObjectCaseSensitive",
+          "cJSON.c::cJSON_DetachItemFromObjectCaseSensitive"
+        ],
+        [
+          "cJSON.c::cJSON_DetachItemFromArray",
+          "cJSON.c::cJSON_DetachItemViaPointer"
+        ],
+        [
+          "cJSON.c::cJSON_DetachItemFromArray",
+          "cJSON.c::get_array_item"
+        ],
+        [
+          "cJSON.c::cJSON_DetachItemFromObject",
+          "cJSON.c::cJSON_DetachItemViaPointer"
+        ],
+        [
+          "cJSON.c::cJSON_DetachItemFromObject",
+          "cJSON.c::cJSON_GetObjectItem"
+        ],
+        [
+          "cJSON.c::cJSON_DetachItemFromObjectCaseSensitive",
+          "cJSON.c::cJSON_DetachItemViaPointer"
+        ],
+        [
+          "cJSON.c::cJSON_DetachItemFromObjectCaseSensitive",
+          "cJSON.c::cJSON_GetObjectItemCaseSensitive"
+        ],
+        [
+          "cJSON.c::cJSON_Duplicate",
+          "cJSON.c::cJSON_Duplicate_rec"
+        ],
+        [
+          "cJSON.c::cJSON_Duplicate_rec",
+          "cJSON.c::cJSON_Delete"
+        ],
+        [
+          "cJSON.c::cJSON_GetArrayItem",
+          "cJSON.c::get_array_item"
+        ],
+        [
+          "cJSON.c::cJSON_GetNumberValue",
+          "cJSON.c::cJSON_IsNumber"
+        ],
+        [
+          "cJSON.c::cJSON_GetObjectItem",
+          "cJSON.c::get_object_item"
+        ],
+        [
+          "cJSON.c::cJSON_GetObjectItemCaseSensitive",
+          "cJSON.c::get_object_item"
+        ],
+        [
+          "cJSON.c::cJSON_GetStringValue",
+          "cJSON.c::cJSON_IsString"
+        ],
+        [
+          "cJSON.c::cJSON_HasObjectItem",
+          "cJSON.c::cJSON_GetObjectItem"
+        ],
+        [
+          "cJSON.c::cJSON_InsertItemInArray",
+          "cJSON.c::add_item_to_array"
+        ],
+        [
+          "cJSON.c::cJSON_InsertItemInArray",
+          "cJSON.c::get_array_item"
+        ],
+        [
+          "cJSON.c::cJSON_Minify",
+          "cJSON.c::minify_string"
+        ],
+        [
+          "cJSON.c::cJSON_Minify",
+          "cJSON.c::skip_multiline_comment"
+        ],
+        [
+          "cJSON.c::cJSON_Minify",
+          "cJSON.c::skip_oneline_comment"
+        ],
+        [
+          "cJSON.c::cJSON_Parse",
+          "cJSON.c::cJSON_ParseWithOpts"
+        ],
+        [
+          "cJSON.c::cJSON_ParseWithLength",
+          "cJSON.c::cJSON_ParseWithLengthOpts"
+        ],
+        [
+          "cJSON.c::cJSON_ParseWithLengthOpts",
+          "cJSON.c::buffer_skip_whitespace"
+        ],
+        [
+          "cJSON.c::cJSON_ParseWithLengthOpts",
+          "cJSON.c::cJSON_Delete"
+        ],
+        [
+          "cJSON.c::cJSON_ParseWithLengthOpts",
+          "cJSON.c::cJSON_New_Item"
+        ],
+        [
+          "cJSON.c::cJSON_ParseWithLengthOpts",
+          "cJSON.c::parse_value"
+        ],
+        [
+          "cJSON.c::cJSON_ParseWithLengthOpts",
+          "cJSON.c::skip_utf8_bom"
+        ],
+        [
+          "cJSON.c::cJSON_ParseWithOpts",
+          "cJSON.c::cJSON_ParseWithLengthOpts"
+        ],
+        [
+          "cJSON.c::cJSON_Print",
+          "cJSON.c::print"
+        ],
+        [
+          "cJSON.c::cJSON_PrintBuffered",
+          "cJSON.c::print_value"
+        ],
+        [
+          "cJSON.c::cJSON_PrintPreallocated",
+          "cJSON.c::print_value"
+        ],
+        [
+          "cJSON.c::cJSON_PrintUnformatted",
+          "cJSON.c::print"
+        ],
+        [
+          "cJSON.c::cJSON_ReplaceItemInArray",
+          "cJSON.c::cJSON_ReplaceItemViaPointer"
+        ],
+        [
+          "cJSON.c::cJSON_ReplaceItemInArray",
+          "cJSON.c::get_array_item"
+        ],
+        [
+          "cJSON.c::cJSON_ReplaceItemInObject",
+          "cJSON.c::replace_item_in_object"
+        ],
+        [
+          "cJSON.c::cJSON_ReplaceItemInObjectCaseSensitive",
+          "cJSON.c::replace_item_in_object"
+        ],
+        [
+          "cJSON.c::cJSON_ReplaceItemViaPointer",
+          "cJSON.c::cJSON_Delete"
+        ],
+        [
+          "cJSON.c::cJSON_SetValuestring",
+          "cJSON.c::cJSON_free"
+        ],
+        [
+          "cJSON.c::cJSON_SetValuestring",
+          "cJSON.c::cJSON_strdup"
+        ],
+        [
+          "cJSON.c::parse_array",
+          "cJSON.c::cJSON_Delete"
+        ],
+        [
+          "cJSON.c::parse_object",
+          "cJSON.c::cJSON_Delete"
+        ],
+        [
+          "cJSON.c::replace_item_in_object",
+          "cJSON.c::cJSON_ReplaceItemViaPointer"
+        ],
+        [
+          "cJSON.c::replace_item_in_object",
+          "cJSON.c::cJSON_free"
+        ]
+      ]
+    }
+  }
+}

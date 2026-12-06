@@ -1,0 +1,407 @@
+{
+  "benchmark": {
+    "root": "/mnt/d/yasa_new/benchmark/projects/jansson",
+    "translation_units": 13,
+    "phase_timings_ms": {
+      "preprocessMs": 4816,
+      "uastConversionMs": 4970,
+      "callgraphBuildMs": 288,
+      "workerWallMs": 23292,
+      "totalMs": 34507,
+      "precompileUnitTotals": {
+        "dependencySnapshotMs": 1337,
+        "clangPreprocessMs": 1242,
+        "astDumpMs": 7524,
+        "declarationReadMs": 5265,
+        "totalMs": 17285
+      },
+      "uastConversionUnitTotals": {
+        "inputPreparationMs": 192,
+        "clangUastMs": 2789,
+        "bindSymbolsMs": 86,
+        "processAstMs": 402,
+        "mapLocationsMs": 210,
+        "writeUastMs": 1153,
+        "totalMs": 4832
+      }
+    },
+    "function_names": 260,
+    "function_definition_occurrences": 425,
+    "uast_function_occurrences": 425,
+    "raw_direct_call_occurrences": 1258,
+    "uast_direct_call_occurrences": 1224,
+    "function_definition_retention": 1.0,
+    "direct_call_retention": 0.972972972972973,
+    "gold_project_pairs": 592,
+    "external_or_unresolved_target_occurrences": 132,
+    "ambiguous_target_occurrences": 0
+  },
+  "yasa": {
+    "graph_nodes": 454,
+    "graph_edges": 1224,
+    "project_pairs": 592,
+    "tp": 592,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positives": [],
+    "false_negatives": []
+  },
+  "codegraph": {
+    "function_nodes": 269,
+    "raw_call_edges": 791,
+    "project_pairs": 509,
+    "tp": 508,
+    "fp": 1,
+    "fn": 84,
+    "precision": 0.9980353634577603,
+    "recall": 0.8581081081081081,
+    "f1": 0.9227974568574023,
+    "false_positives": [
+      [
+        "src/dtoa.c::bigcomp",
+        "src/dtoa.c::increment"
+      ]
+    ],
+    "false_negatives": [
+      [
+        "src/dtoa.c::Balloc",
+        "src/memory.c::jsonp_malloc"
+      ],
+      [
+        "src/dtoa.c::Bfree",
+        "src/memory.c::jsonp_free"
+      ],
+      [
+        "src/dtoa.c::bigcomp",
+        "src/dtoa.c::Bfree"
+      ],
+      [
+        "src/dtoa.c::dtoa",
+        "src/dtoa.c::dtoa_r"
+      ],
+      [
+        "src/dtoa.c::dtoa_r",
+        "src/dtoa.c::Balloc"
+      ],
+      [
+        "src/dtoa.c::dtoa_r",
+        "src/dtoa.c::Bfree"
+      ],
+      [
+        "src/dtoa.c::dtoa_r",
+        "src/dtoa.c::cmp"
+      ],
+      [
+        "src/dtoa.c::dtoa_r",
+        "src/dtoa.c::d2b"
+      ],
+      [
+        "src/dtoa.c::dtoa_r",
+        "src/dtoa.c::diff"
+      ],
+      [
+        "src/dtoa.c::dtoa_r",
+        "src/dtoa.c::dshift"
+      ],
+      [
+        "src/dtoa.c::dtoa_r",
+        "src/dtoa.c::i2b"
+      ],
+      [
+        "src/dtoa.c::dtoa_r",
+        "src/dtoa.c::lshift"
+      ],
+      [
+        "src/dtoa.c::dtoa_r",
+        "src/dtoa.c::mult"
+      ],
+      [
+        "src/dtoa.c::dtoa_r",
+        "src/dtoa.c::multadd"
+      ],
+      [
+        "src/dtoa.c::dtoa_r",
+        "src/dtoa.c::nrv_alloc"
+      ],
+      [
+        "src/dtoa.c::dtoa_r",
+        "src/dtoa.c::pow5mult"
+      ],
+      [
+        "src/dtoa.c::dtoa_r",
+        "src/dtoa.c::quorem"
+      ],
+      [
+        "src/dtoa.c::dtoa_r",
+        "src/dtoa.c::rv_alloc"
+      ],
+      [
+        "src/dtoa.c::freedtoa",
+        "src/dtoa.c::Bfree"
+      ],
+      [
+        "src/dtoa.c::gethex",
+        "src/dtoa.c::Balloc"
+      ],
+      [
+        "src/dtoa.c::gethex",
+        "src/dtoa.c::Bfree"
+      ],
+      [
+        "src/dtoa.c::gethex",
+        "src/dtoa.c::any_on"
+      ],
+      [
+        "src/dtoa.c::gethex",
+        "src/dtoa.c::hi0bits"
+      ],
+      [
+        "src/dtoa.c::gethex",
+        "src/dtoa.c::increment"
+      ],
+      [
+        "src/dtoa.c::gethex",
+        "src/dtoa.c::lshift"
+      ],
+      [
+        "src/dtoa.c::gethex",
+        "src/dtoa.c::multadd"
+      ],
+      [
+        "src/dtoa.c::gethex",
+        "src/dtoa.c::rshift"
+      ],
+      [
+        "src/dtoa.c::increment",
+        "src/dtoa.c::Bfree"
+      ],
+      [
+        "src/dtoa.c::lshift",
+        "src/dtoa.c::Bfree"
+      ],
+      [
+        "src/dtoa.c::multadd",
+        "src/dtoa.c::Bfree"
+      ],
+      [
+        "src/dtoa.c::nrv_alloc",
+        "src/dtoa.c::rv_alloc"
+      ],
+      [
+        "src/dtoa.c::pow5mult",
+        "src/dtoa.c::Bfree"
+      ],
+      [
+        "src/dtoa.c::rv_alloc",
+        "src/dtoa.c::Balloc"
+      ],
+      [
+        "src/dtoa.c::strtod__unused",
+        "src/dtoa.c::Bfree"
+      ],
+      [
+        "src/dtoa.c::strtod__unused",
+        "src/dtoa.c::gethex"
+      ],
+      [
+        "src/dtoa.c::strtod__unused",
+        "src/dtoa.c::ulp"
+      ],
+      [
+        "src/dtoa.c::sulp",
+        "src/dtoa.c::ulp"
+      ],
+      [
+        "src/hashtable.c::hashtable_del",
+        "src/lookup3.h::hashlittle"
+      ],
+      [
+        "src/hashtable.c::hashtable_get",
+        "src/lookup3.h::hashlittle"
+      ],
+      [
+        "src/hashtable.c::hashtable_iter_at",
+        "src/lookup3.h::hashlittle"
+      ],
+      [
+        "src/hashtable.c::hashtable_set",
+        "src/lookup3.h::hashlittle"
+      ],
+      [
+        "src/pack_unpack.c::unpack_object",
+        "src/value.c::json_object_iter"
+      ],
+      [
+        "src/pack_unpack.c::unpack_object",
+        "src/value.c::json_object_iter_key"
+      ],
+      [
+        "src/pack_unpack.c::unpack_object",
+        "src/value.c::json_object_iter_key_len"
+      ],
+      [
+        "src/pack_unpack.c::unpack_object",
+        "src/value.c::json_object_iter_next"
+      ],
+      [
+        "src/pack_unpack.c::unpack_object",
+        "src/value.c::json_object_iter_value"
+      ],
+      [
+        "src/pack_unpack.c::unpack_object",
+        "src/value.c::json_object_key_to_iter"
+      ],
+      [
+        "src/strconv.c::jsonp_dtostr",
+        "src/dtoa.c::dtoa_r"
+      ],
+      [
+        "src/value.c::do_object_update_recursive",
+        "src/value.c::json_object_iter"
+      ],
+      [
+        "src/value.c::do_object_update_recursive",
+        "src/value.c::json_object_iter_key"
+      ],
+      [
+        "src/value.c::do_object_update_recursive",
+        "src/value.c::json_object_iter_key_len"
+      ],
+      [
+        "src/value.c::do_object_update_recursive",
+        "src/value.c::json_object_iter_next"
+      ],
+      [
+        "src/value.c::do_object_update_recursive",
+        "src/value.c::json_object_iter_value"
+      ],
+      [
+        "src/value.c::do_object_update_recursive",
+        "src/value.c::json_object_key_to_iter"
+      ],
+      [
+        "src/value.c::json_object_copy",
+        "src/value.c::json_object_iter"
+      ],
+      [
+        "src/value.c::json_object_copy",
+        "src/value.c::json_object_iter_key"
+      ],
+      [
+        "src/value.c::json_object_copy",
+        "src/value.c::json_object_iter_key_len"
+      ],
+      [
+        "src/value.c::json_object_copy",
+        "src/value.c::json_object_iter_next"
+      ],
+      [
+        "src/value.c::json_object_copy",
+        "src/value.c::json_object_iter_value"
+      ],
+      [
+        "src/value.c::json_object_copy",
+        "src/value.c::json_object_key_to_iter"
+      ],
+      [
+        "src/value.c::json_object_equal",
+        "src/value.c::json_object_iter"
+      ],
+      [
+        "src/value.c::json_object_equal",
+        "src/value.c::json_object_iter_key"
+      ],
+      [
+        "src/value.c::json_object_equal",
+        "src/value.c::json_object_iter_key_len"
+      ],
+      [
+        "src/value.c::json_object_equal",
+        "src/value.c::json_object_iter_next"
+      ],
+      [
+        "src/value.c::json_object_equal",
+        "src/value.c::json_object_iter_value"
+      ],
+      [
+        "src/value.c::json_object_equal",
+        "src/value.c::json_object_key_to_iter"
+      ],
+      [
+        "src/value.c::json_object_update",
+        "src/value.c::json_object_iter"
+      ],
+      [
+        "src/value.c::json_object_update",
+        "src/value.c::json_object_iter_key"
+      ],
+      [
+        "src/value.c::json_object_update",
+        "src/value.c::json_object_iter_key_len"
+      ],
+      [
+        "src/value.c::json_object_update",
+        "src/value.c::json_object_iter_next"
+      ],
+      [
+        "src/value.c::json_object_update",
+        "src/value.c::json_object_iter_value"
+      ],
+      [
+        "src/value.c::json_object_update",
+        "src/value.c::json_object_key_to_iter"
+      ],
+      [
+        "src/value.c::json_object_update_existing",
+        "src/value.c::json_object_iter"
+      ],
+      [
+        "src/value.c::json_object_update_existing",
+        "src/value.c::json_object_iter_key"
+      ],
+      [
+        "src/value.c::json_object_update_existing",
+        "src/value.c::json_object_iter_key_len"
+      ],
+      [
+        "src/value.c::json_object_update_existing",
+        "src/value.c::json_object_iter_next"
+      ],
+      [
+        "src/value.c::json_object_update_existing",
+        "src/value.c::json_object_iter_value"
+      ],
+      [
+        "src/value.c::json_object_update_existing",
+        "src/value.c::json_object_key_to_iter"
+      ],
+      [
+        "src/value.c::json_object_update_missing",
+        "src/value.c::json_object_iter"
+      ],
+      [
+        "src/value.c::json_object_update_missing",
+        "src/value.c::json_object_iter_key"
+      ],
+      [
+        "src/value.c::json_object_update_missing",
+        "src/value.c::json_object_iter_key_len"
+      ],
+      [
+        "src/value.c::json_object_update_missing",
+        "src/value.c::json_object_iter_next"
+      ],
+      [
+        "src/value.c::json_object_update_missing",
+        "src/value.c::json_object_iter_value"
+      ],
+      [
+        "src/value.c::json_object_update_missing",
+        "src/value.c::json_object_key_to_iter"
+      ]
+    ]
+  }
+}

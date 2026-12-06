@@ -1,0 +1,295 @@
+{
+  "project": "zlib",
+  "source_root": "D:\\yasa_new\\benchmark\\projects\\zlib",
+  "compile_database": "\\home\\xzg\\work\\yasa-bench\\zlib\\build\\compile_commands.json",
+  "selected_translation_units": 15,
+  "yasa_exit": 0,
+  "yasa_elapsed_seconds": 49.657,
+  "yasa_time": {
+    "wall": "0:49.14",
+    "max_rss_kb": 445076,
+    "cpu_percent": 42
+  },
+  "codegraph_exit": 0,
+  "codegraph_elapsed_seconds": 10.39,
+  "codegraph_time": {
+    "wall": "0:09.93",
+    "max_rss_kb": 702920,
+    "cpu_percent": 89
+  },
+  "codegraph_db_exists": true,
+  "evaluation_exit": 0,
+  "evaluation_stdout": "{\n  \"units\": 15,\n  \"gold_pairs\": 237,\n  \"timings_ms\": {\n    \"preprocessMs\": 5375,\n    \"uastConversionMs\": 5565,\n    \"callgraphBuildMs\": 249,\n    \"workerWallMs\": 24896,\n    \"totalMs\": 36660,\n    \"precompileUnitTotals\": {\n      \"dependencySnapshotMs\": 1494,\n      \"clangPreprocessMs\": 1463,\n      \"astDumpMs\": 8509,\n      \"declarationReadMs\": 6259,\n      \"totalMs\": 19755\n    },\n    \"uastConversionUnitTotals\": {\n      \"inputPreparationMs\": 159,\n      \"clangUastMs\": 2996,\n      \"bindSymbolsMs\": 94,\n      \"processAstMs\": 487,\n      \"mapLocationsMs\": 256,\n      \"writeUastMs\": 1406,\n      \"totalMs\": 5399\n    }\n  },\n  \"yasa\": {\n    \"tp\": 237,\n    \"fp\": 0,\n    \"fn\": 0,\n    \"precision\": 1.0,\n    \"recall\": 1.0,\n    \"f1\": 1.0\n  },\n  \"codegraph\": {\n    \"tp\": 193,\n    \"fp\": 7,\n    \"fn\": 44,\n    \"precision\": 0.965,\n    \"recall\": 0.8143459915611815,\n    \"f1\": 0.8832951945080092\n  }\n}\n",
+  "evaluation_stderr": "",
+  "evaluation": {
+    "benchmark": {
+      "root": "/mnt/d/yasa_new/benchmark/projects/zlib",
+      "translation_units": 15,
+      "phase_timings_ms": {
+        "preprocessMs": 5375,
+        "uastConversionMs": 5565,
+        "callgraphBuildMs": 249,
+        "workerWallMs": 24896,
+        "totalMs": 36660,
+        "precompileUnitTotals": {
+          "dependencySnapshotMs": 1494,
+          "clangPreprocessMs": 1463,
+          "astDumpMs": 8509,
+          "declarationReadMs": 6259,
+          "totalMs": 19755
+        },
+        "uastConversionUnitTotals": {
+          "inputPreparationMs": 159,
+          "clangUastMs": 2996,
+          "bindSymbolsMs": 94,
+          "processAstMs": 487,
+          "mapLocationsMs": 256,
+          "writeUastMs": 1406,
+          "totalMs": 5399
+        }
+      },
+      "function_names": 163,
+      "function_definition_occurrences": 163,
+      "uast_function_occurrences": 163,
+      "raw_direct_call_occurrences": 477,
+      "uast_direct_call_occurrences": 474,
+      "function_definition_retention": 1.0,
+      "direct_call_retention": 0.9937106918238994,
+      "gold_project_pairs": 237,
+      "external_or_unresolved_target_occurrences": 135,
+      "ambiguous_target_occurrences": 0
+    },
+    "yasa": {
+      "graph_nodes": 181,
+      "graph_edges": 474,
+      "project_pairs": 237,
+      "tp": 237,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positives": [],
+      "false_negatives": []
+    },
+    "codegraph": {
+      "function_nodes": 286,
+      "raw_call_edges": 547,
+      "project_pairs": 200,
+      "tp": 193,
+      "fp": 7,
+      "fn": 44,
+      "precision": 0.965,
+      "recall": 0.8143459915611815,
+      "f1": 0.8832951945080092,
+      "false_positives": [
+        [
+          "gzwrite.c::gzprintf",
+          "gzlib.c::gz_error"
+        ],
+        [
+          "gzwrite.c::gzprintf",
+          "gzwrite.c::gz_init"
+        ],
+        [
+          "gzwrite.c::gzprintf",
+          "gzwrite.c::gz_vacate"
+        ],
+        [
+          "gzwrite.c::gzprintf",
+          "gzwrite.c::gz_zero"
+        ],
+        [
+          "inflate.c::inflate",
+          "inflate.c::inflateReset"
+        ],
+        [
+          "trees.c::tr_static_init",
+          "trees.c::bi_reverse"
+        ],
+        [
+          "trees.c::tr_static_init",
+          "trees.c::gen_codes"
+        ]
+      ],
+      "false_negatives": [
+        [
+          "compress.c::compress2_z",
+          "deflate.c::deflateInit_"
+        ],
+        [
+          "deflate.c::deflateReset",
+          "deflate.c::deflateResetKeep"
+        ],
+        [
+          "deflate.c::deflateResetKeep",
+          "adler32.c::adler32"
+        ],
+        [
+          "deflate.c::deflateResetKeep",
+          "crc32.c::crc32"
+        ],
+        [
+          "deflate.c::deflateResetKeep",
+          "deflate.c::deflateStateCheck"
+        ],
+        [
+          "deflate.c::deflateResetKeep",
+          "trees.c::_tr_init"
+        ],
+        [
+          "deflate.c::deflate_fast",
+          "deflate.c::flush_pending"
+        ],
+        [
+          "deflate.c::deflate_fast",
+          "trees.c::_tr_flush_block"
+        ],
+        [
+          "deflate.c::deflate_huff",
+          "deflate.c::flush_pending"
+        ],
+        [
+          "deflate.c::deflate_huff",
+          "trees.c::_tr_flush_block"
+        ],
+        [
+          "deflate.c::deflate_rle",
+          "deflate.c::flush_pending"
+        ],
+        [
+          "deflate.c::deflate_rle",
+          "trees.c::_tr_flush_block"
+        ],
+        [
+          "deflate.c::deflate_slow",
+          "deflate.c::flush_pending"
+        ],
+        [
+          "deflate.c::deflate_slow",
+          "trees.c::_tr_flush_block"
+        ],
+        [
+          "deflate.c::read_buf",
+          "crc32.c::crc32"
+        ],
+        [
+          "gzlib.c::gz_open",
+          "gzlib.c::gz_reset"
+        ],
+        [
+          "gzlib.c::gzdopen",
+          "gzlib.c::gz_open"
+        ],
+        [
+          "gzlib.c::gzopen",
+          "gzlib.c::gz_open"
+        ],
+        [
+          "gzlib.c::gzopen64",
+          "gzlib.c::gz_open"
+        ],
+        [
+          "gzlib.c::gzseek64",
+          "gzlib.c::gz_intmax"
+        ],
+        [
+          "gzread.c::gz_look",
+          "inflate.c::inflateInit2_"
+        ],
+        [
+          "gzread.c::gz_skip_have",
+          "gzlib.c::gz_intmax"
+        ],
+        [
+          "gzread.c::gzclose_r",
+          "inflate.c::inflateEnd"
+        ],
+        [
+          "gzwrite.c::gz_init",
+          "deflate.c::deflateInit2_"
+        ],
+        [
+          "gzwrite.c::gz_zero",
+          "gzlib.c::gz_intmax"
+        ],
+        [
+          "inflate.c::inflateEnd",
+          "inflate.c::inflateStateCheck"
+        ],
+        [
+          "inflate.c::inflateGetDictionary",
+          "inflate.c::inflateStateCheck"
+        ],
+        [
+          "inflate.c::inflateGetHeader",
+          "inflate.c::inflateStateCheck"
+        ],
+        [
+          "inflate.c::inflateSetDictionary",
+          "adler32.c::adler32"
+        ],
+        [
+          "inflate.c::inflateSetDictionary",
+          "inflate.c::inflateStateCheck"
+        ],
+        [
+          "inflate.c::inflateSetDictionary",
+          "inflate.c::updatewindow"
+        ],
+        [
+          "inflate.c::inflateSync",
+          "inflate.c::inflateReset"
+        ],
+        [
+          "inflate.c::inflateSync",
+          "inflate.c::inflateStateCheck"
+        ],
+        [
+          "inflate.c::inflateSync",
+          "inflate.c::syncsearch"
+        ],
+        [
+          "trees.c::_tr_flush_block",
+          "trees.c::_tr_stored_block"
+        ],
+        [
+          "trees.c::_tr_flush_block",
+          "trees.c::bi_windup"
+        ],
+        [
+          "trees.c::_tr_flush_block",
+          "trees.c::build_bl_tree"
+        ],
+        [
+          "trees.c::_tr_flush_block",
+          "trees.c::build_tree"
+        ],
+        [
+          "trees.c::_tr_flush_block",
+          "trees.c::compress_block"
+        ],
+        [
+          "trees.c::_tr_flush_block",
+          "trees.c::detect_data_type"
+        ],
+        [
+          "trees.c::_tr_flush_block",
+          "trees.c::init_block"
+        ],
+        [
+          "trees.c::_tr_flush_block",
+          "trees.c::send_all_trees"
+        ],
+        [
+          "uncompr.c::uncompress2_z",
+          "inflate.c::inflateEnd"
+        ],
+        [
+          "uncompr.c::uncompress2_z",
+          "inflate.c::inflateInit_"
+        ]
+      ]
+    }
+  }
+}
