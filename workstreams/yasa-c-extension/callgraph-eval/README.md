@@ -2,6 +2,21 @@
 
 对比对象是两个工具输出的**调用图**（哪个函数调用了哪个函数），按准确率和召回率评分；不比较漏洞检测。方法的通俗说明见 [reports/CodeGraph与Yasa对比说明.pdf](reports/CodeGraph与Yasa对比说明.pdf)。
 
+## 新评测先跑普通分析器
+
+新增或重跑 C/C++ 调用图对比时，第一组结果使用普通符号分析建图，作为 YASA 基线：C 显式指定 `--language c --analyzer CAnalyzer`，C++ 指定 `--language cpp --analyzer CppAnalyzer`。用 `--checkerIds callgraph --dumpAllCG` 导出调用图。以下是可在 Engine 源码目录运行的 C 回归样例：
+
+```bash
+node --import tsx src/main.ts --sourcePath test/c/callgraph-cases/I_nested_local_callback \
+  --language c --analyzer CAnalyzer --checkerIds callgraph --dumpAllCG --workerCount 1 \
+  --ruleConfigFile resource/example-rule-config/rule_config_c.json --report ./report-c-baseline
+```
+
+- 需要验证 Clang 路线时，再单列 **CFamilyAnalyzer（Clang 直接调用）** 的结果。普通基线失败、超时或不支持目标构建时，记录原因；专用路线即使成功，也不能替代基线或记为基线成功。
+- 每行结果注明 Engine 版本、实际分析器、前端、完整命令、分析范围和退出状态。比较耗时或准召率时固定源码、构建目标、资源设置和评分口径；直接调用与回调分别计分。前端或输入不同，只能比较整条路线，不能把差异归因于建图算法。
+
+本约定用于后续评测和报告，不改变 Engine 的默认分流，也不改变已有报告的测试口径。
+
 ## 报告
 
 | 文件 | 内容 |
