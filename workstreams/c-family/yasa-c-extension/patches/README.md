@@ -13,12 +13,12 @@ C 扩展的代码属于 `engine/` 和 `uast/` 两个子模块，对应独立仓�
 ```bash
 cd uast
 git checkout -b c-semantics be5277a
-git am ../workstreams/yasa-c-extension/patches/yasa-uast/*.patch
+git am ../workstreams/c-family/yasa-c-extension/patches/yasa-uast/*.patch
 git push -u origin c-semantics
 
 cd ../engine
 git checkout -b c-semantics 3fc472c
-git am ../workstreams/yasa-c-extension/patches/yasa-engine/*.patch
+git am ../workstreams/c-family/yasa-c-extension/patches/yasa-engine/*.patch
 git push -u origin c-semantics
 ```
 
@@ -35,7 +35,7 @@ git push -u origin c-semantics
 
 ```bash
 cd uast   && git checkout -b fix/c-preprocessor-nested-and-variadic 018894e \
-          && git am ../workstreams/yasa-c-extension/patches/yasa-uast/0002-*.patch
+          && git am ../workstreams/c-family/yasa-c-extension/patches/yasa-uast/0002-*.patch
 cd ../engine && git checkout -b test/c-preprocessor-nested-and-variadic c0d6004 \
-          && git am ../workstreams/yasa-c-extension/patches/yasa-engine/0002-*.patch
+          && git am ../workstreams/c-family/yasa-c-extension/patches/yasa-engine/0002-*.patch
 ```

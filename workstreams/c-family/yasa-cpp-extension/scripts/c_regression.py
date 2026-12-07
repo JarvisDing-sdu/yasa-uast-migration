@@ -19,7 +19,7 @@ import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get('YASA_ROOT', HERE.parents[2]))
+ROOT = Path(os.environ.get('YASA_ROOT', HERE.parents[3]))
 WORK = ROOT.parent.parent  # .../co-d/work
 CORPUS = Path(os.environ.get('CORPUS', WORK / 'cpp/corpus'))
 JULIET = Path(os.environ.get('JULIET', '/Users/caosijie/Documents/Codex/2026-10-26/https-github-com-jarvisding-sdu-yasa/work/bench-sources/juliet'))
@@ -27,7 +27,7 @@ CURL_LARGE = Path(os.environ.get('CURL_LARGE', WORK / 'curl-large'))
 NODE_BUNDLE = Path(os.environ.get('NODE_BUNDLE', WORK / 'tools/codegraph-v1.6.2/codegraph-darwin-arm64'))
 PARSER_C = ROOT / 'uast/parser-C'
 ENGINE = ROOT / 'engine'
-C_EXT = ROOT / 'workstreams/yasa-c-extension'
+C_EXT = ROOT / 'workstreams/c-family/yasa-c-extension'
 TSX = PARSER_C / 'node_modules/.bin/tsx'
 JULIET_SETS = [(cwe, v) for cwe in ('CWE78_OS_Command_Injection', 'CWE134_Uncontrolled_Format_String') for v in ('char', 'wchar_t')]
 

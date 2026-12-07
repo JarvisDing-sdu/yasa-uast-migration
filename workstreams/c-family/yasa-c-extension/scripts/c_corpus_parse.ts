@@ -5,7 +5,7 @@
  * unhandled node kinds and timing. Optionally dumps each UAST as JSON.
  *
  * Usage (from uast/parser-C so its dependencies resolve):
- *   npx tsx ../../workstreams/yasa-c-extension/scripts/c_corpus_parse.ts \
+ *   npx tsx ../../workstreams/c-family/yasa-c-extension/scripts/c_corpus_parse.ts \
  *     [--dump OUT_DIR] [--json result.json] PROJECT_DIR...
  */
 import * as fs from 'fs';

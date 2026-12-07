@@ -19,9 +19,9 @@
 
 ## 做了什么，代码在哪里
 
-1. **C parser**：[代码和使用说明](../uast/parser-C/README.md)。使用 `tree-sitter-c` 将 C 源码转换成 UAST，包括函数、声明、表达式和预处理相关处理。
-2. **C++ parser**：[代码和使用说明](../uast/parser-CPP/README.md)。使用 `tree-sitter-cpp`，作为独立包提供接口，同时依赖 C parser、复用其 visitor 并增加 C++ 节点处理。
-3. **Engine 接入**：[C 分析器](../engine/src/engine/analyzer/c/common/c-analyzer.ts)、[C++ 分析器](../engine/src/engine/analyzer/cpp/common/cpp-analyzer.ts)。负责进一步生成调用图及进行污点分析；parser 本身不等于漏洞检测引擎。
+1. **C parser**：[代码和使用说明](../../uast/parser-C/README.md)。使用 `tree-sitter-c` 将 C 源码转换成 UAST，包括函数、声明、表达式和预处理相关处理。
+2. **C++ parser**：[代码和使用说明](../../uast/parser-CPP/README.md)。使用 `tree-sitter-cpp`，作为独立包提供接口，同时依赖 C parser、复用其 visitor 并增加 C++ 节点处理。
+3. **Engine 接入**：[C 分析器](../../engine/src/engine/analyzer/c/common/c-analyzer.ts)、[C++ 分析器](../../engine/src/engine/analyzer/cpp/common/cpp-analyzer.ts)。负责进一步生成调用图及进行污点分析；parser 本身不等于漏洞检测引擎。
 4. **混合扫描**：[实现与检查点](yasa-cpp-extension/docs/2026-11-09-c-cpp-mixed-hardening.md)。实验入口使用编译配置和 Clang 预处理，函数体仍交给 C / C++ parser。真实 zlib 目标完整数据流分析尚未在现有堆限制下完成。
 
 ## C 和 C++ 怎样转换为 UAST
@@ -33,9 +33,9 @@ C 源码   → 预处理 → tree-sitter-c   → C 语法树   → C 默认 visi
 C++ 源码 → 预处理 → tree-sitter-cpp → C++ 语法树 → C 默认 visitor + C++ handler → UAST
 ```
 
-**C parser：**调用 [Parser 接口](../uast/parser-C/src/index.ts)，先通过 `init()` 加载 C 语法，再调用 `parse()`。源码中的宏及条件编译按提供的配置处理，[macros.ts](../uast/parser-C/src/macros.ts) 中的 macros 指 C/C++ 的“宏”，不是 Mac 设备。随后 `tree-sitter-c` 生成语法树，[parser.ts](../uast/parser-C/src/parser.ts) 中的 visitor 将语法节点转换为 Yasa UAST，并记录源代码位置和解析诊断。
+**C parser：**调用 [Parser 接口](../../uast/parser-C/src/index.ts)，先通过 `init()` 加载 C 语法，再调用 `parse()`。源码中的宏及条件编译按提供的配置处理，[macros.ts](../../uast/parser-C/src/macros.ts) 中的 macros 指 C/C++ 的“宏”，不是 Mac 设备。随后 `tree-sitter-c` 生成语法树，[parser.ts](../../uast/parser-C/src/parser.ts) 中的 visitor 将语法节点转换为 Yasa UAST，并记录源代码位置和解析诊断。
 
-**C++ parser：**调用 [C++ Parser 接口](../uast/parser-CPP/src/index.ts)，由 [C++ parser.ts](../uast/parser-CPP/src/parser.ts) 加载 `tree-sitter-cpp`；普通解析入口复用 C 预处理机制，并默认定义 `__cplusplus`。它将独立的 C++ Tree-sitter parser 和 C++ handlers 传给 C 包的 `parseWithParser()`。遍历节点时，[C 的 visitor 分发入口](../uast/parser-C/src/parser.ts#L836)优先查找相应扩展 handler，否则使用 C 默认处理。C++ handlers 位于 [handlers 目录](../uast/parser-CPP/src/handlers/index.ts)，分别处理命名空间、声明和表达式等。
+**C++ parser：**调用 [C++ Parser 接口](../../uast/parser-CPP/src/index.ts)，由 [C++ parser.ts](../../uast/parser-CPP/src/parser.ts) 加载 `tree-sitter-cpp`；普通解析入口复用 C 预处理机制，并默认定义 `__cplusplus`。它将独立的 C++ Tree-sitter parser 和 C++ handlers 传给 C 包的 `parseWithParser()`。遍历节点时，[C 的 visitor 分发入口](../../uast/parser-C/src/parser.ts#L836)优先查找相应扩展 handler，否则使用 C 默认处理。C++ handlers 位于 [handlers 目录](../../uast/parser-CPP/src/handlers/index.ts)，分别处理命名空间、声明和表达式等。
 
 C++ 有自己的处理器，**没有一套完全独立的 visitor**；C 默认 visitor 目前也写在 `parser-C/src/parser.ts`，没有单独的 `visitor.ts`。由于两种语法生成的节点可能不同，共用代码不代表 C 测试自动覆盖 C++ 入口；C++ 仍须独立验证适用的共通语法。
 

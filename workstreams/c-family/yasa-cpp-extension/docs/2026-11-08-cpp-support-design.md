@@ -6,7 +6,7 @@
 
 Yasa 是静态漏洞检测引擎，目前通过污点分析支持 C，但不支持 C++：parser 只用 tree-sitter-c，Engine 只有 `CAnalyzer`，只扫描 `.c` / `.h` 文件。本项目要让 Yasa 能扫描 C++ 项目，用与 C 相同的污点分析思路发现 C++ 代码中的漏洞：外部输入（网络、环境变量、标准输入、文件）流入危险函数（命令执行、格式化输出、文件路径、内存拷贝等）。
 
-验收方式参照 C 扩展已有的四项验收（`workstreams/yasa-c-extension/docs/C扩展-四项验收报告.md`）：功能单测、自建靶场的语义流通、大项目解析和真实漏洞测试集的命中率。
+验收方式参照 C 扩展已有的四项验收（`workstreams/c-family/yasa-c-extension/docs/C扩展-四项验收报告.md`）：功能单测、自建靶场的语义流通、大项目解析和真实漏洞测试集的命中率。
 
 ## 2. 目标、非目标与失败标准
 
@@ -32,7 +32,7 @@ Yasa 是静态漏洞检测引擎，目前通过污点分析支持 C，但不支�
 
 ## 3. 约束
 
-- **仓库结构**：代码分属两个组件仓库，JarvisDing-sdu/yasa-uast（parser）和 JarvisDing-sdu/yasa-engine（Engine）。集成仓库 JarvisDing-sdu/yasa-uast-migration 用子模块固定版本，并存放工作流文档、靶场和验收结果。本项目新建 `workstreams/yasa-cpp-extension/`。
+- **仓库结构**：代码分属两个组件仓库，JarvisDing-sdu/yasa-uast（parser）和 JarvisDing-sdu/yasa-engine（Engine）。集成仓库 JarvisDing-sdu/yasa-uast-migration 用子模块固定版本，并存放工作流文档、靶场和验收结果。本项目新建 `workstreams/c-family/yasa-cpp-extension/`。
 - **依赖版本**：tree-sitter-cpp 选用 0.23.x（当前 0.23.4，自带 wasm；它的语法基于 tree-sitter-c ^0.23.1 扩展而来）。web-tree-sitter 与 parser-C 使用同一版本（0.26.x）。
 - **提交**：作者为 sijie52 / sijie5452@gmail.com，提交说明和 PR 中不写 AI 共同作者。
 - **每一步动手前先向 sijie52 报备**；涉及推送、合并、发布的操作单独确认。
@@ -118,7 +118,7 @@ Yasa 是静态漏洞检测引擎，目前通过污点分析支持 C，但不支�
 与 C 的四项验收一一对应，另加 C 回归。
 
 1. **功能单测**：parser-CPP 单测覆盖 5.2 映射表的每一行；Engine 新增 `npm run test-cpp`，覆盖 5.3 的每一项。
-2. **自建靶场 `sast-cpp`**：放在 `workstreams/yasa-cpp-extension/benchmark/`，格式与 sast-c 一致（`_T` 必须检出，`_F` 不得报告）。用例覆盖第 5 节的每个特性，每个特性都要有正例和反例；标签用 clang++ 编译运行核对，做法同 `c_semantics_oracle.py`。标准：全部正例检出，全部反例无误报。
+2. **自建靶场 `sast-cpp`**：放在 `workstreams/c-family/yasa-cpp-extension/benchmark/`，格式与 sast-c 一致（`_T` 必须检出，`_F` 不得报告）。用例覆盖第 5 节的每个特性，每个特性都要有正例和反例；标签用 clang++ 编译运行核对，做法同 `c_semantics_oracle.py`。标准：全部正例检出，全部反例无误报。
 3. **大项目解析**：tinyxml2（小）、leveldb（中）、aria2（大，约 18 万行）、cppcheck（超大，约 35 万行），各自按项目的构建配置运行。标准：0 崩溃；按与 C 验收相同的口径，统计 UAST 中保留的函数数占 tree-sitter 识别函数数的比例，并解释差额；记录运行时间和峰值内存。
 4. **Juliet C++**：使用 C 验收时同一份 Juliet（`arichardson/juliet-test-suite-c` @ `f88433e`）中的 C++ 用例：CWE-78（2,200 个文件）、CWE-134（1,560）、CWE-23（3,900）、CWE-36（3,900）。新增 `juliet_cpp.py`：支持 `.cpp` 文件、类成员函数、81～84 号变体中整个文件属于 bad 或 good 流的情况。按 CWE 和 flow 变体分别报告 TPR、FPR。不设硬性数字（sijie52 的决定）：目标是在没有特判的前提下尽量接近 C 的水平，达不到的部分按 CWE 和变体如实报告原因。
 5. **C 回归**：第 4 节的全部基线不变。
@@ -131,7 +131,7 @@ Yasa 是静态漏洞检测引擎，目前通过污点分析支持 C，但不支�
 | M1 | parser-C 扩展点、parser-CPP 骨架、`cpp` 语言接入，先支持 C++ 中的 C 子集和命名空间 | Juliet C++ 01 号变体能跑通；C 回归不变 |
 | M2 | 类、成员函数、构造与析构、继承与虚函数、引用 | Juliet 81～84、33 / 43 / 62 号变体；对应的 sast-cpp 用例 |
 | M3 | 标准库模型和 C++ 规则 | Juliet 72～74 号变体、路径穿越两类；对应的 sast-cpp 用例 |
-| M4 | 四项验收和报告 | `workstreams/yasa-cpp-extension/docs/` 下的验收报告 |
+| M4 | 四项验收和报告 | `workstreams/c-family/yasa-cpp-extension/docs/` 下的验收报告 |
 
 每个里程碑结束时复核 C 回归，并向 sijie52 汇报。
 

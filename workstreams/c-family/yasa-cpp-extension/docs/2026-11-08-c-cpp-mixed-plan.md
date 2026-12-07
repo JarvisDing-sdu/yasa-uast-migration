@@ -8,7 +8,7 @@
 
 **Tech Stack:** TypeScript / Node.js、现有 tree-sitter-c 与 tree-sitter-cpp 0.23.4 / web-tree-sitter 0.26.x、实际 Clang/GCC 预处理驱动、Mocha/tsx、Python 3 验收脚本。
 
-**Spec:** `workstreams/yasa-cpp-extension/docs/2026-11-08-c-cpp-mixed-design.md`。该文档与本计划是待确认草案；本次只生成文档，不执行下列步骤。
+**Spec:** `workstreams/c-family/yasa-cpp-extension/docs/2026-11-08-c-cpp-mixed-design.md`。该文档与本计划是待确认草案；本次只生成文档，不执行下列步骤。
 
 ## Global Constraints
 
@@ -31,7 +31,7 @@
 
 ## 文件职责与仓库边界
 
-下列路径以集成仓库为根；`Create` 均为拟新增文件，不表示已经实现。沿用 `workstreams/yasa-cpp-extension` 保存计划与验收资料，Engine/UAST 改动分别提交在子模块，集成仓库最后固定指针。
+下列路径以集成仓库为根；`Create` 均为拟新增文件，不表示已经实现。沿用 `workstreams/c-family/yasa-cpp-extension` 保存计划与验收资料，Engine/UAST 改动分别提交在子模块，集成仓库最后固定指针。
 
 - `engine/src/engine/parser/c-family/`：编译上下文、命令读取、编译器预处理、位置映射、TU 解析与 manifest；不放污点规则。
 - `engine/src/engine/analyzer/c-family/common/`：符号身份、模块隔离、单链接范围分析。
@@ -39,7 +39,7 @@
 - `engine/src/checker/taint/c-family/` 与新的规则包：只注册一次混合 checker，沿用已有 source/sink 的语义。
 - `uast/parser-C/src/parser.ts`、`uast/parser-CPP/src/parser.ts`：增加显式预处理输入 API；旧 parse 路径不变。
 - `engine/test/c-family/` 与工作流 `fixtures/mixed/`：独立程序测试及冻结 gold；不混进旧 C 快照语料目录。
-- `workstreams/yasa-cpp-extension/scripts/`、`results/mixed/`：验收脚本与版本化 summary；原始产物放新的 outputs 子目录。
+- `workstreams/c-family/yasa-cpp-extension/scripts/`、`results/mixed/`：验收脚本与版本化 summary；原始产物放新的 outputs 子目录。
 
 ## 跨任务数据契约
 
@@ -177,7 +177,7 @@ ID 规则：`entryId = SHA256(JSON.stringify([resolvedDirectory,resolvedSourceFi
 
 ## Task 7：受控验收、真实项目审计与结果保留
 
-**Files:** Create `workstreams/yasa-cpp-extension/fixtures/mixed/`、`workstreams/yasa-cpp-extension/scripts/mixed_regression.py`、`workstreams/yasa-cpp-extension/scripts/tests/test_mixed_score.py`、`workstreams/yasa-cpp-extension/results/mixed/`；Modify `workstreams/yasa-cpp-extension/README.md`，另增本阶段账本和复审请求，不覆盖 M0/M1 原文件。
+**Files:** Create `workstreams/c-family/yasa-cpp-extension/fixtures/mixed/`、`workstreams/c-family/yasa-cpp-extension/scripts/mixed_regression.py`、`workstreams/c-family/yasa-cpp-extension/scripts/tests/test_mixed_score.py`、`workstreams/c-family/yasa-cpp-extension/results/mixed/`；Modify `workstreams/c-family/yasa-cpp-extension/README.md`，另增本阶段账本和复审请求，不覆盖 M0/M1 原文件。
 
 **Interfaces:**
 - `python3 scripts/mixed_regression.py run --engine PATH --manifest FILE --out NEW_DIR`：manifest 固定源码/编译器/编译数据库/profile/规则/gold 的哈希、案例和项目清单，输出原始日志与单元终态。

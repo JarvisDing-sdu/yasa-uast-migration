@@ -57,15 +57,15 @@ cd uast/parser-C && npm test && npm run build
 # 2. Engine
 cd ../../engine && npx tsc --noEmit -p . && npm run test-c
 # 3/6. sast-c（原 82 个 + c_semantics 78 个）
-npx tsx src/main.ts --sourcePath ../workstreams/yasa-c-extension/benchmark/sast-c/case --language c \
-  --ruleConfigFile ../workstreams/yasa-c-extension/benchmark/rule_config_xast_c.json \
+npx tsx src/main.ts --sourcePath ../workstreams/c-family/yasa-c-extension/benchmark/sast-c/case --language c \
+  --ruleConfigFile ../workstreams/c-family/yasa-c-extension/benchmark/rule_config_xast_c.json \
   --checkerPackIds taint-flow-c-default --report /tmp/sast-c
-python3 ../workstreams/yasa-c-extension/scripts/score_c_benchmark.py /tmp/sast-c/report.sarif \
-  ../workstreams/yasa-c-extension/benchmark/sast-c/case
+python3 ../workstreams/c-family/yasa-c-extension/scripts/score_c_benchmark.py /tmp/sast-c/report.sarif \
+  ../workstreams/c-family/yasa-c-extension/benchmark/sast-c/case
 # 新增用例的标签核对（clang）
-python3 ../workstreams/yasa-c-extension/scripts/c_semantics_oracle.py
+python3 ../workstreams/c-family/yasa-c-extension/scripts/c_semantics_oracle.py
 # 7. CASTLE
-python3 ../workstreams/yasa-c-extension/scripts/castle_c.py --castle <CASTLE-Source> --engine . \
+python3 ../workstreams/c-family/yasa-c-extension/scripts/castle_c.py --castle <CASTLE-Source> --engine . \
   --rules resource/example-rule-config/rule_config_c.json --out /tmp/castle
 ```
 

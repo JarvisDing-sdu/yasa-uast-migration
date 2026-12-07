@@ -30,13 +30,13 @@ xAST（`alipay/ant-application-security-testing-benchmark`）没有 C 版本，�
 ```bash
 cd engine
 npx tsx src/main.ts \
-  --sourcePath ../workstreams/yasa-c-extension/benchmark/sast-c/case \
+  --sourcePath ../workstreams/c-family/yasa-c-extension/benchmark/sast-c/case \
   --language c \
-  --ruleConfigFile ../workstreams/yasa-c-extension/benchmark/rule_config_xast_c.json \
+  --ruleConfigFile ../workstreams/c-family/yasa-c-extension/benchmark/rule_config_xast_c.json \
   --checkerPackIds taint-flow-c-default \
   --report /tmp/sast-c-report
-python3 ../workstreams/yasa-c-extension/scripts/score_c_benchmark.py \
-  /tmp/sast-c-report/report.sarif ../workstreams/yasa-c-extension/benchmark/sast-c/case
+python3 ../workstreams/c-family/yasa-c-extension/scripts/score_c_benchmark.py \
+  /tmp/sast-c-report/report.sarif ../workstreams/c-family/yasa-c-extension/benchmark/sast-c/case
 ```
 
 注意：这套靶场和 C 实现由同一人编写，结果只能说明实现覆盖了这些设计好的场景，不能代替独立靶场。独立评估见 Juliet 与 CASTLE 的结果。

@@ -65,7 +65,7 @@ xAST 没有 C 版本，因此按 xAST 的格式自建了 `benchmark/sast-c`，�
 
 ```bash
 cd uast/parser-C
-npx tsx ../../workstreams/yasa-c-extension/scripts/c_corpus_parse.ts \
+npx tsx ../../workstreams/c-family/yasa-c-extension/scripts/c_corpus_parse.ts \
   [--dump OUT_DIR] --json result.json <redis> <curl> <sqlite>
 ```
 

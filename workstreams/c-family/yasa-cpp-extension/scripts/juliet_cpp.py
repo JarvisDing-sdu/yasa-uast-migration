@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run YASA's C++ checker on NIST Juliet C++ test cases and score TP/FN/TN/FP.
 
-Same scoring as workstreams/yasa-c-extension/scripts/juliet_c.py (per test case:
+Same scoring as workstreams/c-family/yasa-c-extension/scripts/juliet_c.py (per test case:
 bad flow TP/FN, good flows FP/TN), adapted to C++ test cases:
 
 - files are `<base>_<flow><part>?.cpp`, the case header `<base>_<flow>.h`, and for

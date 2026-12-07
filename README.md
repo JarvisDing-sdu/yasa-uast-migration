@@ -1,5 +1,7 @@
 # YASA UAST Migration Workspace
 
+**C/C++ 项目入口：** [Engine 源码](engine/) · [UAST 与解析器](uast/) · [C/C++ 阶段报告](workstreams/c-family/C与CPP解析器调研与实施规划.md)。看调用图结果，可直接打开 [11 月 27 日性能对照](workstreams/c-family/yasa-c-extension/callgraph-eval/results/mac-single-worker-comparison-2026-11-27.json) 或 [12 月 6 日批量评测及失败说明](workstreams/c-family/yasa-c-extension/callgraph-eval/reports/05-c-family-route-b-batch-20261206.md)。
+
 This workspace isolates the Python UAST migration from the Code Scanner application and
 the follow-on DL cross-language research work.
 
@@ -32,7 +34,7 @@ Copy `config/local-tools.env.example` to `config/local-tools.env` and adjust pat
 - `engine/`: YASA-Engine source and Engine-side integration tests.
 - `uast/`: YASA-UAST source; Go/Python/C parser implementation belongs here.
 - `workstreams/yasa-python-migration/`: parser migration documents, baseline scripts and reports.
-- `workstreams/yasa-c-extension/`: C language support design, C benchmark, Juliet/CASTLE evaluation.
+- [C/C++ workstream](workstreams/c-family/C与CPP解析器调研与实施规划.md): shared parser reports, C and C++ regression tools, and real-project benchmarks.
 Private DL cross-language research remains physically available under the local
 `workstreams/dl-cross-language-research/` directory, but is deliberately Git-ignored by this
 public repository and managed by its own private repository.

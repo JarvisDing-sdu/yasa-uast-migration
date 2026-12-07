@@ -145,7 +145,7 @@ CPP 对照：原 parser-CPP 18、Engine CPP 40 项全部保留；计分器 13 �
 
 ## 8. 交付和执行方式
 
-正式设计保存在 `workstreams/yasa-cpp-extension/docs/2026-11-08-c-cpp-mixed-design.md`，工程任务见同目录 [实施附录](2026-11-08-c-cpp-mixed-plan.md)。`outputs` 保存同内容的中文计划书和实施附录，便于阅读与交接。
+正式设计保存在 `workstreams/c-family/yasa-cpp-extension/docs/2026-11-08-c-cpp-mixed-design.md`，工程任务见同目录 [实施附录](2026-11-08-c-cpp-mixed-plan.md)。`outputs` 保存同内容的中文计划书和实施附录，便于阅读与交接。
 
 实施按阶段串行推进，每阶段提供代码提交、失败/通过日志、回归比较和结果差异；重要接口交给独立审阅者复核。出现基线变化、错误配置合并或无证据的覆盖统计，先定位并修复，不带着问题进入下一阶段。时间先以阶段产物估算，完成阶段 B 的小目标验证后再给真实项目扫描的工期判断。
 

@@ -17,3 +17,10 @@ workstreams/dl-cross-language-research/fixtures/generated/
 workstreams/yasa-python-migration/docs/YASA迁移技术总结.md
 workstreams/dl-cross-language-research/docs/UAST跨语言代码生成方案.md
 ppt-output/
+
+# Local tool output and desktop metadata
+.DS_Store
+/.ruff_cache/
+/.playwright-mcp/
+/logs/
+/tmp/

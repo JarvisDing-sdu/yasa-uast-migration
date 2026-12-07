@@ -80,9 +80,9 @@
 (cd uast/parser-C && npm run build && npm test)
 (cd uast/parser-CPP && npm run build && npm test)
 (cd engine && npm run test-cpp && npm run test-c && npx tsc --noEmit -p .)
-python3 -m unittest discover -s workstreams/yasa-cpp-extension/scripts/tests
-python3 workstreams/yasa-cpp-extension/scripts/juliet_cpp.py --self-test
-bash workstreams/yasa-cpp-extension/scripts/c_regression.sh NEW_OUTPUT --compare workstreams/yasa-cpp-extension/results/c-baseline
+python3 -m unittest discover -s workstreams/c-family/yasa-cpp-extension/scripts/tests
+python3 workstreams/c-family/yasa-cpp-extension/scripts/juliet_cpp.py --self-test
+bash workstreams/c-family/yasa-cpp-extension/scripts/c_regression.sh NEW_OUTPUT --compare workstreams/c-family/yasa-cpp-extension/results/c-baseline
 ```
 
 完整回归的 YASA_ROOT/CORPUS/JULIET/CURL_LARGE/NODE_BUNDLE 必须指向本地已有代码和冻结语料。Juliet C++ 的选集仍为 CWE78/134 全部 C++ 变体，CWE23/36 的 01 变体，均跑 char 与 wchar_t。使用新的原始输出目录，不覆盖旧结果。
@@ -92,6 +92,6 @@ bash workstreams/yasa-cpp-extension/scripts/c_regression.sh NEW_OUTPUT --compare
 
 代码已同步到用户实际工作仓库，重建 parser-C/parser-CPP 后，再次运行 parser-CPP 18、Engine C++ 40、Engine C 112、tsc 和计分器 13 项检查/自测，全部通过。三个仓库在最终核对时均为干净状态。
 
-原评审报告、原基线、原 M1 结果均保留。新结果记录在 `workstreams/yasa-cpp-extension/results/m1-review-fixes/`；原始扫描输入、run.json、扫描摘要、SARIF、引擎日志及红/绿测试日志位于 `outputs/C++-M1-修复验证-2026-11-08/`。C++ 归档后重新计分与保存结果相同。
+原评审报告、原基线、原 M1 结果均保留。新结果记录在 `workstreams/c-family/yasa-cpp-extension/results/m1-review-fixes/`；原始扫描输入、run.json、扫描摘要、SARIF、引擎日志及红/绿测试日志位于 `outputs/C++-M1-修复验证-2026-11-08/`。C++ 归档后重新计分与保存结果相同。
 
 验证文件列表及哈希见原始证据目录的 SHA256SUMS.json；源码版本和汇总见 results/m1-review-fixes/verification.json。没有推送、没有合并到 main，没有开始 M2/M3。
