@@ -1,0 +1,855 @@
+{
+  "date": "2026-12-08",
+  "workload": "libcurl_static full CAnalyzer call graph",
+  "source_commit": "b052c835a32bb3e1e5622dd46ccfaa128d92b750",
+  "input": {
+    "compile_commands_sha256": "97878e703a30d5d28e7e2647e7990faa7525ef9523a3e0b09c07ee3247b5ea57",
+    "source_files_sha256": "462381b9ca31a49b423965bdf438ff4dda5e8591e02912993c2f4d1591491fa1",
+    "translation_units": 190,
+    "c_files": 190,
+    "h_files": 199,
+    "curated_sha256": "64d8f77f8e0599683012cbf19fa01be3c4aa12b176e2f024373de49e9dcf41e1",
+    "gold_gzip_sha256": "9740cfd272fc60abde0407575378741b0946b5a528b941fe20456f23efa580d6",
+    "gold_uncompressed_sha256": "48b85a9c4670cefbd35cec6242cfe95cfeeaa1eeb6154585db9992f082feb9ac"
+  },
+  "environment": {
+    "node_version": "v24.16.0",
+    "os_version": "27.2.1",
+    "arch": "arm64",
+    "logical_cpus": 10,
+    "node_sha256": "1ee75375e33b94fc34b3b19aede049e11dae90efb63b374dc96d6bdace70c4b8",
+    "compiler": "Homebrew Clang 23.1.4",
+    "hardware": "Apple M4"
+  },
+  "protocol": {
+    "clock": "Child Node CLI spawn to exit, monotonic seconds. Includes parsing, module preparation, symbolic interpretation and report export. Scoring is a separate process after timing.",
+    "trials": "One YASA worker, serial backends. Fresh Node process, report directory and per-run Clang preparation. No YASA result reuse. OS filesystem caches were not flushed. macOS caffeinate -i was active throughout both serial schedules.",
+    "options": "Exact shared arguments followed by backend-specific switches. Both backends receive the same macOS macro set, includes, checker and heap limits. Clang additionally requires the per-translation-unit compilation database, matching compiler and plugin.",
+    "shared_argv": [
+      "$REPO/workstreams/yasa-python-migration/codegraph-eval/.work/tools/codegraph-darwin-arm64/node",
+      "--max-old-space-size=8192",
+      "--inspect=127.0.0.1:0",
+      "dist/main.js",
+      "--sourcePath",
+      "$INPUT_ROOT/input",
+      "--language",
+      "c",
+      "--cTarget",
+      "macos",
+      "--cUnknownMacros",
+      "undefined",
+      "--cDefine",
+      "__APPLE__=1,__BYTE_ORDER__=__ORDER_LITTLE_ENDIAN__,__CHAR_BIT__=8,__ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__=260000,__ENVIRONMENT_OS_VERSION_MIN_REQUIRED__=260000,__GNUC_MINOR__=2,__GNUC__=4,__LONG_MAX__=9223372036854775807L,__LP64__=1,__MACH__=1,__ORDER_BIG_ENDIAN__=4321,__ORDER_LITTLE_ENDIAN__=1234,__SIZEOF_LONG__=8,__STDC_HOSTED__=1,__STDC_VERSION__=201710L,__STDC__=1,__aarch64__=1,__apple_build_version__=21000099,__clang__=1,__clang_major__=21,BUILDING_LIBCURL=1,CURL_HIDDEN_SYMBOLS=1,HAVE_CONFIG_H=1,NDEBUG=1",
+      "--cUndefine",
+      "__unix,__unix__,__x86_64__,unix",
+      "--cIncludeDir",
+      "$INPUT_ROOT/input/include,$INPUT_ROOT/input/lib,/opt/homebrew/opt/openssl@3/include,/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include,/Library/Developer/CommandLineTools/usr/lib/clang/21/include",
+      "--checkerIds",
+      "callgraph",
+      "--dumpAllCG",
+      "--ruleConfigFile",
+      "resource/example-rule-config/rule_config_c.json",
+      "--report",
+      "$FRESH_REPORT",
+      "--workerCount",
+      "1"
+    ],
+    "backend_specific_argv": {
+      "tree-sitter": [
+        "--cAstBackend",
+        "tree-sitter"
+      ],
+      "clang": [
+        "--cAstBackend",
+        "clang",
+        "--cCompileCommands",
+        "$INPUT_ROOT/compile_commands.json",
+        "--cCompiler",
+        "/opt/homebrew/opt/llvm/bin/clang",
+        "--cClangPlugin",
+        "$REPO/engine/build/clang-project-ast/yasa-project-ast.so"
+      ]
+    },
+    "tree_sitter_worker": "The compiled parser forks dist/engine/parser/parser-worker.js. If the JS worker is missing the compiled branch throws. The source-mode tsx worker is not part of these timings.",
+    "stage_definitions": "parse_s includes Clang preparation when applicable. graph_s is makeFullCallGraph(BySymbolInterpret), module_s is processModule, other_s is end-to-end wall time minus these three stages.",
+    "load": "One-minute host load sampled about every 6s. Post-process scoring may appear in the sampling window. CPU usage comes from macOS getrusage(RUSAGE_CHILDREN).",
+    "correctness": "Every run scored independently on the same frozen direct and curated indirect reference, plus byte-for-byte SHA256 comparison to the corresponding previous frontend graph.",
+    "historical_reference_reports": [
+      "mac-libcurl-raw-parser-swap-2026-12-08.json",
+      "mac-libcurl-clang-30s-2026-12-08.json"
+    ],
+    "hash_tree_method": "Sorted relative UTF-8 path, NUL, binary SHA256 for every selected file."
+  },
+  "build_changes": {
+    "baseline": "Previously delivered production dist and native Clang plugin.",
+    "candidate": "Clang v4 numeric source coordinates plus C function/structure specializations and shared registration changes."
+  },
+  "frontend_references": {
+    "tree": {
+      "graph_sha256": "44902987b7482179ff9c484ed613bab0091c28bda47e09031604f07bdfa9c385",
+      "nodes": 5333,
+      "edges": 15242,
+      "scores": {
+        "definition_coverage": {
+          "gold": 2674,
+          "active_definitions_found": 2674,
+          "recall": 1.0,
+          "unknown_function_ids_in_normalized_functions": []
+        },
+        "full_ast_direct_pairs": {
+          "gold": 6959,
+          "found": 6892,
+          "missing": 67,
+          "recall": 0.9903721799109068,
+          "precision": null,
+          "note": "Clang syntactic AST includes macros, compile-time checking helpers and path-infeasible branches; this supplementary measure does not assert runtime reachability."
+        },
+        "site_target": {
+          "gold": 7510,
+          "predicted": 7482,
+          "tp": 7482,
+          "fp": 0,
+          "fn": 28,
+          "precision": 1.0,
+          "recall": 0.9962716378162451,
+          "f1": 0.9981323372465315
+        },
+        "curated_pairs": {
+          "gold": 25,
+          "found": 25,
+          "missing": 0,
+          "recall": 1.0
+        },
+        "curated_sites": {
+          "gold": 25,
+          "found": 25,
+          "missing": 0,
+          "recall": 1.0
+        }
+      }
+    },
+    "clang": {
+      "graph_sha256": "903b73c6366139ef867d38cf9ca62078040ecbbe04a399eb2cd7d28ba9b5412c",
+      "nodes": 4835,
+      "edges": 14612,
+      "scores": {
+        "definition_coverage": {
+          "gold": 2674,
+          "active_definitions_found": 2674,
+          "recall": 1.0,
+          "unknown_function_ids_in_normalized_functions": []
+        },
+        "full_ast_direct_pairs": {
+          "gold": 6959,
+          "found": 6902,
+          "missing": 57,
+          "recall": 0.9918091679839057,
+          "precision": null,
+          "note": "Clang syntactic AST includes macros, compile-time checking helpers and path-infeasible branches; this supplementary measure does not assert runtime reachability."
+        },
+        "site_target": {
+          "gold": 7510,
+          "predicted": 7479,
+          "tp": 7479,
+          "fp": 0,
+          "fn": 31,
+          "precision": 1.0,
+          "recall": 0.9958721704394141,
+          "f1": 0.9979318166655547
+        },
+        "curated_pairs": {
+          "gold": 25,
+          "found": 25,
+          "missing": 0,
+          "recall": 1.0
+        },
+        "curated_sites": {
+          "gold": 25,
+          "found": 25,
+          "missing": 0,
+          "recall": 1.0
+        }
+      }
+    }
+  },
+  "builds": {
+    "baseline": {
+      "dist_js_tree_sha256": "2f143ea934c95a63b3606999df6cfb60fdec922ea9b1d0c13cb3fdde4614056c",
+      "selected_file_hashes": {
+        "engine/build/clang-project-ast/yasa-clang-driver": "9c4b260adb110835689cd8c6da4d28bfbf1b2d86922c88e580b26dc35f8c3bef",
+        "engine/build/clang-project-ast/yasa-project-ast.so": "474338b3e54221a7d9b86d28a5082e189147be5d93f313da4df1a1973fb36b07",
+        "engine/dist/engine/parser/parser-worker.js": "8454c45a93dcbc68163267cc544d5ec4e6e269dff0dcd88d0c737ee24ff51b3c",
+        "engine/resource/example-rule-config/rule_config_c.json": "197ba66ba913506e0b913927de5ed9b92450e00e1c19007fb8d5a8b08e59d5cb"
+      }
+    },
+    "candidate": {
+      "dist_js_tree_sha256": "a91fee96bfdec3da3892a85d7c247b0e9d5bca207f9ab8498ed25f584a7f9191",
+      "selected_file_hashes": {
+        "engine/build/clang-project-ast/yasa-clang-driver": "9c4b260adb110835689cd8c6da4d28bfbf1b2d86922c88e580b26dc35f8c3bef",
+        "engine/build/clang-project-ast/yasa-project-ast.so": "c4deca65da92eb46a6208f288820ff187a2231bb182cfb36cc48c1c917db348d",
+        "engine/dist/engine/parser/parser-worker.js": "8454c45a93dcbc68163267cc544d5ec4e6e269dff0dcd88d0c737ee24ff51b3c",
+        "engine/resource/example-rule-config/rule_config_c.json": "197ba66ba913506e0b913927de5ed9b92450e00e1c19007fb8d5a8b08e59d5cb"
+      }
+    }
+  },
+  "groups": {
+    "baseline": {
+      "trials": [
+        {
+          "tag": "baseline-1-tree",
+          "frontend": "tree-sitter",
+          "start": "2026-12-08T21:54:41.604354+08:00",
+          "finish_including_post_timing_scoring": "2026-12-08T21:55:24.298573+08:00",
+          "wall_s": 40.141724,
+          "parse_s": 17.103,
+          "module_s": 1.584,
+          "graph_s": 20.236,
+          "other_s": 1.218724,
+          "user_cpu_s": 43.260792,
+          "system_cpu_s": 2.981033,
+          "total_cpu_s": 46.241825,
+          "max_rss_bytes_rusage_children": 1194049536,
+          "clock_divergence_s_including_scoring": 0.001795,
+          "sampled_1min_host_load": {
+            "sample_count": 4,
+            "min": 10.35205078125,
+            "max": 11.45068359375
+          },
+          "analyzed_files": 389,
+          "nodes": 5333,
+          "edges": 15242,
+          "graph_sha256": "44902987b7482179ff9c484ed613bab0091c28bda47e09031604f07bdfa9c385",
+          "graph_matches_frontend_reference": true,
+          "scores_match_frontend_reference": true
+        },
+        {
+          "tag": "baseline-2-clang",
+          "frontend": "clang",
+          "start": "2026-12-08T21:55:24.716779+08:00",
+          "finish_including_post_timing_scoring": "2026-12-08T21:56:13.101498+08:00",
+          "wall_s": 45.647105,
+          "parse_s": 16.973,
+          "module_s": 1.307,
+          "graph_s": 25.587,
+          "other_s": 1.780105,
+          "user_cpu_s": 40.605582,
+          "system_cpu_s": 4.978768,
+          "total_cpu_s": 45.58435,
+          "max_rss_bytes_rusage_children": 1008287744,
+          "clock_divergence_s_including_scoring": 0.001843,
+          "sampled_1min_host_load": {
+            "sample_count": 8,
+            "min": 10.99169921875,
+            "max": 12.99462890625
+          },
+          "analyzed_files": 389,
+          "nodes": 4835,
+          "edges": 14612,
+          "graph_sha256": "903b73c6366139ef867d38cf9ca62078040ecbbe04a399eb2cd7d28ba9b5412c",
+          "graph_matches_frontend_reference": true,
+          "scores_match_frontend_reference": true,
+          "clang_preparation_within_parse_s": 13.512872375,
+          "clang_stats": {
+            "units": 190,
+            "files": 389,
+            "filesWithDeclarations": 295,
+            "headersWithDeclarations": 153,
+            "uniqueDeclarations": 4865,
+            "repeatedHeaderDeclarations": 148354,
+            "nativeSkipped": 117304,
+            "nativeCompactLayouts": 29961,
+            "compilerOutputBytes": 142668653,
+            "compilerAndReadSeconds": 8.665886163999954,
+            "convertSeconds": 2.1537443720000464,
+            "precompiledHeaderUnits": 177,
+            "precompiledHeaderPreparationSeconds": 2.0898124159999996,
+            "transport": "project-jsonl-driver",
+            "headerExpansionPolicy": "first-per-physical-site"
+          }
+        },
+        {
+          "tag": "baseline-3-clang",
+          "frontend": "clang",
+          "start": "2026-12-08T21:56:13.511559+08:00",
+          "finish_including_post_timing_scoring": "2026-12-08T21:57:15.816779+08:00",
+          "wall_s": 59.019255,
+          "parse_s": 23.977,
+          "module_s": 2.992,
+          "graph_s": 30.821,
+          "other_s": 1.229255,
+          "user_cpu_s": 47.033098,
+          "system_cpu_s": 5.902506,
+          "total_cpu_s": 52.935604,
+          "max_rss_bytes_rusage_children": 1146945536,
+          "clock_divergence_s_including_scoring": 0.002124,
+          "sampled_1min_host_load": {
+            "sample_count": 10,
+            "min": 12.43408203125,
+            "max": 17.0390625
+          },
+          "analyzed_files": 389,
+          "nodes": 4835,
+          "edges": 14612,
+          "graph_sha256": "903b73c6366139ef867d38cf9ca62078040ecbbe04a399eb2cd7d28ba9b5412c",
+          "graph_matches_frontend_reference": true,
+          "scores_match_frontend_reference": true,
+          "clang_preparation_within_parse_s": 17.346053666,
+          "clang_stats": {
+            "units": 190,
+            "files": 389,
+            "filesWithDeclarations": 295,
+            "headersWithDeclarations": 153,
+            "uniqueDeclarations": 4865,
+            "repeatedHeaderDeclarations": 148354,
+            "nativeSkipped": 117304,
+            "nativeCompactLayouts": 29961,
+            "compilerOutputBytes": 142668653,
+            "compilerAndReadSeconds": 12.636256779999961,
+            "convertSeconds": 2.935343682000055,
+            "precompiledHeaderUnits": 177,
+            "precompiledHeaderPreparationSeconds": 1.4473310410000002,
+            "transport": "project-jsonl-driver",
+            "headerExpansionPolicy": "first-per-physical-site"
+          }
+        },
+        {
+          "tag": "baseline-4-tree",
+          "frontend": "tree-sitter",
+          "start": "2026-12-08T21:57:15.919389+08:00",
+          "finish_including_post_timing_scoring": "2026-12-08T21:57:59.455670+08:00",
+          "wall_s": 40.894946,
+          "parse_s": 14.879,
+          "module_s": 1.376,
+          "graph_s": 23.638,
+          "other_s": 1.001946,
+          "user_cpu_s": 44.223389,
+          "system_cpu_s": 2.790814,
+          "total_cpu_s": 47.014203,
+          "max_rss_bytes_rusage_children": 1124368384,
+          "clock_divergence_s_including_scoring": 0.001749,
+          "sampled_1min_host_load": {
+            "sample_count": 7,
+            "min": 12.69677734375,
+            "max": 15.44775390625
+          },
+          "analyzed_files": 389,
+          "nodes": 5333,
+          "edges": 15242,
+          "graph_sha256": "44902987b7482179ff9c484ed613bab0091c28bda47e09031604f07bdfa9c385",
+          "graph_matches_frontend_reference": true,
+          "scores_match_frontend_reference": true
+        }
+      ],
+      "summary": {
+        "tree-sitter": {
+          "n": 2,
+          "min_max_wall_s": [
+            40.141724,
+            40.894946
+          ],
+          "median_wall_s": 40.518335,
+          "median_parse_s": 15.991,
+          "median_module_s": 1.48,
+          "median_graph_s": 21.937,
+          "median_other_s": 1.110335,
+          "median_total_cpu_s": 46.628014
+        },
+        "clang": {
+          "n": 2,
+          "min_max_wall_s": [
+            45.647105,
+            59.019255
+          ],
+          "median_wall_s": 52.33318,
+          "median_parse_s": 20.475,
+          "median_module_s": 2.1495,
+          "median_graph_s": 28.204,
+          "median_other_s": 1.50468,
+          "median_total_cpu_s": 49.259977,
+          "median_clang_preparation_within_parse_s": 15.429463,
+          "median_compiler_output_bytes": 142668653.0
+        },
+        "clang_to_tree_sitter_median_wall_ratio": 1.291593,
+        "adjacent_pair_clang_to_tree_sitter_wall_ratios": [
+          1.137149,
+          1.443192
+        ]
+      }
+    },
+    "candidate": {
+      "trials": [
+        {
+          "tag": "candidate-1-tree",
+          "frontend": "tree-sitter",
+          "start": "2026-12-08T21:59:09.277717+08:00",
+          "finish_including_post_timing_scoring": "2026-12-08T21:59:45.310821+08:00",
+          "wall_s": 33.592692,
+          "parse_s": 14.137,
+          "module_s": 1.3,
+          "graph_s": 17.269,
+          "other_s": 0.886692,
+          "user_cpu_s": 39.329488,
+          "system_cpu_s": 2.336497,
+          "total_cpu_s": 41.665985,
+          "max_rss_bytes_rusage_children": 1242021888,
+          "clock_divergence_s_including_scoring": 0.001673,
+          "sampled_1min_host_load": {
+            "sample_count": 6,
+            "min": 13.6435546875,
+            "max": 15.41015625
+          },
+          "analyzed_files": 389,
+          "nodes": 5333,
+          "edges": 15242,
+          "graph_sha256": "44902987b7482179ff9c484ed613bab0091c28bda47e09031604f07bdfa9c385",
+          "graph_matches_frontend_reference": true,
+          "scores_match_frontend_reference": true
+        },
+        {
+          "tag": "candidate-2-clang",
+          "frontend": "clang",
+          "start": "2026-12-08T21:59:45.700292+08:00",
+          "finish_including_post_timing_scoring": "2026-12-08T22:00:20.892003+08:00",
+          "wall_s": 32.717043,
+          "parse_s": 14.725,
+          "module_s": 1.359,
+          "graph_s": 15.641,
+          "other_s": 0.992043,
+          "user_cpu_s": 34.268209,
+          "system_cpu_s": 3.509118,
+          "total_cpu_s": 37.777327,
+          "max_rss_bytes_rusage_children": 1337999360,
+          "clock_divergence_s_including_scoring": 0.001462,
+          "sampled_1min_host_load": {
+            "sample_count": 6,
+            "min": 11.02783203125,
+            "max": 13.19140625
+          },
+          "analyzed_files": 389,
+          "nodes": 4835,
+          "edges": 14612,
+          "graph_sha256": "903b73c6366139ef867d38cf9ca62078040ecbbe04a399eb2cd7d28ba9b5412c",
+          "graph_matches_frontend_reference": true,
+          "scores_match_frontend_reference": true,
+          "clang_preparation_within_parse_s": 10.953009292,
+          "clang_stats": {
+            "units": 190,
+            "files": 389,
+            "filesWithDeclarations": 295,
+            "headersWithDeclarations": 153,
+            "uniqueDeclarations": 4865,
+            "repeatedHeaderDeclarations": 148354,
+            "nativeSkipped": 117304,
+            "nativeCompactLayouts": 29961,
+            "compilerOutputBytes": 120419183,
+            "compilerAndReadSeconds": 7.317770700999949,
+            "convertSeconds": 1.7241349300000537,
+            "precompiledHeaderUnits": 177,
+            "precompiledHeaderPreparationSeconds": 1.5900251669999999,
+            "transport": "project-jsonl-driver",
+            "headerExpansionPolicy": "first-per-physical-site"
+          }
+        },
+        {
+          "tag": "candidate-3-clang",
+          "frontend": "clang",
+          "start": "2026-12-08T22:00:21.271124+08:00",
+          "finish_including_post_timing_scoring": "2026-12-08T22:00:58.704399+08:00",
+          "wall_s": 34.811416,
+          "parse_s": 14.359,
+          "module_s": 1.237,
+          "graph_s": 18.139,
+          "other_s": 1.076416,
+          "user_cpu_s": 35.834239,
+          "system_cpu_s": 3.8923929999999998,
+          "total_cpu_s": 39.726632,
+          "max_rss_bytes_rusage_children": 1126481920,
+          "clock_divergence_s_including_scoring": 0.002724,
+          "sampled_1min_host_load": {
+            "sample_count": 6,
+            "min": 9.8837890625,
+            "max": 10.466796875
+          },
+          "analyzed_files": 389,
+          "nodes": 4835,
+          "edges": 14612,
+          "graph_sha256": "903b73c6366139ef867d38cf9ca62078040ecbbe04a399eb2cd7d28ba9b5412c",
+          "graph_matches_frontend_reference": true,
+          "scores_match_frontend_reference": true,
+          "clang_preparation_within_parse_s": 11.266457583000001,
+          "clang_stats": {
+            "units": 190,
+            "files": 389,
+            "filesWithDeclarations": 295,
+            "headersWithDeclarations": 153,
+            "uniqueDeclarations": 4865,
+            "repeatedHeaderDeclarations": 148354,
+            "nativeSkipped": 117304,
+            "nativeCompactLayouts": 29961,
+            "compilerOutputBytes": 120419183,
+            "compilerAndReadSeconds": 8.008105380000181,
+            "convertSeconds": 1.8795542879998182,
+            "precompiledHeaderUnits": 177,
+            "precompiledHeaderPreparationSeconds": 1.095457625,
+            "transport": "project-jsonl-driver",
+            "headerExpansionPolicy": "first-per-physical-site"
+          }
+        },
+        {
+          "tag": "candidate-4-tree",
+          "frontend": "tree-sitter",
+          "start": "2026-12-08T22:00:59.117597+08:00",
+          "finish_including_post_timing_scoring": "2026-12-08T22:01:39.079718+08:00",
+          "wall_s": 36.590092,
+          "parse_s": 14.947,
+          "module_s": 2.03,
+          "graph_s": 18.692,
+          "other_s": 0.921092,
+          "user_cpu_s": 42.518865,
+          "system_cpu_s": 2.488804,
+          "total_cpu_s": 45.007669,
+          "max_rss_bytes_rusage_children": 1217871872,
+          "clock_divergence_s_including_scoring": 0.001451,
+          "sampled_1min_host_load": {
+            "sample_count": 7,
+            "min": 9.89306640625,
+            "max": 10.89892578125
+          },
+          "analyzed_files": 389,
+          "nodes": 5333,
+          "edges": 15242,
+          "graph_sha256": "44902987b7482179ff9c484ed613bab0091c28bda47e09031604f07bdfa9c385",
+          "graph_matches_frontend_reference": true,
+          "scores_match_frontend_reference": true
+        },
+        {
+          "tag": "candidate-5-tree",
+          "frontend": "tree-sitter",
+          "start": "2026-12-08T22:01:39.486268+08:00",
+          "finish_including_post_timing_scoring": "2026-12-08T22:02:19.736724+08:00",
+          "wall_s": 37.327594,
+          "parse_s": 14.849,
+          "module_s": 1.306,
+          "graph_s": 20.029,
+          "other_s": 1.143594,
+          "user_cpu_s": 41.178918,
+          "system_cpu_s": 2.578652,
+          "total_cpu_s": 43.75757,
+          "max_rss_bytes_rusage_children": 1192230912,
+          "clock_divergence_s_including_scoring": 0.001943,
+          "sampled_1min_host_load": {
+            "sample_count": 7,
+            "min": 10.0595703125,
+            "max": 10.7578125
+          },
+          "analyzed_files": 389,
+          "nodes": 5333,
+          "edges": 15242,
+          "graph_sha256": "44902987b7482179ff9c484ed613bab0091c28bda47e09031604f07bdfa9c385",
+          "graph_matches_frontend_reference": true,
+          "scores_match_frontend_reference": true
+        },
+        {
+          "tag": "candidate-6-clang",
+          "frontend": "clang",
+          "start": "2026-12-08T22:02:20.142390+08:00",
+          "finish_including_post_timing_scoring": "2026-12-08T22:03:03.910001+08:00",
+          "wall_s": 41.062239,
+          "parse_s": 17.428,
+          "module_s": 1.358,
+          "graph_s": 20.915,
+          "other_s": 1.361239,
+          "user_cpu_s": 39.774603,
+          "system_cpu_s": 4.501886,
+          "total_cpu_s": 44.276489,
+          "max_rss_bytes_rusage_children": 1184071680,
+          "clock_divergence_s_including_scoring": 0.001888,
+          "sampled_1min_host_load": {
+            "sample_count": 7,
+            "min": 9.7451171875,
+            "max": 11.96435546875
+          },
+          "analyzed_files": 389,
+          "nodes": 4835,
+          "edges": 14612,
+          "graph_sha256": "903b73c6366139ef867d38cf9ca62078040ecbbe04a399eb2cd7d28ba9b5412c",
+          "graph_matches_frontend_reference": true,
+          "scores_match_frontend_reference": true,
+          "clang_preparation_within_parse_s": 14.045441874999998,
+          "clang_stats": {
+            "units": 190,
+            "files": 389,
+            "filesWithDeclarations": 295,
+            "headersWithDeclarations": 153,
+            "uniqueDeclarations": 4865,
+            "repeatedHeaderDeclarations": 148354,
+            "nativeSkipped": 117304,
+            "nativeCompactLayouts": 29961,
+            "compilerOutputBytes": 120419183,
+            "compilerAndReadSeconds": 10.024852505999949,
+            "convertSeconds": 2.361960911000076,
+            "precompiledHeaderUnits": 177,
+            "precompiledHeaderPreparationSeconds": 1.2642714579999998,
+            "transport": "project-jsonl-driver",
+            "headerExpansionPolicy": "first-per-physical-site"
+          }
+        }
+      ],
+      "summary": {
+        "tree-sitter": {
+          "n": 3,
+          "min_max_wall_s": [
+            33.592692,
+            37.327594
+          ],
+          "median_wall_s": 36.590092,
+          "median_parse_s": 14.849,
+          "median_module_s": 1.306,
+          "median_graph_s": 18.692,
+          "median_other_s": 0.921092,
+          "median_total_cpu_s": 43.75757
+        },
+        "clang": {
+          "n": 3,
+          "min_max_wall_s": [
+            32.717043,
+            41.062239
+          ],
+          "median_wall_s": 34.811416,
+          "median_parse_s": 14.725,
+          "median_module_s": 1.358,
+          "median_graph_s": 18.139,
+          "median_other_s": 1.076416,
+          "median_total_cpu_s": 39.726632,
+          "median_clang_preparation_within_parse_s": 11.266458,
+          "median_compiler_output_bytes": 120419183
+        },
+        "clang_to_tree_sitter_median_wall_ratio": 0.951389,
+        "adjacent_pair_clang_to_tree_sitter_wall_ratios": [
+          0.973933,
+          0.951389,
+          1.100051
+        ]
+      }
+    }
+  },
+  "comparison": {
+    "candidate_over_baseline_median_wall_ratio": {
+      "tree-sitter": 0.90305,
+      "clang": 0.665188
+    },
+    "candidate_minus_baseline_clang_median_preparation_s": -4.163005,
+    "candidate_minus_baseline_clang_compiler_output_bytes": -22249470,
+    "limits": "Trials share a host with changing background load. Cross-version medians are descriptive, while the within-build adjacent backend comparisons minimize some time drift. This is one input and three candidate pairs."
+  },
+  "interleaved_clang_build_control": {
+    "method": "Four additional Clang-only complete cold YASA runs after the six candidate frontend measurements. Build order baseline/candidate/candidate/baseline. Each uses an immutable copy of its production JavaScript dist and native binaries. Before launch each dist tree, plugin, driver, parser worker, and rule configuration hash was verified against the corresponding production build. Same input, compilation database, options, scorer, and idle-sleep assertion.",
+    "trials": [
+      {
+        "tag": "control-1-baseline-clang",
+        "frontend": "clang",
+        "start": "2026-12-08T22:03:04.999854+08:00",
+        "finish_including_post_timing_scoring": "2026-12-08T22:03:46.935301+08:00",
+        "wall_s": 39.274552,
+        "parse_s": 18.565,
+        "module_s": 1.234,
+        "graph_s": 18.349,
+        "other_s": 1.126552,
+        "user_cpu_s": 39.375381,
+        "system_cpu_s": 4.074256,
+        "total_cpu_s": 43.449637,
+        "max_rss_bytes_rusage_children": 1293369344,
+        "clock_divergence_s_including_scoring": 0.001795,
+        "sampled_1min_host_load": {
+          "sample_count": 7,
+          "min": 11.06005859375,
+          "max": 11.6123046875
+        },
+        "analyzed_files": 389,
+        "nodes": 4835,
+        "edges": 14612,
+        "graph_sha256": "903b73c6366139ef867d38cf9ca62078040ecbbe04a399eb2cd7d28ba9b5412c",
+        "graph_matches_frontend_reference": true,
+        "scores_match_frontend_reference": true,
+        "clang_preparation_within_parse_s": 14.3313985,
+        "clang_stats": {
+          "units": 190,
+          "files": 389,
+          "filesWithDeclarations": 295,
+          "headersWithDeclarations": 153,
+          "uniqueDeclarations": 4865,
+          "repeatedHeaderDeclarations": 148354,
+          "nativeSkipped": 117304,
+          "nativeCompactLayouts": 29961,
+          "compilerOutputBytes": 142668653,
+          "compilerAndReadSeconds": 9.571714916999943,
+          "convertSeconds": 2.3069444430000514,
+          "precompiledHeaderUnits": 177,
+          "precompiledHeaderPreparationSeconds": 1.5648919170000002,
+          "transport": "project-jsonl-driver",
+          "headerExpansionPolicy": "first-per-physical-site"
+        }
+      },
+      {
+        "tag": "control-2-candidate-clang",
+        "frontend": "clang",
+        "start": "2026-12-08T22:03:47.347239+08:00",
+        "finish_including_post_timing_scoring": "2026-12-08T22:04:25.288273+08:00",
+        "wall_s": 35.389494,
+        "parse_s": 15.823,
+        "module_s": 1.17,
+        "graph_s": 17.41,
+        "other_s": 0.986494,
+        "user_cpu_s": 37.441388,
+        "system_cpu_s": 3.715382,
+        "total_cpu_s": 41.15677,
+        "max_rss_bytes_rusage_children": 1347846144,
+        "clock_divergence_s_including_scoring": 0.00213,
+        "sampled_1min_host_load": {
+          "sample_count": 7,
+          "min": 10.927734375,
+          "max": 11.58740234375
+        },
+        "analyzed_files": 389,
+        "nodes": 4835,
+        "edges": 14612,
+        "graph_sha256": "903b73c6366139ef867d38cf9ca62078040ecbbe04a399eb2cd7d28ba9b5412c",
+        "graph_matches_frontend_reference": true,
+        "scores_match_frontend_reference": true,
+        "clang_preparation_within_parse_s": 12.695116709,
+        "clang_stats": {
+          "units": 190,
+          "files": 389,
+          "filesWithDeclarations": 295,
+          "headersWithDeclarations": 153,
+          "uniqueDeclarations": 4865,
+          "repeatedHeaderDeclarations": 148354,
+          "nativeSkipped": 117304,
+          "nativeCompactLayouts": 29961,
+          "compilerOutputBytes": 120419183,
+          "compilerAndReadSeconds": 8.637231813999943,
+          "convertSeconds": 2.1605600150000503,
+          "precompiledHeaderUnits": 177,
+          "precompiledHeaderPreparationSeconds": 1.4696177910000001,
+          "transport": "project-jsonl-driver",
+          "headerExpansionPolicy": "first-per-physical-site"
+        }
+      },
+      {
+        "tag": "control-3-candidate-clang",
+        "frontend": "clang",
+        "start": "2026-12-08T22:04:25.698711+08:00",
+        "finish_including_post_timing_scoring": "2026-12-08T22:04:59.008371+08:00",
+        "wall_s": 30.878421,
+        "parse_s": 14.34,
+        "module_s": 1.079,
+        "graph_s": 14.448,
+        "other_s": 1.011421,
+        "user_cpu_s": 34.382311,
+        "system_cpu_s": 3.465351,
+        "total_cpu_s": 37.847662,
+        "max_rss_bytes_rusage_children": 1435893760,
+        "clock_divergence_s_including_scoring": 0.001654,
+        "sampled_1min_host_load": {
+          "sample_count": 5,
+          "min": 10.05908203125,
+          "max": 11.0869140625
+        },
+        "analyzed_files": 389,
+        "nodes": 4835,
+        "edges": 14612,
+        "graph_sha256": "903b73c6366139ef867d38cf9ca62078040ecbbe04a399eb2cd7d28ba9b5412c",
+        "graph_matches_frontend_reference": true,
+        "scores_match_frontend_reference": true,
+        "clang_preparation_within_parse_s": 11.333686749999998,
+        "clang_stats": {
+          "units": 190,
+          "files": 389,
+          "filesWithDeclarations": 295,
+          "headersWithDeclarations": 153,
+          "uniqueDeclarations": 4865,
+          "repeatedHeaderDeclarations": 148354,
+          "nativeSkipped": 117304,
+          "nativeCompactLayouts": 29961,
+          "compilerOutputBytes": 120419183,
+          "compilerAndReadSeconds": 7.983654395000046,
+          "convertSeconds": 1.8942458539999496,
+          "precompiledHeaderUnits": 177,
+          "precompiledHeaderPreparationSeconds": 1.1384617080000001,
+          "transport": "project-jsonl-driver",
+          "headerExpansionPolicy": "first-per-physical-site"
+        }
+      },
+      {
+        "tag": "control-4-baseline-clang",
+        "frontend": "clang",
+        "start": "2026-12-08T22:04:59.398816+08:00",
+        "finish_including_post_timing_scoring": "2026-12-08T22:05:30.468235+08:00",
+        "wall_s": 29.621934,
+        "parse_s": 13.961,
+        "module_s": 1.025,
+        "graph_s": 13.931,
+        "other_s": 0.704934,
+        "user_cpu_s": 31.987696,
+        "system_cpu_s": 3.414886,
+        "total_cpu_s": 35.402582,
+        "max_rss_bytes_rusage_children": 1213644800,
+        "clock_divergence_s_including_scoring": 0.001612,
+        "sampled_1min_host_load": {
+          "sample_count": 6,
+          "min": 9.7568359375,
+          "max": 10.77490234375
+        },
+        "analyzed_files": 389,
+        "nodes": 4835,
+        "edges": 14612,
+        "graph_sha256": "903b73c6366139ef867d38cf9ca62078040ecbbe04a399eb2cd7d28ba9b5412c",
+        "graph_matches_frontend_reference": true,
+        "scores_match_frontend_reference": true,
+        "clang_preparation_within_parse_s": 10.627122125,
+        "clang_stats": {
+          "units": 190,
+          "files": 389,
+          "filesWithDeclarations": 295,
+          "headersWithDeclarations": 153,
+          "uniqueDeclarations": 4865,
+          "repeatedHeaderDeclarations": 148354,
+          "nativeSkipped": 117304,
+          "nativeCompactLayouts": 29961,
+          "compilerOutputBytes": 142668653,
+          "compilerAndReadSeconds": 7.484139643999942,
+          "convertSeconds": 1.825802779000057,
+          "precompiledHeaderUnits": 177,
+          "precompiledHeaderPreparationSeconds": 1.0525392080000002,
+          "transport": "project-jsonl-driver",
+          "headerExpansionPolicy": "first-per-physical-site"
+        }
+      }
+    ],
+    "median_by_build": {
+      "baseline": {
+        "wall_s": 34.448243,
+        "parse_s": 16.263,
+        "module_s": 1.1295,
+        "graph_s": 16.14,
+        "other_s": 0.915743,
+        "total_cpu_s": 39.42611,
+        "clang_preparation_within_parse_s": 12.47926
+      },
+      "candidate": {
+        "wall_s": 33.133958,
+        "parse_s": 15.0815,
+        "module_s": 1.1245,
+        "graph_s": 15.929,
+        "other_s": 0.998957,
+        "total_cpu_s": 39.502216,
+        "clang_preparation_within_parse_s": 12.014402
+      }
+    },
+    "adjacent_pair_candidate_over_baseline_wall_ratios": [
+      0.90108,
+      1.042417
+    ],
+    "candidate_over_baseline_median_wall_ratio": 0.961848
+  }
+}
