@@ -8,7 +8,19 @@ C 和 C++ 统一使用 Engine 的 `--language c-cpp --astBackend clang --callgra
 
 2026-12-08 复测中，libuv 用时为 CodeGraph 的 20.6 倍，Abseil strings 为 60.8 倍。libuv 线程池两个调用点的十个已核实回调目标全部找回。[PR #11 提交报告](reports/full-callgraph-20261208/PR-11.md) · [完整调用图复测与逐项数据](reports/full-callgraph-20261208/结果.md) · [PR #12～#14 回调补全、跨平台兼容与原生 Clang 前端提速报告](reports/full-callgraph-20261208/PR-12-to-14.md) · [前端提速通俗说明（PDF）](reports/full-callgraph-20261208/YASA-C++前端提速说明报告.pdf) · [下一步提升工作指南](reports/full-callgraph-20261208/下一步提升工作指南-20261208.md)
 
-## C 前端单 worker 对照（2026-12-08）
+## 引擎 PR 上的 C 前端单 worker 复测
+
+使用 [引擎 PR #15](https://github.com/JarvisDing-sdu/yasa-engine/pull/15) 的干净提交 `57f4f0a` 重新构建 CLI、原生 Clang 插件和驱动。在同一台 Mac 上，三个项目分别交替运行四次，每个前端各两次。下表给出端到端耗时中位数。[原始参数、产物指纹和逐轮评分](results/mac-c-frontend-engine-pr-2026-12-08.json)
+
+| 项目 | 编译单元 | Tree-sitter | Clang | 直接调用位置及目标（Tree-sitter / Clang / 参考） |
+| --- | ---: | ---: | ---: | ---: |
+| Kilo | 1 | 1.332 s | 1.332 s | 80 / 80 / 80 |
+| Jansson 2.14 | 12 | 2.454 s | 2.326 s | 661 / 662 / 662 |
+| zlib 1.4 | 15 | 6.248 s | 5.141 s | 324 / 324 / 324 |
+
+在这三个项目上，两种前端都找到了独立参考中的全部函数定义和直接调用函数对。每个前端在同一项目的两张图都逐字节相同。
+
+## 开发工作树的配对记录（2026-12-08）
 
 在 Apple M4 上，使用同一份源码、Node 24.16.0 和正式入口 `dist/main.js --language c --checkerIds callgraph --dumpAllCG --workerCount 1`。两种前端交替运行，每次启动新进程并使用新的报告目录。表中为从启动 CLI 到调用图写出并退出的耗时中位数。操作系统文件缓存在各轮间保留。此组数据来自迁移开发工作树，JSON 记录了实测产物的指纹。上方的 `--language c-cpp` 有单独的验收记录。
 
