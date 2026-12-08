@@ -2,6 +2,12 @@
 
 对比对象是两个工具输出的**调用图**（哪个函数调用了哪个函数），按准确率和召回率评分；不比较漏洞检测。方法的通俗说明见 [reports/CodeGraph与Yasa对比说明.pdf](reports/CodeGraph与Yasa对比说明.pdf)。
 
+## 当前完整调用图验收
+
+C 和 C++ 统一使用 Engine 的 `--language c-cpp --astBackend clang --callgraphOnly --dumpAllCG`，并提供源码路径、编译数据库和构建目标配置。按项目计时，完整图包含直接调用、函数指针和回调，耗时预算为同一目标 CodeGraph 的 5 倍。直接调用按冻结参考集计分，间接调用按调用点和已核实的候选目标核对。
+
+2026-12-08 复测中，libuv 用时为 CodeGraph 的 20.6 倍，Abseil strings 为 60.8 倍。libuv 线程池两个调用点的十个已核实回调目标全部找回。[完整调用图复测与逐项数据](reports/full-callgraph-20261208/结果.md)
+
 ## 报告
 
 | 文件 | 内容 |
