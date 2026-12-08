@@ -6,13 +6,15 @@
 
 C 和 C++ 统一使用 Engine 的 `--language c-cpp --astBackend clang --callgraphOnly --dumpAllCG`，并提供源码路径、编译数据库和构建目标配置。按项目计时，完整图包含直接调用、函数指针和回调，耗时预算为同一目标 CodeGraph 的 5 倍。直接调用按冻结参考集计分，间接调用按调用点和已核实的候选目标核对。
 
-2026-12-08 复测中，libuv 用时为 CodeGraph 的 20.6 倍，Abseil strings 为 60.8 倍。libuv 线程池两个调用点的十个已核实回调目标全部找回。[PR #11 提交报告](reports/full-callgraph-20261208/PR-11.md) · [完整调用图复测与逐项数据](reports/full-callgraph-20261208/结果.md) · [PR #12～#14 回调补全、跨平台兼容与原生 Clang 前端提速报告](reports/full-callgraph-20261208/PR-12-to-14.md)
+2026-12-08 复测中，libuv 用时为 CodeGraph 的 20.6 倍，Abseil strings 为 60.8 倍。libuv 线程池两个调用点的十个已核实回调目标全部找回。[PR #11 提交报告](reports/full-callgraph-20261208/PR-11.md) · [完整调用图复测与逐项数据](reports/full-callgraph-20261208/结果.md) · [PR #12～#14 回调补全、跨平台兼容与原生 Clang 前端提速报告](reports/full-callgraph-20261208/PR-12-to-14.md) · [前端提速通俗说明（PDF）](reports/full-callgraph-20261208/YASA-C++前端提速说明报告.pdf) · [下一步提升工作指南](reports/full-callgraph-20261208/下一步提升工作指南-20261208.md)
 
 ## 报告
 
 | 文件 | 内容 |
 | --- | --- |
 | [PR-12-to-14.md](reports/full-callgraph-20261208/PR-12-to-14.md) | Engine PR #12～#14：普通变量跨文件回调、macOS 兼容、纯 TS 前端提速与独立 C++ LibTooling 原生提取器验收 |
+| [YASA-C++前端提速说明报告.pdf](reports/full-callgraph-20261208/YASA-C++前端提速说明报告.pdf) | 图文通俗版说明：为什么之前慢、三步如何入手改造、提速 2.37× 与零漂移实测结果及后续规划 |
+| [下一步提升工作指南-20261208.md](reports/full-callgraph-20261208/下一步提升工作指南-20261208.md) | 面向 Linux 实测、后端引擎建图减负与 C++ 多态/STL 能力补全的下一阶段行动指南 |
 | [01-small-projects-comparison.md](reports/01-small-projects-comparison.md) | 首轮对比：kilo、linenoise 两个小项目和一组 C 语义样本 |
 | [01-small-projects-reproduce.md](reports/01-small-projects-reproduce.md) | 首轮对比的复现步骤 |
 | [02-curl-comparison.md](reports/02-curl-comparison.md) | curl（libcurl 静态库完整配置）大项目对比，含 parser 条件编译边界修复前后 |
