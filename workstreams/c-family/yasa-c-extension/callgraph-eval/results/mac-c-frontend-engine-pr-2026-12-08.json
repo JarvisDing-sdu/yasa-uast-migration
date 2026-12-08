@@ -1,0 +1,840 @@
+{
+  "engine_commit": "57f4f0a42cce5bb8cd6f47d23338213750e10b6f",
+  "engine_tracked_clean": true,
+  "date": "2026-12-08",
+  "hardware": "Apple M4",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "engine_cwd": "$ENGINE",
+  "single_worker": true,
+  "trial_timeout_seconds": 60,
+  "method": "Fresh production CLI process and report per trial, sequential wall-clock timing through graph export, with OS caches retained. Each project uses the frozen inputs, CLI arguments and independent native reference identified by its source_record. Only the engine checkout, native plugin and report target differ. Comparison uses the independent reference and repeated graphs within each frontend.",
+  "artifacts_sha256": {
+    "dist/main.js": "12ab654977928af7065c254e824da4a7e303038953c3c9387511828344d6c21b",
+    "dist/engine/parser/parser-worker.js": "1379ed2c234073a19f507b48b20c0ca067d1dba7ef57a42e79e4d40187121045",
+    "build/clang-project-ast/yasa-project-ast.so": "c4deca65da92eb46a6208f288820ff187a2231bb182cfb36cc48c1c917db348d",
+    "build/clang-project-ast/yasa-clang-driver": "9c4b260adb110835689cd8c6da4d28bfbf1b2d86922c88e580b26dc35f8c3bef"
+  },
+  "reference_scope": "Strict direct-call sites are compared by caller, physical source basename and line, and target. Outside-reference counts may include indirect calls.",
+  "projects": {
+    "kilo": {
+      "project": "antirez/kilo editor",
+      "revision": "323d93b29bd89a2cb446de90c4ed4fea1764176e",
+      "units": 1,
+      "input_files": 1,
+      "source_tree_sha256": "e921fda5d28c94e7b026561ece288441f8075709408064dd8c98f5ffdd1c36b3",
+      "compile_commands_sha256": "4a59b735dcd8d18847b6fc48b3567afe3fc62662cdd8ef157801b14401c45324",
+      "reference_sha256": "5f2f20d31891203ba8513d127fbc3a405a1e84aff4c429a2d8393910f6d0717d",
+      "source_record": "mac-kilo-clang-tree-sitter-paired-2026-12-08.json",
+      "cli_argv": {
+        "tree-sitter": [
+          "$REPO/workstreams/yasa-python-migration/codegraph-eval/.work/tools/codegraph-darwin-arm64/node",
+          "--max-old-space-size=8192",
+          "--inspect=127.0.0.1:0",
+          "dist/main.js",
+          "--sourcePath",
+          "$INPUT_ROOT/kilo/input",
+          "--language",
+          "c",
+          "--cTarget",
+          "macos",
+          "--cUnknownMacros",
+          "undefined",
+          "--cDefine",
+          "__APPLE__=1,__BYTE_ORDER__=__ORDER_LITTLE_ENDIAN__,__CHAR_BIT__=8,__ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__=260000,__ENVIRONMENT_OS_VERSION_MIN_REQUIRED__=260000,__GNUC_MINOR__=2,__GNUC__=4,__LONG_MAX__=9223372036854775807L,__LP64__=1,__MACH__=1,__ORDER_BIG_ENDIAN__=4321,__ORDER_LITTLE_ENDIAN__=1234,__SIZEOF_LONG__=8,__STDC_HOSTED__=1,__STDC_VERSION__=199901L,__STDC__=1,__aarch64__=1,__apple_build_version__=21000099,__clang__=1,__clang_major__=21",
+          "--cUndefine",
+          "__unix,__unix__,__x86_64__,unix",
+          "--cIncludeDir",
+          "$INPUT_ROOT/kilo/input,/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include,/Library/Developer/CommandLineTools/usr/lib/clang/21/include",
+          "--checkerIds",
+          "callgraph",
+          "--dumpAllCG",
+          "--ruleConfigFile",
+          "resource/example-rule-config/rule_config_c.json",
+          "--report",
+          "<fresh-report>",
+          "--workerCount",
+          "1"
+        ],
+        "clang": [
+          "$REPO/workstreams/yasa-python-migration/codegraph-eval/.work/tools/codegraph-darwin-arm64/node",
+          "--max-old-space-size=8192",
+          "--inspect=127.0.0.1:0",
+          "dist/main.js",
+          "--sourcePath",
+          "$INPUT_ROOT/kilo/input",
+          "--language",
+          "c",
+          "--cTarget",
+          "macos",
+          "--cUnknownMacros",
+          "undefined",
+          "--cDefine",
+          "__APPLE__=1,__BYTE_ORDER__=__ORDER_LITTLE_ENDIAN__,__CHAR_BIT__=8,__ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__=260000,__ENVIRONMENT_OS_VERSION_MIN_REQUIRED__=260000,__GNUC_MINOR__=2,__GNUC__=4,__LONG_MAX__=9223372036854775807L,__LP64__=1,__MACH__=1,__ORDER_BIG_ENDIAN__=4321,__ORDER_LITTLE_ENDIAN__=1234,__SIZEOF_LONG__=8,__STDC_HOSTED__=1,__STDC_VERSION__=199901L,__STDC__=1,__aarch64__=1,__apple_build_version__=21000099,__clang__=1,__clang_major__=21",
+          "--cUndefine",
+          "__unix,__unix__,__x86_64__,unix",
+          "--cIncludeDir",
+          "$INPUT_ROOT/kilo/input,/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include,/Library/Developer/CommandLineTools/usr/lib/clang/21/include",
+          "--checkerIds",
+          "callgraph",
+          "--dumpAllCG",
+          "--ruleConfigFile",
+          "resource/example-rule-config/rule_config_c.json",
+          "--report",
+          "<fresh-report>",
+          "--workerCount",
+          "1",
+          "--cAstBackend",
+          "clang",
+          "--cCompileCommands",
+          "$INPUT_ROOT/kilo/compile_commands.json",
+          "--cCompiler",
+          "$LLVM/bin/clang",
+          "--cClangPlugin",
+          "$ENGINE/build/clang-project-ast/yasa-project-ast.so"
+        ]
+      },
+      "raw_runs": [
+        {
+          "backend": "tree-sitter",
+          "cli_wall_seconds": 1.6165507919504307,
+          "child_user_seconds": 1.644459,
+          "child_system_seconds": 0.359796,
+          "files_analyzed": 1,
+          "stages_seconds": {
+            "parseCode": 0.411,
+            "processModule": 0.05,
+            "makeFullCallGraph(BySymbolInterpret)": 0.283
+          },
+          "nodes": 158,
+          "edges": 239,
+          "graph_sha256": "1740927eb224da9e9d0934067ffe3872c25f428264727322735ebbf757f80dc9",
+          "reference_score": {
+            "definitions": {
+              "reference": 36,
+              "predicted": 36,
+              "matched": 36,
+              "missing": 0,
+              "outside_reference": 0
+            },
+            "directFunctionPairs": {
+              "reference": 47,
+              "predicted": 47,
+              "matched": 47,
+              "missing": 0,
+              "outside_reference": 0
+            },
+            "directSiteLines": {
+              "reference": 80,
+              "predicted": 80,
+              "matched": 80,
+              "missing": 0,
+              "outside_reference": 0
+            }
+          }
+        },
+        {
+          "backend": "clang",
+          "cli_wall_seconds": 1.6272481660125777,
+          "child_user_seconds": 1.2657370000000001,
+          "child_system_seconds": 0.27381999999999995,
+          "files_analyzed": 1,
+          "stages_seconds": {
+            "parseCode": 0.885,
+            "processModule": 0.046,
+            "makeFullCallGraph(BySymbolInterpret)": 0.275
+          },
+          "nodes": 133,
+          "edges": 210,
+          "graph_sha256": "4fa4c4626fb42bb55c6f521272a91e964a312dc72ed3bc7798cf5db13b68ee38",
+          "reference_score": {
+            "definitions": {
+              "reference": 36,
+              "predicted": 36,
+              "matched": 36,
+              "missing": 0,
+              "outside_reference": 0
+            },
+            "directFunctionPairs": {
+              "reference": 47,
+              "predicted": 47,
+              "matched": 47,
+              "missing": 0,
+              "outside_reference": 0
+            },
+            "directSiteLines": {
+              "reference": 80,
+              "predicted": 80,
+              "matched": 80,
+              "missing": 0,
+              "outside_reference": 0
+            }
+          },
+          "native": {
+            "units": 1,
+            "files": 1,
+            "transport": "project-jsonl-driver",
+            "precompiledHeaderUnits": 0,
+            "compilerOutputBytes": 1179707,
+            "skippedSourceFiles": []
+          }
+        },
+        {
+          "backend": "clang",
+          "cli_wall_seconds": 1.0369412500294857,
+          "child_user_seconds": 1.1292,
+          "child_system_seconds": 0.18166100000000007,
+          "files_analyzed": 1,
+          "stages_seconds": {
+            "parseCode": 0.338,
+            "processModule": 0.039,
+            "makeFullCallGraph(BySymbolInterpret)": 0.269
+          },
+          "nodes": 133,
+          "edges": 210,
+          "graph_sha256": "4fa4c4626fb42bb55c6f521272a91e964a312dc72ed3bc7798cf5db13b68ee38",
+          "reference_score": {
+            "definitions": {
+              "reference": 36,
+              "predicted": 36,
+              "matched": 36,
+              "missing": 0,
+              "outside_reference": 0
+            },
+            "directFunctionPairs": {
+              "reference": 47,
+              "predicted": 47,
+              "matched": 47,
+              "missing": 0,
+              "outside_reference": 0
+            },
+            "directSiteLines": {
+              "reference": 80,
+              "predicted": 80,
+              "matched": 80,
+              "missing": 0,
+              "outside_reference": 0
+            }
+          },
+          "native": {
+            "units": 1,
+            "files": 1,
+            "transport": "project-jsonl-driver",
+            "precompiledHeaderUnits": 0,
+            "compilerOutputBytes": 1179707,
+            "skippedSourceFiles": []
+          }
+        },
+        {
+          "backend": "tree-sitter",
+          "cli_wall_seconds": 1.0469434579717927,
+          "child_user_seconds": 1.4226279999999996,
+          "child_system_seconds": 0.19496199999999997,
+          "files_analyzed": 1,
+          "stages_seconds": {
+            "parseCode": 0.297,
+            "processModule": 0.048,
+            "makeFullCallGraph(BySymbolInterpret)": 0.273
+          },
+          "nodes": 158,
+          "edges": 239,
+          "graph_sha256": "1740927eb224da9e9d0934067ffe3872c25f428264727322735ebbf757f80dc9",
+          "reference_score": {
+            "definitions": {
+              "reference": 36,
+              "predicted": 36,
+              "matched": 36,
+              "missing": 0,
+              "outside_reference": 0
+            },
+            "directFunctionPairs": {
+              "reference": 47,
+              "predicted": 47,
+              "matched": 47,
+              "missing": 0,
+              "outside_reference": 0
+            },
+            "directSiteLines": {
+              "reference": 80,
+              "predicted": 80,
+              "matched": 80,
+              "missing": 0,
+              "outside_reference": 0
+            }
+          }
+        }
+      ],
+      "median_wall_seconds": {
+        "tree-sitter": 1.3317471249611117,
+        "clang": 1.3320947080210317
+      },
+      "clang_over_tree_sitter_median": 1.000260997792603,
+      "source_files": [
+        "kilo.c"
+      ]
+    },
+    "jansson": {
+      "project": "Jansson 2.14 static library",
+      "revision": "684e18c927e89615c2d501737e90018f4930d6c5",
+      "units": 12,
+      "input_files": 20,
+      "source_tree_sha256": "c0f02ad26a27792241cffdf5c40678399790a04993a277764d53d5bff04623b4",
+      "compile_commands_sha256": "9f5dd3a91e935cdbe5e6ca28e061b3f6114776a8d4c48dc72ea717e216fb5e8a",
+      "reference_sha256": "5f05696149fe41fa21bbbaff46d38f77d89213a0d803ecb20ab4d1d662538e7b",
+      "source_record": "mac-jansson-clang-tree-sitter-paired-2026-12-08.json",
+      "cli_argv": {
+        "tree-sitter": [
+          "$REPO/workstreams/yasa-python-migration/codegraph-eval/.work/tools/codegraph-darwin-arm64/node",
+          "--max-old-space-size=8192",
+          "--inspect=127.0.0.1:0",
+          "dist/main.js",
+          "--sourcePath",
+          "$INPUT_ROOT/jansson/input",
+          "--language",
+          "c",
+          "--cTarget",
+          "macos",
+          "--cUnknownMacros",
+          "undefined",
+          "--cDefine",
+          "__APPLE__=1,__BYTE_ORDER__=__ORDER_LITTLE_ENDIAN__,__CHAR_BIT__=8,__ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__=260000,__ENVIRONMENT_OS_VERSION_MIN_REQUIRED__=260000,__GNUC_MINOR__=2,__GNUC__=4,__LONG_MAX__=9223372036854775807L,__LP64__=1,__MACH__=1,__ORDER_BIG_ENDIAN__=4321,__ORDER_LITTLE_ENDIAN__=1234,__SIZEOF_LONG__=8,__STDC_HOSTED__=1,__STDC_VERSION__=201710L,__STDC__=1,__aarch64__=1,__apple_build_version__=21000099,__clang__=1,__clang_major__=21,HAVE_CONFIG_H=1,JANSSON_USING_CMAKE=1",
+          "--cUndefine",
+          "__unix,__unix__,__x86_64__,unix",
+          "--cIncludeDir",
+          "$INPUT_ROOT/jansson/input,/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include,/Library/Developer/CommandLineTools/usr/lib/clang/21/include",
+          "--checkerIds",
+          "callgraph",
+          "--dumpAllCG",
+          "--ruleConfigFile",
+          "resource/example-rule-config/rule_config_c.json",
+          "--report",
+          "<fresh-report>",
+          "--workerCount",
+          "1"
+        ],
+        "clang": [
+          "$REPO/workstreams/yasa-python-migration/codegraph-eval/.work/tools/codegraph-darwin-arm64/node",
+          "--max-old-space-size=8192",
+          "--inspect=127.0.0.1:0",
+          "dist/main.js",
+          "--sourcePath",
+          "$INPUT_ROOT/jansson/input",
+          "--language",
+          "c",
+          "--cTarget",
+          "macos",
+          "--cUnknownMacros",
+          "undefined",
+          "--cDefine",
+          "__APPLE__=1,__BYTE_ORDER__=__ORDER_LITTLE_ENDIAN__,__CHAR_BIT__=8,__ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__=260000,__ENVIRONMENT_OS_VERSION_MIN_REQUIRED__=260000,__GNUC_MINOR__=2,__GNUC__=4,__LONG_MAX__=9223372036854775807L,__LP64__=1,__MACH__=1,__ORDER_BIG_ENDIAN__=4321,__ORDER_LITTLE_ENDIAN__=1234,__SIZEOF_LONG__=8,__STDC_HOSTED__=1,__STDC_VERSION__=201710L,__STDC__=1,__aarch64__=1,__apple_build_version__=21000099,__clang__=1,__clang_major__=21,HAVE_CONFIG_H=1,JANSSON_USING_CMAKE=1",
+          "--cUndefine",
+          "__unix,__unix__,__x86_64__,unix",
+          "--cIncludeDir",
+          "$INPUT_ROOT/jansson/input,/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include,/Library/Developer/CommandLineTools/usr/lib/clang/21/include",
+          "--checkerIds",
+          "callgraph",
+          "--dumpAllCG",
+          "--ruleConfigFile",
+          "resource/example-rule-config/rule_config_c.json",
+          "--report",
+          "<fresh-report>",
+          "--workerCount",
+          "1",
+          "--cAstBackend",
+          "clang",
+          "--cCompileCommands",
+          "$INPUT_ROOT/jansson/compile_commands.json",
+          "--cCompiler",
+          "$LLVM/bin/clang",
+          "--cClangPlugin",
+          "$ENGINE/build/clang-project-ast/yasa-project-ast.so"
+        ]
+      },
+      "raw_runs": [
+        {
+          "backend": "clang",
+          "cli_wall_seconds": 2.489677459001541,
+          "child_user_seconds": 2.8849110000000007,
+          "child_system_seconds": 0.3528739999999999,
+          "files_analyzed": 20,
+          "stages_seconds": {
+            "parseCode": 1.031,
+            "processModule": 0.103,
+            "makeFullCallGraph(BySymbolInterpret)": 0.913
+          },
+          "nodes": 400,
+          "edges": 916,
+          "graph_sha256": "bcd552ae2f353b4c04b6251f4537dde3c4d2ef7c34bfcc1c73f03ed437b0a4cf",
+          "reference_score": {
+            "definitions": {
+              "reference": 224,
+              "predicted": 224,
+              "matched": 224,
+              "missing": 0,
+              "outside_reference": 0
+            },
+            "directFunctionPairs": {
+              "reference": 510,
+              "predicted": 510,
+              "matched": 510,
+              "missing": 0,
+              "outside_reference": 0
+            },
+            "directSiteLines": {
+              "reference": 662,
+              "predicted": 662,
+              "matched": 662,
+              "missing": 0,
+              "outside_reference": 0
+            }
+          },
+          "native": {
+            "units": 12,
+            "files": 20,
+            "transport": "project-jsonl-driver",
+            "precompiledHeaderUnits": 0,
+            "compilerOutputBytes": 4768819,
+            "skippedSourceFiles": []
+          }
+        },
+        {
+          "backend": "tree-sitter",
+          "cli_wall_seconds": 2.4808379579917528,
+          "child_user_seconds": 3.474779999999999,
+          "child_system_seconds": 0.38412900000000016,
+          "files_analyzed": 20,
+          "stages_seconds": {
+            "parseCode": 1.09,
+            "processModule": 0.095,
+            "makeFullCallGraph(BySymbolInterpret)": 0.805
+          },
+          "nodes": 458,
+          "edges": 989,
+          "graph_sha256": "d7eabb34572177e81f41a0c9391c1d29bedc4f9cfd48ababe421693b5fcc1785",
+          "reference_score": {
+            "definitions": {
+              "reference": 224,
+              "predicted": 224,
+              "matched": 224,
+              "missing": 0,
+              "outside_reference": 0
+            },
+            "directFunctionPairs": {
+              "reference": 510,
+              "predicted": 510,
+              "matched": 510,
+              "missing": 0,
+              "outside_reference": 0
+            },
+            "directSiteLines": {
+              "reference": 662,
+              "predicted": 662,
+              "matched": 661,
+              "missing": 1,
+              "outside_reference": 1
+            }
+          }
+        },
+        {
+          "backend": "tree-sitter",
+          "cli_wall_seconds": 2.4279792500310577,
+          "child_user_seconds": 3.477329000000001,
+          "child_system_seconds": 0.35374400000000006,
+          "files_analyzed": 20,
+          "stages_seconds": {
+            "parseCode": 1.053,
+            "processModule": 0.095,
+            "makeFullCallGraph(BySymbolInterpret)": 0.819
+          },
+          "nodes": 458,
+          "edges": 989,
+          "graph_sha256": "d7eabb34572177e81f41a0c9391c1d29bedc4f9cfd48ababe421693b5fcc1785",
+          "reference_score": {
+            "definitions": {
+              "reference": 224,
+              "predicted": 224,
+              "matched": 224,
+              "missing": 0,
+              "outside_reference": 0
+            },
+            "directFunctionPairs": {
+              "reference": 510,
+              "predicted": 510,
+              "matched": 510,
+              "missing": 0,
+              "outside_reference": 0
+            },
+            "directSiteLines": {
+              "reference": 662,
+              "predicted": 662,
+              "matched": 661,
+              "missing": 1,
+              "outside_reference": 1
+            }
+          }
+        },
+        {
+          "backend": "clang",
+          "cli_wall_seconds": 2.1628741250024177,
+          "child_user_seconds": 2.6798779999999987,
+          "child_system_seconds": 0.33976399999999973,
+          "files_analyzed": 20,
+          "stages_seconds": {
+            "parseCode": 0.926,
+            "processModule": 0.09,
+            "makeFullCallGraph(BySymbolInterpret)": 0.748
+          },
+          "nodes": 400,
+          "edges": 916,
+          "graph_sha256": "bcd552ae2f353b4c04b6251f4537dde3c4d2ef7c34bfcc1c73f03ed437b0a4cf",
+          "reference_score": {
+            "definitions": {
+              "reference": 224,
+              "predicted": 224,
+              "matched": 224,
+              "missing": 0,
+              "outside_reference": 0
+            },
+            "directFunctionPairs": {
+              "reference": 510,
+              "predicted": 510,
+              "matched": 510,
+              "missing": 0,
+              "outside_reference": 0
+            },
+            "directSiteLines": {
+              "reference": 662,
+              "predicted": 662,
+              "matched": 662,
+              "missing": 0,
+              "outside_reference": 0
+            }
+          },
+          "native": {
+            "units": 12,
+            "files": 20,
+            "transport": "project-jsonl-driver",
+            "precompiledHeaderUnits": 0,
+            "compilerOutputBytes": 4768819,
+            "skippedSourceFiles": []
+          }
+        }
+      ],
+      "median_wall_seconds": {
+        "tree-sitter": 2.4544086040114053,
+        "clang": 2.3262757920019794
+      },
+      "clang_over_tree_sitter_median": 0.9477948326126262,
+      "source_files": [
+        "dump.c",
+        "error.c",
+        "hashtable.c",
+        "hashtable.h",
+        "hashtable_seed.c",
+        "jansson.h",
+        "jansson_config.h",
+        "jansson_private.h",
+        "jansson_private_config.h",
+        "load.c",
+        "lookup3.h",
+        "memory.c",
+        "pack_unpack.c",
+        "strbuffer.c",
+        "strbuffer.h",
+        "strconv.c",
+        "utf.c",
+        "utf.h",
+        "value.c",
+        "version.c"
+      ]
+    },
+    "zlib": {
+      "project": "zlib 1.4 zlibstatic",
+      "revision": "99623ef7097352da7993ba614161fd6a311e046e",
+      "units": 15,
+      "input_files": 26,
+      "source_tree_sha256": "abf4dd4d607dc23fb3755ca28495b20c4d07ecddb86897c03afe80cae240e2f9",
+      "compile_commands_sha256": "6edefffcb6e3c4cd41f6a74d14155f6b68844f153aee49bae8061dedce8e5e83",
+      "reference_sha256": "ec76e52a275a47477c52fe530dd039e2c52d03336103caee7fafad7a92a1457d",
+      "source_record": "mac-zlib-clang-tree-sitter-paired-2026-12-08.json",
+      "cli_argv": {
+        "tree-sitter": [
+          "$REPO/workstreams/yasa-python-migration/codegraph-eval/.work/tools/codegraph-darwin-arm64/node",
+          "--max-old-space-size=8192",
+          "--inspect=127.0.0.1:0",
+          "dist/main.js",
+          "--sourcePath",
+          "$INPUT_ROOT/zlib/input",
+          "--language",
+          "c",
+          "--cTarget",
+          "macos",
+          "--cUnknownMacros",
+          "undefined",
+          "--cDefine",
+          "__APPLE__=1,__BYTE_ORDER__=__ORDER_LITTLE_ENDIAN__,__CHAR_BIT__=8,__ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__=260000,__ENVIRONMENT_OS_VERSION_MIN_REQUIRED__=260000,__GNUC_MINOR__=2,__GNUC__=4,__LONG_MAX__=9223372036854775807L,__LP64__=1,__MACH__=1,__ORDER_BIG_ENDIAN__=4321,__ORDER_LITTLE_ENDIAN__=1234,__SIZEOF_LONG__=8,__STDC_HOSTED__=1,__STDC_VERSION__=201710L,__STDC__=1,__aarch64__=1,__apple_build_version__=21000099,__clang__=1,__clang_major__=21,HAVE_HIDDEN=1,ZLIB_BUILD=1,__ARM_FEATURE_CRC32=1",
+          "--cUndefine",
+          "__unix,__unix__,__x86_64__,unix",
+          "--cIncludeDir",
+          "$INPUT_ROOT/zlib/input,/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include,/Library/Developer/CommandLineTools/usr/lib/clang/21/include",
+          "--checkerIds",
+          "callgraph",
+          "--dumpAllCG",
+          "--ruleConfigFile",
+          "resource/example-rule-config/rule_config_c.json",
+          "--report",
+          "<fresh-report>",
+          "--workerCount",
+          "1"
+        ],
+        "clang": [
+          "$REPO/workstreams/yasa-python-migration/codegraph-eval/.work/tools/codegraph-darwin-arm64/node",
+          "--max-old-space-size=8192",
+          "--inspect=127.0.0.1:0",
+          "dist/main.js",
+          "--sourcePath",
+          "$INPUT_ROOT/zlib/input",
+          "--language",
+          "c",
+          "--cTarget",
+          "macos",
+          "--cUnknownMacros",
+          "undefined",
+          "--cDefine",
+          "__APPLE__=1,__BYTE_ORDER__=__ORDER_LITTLE_ENDIAN__,__CHAR_BIT__=8,__ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__=260000,__ENVIRONMENT_OS_VERSION_MIN_REQUIRED__=260000,__GNUC_MINOR__=2,__GNUC__=4,__LONG_MAX__=9223372036854775807L,__LP64__=1,__MACH__=1,__ORDER_BIG_ENDIAN__=4321,__ORDER_LITTLE_ENDIAN__=1234,__SIZEOF_LONG__=8,__STDC_HOSTED__=1,__STDC_VERSION__=201710L,__STDC__=1,__aarch64__=1,__apple_build_version__=21000099,__clang__=1,__clang_major__=21,HAVE_HIDDEN=1,ZLIB_BUILD=1,__ARM_FEATURE_CRC32=1",
+          "--cUndefine",
+          "__unix,__unix__,__x86_64__,unix",
+          "--cIncludeDir",
+          "$INPUT_ROOT/zlib/input,/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include,/Library/Developer/CommandLineTools/usr/lib/clang/21/include",
+          "--checkerIds",
+          "callgraph",
+          "--dumpAllCG",
+          "--ruleConfigFile",
+          "resource/example-rule-config/rule_config_c.json",
+          "--report",
+          "<fresh-report>",
+          "--workerCount",
+          "1",
+          "--cAstBackend",
+          "clang",
+          "--cCompileCommands",
+          "$INPUT_ROOT/zlib/compile_commands.json",
+          "--cCompiler",
+          "$LLVM/bin/clang",
+          "--cClangPlugin",
+          "$ENGINE/build/clang-project-ast/yasa-project-ast.so"
+        ]
+      },
+      "raw_runs": [
+        {
+          "backend": "tree-sitter",
+          "cli_wall_seconds": 6.180339124985039,
+          "child_user_seconds": 7.898705,
+          "child_system_seconds": 0.5919090000000002,
+          "files_analyzed": 26,
+          "stages_seconds": {
+            "parseCode": 1.92,
+            "processModule": 0.213,
+            "makeFullCallGraph(BySymbolInterpret)": 3.591
+          },
+          "nodes": 389,
+          "edges": 906,
+          "graph_sha256": "3ca16c3c2da2446cb778d4f2b5f058a29d7645c52a3e0bef09cd2f6f1e924713",
+          "reference_score": {
+            "definitions": {
+              "reference": 157,
+              "predicted": 160,
+              "matched": 157,
+              "missing": 0,
+              "outside_reference": 3
+            },
+            "directFunctionPairs": {
+              "reference": 230,
+              "predicted": 247,
+              "matched": 230,
+              "missing": 0,
+              "outside_reference": 17
+            },
+            "directSiteLines": {
+              "reference": 324,
+              "predicted": 360,
+              "matched": 324,
+              "missing": 0,
+              "outside_reference": 36
+            }
+          }
+        },
+        {
+          "backend": "clang",
+          "cli_wall_seconds": 4.953766499995254,
+          "child_user_seconds": 6.058635000000002,
+          "child_system_seconds": 0.5597029999999998,
+          "files_analyzed": 26,
+          "stages_seconds": {
+            "parseCode": 1.566,
+            "processModule": 0.386,
+            "makeFullCallGraph(BySymbolInterpret)": 2.508
+          },
+          "nodes": 296,
+          "edges": 599,
+          "graph_sha256": "83ffabbe34f6e7a4a995969e14c73bf9d6df0ef3ddf26691b74d27837d55c82f",
+          "reference_score": {
+            "definitions": {
+              "reference": 157,
+              "predicted": 157,
+              "matched": 157,
+              "missing": 0,
+              "outside_reference": 0
+            },
+            "directFunctionPairs": {
+              "reference": 230,
+              "predicted": 234,
+              "matched": 230,
+              "missing": 0,
+              "outside_reference": 4
+            },
+            "directSiteLines": {
+              "reference": 324,
+              "predicted": 331,
+              "matched": 324,
+              "missing": 0,
+              "outside_reference": 7
+            }
+          },
+          "native": {
+            "units": 15,
+            "files": 26,
+            "transport": "project-jsonl-driver",
+            "precompiledHeaderUnits": 0,
+            "compilerOutputBytes": 12405055,
+            "skippedSourceFiles": []
+          }
+        },
+        {
+          "backend": "clang",
+          "cli_wall_seconds": 5.328028499963693,
+          "child_user_seconds": 6.446843000000001,
+          "child_system_seconds": 0.5570130000000004,
+          "files_analyzed": 26,
+          "stages_seconds": {
+            "parseCode": 1.415,
+            "processModule": 0.406,
+            "makeFullCallGraph(BySymbolInterpret)": 3.047
+          },
+          "nodes": 296,
+          "edges": 599,
+          "graph_sha256": "83ffabbe34f6e7a4a995969e14c73bf9d6df0ef3ddf26691b74d27837d55c82f",
+          "reference_score": {
+            "definitions": {
+              "reference": 157,
+              "predicted": 157,
+              "matched": 157,
+              "missing": 0,
+              "outside_reference": 0
+            },
+            "directFunctionPairs": {
+              "reference": 230,
+              "predicted": 234,
+              "matched": 230,
+              "missing": 0,
+              "outside_reference": 4
+            },
+            "directSiteLines": {
+              "reference": 324,
+              "predicted": 331,
+              "matched": 324,
+              "missing": 0,
+              "outside_reference": 7
+            }
+          },
+          "native": {
+            "units": 15,
+            "files": 26,
+            "transport": "project-jsonl-driver",
+            "precompiledHeaderUnits": 0,
+            "compilerOutputBytes": 12405055,
+            "skippedSourceFiles": []
+          }
+        },
+        {
+          "backend": "tree-sitter",
+          "cli_wall_seconds": 6.315056583029218,
+          "child_user_seconds": 8.004878999999995,
+          "child_system_seconds": 0.6089339999999996,
+          "files_analyzed": 26,
+          "stages_seconds": {
+            "parseCode": 2.06,
+            "processModule": 0.234,
+            "makeFullCallGraph(BySymbolInterpret)": 3.514
+          },
+          "nodes": 389,
+          "edges": 906,
+          "graph_sha256": "3ca16c3c2da2446cb778d4f2b5f058a29d7645c52a3e0bef09cd2f6f1e924713",
+          "reference_score": {
+            "definitions": {
+              "reference": 157,
+              "predicted": 160,
+              "matched": 157,
+              "missing": 0,
+              "outside_reference": 3
+            },
+            "directFunctionPairs": {
+              "reference": 230,
+              "predicted": 247,
+              "matched": 230,
+              "missing": 0,
+              "outside_reference": 17
+            },
+            "directSiteLines": {
+              "reference": 324,
+              "predicted": 360,
+              "matched": 324,
+              "missing": 0,
+              "outside_reference": 36
+            }
+          }
+        }
+      ],
+      "median_wall_seconds": {
+        "tree-sitter": 6.247697854007129,
+        "clang": 5.140897499979474
+      },
+      "clang_over_tree_sitter_median": 0.8228466901103774,
+      "source_files": [
+        "adler32.c",
+        "compress.c",
+        "crc32.c",
+        "crc32.h",
+        "deflate.c",
+        "deflate.h",
+        "gzclose.c",
+        "gzguts.h",
+        "gzlib.c",
+        "gzread.c",
+        "gzwrite.c",
+        "infback.c",
+        "inffast.c",
+        "inffast.h",
+        "inffixed.h",
+        "inflate.c",
+        "inflate.h",
+        "inftrees.c",
+        "inftrees.h",
+        "trees.c",
+        "trees.h",
+        "uncompr.c",
+        "zconf.h",
+        "zlib.h",
+        "zutil.c",
+        "zutil.h"
+      ]
+    }
+  },
+  "node": "v24.16.0",
+  "compiler": "Homebrew clang version 23.1.4",
+  "path_placeholders": {
+    "$ENGINE": "Clean engine checkout at engine_commit. Run each CLI from this directory.",
+    "$REPO": "Parent benchmark repository with the pinned Node executable.",
+    "$INPUT_ROOT": "Parent of the staged project directories. Each project has input/ and compile_commands.json.",
+    "$LLVM": "Homebrew LLVM installation used to build the native plugin and matching driver."
+  }
+}

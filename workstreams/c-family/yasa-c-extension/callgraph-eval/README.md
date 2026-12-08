@@ -8,6 +8,31 @@ C 和 C++ 统一使用 Engine 的 `--language c-cpp --astBackend clang --callgra
 
 2026-12-08 复测中，libuv 用时为 CodeGraph 的 20.6 倍，Abseil strings 为 60.8 倍。libuv 线程池两个调用点的十个已核实回调目标全部找回。[PR #11 提交报告](reports/full-callgraph-20261208/PR-11.md) · [完整调用图复测与逐项数据](reports/full-callgraph-20261208/结果.md) · [PR #12～#14 回调补全、跨平台兼容与原生 Clang 前端提速报告](reports/full-callgraph-20261208/PR-12-to-14.md) · [前端提速通俗说明（PDF）](reports/full-callgraph-20261208/YASA-C++前端提速说明报告.pdf) · [下一步提升工作指南](reports/full-callgraph-20261208/下一步提升工作指南-20261208.md)
 
+## 引擎 PR 上的 C 前端单 worker 复测
+
+使用 [引擎 PR #15](https://github.com/JarvisDing-sdu/yasa-engine/pull/15) 的干净提交 `57f4f0a` 重新构建 CLI、原生 Clang 插件和驱动。在同一台 Mac 上，三个项目分别交替运行四次，每个前端各两次。下表给出端到端耗时中位数。[原始参数、产物指纹和逐轮评分](results/mac-c-frontend-engine-pr-2026-12-08.json)
+
+| 项目 | 编译单元 | Tree-sitter | Clang | 直接调用位置及目标（Tree-sitter / Clang / 参考） |
+| --- | ---: | ---: | ---: | ---: |
+| Kilo | 1 | 1.332 s | 1.332 s | 80 / 80 / 80 |
+| Jansson 2.14 | 12 | 2.454 s | 2.326 s | 661 / 662 / 662 |
+| zlib 1.4 | 15 | 6.248 s | 5.141 s | 324 / 324 / 324 |
+
+在这三个项目上，两种前端都找到了独立参考中的全部函数定义和直接调用函数对。每个前端在同一项目的两张图都逐字节相同。
+
+## 开发工作树的配对记录（2026-12-08）
+
+在 Apple M4 上，使用同一份源码、Node 24.16.0 和正式入口 `dist/main.js --language c --checkerIds callgraph --dumpAllCG --workerCount 1`。两种前端交替运行，每次启动新进程并使用新的报告目录。表中为从启动 CLI 到调用图写出并退出的耗时中位数。操作系统文件缓存在各轮间保留。此组数据来自迁移开发工作树，JSON 记录了实测产物的指纹。上方的 `--language c-cpp` 有单独的验收记录。
+
+| 项目与逐轮结果 | 编译单元 | 每个前端的次数 | Tree-sitter | Clang | 直接调用位置及目标（Tree-sitter / Clang / 参考） |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Kilo](results/mac-kilo-clang-tree-sitter-paired-2026-12-08.json) | 1 | 2 | 1.83 s | 1.40 s | 80 / 80 / 80 |
+| [Jansson 2.14](results/mac-jansson-clang-tree-sitter-paired-2026-12-08.json) | 12 | 2 | 2.59 s | 2.54 s | 661 / 662 / 662 |
+| [zlib 1.4](results/mac-zlib-clang-tree-sitter-paired-2026-12-08.json) | 15 | 2 | 6.07 s | 5.91 s | 324 / 324 / 324 |
+| [libcurl](results/mac-libcurl-clang-tree-sitter-paired-2026-12-08.json) | 190 | 3 | 36.59 s | 34.81 s | 7,482 / 7,479 / 7,510 |
+
+zlib 使用 ARM64 目标宏 `__ARM_FEATURE_CRC32=1`。历史 Tree-sitter 配置遗漏这个宏，跳过了 `crc32_z` 的 5 处调用。加入该宏后，两个前端都匹配全部 324 处。Jansson 的一处差异来自 `dump.c` 中同一个调用的行号。Clang 与参考均为 238 行，Tree-sitter 为 239 行。libcurl 的 25 个精选间接调用位置及目标在两种前端上均全部匹配。
+
 ## 报告
 
 | 文件 | 内容 |
