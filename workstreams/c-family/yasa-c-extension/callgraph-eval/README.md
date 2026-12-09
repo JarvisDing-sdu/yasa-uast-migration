@@ -12,6 +12,7 @@ C 和 C++ 统一使用 Engine 的 `--language c-cpp --astBackend clang --callgra
 
 | 文件 | 内容 |
 | --- | --- |
+| [PR-16.md](reports/full-callgraph-20261208/PR-16.md) | Engine PR #16：后端 CPU 剖析、未绑定 UAST 有界内存交接提速（5/5 全胜零漂移）及被拒候选实测记录 |
 | [PR-12-to-14.md](reports/full-callgraph-20261208/PR-12-to-14.md) | Engine PR #12～#14：普通变量跨文件回调、macOS 兼容、纯 TS 前端提速与独立 C++ LibTooling 原生提取器验收 |
 | [YASA-C++前端提速说明报告.pdf](reports/full-callgraph-20261208/YASA-C++前端提速说明报告.pdf) | 图文通俗版说明：为什么之前慢、三步如何入手改造、提速 2.37× 与零漂移实测结果及后续规划 |
 | [下一步提升工作指南-20261208.md](reports/full-callgraph-20261208/下一步提升工作指南-20261208.md) | 面向 Linux 实测、后端引擎建图减负与 C++ 多态/STL 能力补全的下一阶段行动指南 |
