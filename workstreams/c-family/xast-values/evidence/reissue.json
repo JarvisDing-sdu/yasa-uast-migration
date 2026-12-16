@@ -1,0 +1,59 @@
+{
+  "dataset_sha256": "27dd7f0bbf66384de4e2fd37aa93c90d8e6b28b83600f0aeeffb9fbeb1c26800",
+  "retained": {
+    "id_sha256": "72abe2a20cfaa70ed675a9ddf23bf41c7becb4bb5828f8725375d594ce742976",
+    "exam_sha256": "676abbccdb51bc8e19acfdab48be51aa8193d6340b5d7de3ecceb7d7867817c4",
+    "review_sha256": "a9059ffecc069225b565d9bf53e9a12ec249ebe28f1ea01884596a2f803b5632",
+    "runs": [
+      [
+        "exam",
+        1600,
+        "c7bbb4c0d15669fdf15a2f9b95b2012905451201d5cb30847abc2ed75a53475c"
+      ],
+      [
+        "exam",
+        1600,
+        "c7bbb4c0d15669fdf15a2f9b95b2012905451201d5cb30847abc2ed75a53475c"
+      ],
+      [
+        "review",
+        1600,
+        "c7bbb4c0d15669fdf15a2f9b95b2012905451201d5cb30847abc2ed75a53475c"
+      ],
+      [
+        "review",
+        1600,
+        "c7bbb4c0d15669fdf15a2f9b95b2012905451201d5cb30847abc2ed75a53475c"
+      ]
+    ]
+  },
+  "independent": {
+    "id_sha256": "3c3dba9c8f0ae714ac9d8622f14a8f8f5c17745806e64e62df9aed5f3dac36a7",
+    "exam_sha256": "b1d9938534f262a9f54b1203297936e4674707300c6c07e3d99504fadf6a650b",
+    "review_sha256": "a9059ffecc069225b565d9bf53e9a12ec249ebe28f1ea01884596a2f803b5632",
+    "runs": [
+      [
+        "exam",
+        1600,
+        "c7bbb4c0d15669fdf15a2f9b95b2012905451201d5cb30847abc2ed75a53475c"
+      ],
+      [
+        "exam",
+        1600,
+        "c7bbb4c0d15669fdf15a2f9b95b2012905451201d5cb30847abc2ed75a53475c"
+      ],
+      [
+        "review",
+        1600,
+        "c7bbb4c0d15669fdf15a2f9b95b2012905451201d5cb30847abc2ed75a53475c"
+      ],
+      [
+        "review",
+        1600,
+        "c7bbb4c0d15669fdf15a2f9b95b2012905451201d5cb30847abc2ed75a53475c"
+      ]
+    ]
+  },
+  "common_anonymous_ids": 0,
+  "common_keys": 1600
+}

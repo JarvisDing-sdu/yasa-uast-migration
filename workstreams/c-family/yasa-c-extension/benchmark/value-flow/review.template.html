@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C11 返回值依赖 · 逐题复核</title>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#f5f7f6,#141b21);--ink:light-dark(#142f3b,#e9f2f5);--soft:light-dark(#506673,#b9ccd4);--rule:light-dark(#d2dfdf,#374852);--panel:light-dark(#fff,#1a242c);--green:light-dark(#036855,#78dfbd);--blue:light-dark(#31549c,#b1cbff)}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif;margin:0}
+main{width:min(1120px,94%);margin:0 auto;padding:36px 0}
+header{border-top:4px solid var(--green);padding-top:18px}
+small,.meta,footer{overflow-wrap:anywhere;color:var(--soft);font-size:14px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,4vw,36px);letter-spacing:-.5px}h2{font-size:22px;margin:3px 0 8px}h3{font-size:17px;color:var(--accent)}
+.row{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.filters{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:12px;margin:20px 0}
+label{font-size:14px;color:var(--soft);min-width:0}
+select,button,input{background:var(--panel);border:1px solid var(--rule);border-radius:6px;color:var(--ink);font:16px/1.3 system-ui;padding:9px;min-height:44px;min-width:0}
+select,input{display:block;width:100%;margin-top:4px}
+button{padding-inline:15px}button:disabled{opacity:.5}button:hover:not(:disabled){border-color:var(--green)}
+nav{display:flex;gap:8px}
+#results{padding:18px 0;border-top:1px solid var(--rule)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+article,details{border:1px solid var(--rule);border-radius:9px;background:var(--panel);padding:16px;min-width:0;overflow-wrap:anywhere}
+article{border-top:3px solid var(--accent)}
+pre{font:14px/1.55 ui-monospace,"DejaVu Sans Mono",monospace;background:var(--paper);padding:14px;border-radius:5px;white-space:break-spaces;overflow-wrap:anywhere;word-break:break-word;tab-size:4}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:6px;text-align:center}
+th{font-weight:500;color:var(--soft)}
+td.mark{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);font-weight:bold}
+p.why{margin-top:12px;font-size:15px}details{margin-top:14px}summary{font-weight:500}
+footer{border-top:1px solid var(--rule);padding-top:16px;overflow-wrap:anywhere}
+@media(max-width:760px){.split,.filters{grid-template-columns:1fr}main{padding-top:15px}article,details{padding:12px}pre{font-size:13px;padding:10px}}
+@media print{.filters,nav,button{display:none}main{width:100%}.split{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<header>
+<div class="row"><small>C11　/　语言语义评测　/　评审版</small><small id="summary"></small></div>
+<h1>改变 x，返回值跟着变吗？</h1>
+<p>固定 k，再分别输入 x = 0、1、2、3。只要有一行出现不同的返回值，就判 T。每行内部都相同，就判 F。</p>
+</header>
+<div class="filters">
+<label>查找场景或函数<input id="search" type="search" placeholder="例如 结构体、alias"></label>
+<label>评价项<select id="category"><option value="">全部评价项</option></select></label>
+<label>场景<select id="scene"></select></label>
+</div>
+<div class="row"><span id="count" class="meta" aria-live="polite"></span>
+<nav><button id="prev">上一组</button><button id="next">下一组</button></nav></div>
+<section id="results">
+<p class="meta" id="path"></p>
+<h2 id="heading"></h2>
+<p id="config" class="meta"></p>
+<details id="context"><summary>展开这组题依赖的类型、宏和辅助函数</summary><pre id="support"></pre></details>
+<div class="split" id="cards"></div>
+</section>
+<footer>仅展示样例源码及穷举运行记录。题组等级由本项目划分。T 和 F 描述输入对返回值的影响，不代表漏洞或 YASA 告警。<br><span id="stamp"></span></footer>
+</main>
+<script id="corpus" type="application/json">__CORPUS__</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const {rows,items,version,digest} = JSON.parse(el("corpus").textContent);
+const search=el("search"), group=el("category"), select=el("scene");
+const label=s=>s.split("->").join(" / ");
+el("summary").textContent=Object.keys(items).length+" 项 · "+rows.length+" 组 · "+rows.length*2+" 个判定";
+el("stamp").textContent=version+"  ·  SHA-256  "+digest;
+for(const [key,i] of Object.entries(items))group.add(new Option(label(i.title),key));
+function add(parent,tag,value,style){
+  const element=document.createElement(tag);
+  if(value!==undefined)element.textContent=value;
+  if(style)element.className=style;
+  parent.append(element);
+  return element;
+}
+function card(sample){
+  const box=add(el("cards"),"article");
+  const positive=sample.label==="T";
+  box.style.setProperty("--accent",positive?"var(--green)":"var(--blue)");
+  const top=add(box,"div",undefined,"row");
+  add(top,"h3",positive?"T　随 x 变化":"F　不随 x 变化");
+  add(top,"small",sample.key);
+  add(box,"pre",sample.code);
+  const table=add(box,"table");
+  const header=add(add(table,"thead"),"tr");
+  for(const text of ["返回值","x=0","x=1","x=2","x=3"]) add(header,"th",text);
+  const body=add(table,"tbody");
+  let why="两行内的返回值分别恒为 "+sample.values[0]+" 和 "+sample.values[4]+"。";
+  for(let k=0;k<2;++k){
+    const vals=sample.values.slice(k*4,k*4+4);
+    const j=vals.findIndex(v=>v!==vals[0]);
+    const line=add(body,"tr");
+    add(line,"th","k="+k);
+    for(let x=0;x<4;++x)add(line,"td",vals[x],j>0&&(x===0||x===j)?"mark":"");
+    if(j>0)why="固定 k="+k+"，x 从 0 改成 "+j+"，返回值从 "+vals[0]+" 变成 "+vals[j]+"。";
+  }
+  add(box,"p",why,"why");
+}
+let visible=[];
+function render(){
+  const idx=select.selectedIndex, row=visible[idx];
+  el("prev").disabled=idx<=0;
+  el("next").disabled=idx<0||idx===visible.length-1;
+  el("results").hidden=!row;
+  el("count").textContent=row?("第 "+(idx+1)+" / "+visible.length+" 组"):"没有匹配项，试试其他关键词或评价项。";
+  if(!row)return;
+  el("path").textContent=label(items[row.item].title)+"　·　L"+row.level+"　·　"+(row.split==="core"?"常规组":"复核组");
+  el("heading").textContent=row.scene;
+  el("config").textContent="cases/"+row.item+".c"+(row.flag?"　编译参数 -DUSE_FIRST="+row.flag:"");
+  el("support").textContent=items[row.item].context;
+  el("context").hidden=!el("support").textContent;
+  el("context").open=false;
+  el("cards").replaceChildren();
+  row.samples.forEach(card);
+}
+function filter(initial){
+  const q=search.value.trim().toLowerCase();
+  visible=rows.filter(r=>(!group.value||r.item===group.value)&&
+    [r.pair,r.scene,items[r.item].title,r.item].join(" ").toLowerCase().includes(q));
+  select.replaceChildren(...visible.map(r=>new Option(r.scene,r.pair)));
+  if(initial&&visible.some(r=>r.pair===initial))select.value=initial;
+  render();
+}
+search.addEventListener("input",()=>filter());
+group.addEventListener("change",()=>filter());
+select.addEventListener("change",render);
+el("prev").onclick=()=>{select.selectedIndex--;render();};
+el("next").onclick=()=>{select.selectedIndex++;render();};
+filter(location.hash.slice(1)||"field");
+</script>
+</html>

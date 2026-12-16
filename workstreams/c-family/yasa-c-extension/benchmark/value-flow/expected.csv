@@ -1,0 +1,289 @@
+group,pair,positive,scene,item,level,split
+memory,alias,a,指针别名写回,accuracy/pointer/directAlias,2,core
+memory,redirect,b,写回之前重绑定指针,accuracy/pointer/directAlias,2,core
+memory,conditional_ptr,a,条件选择目标后读取同一对象或另一对象,accuracy/pointer/directAlias,3,core
+memory,pointer_equal,b,比较指针身份后选择读取分支,accuracy/pointer/directAlias,3,core
+memory,double_ptr,b,二级指针修改指向而非原对象,accuracy/pointer/indirectAlias,2,core
+memory,double_write,a,通过二级指针写入选中对象,accuracy/pointer/indirectAlias,2,core
+memory,ptr_slot,b,指针数组内的槽位替换,accuracy/pointer/indirectAlias,3,core
+memory,void_roundtrip,a,对象指针经过 void 指针往返,accuracy/pointer/indirectAlias,2,core
+memory,offset,a,指针偏移与负下标,accuracy/pointer/offset,2,core
+memory,end_cursor,b,尾后指针退回有效元素,accuracy/pointer/offset,2,core
+memory,ptr_stride,a,行指针按整行移动,accuracy/pointer/offset,3,core
+memory,index_distance,b,同一数组内指针相减得到下标,accuracy/pointer/offset,2,core
+memory,field,b,指定初始化与字段区分,accuracy/fields/record,1,core
+memory,compound,b,复合字面量与箭头访问,accuracy/fields/record,2,core
+memory,field_update,a,经指针覆盖单个字段,accuracy/fields/record,2,core
+memory,record_zero,b,省略的结构体字段隐式初始化,accuracy/fields/record,1,core
+memory,array,b,相邻数组元素,accuracy/fields/array,2,core
+memory,sparse_init,a,指定下标和未显式赋值的空位,accuracy/fields/array,1,core
+memory,permutation,b,下标表的两次索引,accuracy/fields/array,3,core
+memory,zero_tail,a,顺序初始化中的尾部补零,accuracy/fields/array,1,core
+memory,nested_fields,a,外层成员不同但内层字段同名,accuracy/fields/nested,2,core
+memory,array_of_records,b,结构体数组的同名字段,accuracy/fields/nested,2,core
+memory,deep_record,a,数组内嵌记录的局部覆盖,accuracy/fields/nested,3,core
+memory,matrix,b,二维数组的行列选择,accuracy/fields/nested,2,core
+memory,copy,a,结构体按值复制后修改原对象,accuracy/fields/copy,2,core
+memory,shallow,b,浅拷贝共享指针但不共享普通字段,accuracy/fields/copy,3,core
+memory,array_copy,a,结构体内嵌数组按值复制,accuracy/fields/copy,2,core
+memory,whole_record,b,整结构体赋值使旧字段失效,accuracy/fields/copy,2,core
+memory,bit_member,a,相邻无符号位域分别读取,accuracy/fields/bitFields,2,review
+memory,bit_truncate,b,二位无符号位域截断高位,accuracy/fields/bitFields,3,review
+memory,union_active,a,联合体活动成员重写后读取最后写入的值,accuracy/fields/bitFields,2,review
+memory,union_common,b,联合体中两个结构体的公共初始序列,accuracy/fields/bitFields,3,review
+control,overwrite,b,无条件和条件覆盖,accuracy/flow/sequential,1,core
+control,snapshot,a,覆盖前快照与覆盖后的对象,accuracy/flow/sequential,1,core
+control,swap,b,经临时变量交换两个值,accuracy/flow/sequential,1,core
+control,sequenced,a,逗号运算符保证左侧先求值,accuracy/flow/sequential,2,core
+control,loop,b,循环能否执行零次,accuracy/flow/loop,2,core
+control,do_once,a,do-while 先执行一次再判断条件,accuracy/flow/loop,2,core
+control,shift_register,b,循环移位后值所在的位置,accuracy/flow/loop,3,core
+control,nested_loop,a,内外两层循环分开累积,accuracy/flow/loop,3,core
+control,branch,a,前后分支条件相关,accuracy/path/condition,2,core
+control,early_return,b,提前返回限制后续可达路径,accuracy/path/condition,2,core
+control,short_and,a,逻辑与短路决定是否执行赋值,accuracy/path/condition,2,core
+control,short_or,b,逻辑或短路决定右侧副作用,accuracy/path/condition,2,core
+control,jump,a,goto 汇合后的覆盖,accuracy/path/jump,2,core
+control,break_order,b,break 与赋值的先后顺序,accuracy/path/jump,2,core
+control,continue_slot,a,continue 跳过一个循环槽位,accuracy/path/jump,2,core
+control,back_edge,b,有界反向 goto 与循环末次写入,accuracy/path/jump,3,core
+control,choice,a,switch 在有限输入域中的可达性,accuracy/path/switch,2,core
+control,fallthrough,a,switch 穿透与显式 break,accuracy/path/switch,2,core
+control,case_group,b,共享 case 标签和不可达 default,accuracy/path/switch,2,core
+control,switch_in_loop,a,switch 中 break 只退出内层分支,accuracy/path/switch,3,core
+control,interval,b,两个区间交集是否为空,accuracy/path/constraints,2,review
+control,complement,a,互补下标与等式约束,accuracy/path/constraints,2,review
+control,congruence,b,奇偶条件与倍数约束,accuracy/path/constraints,3,review
+control,path_product,a,乘积为零的可行条件,accuracy/path/constraints,3,review
+calls,args,a,同一形参接收不同位置的实参,accuracy/context/argument,1,core
+calls,reverse_call,b,嵌套调用对调参数,accuracy/context/argument,2,core
+calls,dispatch_arg,a,参数决定从哪一槽返回,accuracy/context/argument,2,core
+calls,nested_return,b,一个调用的返回值作为另一个调用的实参,accuracy/context/argument,2,core
+calls,two_calls,b,同一函数在两个调用点分别求值,accuracy/context/repeat,2,core
+calls,context_out,a,相同写回过程作用于不同对象,accuracy/context/repeat,2,core
+calls,by_value,b,工厂函数的不同返回对象,accuracy/context/repeat,2,core
+calls,bound_receiver,a,同一读取操作绑定不同接收对象,accuracy/context/repeat,2,core
+calls,output,b,输出参数写回,accuracy/context/outputs,2,core
+calls,local_ptr,a,修改指针形参只改变本次调用的副本,accuracy/context/outputs,2,core
+calls,ptr_out,b,通过传入地址改写调用方指针,accuracy/context/outputs,3,core
+calls,overlap_out,a,两个输出地址相同导致后写覆盖,accuracy/context/outputs,3,core
+memory,block_scope,a,内层变量与外层变量同名,accuracy/storage/shadow,1,core
+memory,loop_scope,b,循环初始化声明的作用域止于循环,accuracy/storage/shadow,2,core
+memory,file_scope,a,局部声明遮蔽文件作用域变量,accuracy/storage/shadow,2,core
+memory,member_name,b,成员名与局部变量使用不同名字空间,accuracy/storage/shadow,1,core
+memory,global_slot,a,文件内静态数组的独立槽位,accuracy/storage/duration,2,review
+memory,static_exchange,b,函数内静态量读取上次写入,accuracy/storage/duration,3,review
+memory,static_reset,b,复位操作隔离两次累加,accuracy/storage/duration,3,review
+memory,thread_local,a,单线程内线程局部量的覆盖,accuracy/storage/duration,2,review
+calls,callback,b,回调选择实参,completeness/functions/indirect,2,core
+calls,table,a,函数指针表,completeness/functions/indirect,3,core
+calls,factory_op,a,返回函数指针后立即调用,completeness/functions/indirect,3,core
+calls,op_member,b,从结构体成员取得函数指针,completeness/functions/indirect,2,core
+calls,recursion,a,递归深度与返回值,completeness/functions/recursive,2,core
+calls,recursive_array,b,递归求和落在不同长度的前缀中,completeness/functions/recursive,3,core
+calls,mutual,a,互递归奇偶深度对应不同返回值,completeness/functions/recursive,3,core
+calls,recursive_out,b,递归传递递增指针到终止层,completeness/functions/recursive,3,core
+calls,vararg,a,读取指定位置的变参,completeness/functions/variadic,2,core
+calls,vararg_copy,b,复制参数游标后分别读取,completeness/functions/variadic,3,core
+calls,vararg_promote,a,float 变参按 double 取出,completeness/functions/variadic,2,core
+calls,vararg_small,b,窄整型通过默认实参提升传递,completeness/functions/variadic,2,core
+calls,rotate,a,返回整个结构体后取字段,completeness/functions/aggregate,2,core
+calls,parameter_copy,b,值形参变更不修改调用者,completeness/functions/aggregate,2,core
+calls,ptr_return,b,返回调用者数组内元素的地址,completeness/functions/aggregate,2,core
+calls,array_parameter,a,带最小长度约定的数组形参,completeness/functions/aggregate,2,core
+calls,external,b,跨编译单元的算术运算,completeness/linkage/crossUnit,3,core
+calls,inline,a,头文件内联函数,completeness/linkage/crossUnit,2,core
+calls,external_slot,a,extern 对象的跨单元读写,completeness/linkage/crossUnit,3,core
+calls,external_ptr,b,跨单元函数经指针写回,completeness/linkage/crossUnit,3,core
+calls,private_copy,b,头文件静态对象在两个编译单元各有副本,completeness/linkage/header,3,review
+calls,header_callback,a,函数指针作为实参跨编译单元,completeness/linkage/header,3,review
+calls,extern_record,a,头文件定义结构体并跨文件返回,completeness/linkage/header,3,review
+calls,macro_header,b,头文件宏与外部函数组合,completeness/linkage/header,2,review
+calls,fn_swap,b,通过二级指针交换函数指针,completeness/functions/dispatch,3,review
+calls,fn_context,a,相同函数指针配合不同上下文对象,completeness/functions/dispatch,3,review
+calls,fn_pipeline,a,顺序组合两个回调的结果,completeness/functions/dispatch,3,review
+calls,virtual_table,b,记录内保存不同的操作表,completeness/functions/dispatch,3,review
+language,macro,a,宏参数取舍,completeness/preprocessor/selection,1,core
+language,config@0,b,条件编译 USE_FIRST=0,completeness/preprocessor/selection,2,core
+language,config@1,a,条件编译 USE_FIRST=1,completeness/preprocessor/selection,2,core
+language,defined_guard,b,通过 defined 分支选择宏实参,completeness/preprocessor/selection,2,core
+language,paste_name,b,两层宏展开后拼接标识符,completeness/preprocessor/expansion,2,core
+language,stringify,a,宏实参求值与字符串化,completeness/preprocessor/expansion,2,core
+language,nested_macro,a,函数式宏接收另一个宏作为参数,completeness/preprocessor/expansion,2,core
+language,variadic_macro,b,变参宏忽略固定参数,completeness/preprocessor/expansion,2,core
+language,undef,a,宏重定义之前和之后的展开位置,completeness/preprocessor/scope,2,core
+language,stmt_macro,b,语句宏的临时变量具有独立块作用域,completeness/preprocessor/scope,2,core
+language,designated_macro,b,宏生成指定初始化器,completeness/preprocessor/scope,2,core
+language,x_macro,a,列表宏生成两次数组赋值,completeness/preprocessor/scope,3,core
+language,unevaluated,b,sizeof 与表达式求值,completeness/types/selection,1,core
+language,generic_type,a,泛型选择按类型而非数值分派,completeness/types/selection,2,core
+language,generic_alias,b,typedef 与原始类型兼容,completeness/types/selection,2,core
+language,generic_qualifier,a,指向常量的指针参与泛型分派,completeness/types/selection,2,core
+language,bool_cast,b,转为布尔值时非零输入合并,completeness/types/conversion,1,core
+language,unsigned_char,a,窄化为无符号字符时模数回绕,completeness/types/conversion,2,core
+language,signed_promote,b,有符号窄整型提升后保留符号,completeness/types/conversion,2,core
+language,unsigned_wrap,a,无符号减法以模数运算,completeness/types/conversion,2,core
+language,truncate_float,a,正浮点数向零取整,completeness/types/floating,1,core
+language,truncate_negative,b,负浮点数向零取整,completeness/types/floating,1,core
+language,mixed_precision,b,浮点与整数相加后进行比较,completeness/types/floating,2,core
+language,complex_value,a,复数的实部与虚部分开读取,completeness/types/floating,2,core
+language,const_view,b,只读指针观察原对象更新,completeness/types/qualifier,2,core
+language,volatile_view,a,局部 volatile 对象的顺序读写,completeness/types/qualifier,2,core
+language,restrict_objects,a,restrict 形参接收互不重叠的对象,completeness/types/qualifier,2,core
+language,const_pointer,b,不可改指向的指针允许更新所指值,completeness/types/qualifier,2,core
+language,length_fixed,b,固定数组成员值与数组长度,completeness/types/size,1,core
+language,vla_length,a,变长数组的运行时长度,completeness/types/size,2,core
+language,vla_snapshot,a,变长数组长度在声明时确定,completeness/types/size,3,core
+language,member_offset,b,成员偏移与成员值分离,completeness/types/size,2,core
+language,add,a,加法与相消,completeness/expressions/integer,1,core
+language,multiply,b,乘法中的零因子,completeness/expressions/integer,1,core
+language,divide,b,整数除法分段常量,completeness/expressions/integer,1,core
+language,remainder,a,余数保留低位信息,completeness/expressions/integer,1,core
+language,mask,b,掩码选择输入域内外的位,completeness/expressions/bitwise,1,core
+language,pack,a,按位或合并的两个字段,completeness/expressions/bitwise,2,core
+language,xor,b,异或可逆与重复操作抵消,completeness/expressions/bitwise,1,core
+language,rotate_bits,a,无符号四位循环移位,completeness/expressions/bitwise,2,core
+language,postfix,a,后置自增的结果与更新后值,completeness/expressions/updates,2,core
+language,assign_chain,b,链式赋值完成后局部覆盖,completeness/expressions/updates,1,core
+language,compound_assign,a,复合赋值累加或覆盖原信息,completeness/expressions/updates,1,core
+language,prefix_ptr,b,后置自增前后的指针解引用,completeness/expressions/updates,2,core
+language,ternary,b,三目表达式在域内可选分支,completeness/expressions/conditional,1,core
+language,conditional_value,a,返回值仅由布尔控制条件决定,completeness/expressions/conditional,2,core
+language,lazy_conditional,a,仅选中分支更新变量,completeness/expressions/conditional,2,core
+language,nested_conditional,b,嵌套三目中的相关条件,completeness/expressions/conditional,3,core
+language,negation,a,逻辑非反映输入是否等于选择器,completeness/expressions/logic,1,core
+language,predicate_and,b,逻辑与的两个谓词取交集,completeness/expressions/logic,2,core
+language,predicate_or,a,逻辑或的覆盖范围,completeness/expressions/logic,2,core
+language,ordered,b,有符号偏移量与边界比较,completeness/expressions/logic,1,core
+memory,heap_cell,b,独立分配的两个对象分别保存数值,completeness/objects/allocation,2,core
+memory,zero_alloc,a,calloc 清零后只写其中一项,completeness/objects/allocation,2,core
+memory,resize,a,扩容后保留已有元素并初始化新增元素,completeness/objects/allocation,3,core
+memory,flexible,b,柔性数组成员与固定长度元数据,completeness/objects/allocation,3,core
+memory,object_bytes,a,字符指针读取首成员的对象表示,completeness/objects/layout,2,core
+memory,byte_roundtrip,b,整型往返字节数组且不假定字节序,completeness/objects/layout,3,core
+memory,tile_copy,b,聚合对象按字节复制后改写原对象,completeness/objects/layout,3,core
+memory,aligned,a,显式对齐不改变数组元素,completeness/objects/layout,2,core
+memory,atomic_store,b,对一个原子对象的更新不影响另一个对象,completeness/objects/atomic,2,review
+memory,atomic_exchange,a,原子交换返回旧值,completeness/objects/atomic,2,review
+memory,atomic_add,b,原子累加前的值和更新后的值,completeness/objects/atomic,2,review
+memory,atomic_compare,a,强比较交换失败时更新期望参数,completeness/objects/atomic,3,review
+memory,copy_element,a,从数组内偏移处复制单个元素,completeness/library/block,2,core
+memory,slide,b,memmove 向后移动重叠区间,completeness/library/block,2,core
+memory,clear_subset,a,memset 局部清零,completeness/library/block,2,core
+memory,first_match,b,memchr 在已知长度内查找首个相同字节,completeness/library/block,2,core
+calls,string_length,a,终止字符的位置与固定存储长度,completeness/library/text,2,core
+calls,prefix_cmp,b,仅比较第一个字符或连同第二个字符,completeness/library/text,2,core
+calls,string_char,a,查找字符本身与末尾终止符,completeness/library/text,2,core
+calls,string_span,b,前缀匹配仅统计连续允许字符,completeness/library/text,2,core
+calls,convert_decimal,a,十进制解析值和结束位置,completeness/library/number,2,core
+calls,division_pair,b,标准库 div 的商和余数,completeness/library/number,2,core
+calls,digit_class,a,字符分类结果与单个数字值,completeness/library/number,2,core
+calls,decimal_render,b,固定宽度输出的长度与末位字符,completeness/library/number,2,core
+calls,sort_min,a,排序固定最大值与随输入变化的最小值,completeness/library/ordering,3,review
+calls,sort_span,b,只排序子区间保留外部下标,completeness/library/ordering,3,review
+calls,binary_search,b,二分查找命中与命中值,completeness/library/ordering,3,review
+calls,abs_distance,a,绝对值和固定上界判断,completeness/library/ordering,2,review
+memory,successor,b,链表头节点与后继节点,accuracy/objects/linked,2,core
+memory,bypass,a,重连指针跳过中间节点,accuracy/objects/linked,3,core
+memory,shared_tail,b,两个表头共用同一尾节点,accuracy/objects/linked,3,core
+memory,ring,a,环形链中有界移动两次,accuracy/objects/linked,3,core
+memory,nested_alias,a,嵌套对象中两个字段共享相同地址,accuracy/objects/nestedAliases,3,core
+memory,relink,b,复制容器后单独重绑定内部指针,accuracy/objects/nestedAliases,3,core
+memory,self_member,b,指针字段指向同一结构体中的成员,accuracy/objects/nestedAliases,3,core
+memory,ptr_matrix,a,二维指针表中多条路径指向同一值,accuracy/objects/nestedAliases,3,core
+control,while_cursor,a,while 累积与终止游标区分,accuracy/flow/iteration,2,core
+control,sentinel,b,哨兵限制可访问的前缀,accuracy/flow/iteration,2,core
+control,last_write,a,最后一次迭代覆盖较早写入,accuracy/flow/iteration,2,core
+control,trip_count,b,输入只控制重复次数,accuracy/flow/iteration,2,core
+control,jump_result,b,longjmp 返回非零分支中的值选择,accuracy/path/nonlocal,3,review
+control,jump_state,a,跳转前修改的 volatile 局部量,accuracy/path/nonlocal,3,review
+control,jump_zero,b,longjmp 的零参数按一返回,accuracy/path/nonlocal,3,review
+control,jump_branch,a,第二次返回值决定进入的分支,accuracy/path/nonlocal,3,review
+language,enum_index,b,枚举的指定值和后继值用作下标,completeness/types/enumTag,2,core
+language,tagged_record,a,依据标签选择对应的活动成员,completeness/types/enumTag,3,core
+language,enum_mode,b,枚举常量与值的分类边界,completeness/types/enumTag,2,core
+language,mode_change,a,记录同时切换枚举标签与联合体成员,completeness/types/enumTag,3,core
+calls,outer_frame,a,递归返回后读取调用层局部量,accuracy/context/stack,3,core
+calls,write_previous,b,第二次调用返回第一次写入的旧值,accuracy/context/stack,3,core
+calls,stack_depth,a,递归局部对象随栈帧区分,accuracy/context/stack,3,core
+calls,diamond,b,两个包装函数复用共同的底层函数,accuracy/context/stack,3,core
+memory,row_padding,b,二维视图的可见列和行末填充,completeness/objects/matrixStride,2,core
+memory,vla_parameter,a,形参中的可变列数参与行寻址,completeness/objects/matrixStride,3,core
+memory,subgrid,b,子视图偏移和原有行跨度组合,completeness/objects/matrixStride,3,core
+memory,transpose,a,转置过程中行列互换,completeness/objects/matrixStride,2,core
+control,defer,b,暂存后尚未提交的读操作,accuracy/flow/phases,2,core
+control,commit_phase,a,提交发生在两次暂存之间或之后,accuracy/flow/phases,3,core
+control,consume,b,先读取再复位的有状态接口,accuracy/flow/phases,2,core
+control,selective_commit,a,只提交指定对象的暂存值,accuracy/flow/phases,3,core
+language,macro_precedence,a,宏外运算符与展开结果结合,completeness/preprocessor/token,2,core
+language,macro_argument,b,整除宏的实参在相加前或相加后展开,completeness/preprocessor/token,2,core
+language,macro_text,a,间接字符串化后比较字面量长度,completeness/preprocessor/token,3,core
+language,macro_function,b,宏展开生成不同的函数调用,completeness/preprocessor/token,2,core
+memory,literal_loop,b,循环内复合字面量每轮重新初始化,accuracy/storage/initialization,2,core
+memory,designated_follow,a,指定初始化后未指定位置按顺序推进,accuracy/storage/initialization,2,core
+memory,inner_lifetime,a,在内部对象生命周期结束前按值复制,accuracy/storage/initialization,2,core
+memory,nested_initializer,b,嵌套指定成员和未初始化的对应字段,accuracy/storage/initialization,2,core
+application,queue_order,a,入队顺序与队首元素,accuracy/kernels/queue,3,review
+application,queue_wrap,b,写指针在数组尾部回绕,accuracy/kernels/queue,3,review
+application,queue_reuse,a,出队后复用已释放的槽位,accuracy/kernels/queue,3,review
+application,queue_copy,b,复制队列后独立更新副本,accuracy/kernels/queue,3,review
+application,pixel_channel,b,交换红蓝通道后提取分量,accuracy/kernels/pixel,3,review
+application,pixel_clamp,a,饱和上界使数值合并,accuracy/kernels/pixel,2,review
+application,pixel_blend,a,加权混合的零权重与非零权重,accuracy/kernels/pixel,3,review
+application,pixel_palette,b,调色板不同通道的内容一致性,accuracy/kernels/pixel,3,review
+application,stream_mean,a,样本均值与样本个数,accuracy/kernels/stream,3,review
+application,stream_merge,b,合并两个分片的累计状态,accuracy/kernels/stream,3,review
+application,stream_reset,a,窗口重置前后的快照,accuracy/kernels/stream,3,review
+application,stream_mask,b,分组聚合仅更新命中的流,accuracy/kernels/stream,3,review
+application,fsm_transition,b,未完成状态转换时忽略载荷,accuracy/kernels/machine,3,review
+application,fsm_payload,a,状态编号与记录的载荷分离,accuracy/kernels/machine,3,review
+application,fsm_reopen,a,完成后重新进入接收状态需要两个事件,accuracy/kernels/machine,3,review
+application,fsm_array,b,两台相同状态机的状态相互隔离,accuracy/kernels/machine,3,review
+calls,bridge_chain,b,跨两个外部函数转发并交换参数,completeness/linkage/bridge,3,core
+calls,bridge_record,a,中间层从另一个文件返回的记录取值,completeness/linkage/bridge,3,core
+calls,bridge_linkage,b,不同编译单元的同名 static 函数,completeness/linkage/bridge,3,core
+calls,bridge_global,a,通过第三个文件写入并从定义处读取外部对象,completeness/linkage/bridge,3,core
+calls,opaque_read,a,只见前向声明的客户端读取不同属性,completeness/linkage/opaque,3,core
+calls,opaque_reset,b,在隐藏实现中清空状态,completeness/linkage/opaque,3,core
+calls,opaque_handle,a,重复获取同一个内部对象的句柄,completeness/linkage/opaque,3,core
+calls,opaque_loops,b,值为零的更新仍累积操作次数,completeness/linkage/opaque,3,core
+calls,send_callback,b,被调模块回调原模块的本地函数,completeness/linkage/operations,3,core
+calls,map_callback,a,带偏置的回调逐项处理数组,completeness/linkage/operations,3,core
+calls,returned_callback,a,从另一模块取得第三个模块的函数地址,completeness/linkage/operations,3,core
+calls,indirect_map,b,传回函数指针再用于另一个模块的归约,completeness/linkage/operations,3,core
+calls,wide_count,a,按宽字符统计逻辑长度和物理容量,completeness/library/wide,2,core
+calls,wide_copy,b,按元素复制一段宽字符,completeness/library/wide,2,core
+calls,wide_scan,a,宽字符转换只处理数字前缀,completeness/library/wide,2,core
+calls,wide_set,b,宽字符范围写入的单位为元素,completeness/library/wide,2,core
+calls,split_fraction,a,modf 的整数输出与小数返回值,completeness/library/math,2,core
+calls,decompose,b,frexp 对二的幂返回固定尾数和不同指数,completeness/library/math,2,core
+calls,binary_exponent,a,ldexp 按二进制指数恢复量级,completeness/library/math,2,core
+calls,sign_transfer,b,copysign 只复制符号不复制绝对值,completeness/library/math,2,core
+calls,wide_div,b,最大宽度有符号除法同时输出商余,completeness/library/integerWidth,2,core
+calls,base_number,a,strtoumax 读取固定长度的二进制文本,completeness/library/integerWidth,2,core
+calls,int_format,a,拼接 PRIuMAX 宏后提取十位字符,completeness/library/integerWidth,2,core
+calls,int_mask,b,最大宽度无符号常量与常量掩码,completeness/library/integerWidth,2,core
+language,def_enum,a,同一清单生成枚举下标和结构体字段,completeness/preprocessor/definitionList,2,core
+language,def_switch,b,动态选择由清单生成的 switch 分支,completeness/preprocessor/definitionList,3,core
+language,def_initializer,b,包含文件展开为数组指定初始化项,completeness/preprocessor/definitionList,2,core
+language,def_array,a,重复包含后使用两个不同的命名空间,completeness/preprocessor/definitionList,3,core
+calls,function_type,b,函数类型形参自动调整为函数指针,completeness/functions/declarators,2,core
+calls,array_return,a,返回指向数组的指针再选择列,completeness/functions/declarators,2,core
+calls,return_decl,b,嵌套声明符表示返回函数指针,completeness/functions/declarators,2,core
+calls,array_op,a,函数指针数组作为带最小长度的形参,completeness/functions/declarators,3,core
+language,hex_float,a,十六进制浮点常量缩放后取整,completeness/types/literals,1,core
+language,adjacent_strings,b,相邻字符串字面量在翻译期间合并,completeness/types/literals,1,core
+language,utf16_units,a,UTF-16 字面量按码元访问,completeness/types/literals,2,core
+language,octal_digits,b,八进制整数常量与十进制边界,completeness/types/literals,1,core
+application,hist_prefix,a,累计到指定分界位置与全部样本数,completeness/kernels/histogram,3,review
+application,hist_merge,b,合并两个直方图保留源分片,completeness/kernels/histogram,3,review
+application,hist_mode,a,最大频次位置与重复样本数,completeness/kernels/histogram,3,review
+application,hist_rotate,b,重排桶后聚合全部或部分样本,completeness/kernels/histogram,3,review
+application,tap_filter,b,三点滤波器选择不同中心权重,completeness/kernels/series,3,review
+application,diff_signal,a,一次差分保留斜率而二次差分抵消斜率,completeness/kernels/series,3,review
+application,window_prefix,a,前缀和相减后只保留目标区间,completeness/kernels/series,3,review
+application,downsample,b,步长为二的采样相位,completeness/kernels/series,3,review
+application,run_count,b,连续相同数值影响游程数但不影响总长度,completeness/kernels/packing,3,review
+application,run_value,a,单一游程的数值与重复次数,completeness/kernels/packing,3,review
+application,bitmap_diff,b,两个置位请求可能指向同一位,completeness/kernels/packing,3,review
+application,bitmap_pack,a,跨字节打包时读取不同的四位分量,completeness/kernels/packing,3,review

@@ -10,11 +10,11 @@
   │      按编译配置预处理（宏顺序、#if 求值、头文件宏）、ERROR 区域恢复
   ▼
 UAST (CompileUnit, language = 'c')
-  │  engine/src/engine/analyzer/c：CAnalyzer
+  │  engine/src/engine/analyzer/c-family/c：CAnalyzer
   │      跨文件链接、指针别名、聚合类型、库函数输出参数模型
   ▼
 符号执行 + 污点传播
-  │  engine/src/checker/taint/c：taint_flow_c_input
+  │  engine/src/checker/taint/c-family/c：taint_flow_c_input
   │      entrypoint = 调用图根函数（含 main）；source/sink 来自 ruleconfig
   ▼
 SARIF 告警（含 codeFlow 污点路径）
@@ -70,7 +70,7 @@ SARIF 告警（含 codeFlow 污点路径）
 | `resource/checker/*.json` | checker `taint_flow_c_input`、规则包 `taint-flow-c-default` |
 | `resource/example-rule-config/rule_config_c.json` | 默认 source/sink |
 
-### 3.2 CAnalyzer（`src/engine/analyzer/c/common/c-analyzer.ts`）
+### 3.2 CAnalyzer（`src/engine/analyzer/c-family/c/c-analyzer.ts`）
 
 以 PHP 分析器的项目扫描骨架为基础，按 C 的语义补充：
 

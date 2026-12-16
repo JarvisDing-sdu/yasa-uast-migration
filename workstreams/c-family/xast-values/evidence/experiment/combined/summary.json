@@ -1,0 +1,924 @@
+{
+  "scope": "two independent plans tested on one isolated frontend",
+  "engine": {
+    "head": "508b006fd86f678e5a718eaba2a63be7af21650a",
+    "dirty": true,
+    "source_sha256": "928c807a7924e69f60740478ba6af9b12c09cc9674bda86ccdb9cf11ee0ac9a6"
+  },
+  "patches": {
+    "frontend.patch": "53de9abaf20e16b35f054ec910d3691ad449928f3b280c4ae48c29c7e6ceaac1",
+    "heldout-flags.patch": "9910ecce5ea2e8fa2828f886e77ed995ba9794e8ee26c5ecc8295c20b8b4f3c4"
+  },
+  "plans": {
+    "projects": {
+      "plan_sha256": "e7e7448d35ed5b473416f85d95d0cca9a9cf94bac5ae1d5eae2b87c7dd8c21fa",
+      "reference_sha256": "8e2cbdda57ed2077d164198462d87023772503a2ad3e75eebff2c5ba6d3b0635",
+      "projects": {
+        "zlib": {
+          "comparison": {
+            "stable_status_and_counts": 15
+          },
+          "export": {
+            "failures": {},
+            "units": 15,
+            "files": 15,
+            "roots": 15,
+            "states": {
+              "no_syntax_errors": 15
+            },
+            "frontends": {
+              "native": 15
+            },
+            "syntax": 0,
+            "missing_syntax_counts": 0,
+            "partial_units": 0,
+            "conversion_reports": 0,
+            "reasons": {},
+            "affected_units": {},
+            "target": "zlibstatic",
+            "database_sha256": "be3fe48ee66bcddfde1047e25f761112f82944ff34ea2a9f2374fee08087b01f",
+            "dump_seconds": 3.111
+          },
+          "unit_sha256": "9ffa68a8fdbcdfdc91eee210897d44886a13c8925fc68c6774c13575ac49f51e"
+        },
+        "libpng": {
+          "comparison": {
+            "stable_status_and_counts": 17
+          },
+          "export": {
+            "failures": {},
+            "units": 17,
+            "files": 17,
+            "roots": 17,
+            "states": {
+              "no_syntax_errors": 17
+            },
+            "frontends": {
+              "native": 17
+            },
+            "syntax": 0,
+            "missing_syntax_counts": 0,
+            "partial_units": 0,
+            "conversion_reports": 0,
+            "reasons": {},
+            "affected_units": {},
+            "target": "png_static",
+            "database_sha256": "9b76754bbe5d3e3012fb168acf529e412c392d66c9c89d29aaa457b0823f4887",
+            "dump_seconds": 5.578
+          },
+          "unit_sha256": "bb14ef080e1a74d2464026b5b86eb0870b392d486bc40d801fb80ea29b19ed21"
+        },
+        "box2d": {
+          "comparison": {
+            "recovered": 35
+          },
+          "export": {
+            "failures": {},
+            "units": 35,
+            "files": 35,
+            "roots": 35,
+            "states": {
+              "no_syntax_errors": 35
+            },
+            "frontends": {
+              "native": 35
+            },
+            "syntax": 0,
+            "missing_syntax_counts": 0,
+            "partial_units": 0,
+            "conversion_reports": 0,
+            "reasons": {},
+            "affected_units": {},
+            "target": "box2d",
+            "database_sha256": "f6b6c4cf8d7d85e71aa2bab28c46276d71cf9bb841fd1837ec18165060d09ba1",
+            "dump_seconds": 9.226
+          },
+          "unit_sha256": "dea25b2e5aabafffd21c77f4be02998cf901c05cb3ab2f5937d6090dae475a13"
+        },
+        "libuv": {
+          "comparison": {
+            "stable_status_and_counts": 35
+          },
+          "export": {
+            "failures": {},
+            "units": 35,
+            "files": 35,
+            "roots": 35,
+            "states": {
+              "no_syntax_errors": 35
+            },
+            "frontends": {
+              "native": 35
+            },
+            "syntax": 0,
+            "missing_syntax_counts": 0,
+            "partial_units": 0,
+            "conversion_reports": 0,
+            "reasons": {},
+            "affected_units": {},
+            "target": "uv_a",
+            "database_sha256": "718c4a589d26ccc05ece5f0cc3293119f06913d03d9b1f5a3f4fa02f79dd532f",
+            "dump_seconds": 8.129
+          },
+          "unit_sha256": "c8aaa2420d48e8d3ec528fcd53940fcf497d2b44398ccc2fd91756ccab5700b5"
+        },
+        "libjpeg": {
+          "comparison": {
+            "stable_status_and_counts": 101
+          },
+          "export": {
+            "failures": {},
+            "units": 101,
+            "files": 58,
+            "roots": 101,
+            "states": {
+              "no_syntax_errors": 101
+            },
+            "frontends": {
+              "native": 101
+            },
+            "syntax": 0,
+            "missing_syntax_counts": 0,
+            "partial_units": 0,
+            "conversion_reports": 0,
+            "reasons": {},
+            "affected_units": {},
+            "target": "jpeg-static",
+            "database_sha256": "9738eeffd8e97664de0ecb0f330aede1a6d89b9b1e2bba42b8db6e5666b3eeb6",
+            "dump_seconds": 17.291
+          },
+          "unit_sha256": "bccffdb14a253bb345a807fe7fbe0d68f4046f84469a06ad0b7da356a2c31db3"
+        },
+        "webp": {
+          "comparison": {
+            "stable_status_and_counts": 117
+          },
+          "export": {
+            "failures": {},
+            "units": 117,
+            "files": 117,
+            "roots": 117,
+            "states": {
+              "no_syntax_errors": 117
+            },
+            "frontends": {
+              "native": 117
+            },
+            "syntax": 0,
+            "missing_syntax_counts": 0,
+            "partial_units": 0,
+            "conversion_reports": 0,
+            "reasons": {},
+            "affected_units": {},
+            "target": "webp",
+            "database_sha256": "9a6525f652c2cbfd55d01ba0213fa777d4e710d7842e4d59a9ffc6b382df0238",
+            "dump_seconds": 15.653
+          },
+          "unit_sha256": "64d495e0a963580fe79ed0bb122c3622ace09fadf960b81cc2c710d49855df55"
+        },
+        "freetype": {
+          "comparison": {
+            "stable_status_and_counts": 42
+          },
+          "export": {
+            "failures": {},
+            "units": 42,
+            "files": 42,
+            "roots": 42,
+            "states": {
+              "no_syntax_errors": 41,
+              "partial_conversion": 1
+            },
+            "frontends": {
+              "native": 42
+            },
+            "syntax": 0,
+            "missing_syntax_counts": 0,
+            "partial_units": 1,
+            "conversion_reports": 22,
+            "reasons": {
+              "offsetof_index_evaluation": 22
+            },
+            "affected_units": {
+              "offsetof_index_evaluation": 1
+            },
+            "target": "freetype",
+            "database_sha256": "b53a7467612cf5a123ef538219b03b32f424bd17e3d512bf108ec59ba4a7b274",
+            "dump_seconds": 13.707
+          },
+          "unit_sha256": "b6e2900585a85f3bfdd5cf8d8718103fcdcbc7b3bd4ef5ac660bb8d05c19951e"
+        },
+        "sdl": {
+          "comparison": {
+            "recovered": 229
+          },
+          "export": {
+            "failures": {},
+            "units": 229,
+            "files": 229,
+            "roots": 229,
+            "states": {
+              "no_syntax_errors": 224,
+              "partial_conversion": 5
+            },
+            "frontends": {
+              "native": 229
+            },
+            "syntax": 0,
+            "missing_syntax_counts": 0,
+            "partial_units": 5,
+            "conversion_reports": 345,
+            "reasons": {
+              "nested_switch_label_control_flow": 345
+            },
+            "affected_units": {
+              "nested_switch_label_control_flow": 5
+            },
+            "target": "SDL3-static",
+            "database_sha256": "24564e12628099b8a289a2efa30d444bd03c62b238b176c0729b1eadb7b508fc",
+            "dump_seconds": 140.525
+          },
+          "unit_sha256": "b2d007ab296db533e6aaf1a85a1242e443307df906c17ea75acc3bbb50360af2"
+        },
+        "fmt": {
+          "comparison": {
+            "stable_status_and_counts": 2
+          },
+          "export": {
+            "failures": {},
+            "units": 2,
+            "files": 2,
+            "roots": 2,
+            "states": {
+              "partial_conversion": 2
+            },
+            "frontends": {
+              "native": 2
+            },
+            "syntax": 0,
+            "missing_syntax_counts": 0,
+            "partial_units": 2,
+            "conversion_reports": 2933,
+            "reasons": {
+              "dependent_name_resolution": 939,
+              "dependent_member_resolution": 914,
+              "cpp_baseclass_semantics": 529,
+              "dependent_construction": 206,
+              "dependent_parenthesized_initialization": 121,
+              "base_or_delegating_constructor": 73,
+              "dependent_assignment_target": 66,
+              "PackExpansionExpr": 49,
+              "lambda_capture_semantics": 27,
+              "dependent_using_resolution": 9
+            },
+            "affected_units": {
+              "dependent_name_resolution": 2,
+              "cpp_baseclass_semantics": 2,
+              "dependent_parenthesized_initialization": 2,
+              "base_or_delegating_constructor": 2,
+              "dependent_using_resolution": 2,
+              "dependent_construction": 2,
+              "dependent_member_resolution": 2,
+              "PackExpansionExpr": 2,
+              "lambda_capture_semantics": 2,
+              "dependent_assignment_target": 2
+            },
+            "target": "fmt",
+            "database_sha256": "f82615f9c37aec6a9fbaabce254f5caee6efb294021eea8e0913eabfef9444eb",
+            "dump_seconds": 6.532
+          },
+          "unit_sha256": "f04b80f47c814c76ea1e1a0a83721dcd862e6a4f21b8874c7ad59d34a42a0a99"
+        },
+        "yaml": {
+          "comparison": {
+            "stable_status_and_counts": 29
+          },
+          "export": {
+            "failures": {},
+            "units": 29,
+            "files": 29,
+            "roots": 29,
+            "states": {
+              "no_syntax_errors": 5,
+              "partial_conversion": 24
+            },
+            "frontends": {
+              "native": 29
+            },
+            "syntax": 0,
+            "missing_syntax_counts": 0,
+            "partial_units": 24,
+            "conversion_reports": 1471,
+            "reasons": {
+              "dependent_member_resolution": 362,
+              "base_or_delegating_constructor": 306,
+              "cpp_baseclass_semantics": 281,
+              "dependent_parenthesized_initialization": 228,
+              "dependent_name_resolution": 128,
+              "dependent_construction": 102,
+              "cpp_allocation_semantics": 46,
+              "cpp_virtual_dispatch": 15,
+              "assignment_location_semantics": 3
+            },
+            "affected_units": {
+              "dependent_member_resolution": 21,
+              "dependent_name_resolution": 20,
+              "dependent_parenthesized_initialization": 18,
+              "cpp_baseclass_semantics": 17,
+              "base_or_delegating_constructor": 17,
+              "dependent_construction": 17,
+              "cpp_allocation_semantics": 12,
+              "cpp_virtual_dispatch": 11,
+              "assignment_location_semantics": 2
+            },
+            "target": "yaml-cpp",
+            "database_sha256": "01cff42d712a97bbd04a8d80d9f1edc1d1dd737174a0b4be372a3f31d97f672a",
+            "dump_seconds": 13.411
+          },
+          "unit_sha256": "0b2a2e99153efcc8904580b9d2bb7480a2889df24e53ee4f7f855874d36983fb"
+        },
+        "jsoncpp": {
+          "comparison": {
+            "stable_status_and_counts": 3
+          },
+          "export": {
+            "failures": {},
+            "units": 3,
+            "files": 3,
+            "roots": 3,
+            "states": {
+              "partial_conversion": 3
+            },
+            "frontends": {
+              "native": 3
+            },
+            "syntax": 0,
+            "missing_syntax_counts": 0,
+            "partial_units": 3,
+            "conversion_reports": 84,
+            "reasons": {
+              "dependent_name_resolution": 35,
+              "cpp_allocation_semantics": 13,
+              "cpp_baseclass_semantics": 10,
+              "base_or_delegating_constructor": 8,
+              "dependent_parenthesized_initialization": 4,
+              "PackExpansionExpr": 3,
+              "pseudo_destructor_lifetime": 3,
+              "cpp_virtual_dispatch": 3,
+              "initializer_list_object_semantics": 2,
+              "dependent_construction": 1,
+              "cpp_delete_semantics": 1,
+              "assignment_location_semantics": 1
+            },
+            "affected_units": {
+              "dependent_name_resolution": 3,
+              "PackExpansionExpr": 3,
+              "dependent_parenthesized_initialization": 3,
+              "cpp_allocation_semantics": 3,
+              "pseudo_destructor_lifetime": 3,
+              "cpp_baseclass_semantics": 3,
+              "base_or_delegating_constructor": 2,
+              "initializer_list_object_semantics": 2,
+              "cpp_virtual_dispatch": 1,
+              "dependent_construction": 1,
+              "cpp_delete_semantics": 1,
+              "assignment_location_semantics": 1
+            },
+            "target": "jsoncpp_static",
+            "database_sha256": "da98862bdc8f6041d448a934ddc0ccb0452d2efbd8f723eded8357f5e27d1ba6",
+            "dump_seconds": 4.218
+          },
+          "unit_sha256": "a7ef4c07d4bbc04cffcd1a661bb0f48902003f92f5601c2f8f079195934ff689"
+        },
+        "leveldb": {
+          "comparison": {
+            "stable_status_and_counts": 38
+          },
+          "export": {
+            "failures": {},
+            "units": 38,
+            "files": 38,
+            "roots": 38,
+            "states": {
+              "partial_conversion": 25,
+              "no_syntax_errors": 13
+            },
+            "frontends": {
+              "native": 38
+            },
+            "syntax": 0,
+            "missing_syntax_counts": 0,
+            "partial_units": 25,
+            "conversion_reports": 401,
+            "reasons": {
+              "cpp_allocation_semantics": 96,
+              "dependent_member_resolution": 90,
+              "cpp_delete_semantics": 89,
+              "dependent_name_resolution": 46,
+              "base_or_delegating_constructor": 25,
+              "cpp_baseclass_semantics": 22,
+              "dependent_parenthesized_initialization": 22,
+              "cpp_virtual_dispatch": 8,
+              "assignment_location_semantics": 2,
+              "PackExpansionExpr": 1
+            },
+            "affected_units": {
+              "cpp_allocation_semantics": 20,
+              "cpp_delete_semantics": 17,
+              "base_or_delegating_constructor": 15,
+              "cpp_baseclass_semantics": 13,
+              "cpp_virtual_dispatch": 8,
+              "dependent_parenthesized_initialization": 7,
+              "dependent_name_resolution": 6,
+              "dependent_member_resolution": 5,
+              "PackExpansionExpr": 1,
+              "assignment_location_semantics": 1
+            },
+            "target": "leveldb",
+            "database_sha256": "70d6f9b87a9c933261a57b33a627b88935acd3eb137d9bc9dae77500c04b4af4",
+            "dump_seconds": 18.414
+          },
+          "unit_sha256": "d76c818e3138d4f460fb3c30f4f4240201cf0707c13eb167b2233db9686a2709"
+        },
+        "catch2": {
+          "comparison": {
+            "stable_status_and_counts": 105
+          },
+          "export": {
+            "failures": {},
+            "units": 105,
+            "files": 105,
+            "roots": 105,
+            "states": {
+              "partial_conversion": 80,
+              "no_syntax_errors": 25
+            },
+            "frontends": {
+              "native": 105
+            },
+            "syntax": 0,
+            "missing_syntax_counts": 0,
+            "partial_units": 80,
+            "conversion_reports": 4090,
+            "reasons": {
+              "dependent_name_resolution": 1226,
+              "dependent_member_resolution": 679,
+              "cpp_baseclass_semantics": 628,
+              "dependent_parenthesized_initialization": 479,
+              "cpp_allocation_semantics": 276,
+              "cpp_delete_semantics": 227,
+              "dependent_construction": 224,
+              "base_or_delegating_constructor": 189,
+              "PackExpansionExpr": 100,
+              "pseudo_destructor_lifetime": 30,
+              "cpp_virtual_dispatch": 14,
+              "member_pointer_resolution": 8,
+              "lambda_capture_semantics": 4,
+              "dependent_using_resolution": 3,
+              "initializer_list_object_semantics": 2,
+              "assignment_location_semantics": 1
+            },
+            "affected_units": {
+              "dependent_member_resolution": 73,
+              "dependent_parenthesized_initialization": 73,
+              "dependent_construction": 71,
+              "cpp_allocation_semantics": 71,
+              "PackExpansionExpr": 69,
+              "cpp_delete_semantics": 68,
+              "dependent_name_resolution": 40,
+              "cpp_baseclass_semantics": 35,
+              "base_or_delegating_constructor": 26,
+              "pseudo_destructor_lifetime": 14,
+              "cpp_virtual_dispatch": 7,
+              "lambda_capture_semantics": 4,
+              "member_pointer_resolution": 4,
+              "dependent_using_resolution": 3,
+              "initializer_list_object_semantics": 1,
+              "assignment_location_semantics": 1
+            },
+            "target": "Catch2",
+            "database_sha256": "a67965e2c6bf1d71e61623c01c22c2ed1eb853d071ecd2ffc6bd802e5dd0fb84",
+            "dump_seconds": 47.699
+          },
+          "unit_sha256": "f50b0f3e0b8fda4f2d8fe8ae776926ea17e6286b6467c4589e464b0287df27cb"
+        },
+        "spdlog": {
+          "comparison": {
+            "stable_status_and_counts": 7
+          },
+          "export": {
+            "failures": {},
+            "units": 7,
+            "files": 7,
+            "roots": 7,
+            "states": {
+              "partial_conversion": 7
+            },
+            "frontends": {
+              "native": 7
+            },
+            "syntax": 0,
+            "missing_syntax_counts": 0,
+            "partial_units": 7,
+            "conversion_reports": 9948,
+            "reasons": {
+              "dependent_name_resolution": 3349,
+              "dependent_member_resolution": 3097,
+              "cpp_baseclass_semantics": 1210,
+              "dependent_construction": 724,
+              "dependent_parenthesized_initialization": 550,
+              "base_or_delegating_constructor": 312,
+              "PackExpansionExpr": 241,
+              "dependent_assignment_target": 231,
+              "cpp_allocation_semantics": 106,
+              "lambda_capture_semantics": 68,
+              "cpp_virtual_dispatch": 25,
+              "dependent_using_resolution": 24,
+              "initializer_list_object_semantics": 6,
+              "assignment_location_semantics": 5
+            },
+            "affected_units": {
+              "dependent_name_resolution": 7,
+              "cpp_baseclass_semantics": 7,
+              "dependent_parenthesized_initialization": 7,
+              "base_or_delegating_constructor": 7,
+              "dependent_using_resolution": 7,
+              "dependent_construction": 7,
+              "dependent_member_resolution": 7,
+              "PackExpansionExpr": 7,
+              "lambda_capture_semantics": 7,
+              "dependent_assignment_target": 7,
+              "cpp_allocation_semantics": 6,
+              "cpp_virtual_dispatch": 6,
+              "initializer_list_object_semantics": 5,
+              "assignment_location_semantics": 5
+            },
+            "target": "spdlog",
+            "database_sha256": "984962946433485d2df16946af39f39e7f1d38e431f2ec8d8cb088e6d83abe4d",
+            "dump_seconds": 12.827
+          },
+          "unit_sha256": "c47d47ed3d33959d24b6fea23e5c7702767e6f89f85138883ec49b018651208a"
+        },
+        "abseil": {
+          "comparison": {
+            "stable_status_and_counts": 156,
+            "recovered": 1
+          },
+          "export": {
+            "failures": {},
+            "units": 157,
+            "files": 157,
+            "roots": 157,
+            "states": {
+              "no_syntax_errors": 20,
+              "partial_conversion": 137
+            },
+            "frontends": {
+              "native": 157
+            },
+            "syntax": 0,
+            "missing_syntax_counts": 0,
+            "partial_units": 137,
+            "conversion_reports": 68481,
+            "reasons": {
+              "dependent_name_resolution": 28914,
+              "dependent_member_resolution": 18889,
+              "cpp_baseclass_semantics": 5827,
+              "dependent_construction": 4749,
+              "dependent_parenthesized_initialization": 3727,
+              "base_or_delegating_constructor": 2804,
+              "PackExpansionExpr": 1541,
+              "bit_cast_representation": 385,
+              "cpp_allocation_semantics": 381,
+              "BinaryOperator": 335,
+              "dependent_assignment_target": 193,
+              "lambda_capture_semantics": 180,
+              "switch_pre_label_statement": 111,
+              "dependent_using_resolution": 100,
+              "initializer_list_object_semantics": 85,
+              "assignment_location_semantics": 82,
+              "cpp_delete_semantics": 79,
+              "pseudo_destructor_lifetime": 35,
+              "member_pointer_resolution": 26,
+              "cpp_virtual_dispatch": 9,
+              "typeid_rtti_semantics": 8,
+              "generic_lambda_instantiation": 6,
+              "aggregate_default_lifetime": 6,
+              "explicit_instantiation_body": 6,
+              "noexcept_value_unresolved": 3
+            },
+            "affected_units": {
+              "dependent_name_resolution": 135,
+              "PackExpansionExpr": 124,
+              "dependent_construction": 122,
+              "dependent_member_resolution": 122,
+              "cpp_baseclass_semantics": 120,
+              "base_or_delegating_constructor": 115,
+              "dependent_parenthesized_initialization": 111,
+              "cpp_allocation_semantics": 57,
+              "bit_cast_representation": 56,
+              "dependent_assignment_target": 29,
+              "initializer_list_object_semantics": 27,
+              "member_pointer_resolution": 26,
+              "assignment_location_semantics": 26,
+              "cpp_delete_semantics": 25,
+              "BinaryOperator": 24,
+              "pseudo_destructor_lifetime": 19,
+              "lambda_capture_semantics": 13,
+              "dependent_using_resolution": 12,
+              "cpp_virtual_dispatch": 7,
+              "typeid_rtti_semantics": 4,
+              "noexcept_value_unresolved": 3,
+              "generic_lambda_instantiation": 3,
+              "switch_pre_label_statement": 2,
+              "aggregate_default_lifetime": 2,
+              "explicit_instantiation_body": 2
+            },
+            "target": "all",
+            "database_sha256": "1b65b77d9746bdbdc10d129bc97450793261786b81edf4103c0ee74ae80ae0a9",
+            "dump_seconds": 123.793
+          },
+          "unit_sha256": "e5bbd59668c97815db35a168f54db5f5fb3a548a3c3a9d70356e5c70f5f0f312"
+        },
+        "ncnn": {
+          "comparison": {
+            "stable_status_and_counts": 200
+          },
+          "export": {
+            "failures": {},
+            "units": 200,
+            "files": 200,
+            "roots": 200,
+            "states": {
+              "partial_conversion": 36,
+              "no_syntax_errors": 164
+            },
+            "frontends": {
+              "native": 200
+            },
+            "syntax": 0,
+            "missing_syntax_counts": 0,
+            "partial_units": 36,
+            "conversion_reports": 486,
+            "reasons": {
+              "cpp_allocation_semantics": 271,
+              "cpp_delete_semantics": 67,
+              "dependent_member_resolution": 59,
+              "dependent_name_resolution": 44,
+              "cpp_virtual_dispatch": 32,
+              "cpp_baseclass_semantics": 9,
+              "base_or_delegating_constructor": 4
+            },
+            "affected_units": {
+              "cpp_delete_semantics": 19,
+              "cpp_allocation_semantics": 11,
+              "dependent_member_resolution": 9,
+              "dependent_name_resolution": 9,
+              "cpp_baseclass_semantics": 5,
+              "base_or_delegating_constructor": 4,
+              "cpp_virtual_dispatch": 2
+            },
+            "target": "ncnn",
+            "database_sha256": "e4ac816f92d088f52d4b2437936dc48f34c9bbb1ac81d77850b7a2d7f222da5e",
+            "dump_seconds": 137.185
+          },
+          "unit_sha256": "3bb49e7dd97de30561346303af19437ad1bb9bbb31df9df6c6724fb7e00b5611"
+        }
+      }
+    },
+    "heldout": {
+      "plan_sha256": "61d4207242f0182dd166feae794998fa3106e20ce15041910fb05f7002648608",
+      "reference_sha256": "37874c56467707a1ae846f1eb2262c54fc9d31587b625d0a399bcccd82a7e707",
+      "projects": {
+        "openjpeg": {
+          "comparison": {
+            "stable_status_and_counts": 22
+          },
+          "export": {
+            "failures": {},
+            "units": 22,
+            "files": 22,
+            "roots": 22,
+            "states": {
+              "no_syntax_errors": 22
+            },
+            "frontends": {
+              "native": 22
+            },
+            "syntax": 0,
+            "missing_syntax_counts": 0,
+            "partial_units": 0,
+            "conversion_reports": 0,
+            "reasons": {},
+            "affected_units": {},
+            "target": "openjp2",
+            "database_sha256": "941a4454ed2caa839418ee49ba7dfeb76837fc2013706552054fd4d2943a114d",
+            "dump_seconds": 6.507
+          },
+          "unit_sha256": "e3220e1cba7a4926481cad20f00c7f042aea4f046680094f75f9e48f3c118c8f"
+        },
+        "zstd": {
+          "comparison": {
+            "stable_status_and_counts": 37
+          },
+          "export": {
+            "failures": {},
+            "units": 37,
+            "files": 37,
+            "roots": 37,
+            "states": {
+              "no_syntax_errors": 37
+            },
+            "frontends": {
+              "native": 37
+            },
+            "syntax": 0,
+            "missing_syntax_counts": 0,
+            "partial_units": 0,
+            "conversion_reports": 0,
+            "reasons": {},
+            "affected_units": {},
+            "target": "libzstd_static",
+            "database_sha256": "312f6d64b5e1c03b2a800be29f3c1cca4c870453d15586222c2f78b97deb2893",
+            "dump_seconds": 10.646,
+            "other_languages": {
+              "target_objects": 38,
+              "assembly_files": [
+                "lib/decompress/huf_decompress_amd64.S"
+              ],
+              "full_database_sha256": "3f5fdb7c7de37ecdb8b87e5a390af4e66166d17379cbc7b0c17ce1970baeb759"
+            }
+          },
+          "unit_sha256": "f9f8e56cffb7df1ebba6e6d1d868b1647cbdf158776f6ba415d41e8887a891d3"
+        },
+        "onetbb": {
+          "comparison": {
+            "recovered": 32
+          },
+          "export": {
+            "failures": {},
+            "units": 32,
+            "files": 32,
+            "roots": 32,
+            "states": {
+              "partial_conversion": 30,
+              "no_syntax_errors": 2
+            },
+            "frontends": {
+              "native": 32
+            },
+            "syntax": 0,
+            "missing_syntax_counts": 0,
+            "partial_units": 30,
+            "conversion_reports": 7885,
+            "reasons": {
+              "dependent_member_resolution": 2457,
+              "dependent_name_resolution": 1803,
+              "cpp_baseclass_semantics": 1188,
+              "dependent_parenthesized_initialization": 640,
+              "base_or_delegating_constructor": 517,
+              "cpp_virtual_dispatch": 263,
+              "PackExpansionExpr": 254,
+              "dependent_construction": 202,
+              "cpp_allocation_semantics": 195,
+              "lambda_capture_semantics": 107,
+              "pseudo_destructor_lifetime": 102,
+              "member_pointer_resolution": 57,
+              "assignment_location_semantics": 39,
+              "CompoundAssignOperator": 31,
+              "dependent_using_resolution": 20,
+              "cpp_delete_semantics": 8,
+              "BinaryOperator": 1,
+              "initializer_list_object_semantics": 1
+            },
+            "affected_units": {
+              "cpp_virtual_dispatch": 30,
+              "dependent_member_resolution": 29,
+              "dependent_name_resolution": 29,
+              "dependent_parenthesized_initialization": 29,
+              "lambda_capture_semantics": 29,
+              "PackExpansionExpr": 29,
+              "cpp_baseclass_semantics": 29,
+              "base_or_delegating_constructor": 28,
+              "dependent_construction": 27,
+              "cpp_allocation_semantics": 20,
+              "pseudo_destructor_lifetime": 19,
+              "dependent_using_resolution": 17,
+              "member_pointer_resolution": 15,
+              "CompoundAssignOperator": 15,
+              "assignment_location_semantics": 15,
+              "cpp_delete_semantics": 2,
+              "BinaryOperator": 1,
+              "initializer_list_object_semantics": 1
+            },
+            "target": "tbb",
+            "database_sha256": "d96696c3c709536380ab7330038ed175c9705d17455ea8aa190a15a7e76b8b09",
+            "dump_seconds": 29.545
+          },
+          "unit_sha256": "85fe1d96e63aced76512f0cac0fbcb0f121c945982fc83ab8dfaec231b433eb4"
+        },
+        "rocksdb": {
+          "comparison": {
+            "stable_status_and_counts": 127,
+            "failed_both": 216
+          },
+          "export": {
+            "failures": {
+              "Native AST integer cannot be represented exactly\nwarning: argument unused during compilation: '-fsyntax-only'\n\nwarning: argument unused during compilation: '-fsyntax-only'\n\n": 151,
+              "Native contract exceeds the bounded JSON input budget\nwarning: argument unused during compilation: '-fsyntax-only'\n\nwarning: argument unused during compilation: '-fsyntax-only'\n\n": 65
+            },
+            "units": 343,
+            "files": 343,
+            "roots": 127,
+            "states": {
+              "partial_conversion": 112,
+              "failed": 216,
+              "no_syntax_errors": 15
+            },
+            "frontends": {
+              "native": 127,
+              "null": 216
+            },
+            "syntax": 0,
+            "missing_syntax_counts": 216,
+            "partial_units": 112,
+            "conversion_reports": 31936,
+            "reasons": {
+              "cpp_virtual_dispatch": 15424,
+              "dependent_member_resolution": 6271,
+              "dependent_name_resolution": 3117,
+              "base_or_delegating_constructor": 1964,
+              "cpp_baseclass_semantics": 1892,
+              "dependent_construction": 915,
+              "dependent_parenthesized_initialization": 724,
+              "cpp_allocation_semantics": 561,
+              "PackExpansionExpr": 440,
+              "lambda_capture_semantics": 215,
+              "cpp_delete_semantics": 154,
+              "initializer_list_object_semantics": 113,
+              "dependent_using_resolution": 61,
+              "pseudo_destructor_lifetime": 50,
+              "structured_binding_reference_semantics": 10,
+              "range_iterator_semantics": 10,
+              "BinaryOperator": 6,
+              "assignment_location_semantics": 5,
+              "member_pointer_resolution": 2,
+              "UsingPackDecl": 1,
+              "generic_lambda_instantiation": 1
+            },
+            "affected_units": {
+              "cpp_baseclass_semantics": 108,
+              "dependent_name_resolution": 105,
+              "base_or_delegating_constructor": 103,
+              "dependent_member_resolution": 96,
+              "cpp_virtual_dispatch": 92,
+              "dependent_parenthesized_initialization": 88,
+              "dependent_construction": 83,
+              "cpp_allocation_semantics": 82,
+              "PackExpansionExpr": 79,
+              "cpp_delete_semantics": 77,
+              "initializer_list_object_semantics": 57,
+              "lambda_capture_semantics": 25,
+              "pseudo_destructor_lifetime": 18,
+              "dependent_using_resolution": 5,
+              "assignment_location_semantics": 3,
+              "member_pointer_resolution": 2,
+              "BinaryOperator": 2,
+              "structured_binding_reference_semantics": 2,
+              "range_iterator_semantics": 2,
+              "UsingPackDecl": 1,
+              "generic_lambda_instantiation": 1
+            },
+            "target": "rocksdb",
+            "database_sha256": "bdb8a6992decc1c912f6e08e6d0df0f96070109c37b1831c37d8734106175f32",
+            "dump_seconds": 205.735,
+            "generated": [
+              "@build/build_version.cc"
+            ]
+          },
+          "unit_sha256": "c0b76ba07b874b26c3245e1732f0cf37a03a11c9f43fc55d6a40d06a2f567617",
+          "recheck": {
+            "batch": 16,
+            "concurrent_batches": 3,
+            "workers": 3,
+            "first_summary_sha256": "485c4d0e21efd0ae5b398f257f5e0d7f3f0470ed2f4c4992d9959535ed787159"
+          }
+        }
+      }
+    }
+  },
+  "engine_files": {
+    "src/engine/parser/c-family/compiler-export-options.ts": "1c4ab0004e97198fde4bb1b89beda523e4b06ca937aecd05bbddf9fe741c5ecd",
+    "native/clang-extractor/selection.cpp": "21759a673ed30da16097d5363e2ac47774d583e11a6bc2f0ce21aa8e8ba39286",
+    "native/clang-extractor/build/yasa-clang-extractor": "4ffaa7a677eb6f1c1071881f3a554f1faf229e34e966fc98de01adbf43380fe0"
+  },
+  "probes": {
+    "required": 42,
+    "off": 42
+  },
+  "counts": {
+    "stable_status_and_counts": 1053,
+    "recovered": 297,
+    "failed_both": 216
+  }
+}

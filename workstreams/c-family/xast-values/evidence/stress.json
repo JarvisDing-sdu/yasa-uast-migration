@@ -1,0 +1,430 @@
+{
+  "dataset_sha256": "27dd7f0bbf66384de4e2fd37aa93c90d8e6b28b83600f0aeeffb9fbeb1c26800",
+  "scope": "Additional language configurations on the same host",
+  "runs": {
+    "engine-clang": {
+      "compilers": [
+        "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+        "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)"
+      ],
+      "optimization": "-O2",
+      "extra": [],
+      "builds": [
+        {
+          "cohort": "c11-base",
+          "flags": [
+            "-DUSE_FIRST=0"
+          ],
+          "units": 74,
+          "symbols": 574,
+          "evaluations": 13776
+        },
+        {
+          "cohort": "c11-base",
+          "flags": [
+            "-DUSE_FIRST=1"
+          ],
+          "units": 74,
+          "symbols": 574,
+          "evaluations": 13776
+        },
+        {
+          "cohort": "cpp20",
+          "flags": [],
+          "units": 102,
+          "symbols": 800,
+          "evaluations": 19200
+        },
+        {
+          "cohort": "c11-extension",
+          "flags": [],
+          "units": 29,
+          "symbols": 224,
+          "evaluations": 5376
+        }
+      ],
+      "judgments": 1600,
+      "values_sha256": "c7bbb4c0d15669fdf15a2f9b95b2012905451201d5cb30847abc2ed75a53475c",
+      "elapsed_s": 6.42
+    },
+    "clang-signed": {
+      "compilers": [
+        "Ubuntu clang version 21.1.8 (6ubuntu1)",
+        "Ubuntu clang version 21.1.8 (6ubuntu1)"
+      ],
+      "optimization": "-O1",
+      "extra": [
+        "-fsigned-char",
+        "-fno-elide-constructors",
+        "-D_GLIBCXX_ASSERTIONS"
+      ],
+      "builds": [
+        {
+          "cohort": "c11-base",
+          "flags": [
+            "-DUSE_FIRST=0"
+          ],
+          "units": 74,
+          "symbols": 574,
+          "evaluations": 13776
+        },
+        {
+          "cohort": "c11-base",
+          "flags": [
+            "-DUSE_FIRST=1"
+          ],
+          "units": 74,
+          "symbols": 574,
+          "evaluations": 13776
+        },
+        {
+          "cohort": "cpp20",
+          "flags": [],
+          "units": 102,
+          "symbols": 800,
+          "evaluations": 19200
+        },
+        {
+          "cohort": "c11-extension",
+          "flags": [],
+          "units": 29,
+          "symbols": 224,
+          "evaluations": 5376
+        }
+      ],
+      "judgments": 1600,
+      "values_sha256": "c7bbb4c0d15669fdf15a2f9b95b2012905451201d5cb30847abc2ed75a53475c",
+      "elapsed_s": 7.966
+    },
+    "clang-unsigned": {
+      "compilers": [
+        "Ubuntu clang version 21.1.8 (6ubuntu1)",
+        "Ubuntu clang version 21.1.8 (6ubuntu1)"
+      ],
+      "optimization": "-O3",
+      "extra": [
+        "-funsigned-char",
+        "-fshort-enums",
+        "-fno-elide-constructors"
+      ],
+      "builds": [
+        {
+          "cohort": "c11-base",
+          "flags": [
+            "-DUSE_FIRST=0"
+          ],
+          "units": 74,
+          "symbols": 574,
+          "evaluations": 13776
+        },
+        {
+          "cohort": "c11-base",
+          "flags": [
+            "-DUSE_FIRST=1"
+          ],
+          "units": 74,
+          "symbols": 574,
+          "evaluations": 13776
+        },
+        {
+          "cohort": "cpp20",
+          "flags": [],
+          "units": 102,
+          "symbols": 800,
+          "evaluations": 19200
+        },
+        {
+          "cohort": "c11-extension",
+          "flags": [],
+          "units": 29,
+          "symbols": 224,
+          "evaluations": 5376
+        }
+      ],
+      "judgments": 1600,
+      "values_sha256": "c7bbb4c0d15669fdf15a2f9b95b2012905451201d5cb30847abc2ed75a53475c",
+      "elapsed_s": 8.169
+    },
+    "clang-debug-library": {
+      "compilers": [
+        "Ubuntu clang version 21.1.8 (6ubuntu1)",
+        "Ubuntu clang version 21.1.8 (6ubuntu1)"
+      ],
+      "optimization": "-O0",
+      "extra": [
+        "-D_GLIBCXX_DEBUG",
+        "-D_GLIBCXX_ASSERTIONS"
+      ],
+      "builds": [
+        {
+          "cohort": "c11-base",
+          "flags": [
+            "-DUSE_FIRST=0"
+          ],
+          "units": 74,
+          "symbols": 574,
+          "evaluations": 13776
+        },
+        {
+          "cohort": "c11-base",
+          "flags": [
+            "-DUSE_FIRST=1"
+          ],
+          "units": 74,
+          "symbols": 574,
+          "evaluations": 13776
+        },
+        {
+          "cohort": "cpp20",
+          "flags": [],
+          "units": 102,
+          "symbols": 800,
+          "evaluations": 19200
+        },
+        {
+          "cohort": "c11-extension",
+          "flags": [],
+          "units": 29,
+          "symbols": 224,
+          "evaluations": 5376
+        }
+      ],
+      "judgments": 1600,
+      "values_sha256": "c7bbb4c0d15669fdf15a2f9b95b2012905451201d5cb30847abc2ed75a53475c",
+      "elapsed_s": 8.122
+    },
+    "gcc-signed": {
+      "compilers": [
+        "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+      ],
+      "optimization": "-O1",
+      "extra": [
+        "-fsigned-char",
+        "-fno-elide-constructors",
+        "-D_GLIBCXX_ASSERTIONS",
+        "-Wno-error=clobbered"
+      ],
+      "builds": [
+        {
+          "cohort": "c11-base",
+          "flags": [
+            "-DUSE_FIRST=0"
+          ],
+          "units": 74,
+          "symbols": 574,
+          "evaluations": 13776
+        },
+        {
+          "cohort": "c11-base",
+          "flags": [
+            "-DUSE_FIRST=1"
+          ],
+          "units": 74,
+          "symbols": 574,
+          "evaluations": 13776
+        },
+        {
+          "cohort": "cpp20",
+          "flags": [],
+          "units": 102,
+          "symbols": 800,
+          "evaluations": 19200
+        },
+        {
+          "cohort": "c11-extension",
+          "flags": [],
+          "units": 29,
+          "symbols": 224,
+          "evaluations": 5376
+        }
+      ],
+      "judgments": 1600,
+      "values_sha256": "c7bbb4c0d15669fdf15a2f9b95b2012905451201d5cb30847abc2ed75a53475c",
+      "elapsed_s": 6.048
+    },
+    "gcc-unsigned": {
+      "compilers": [
+        "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+      ],
+      "optimization": "-O3",
+      "extra": [
+        "-funsigned-char",
+        "-fshort-enums",
+        "-fno-elide-constructors"
+      ],
+      "builds": [
+        {
+          "cohort": "c11-base",
+          "flags": [
+            "-DUSE_FIRST=0"
+          ],
+          "units": 74,
+          "symbols": 574,
+          "evaluations": 13776
+        },
+        {
+          "cohort": "c11-base",
+          "flags": [
+            "-DUSE_FIRST=1"
+          ],
+          "units": 74,
+          "symbols": 574,
+          "evaluations": 13776
+        },
+        {
+          "cohort": "cpp20",
+          "flags": [],
+          "units": 102,
+          "symbols": 800,
+          "evaluations": 19200
+        },
+        {
+          "cohort": "c11-extension",
+          "flags": [],
+          "units": 29,
+          "symbols": 224,
+          "evaluations": 5376
+        }
+      ],
+      "judgments": 1600,
+      "values_sha256": "c7bbb4c0d15669fdf15a2f9b95b2012905451201d5cb30847abc2ed75a53475c",
+      "elapsed_s": 7.037
+    },
+    "gcc-debug-library": {
+      "compilers": [
+        "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+      ],
+      "optimization": "-O0",
+      "extra": [
+        "-D_GLIBCXX_DEBUG",
+        "-D_GLIBCXX_ASSERTIONS"
+      ],
+      "builds": [
+        {
+          "cohort": "c11-base",
+          "flags": [
+            "-DUSE_FIRST=0"
+          ],
+          "units": 74,
+          "symbols": 574,
+          "evaluations": 13776
+        },
+        {
+          "cohort": "c11-base",
+          "flags": [
+            "-DUSE_FIRST=1"
+          ],
+          "units": 74,
+          "symbols": 574,
+          "evaluations": 13776
+        },
+        {
+          "cohort": "cpp20",
+          "flags": [],
+          "units": 102,
+          "symbols": 800,
+          "evaluations": 19200
+        },
+        {
+          "cohort": "c11-extension",
+          "flags": [],
+          "units": 29,
+          "symbols": 224,
+          "evaluations": 5376
+        }
+      ],
+      "judgments": 1600,
+      "values_sha256": "c7bbb4c0d15669fdf15a2f9b95b2012905451201d5cb30847abc2ed75a53475c",
+      "elapsed_s": 6.461
+    }
+  },
+  "jump_probe": [
+    {
+      "variant": "nonlocal",
+      "opt": "-O0",
+      "strict_ok": true,
+      "warning": null,
+      "recheck": [],
+      "verified_judgments": 8
+    },
+    {
+      "variant": "nonlocal",
+      "opt": "-O1",
+      "strict_ok": false,
+      "warning": "-Wclobbered",
+      "recheck": [
+        "-Wno-error=clobbered"
+      ],
+      "verified_judgments": 8
+    },
+    {
+      "variant": "nonlocal",
+      "opt": "-O2",
+      "strict_ok": true,
+      "warning": null,
+      "recheck": [],
+      "verified_judgments": 8
+    },
+    {
+      "variant": "nonlocal",
+      "opt": "-O3",
+      "strict_ok": true,
+      "warning": null,
+      "recheck": [],
+      "verified_judgments": 8
+    },
+    {
+      "variant": "nonlocal",
+      "opt": "-Os",
+      "strict_ok": false,
+      "warning": "-Wclobbered",
+      "recheck": [
+        "-Wno-error=clobbered"
+      ],
+      "verified_judgments": 8
+    },
+    {
+      "variant": "volatile",
+      "opt": "-O0",
+      "strict_ok": true,
+      "warning": null,
+      "recheck": [],
+      "verified_judgments": 8
+    },
+    {
+      "variant": "volatile",
+      "opt": "-O1",
+      "strict_ok": true,
+      "warning": null,
+      "recheck": [],
+      "verified_judgments": 8
+    },
+    {
+      "variant": "volatile",
+      "opt": "-O2",
+      "strict_ok": true,
+      "warning": null,
+      "recheck": [],
+      "verified_judgments": 8
+    },
+    {
+      "variant": "volatile",
+      "opt": "-O3",
+      "strict_ok": true,
+      "warning": null,
+      "recheck": [],
+      "verified_judgments": 8
+    },
+    {
+      "variant": "volatile",
+      "opt": "-Os",
+      "strict_ok": true,
+      "warning": null,
+      "recheck": [],
+      "verified_judgments": 8
+    }
+  ]
+}

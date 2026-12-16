@@ -1,0 +1,513 @@
+language,group,pair,positive,scene,item,level,split
+cpp,binding,cx_alias_lvalue,b,左值引用写入原对象,accuracy/binding/references,1,core
+cpp,binding,cx_alias_const,b,常量引用观察后续修改,accuracy/binding/references,2,core
+cpp,binding,cx_alias_rvalue,a,右值引用延长临时量存活期,accuracy/binding/references,2,core
+cpp,binding,cx_alias_select,a,条件表达式保留左值类别,accuracy/binding/references,2,core
+cpp,binding,cx_ded_auto,b,auto 拷贝与 auto 引用,accuracy/binding/deduction,1,core
+cpp,binding,cx_ded_parens,b,decltype 成员表达式的括号改变结果,accuracy/binding/deduction,2,core
+cpp,binding,cx_ded_return,a,decltype(auto) 函数返回对象或引用,accuracy/binding/deduction,3,core
+cpp,binding,cx_ded_forward,a,auto 双引用绑定左值与纯右值,accuracy/binding/deduction,2,core
+cpp,binding,cx_bind_pair,a,pair 结构化绑定后保留拷贝,accuracy/binding/decomposition,1,core
+cpp,binding,cx_bind_array,a,按引用解构数组并写回,accuracy/binding/decomposition,2,core
+cpp,binding,cx_bind_tuple,b,tie 复制赋值与重新排列,accuracy/binding/decomposition,2,core
+cpp,binding,cx_bind_record,b,自定义聚合中的引用成员,accuracy/binding/decomposition,3,core
+cpp,binding,cx_wrap_ref,a,显式 ref 在函数参数上传递写回,accuracy/binding/wrappers,2,core
+cpp,binding,cx_wrap_switch,a,引用包装器赋值会更换目标,accuracy/binding/wrappers,2,core
+cpp,binding,cx_wrap_bind,a,bind 对普通值与引用的存储差异,accuracy/binding/wrappers,3,core
+cpp,binding,cx_wrap_table,a,引用包装器数组对不同位置写回,accuracy/binding/wrappers,3,core
+cpp,binding,cx_addr_op,b,重载取址与 addressof 得到不同类型,accuracy/binding/address,2,review
+cpp,binding,cx_addr_member,a,指向成员的数据指针运行期选择,accuracy/binding/address,2,review
+cpp,binding,cx_addr_method,b,指向成员的函数指针和对象指针,accuracy/binding/address,3,review
+cpp,binding,cx_addr_invoke,b,invoke 对成员访问保留引用返回,accuracy/binding/address,3,review
+cpp,binding,cx_view_sub,a,span 子视图与原数组共享存储,accuracy/binding/views,2,core
+cpp,binding,cx_view_last,b,动态跨度和末端切片,accuracy/binding/views,2,core
+cpp,binding,cx_view_assign,b,视图重绑定不复制旧内容,accuracy/binding/views,3,core
+cpp,binding,cx_view_overlap,b,部分重叠的两个切片分别读取,accuracy/binding/views,3,core
+cpp,binding,cx_owner_local,a,独占指针解引用与局部快照,accuracy/binding/storage,1,core
+cpp,binding,cx_owner_move,a,独占所有权转移后通过新所有者读取,accuracy/binding/storage,2,core
+cpp,binding,cx_owner_reset,a,重置独占指针前后值隔离,accuracy/binding/storage,2,core
+cpp,binding,cx_owner_array,b,数组独占指针下标访问,accuracy/binding/storage,2,core
+cpp,binding,cx_shared_copy,b,共享指针复制后经副本修改,accuracy/binding/shared,2,review
+cpp,binding,cx_shared_weak,a,弱引用锁定和对象更新,accuracy/binding/shared,2,review
+cpp,binding,cx_shared_alias,b,别名构造函数共享控制块且指向不同成员,accuracy/binding/shared,3,review
+cpp,binding,cx_shared_expired,b,释放最后一个所有者后弱引用过期,accuracy/binding/shared,3,review
+cpp,lifetime,cx_ctor_default,b,默认成员初始化读取前一个成员,completeness/lifetime/construction,2,core
+cpp,lifetime,cx_ctor_delegate,b,委托构造后改写一个成员,completeness/lifetime/construction,2,core
+cpp,lifetime,cx_ctor_base,a,派生对象的基类与直接成员初始化,completeness/lifetime/construction,2,core
+cpp,lifetime,cx_ctor_designate,a,C++20 指定初始化与聚合省略成员,completeness/lifetime/construction,1,core
+cpp,lifetime,cx_copy_implicit,a,隐式复制构造隔离后续字段写入,completeness/lifetime/copy,1,core
+cpp,lifetime,cx_copy_reverse,a,自定义复制构造改变字段对应关系,completeness/lifetime/copy,2,core
+cpp,lifetime,cx_copy_assign,b,自定义复制赋值只复制选定字段,completeness/lifetime/copy,2,core
+cpp,lifetime,cx_copy_shallow,b,含指针的浅复制保留共享存储,completeness/lifetime/copy,2,core
+cpp,lifetime,cx_move_custom,a,自定义移动构造显式重置源对象,completeness/lifetime/move,2,core
+cpp,lifetime,cx_move_assign,a,移动赋值从旧对象取出并写回固定值,completeness/lifetime/move,2,core
+cpp,lifetime,cx_move_forward,b,完美转发选择右值或左值重载,completeness/lifetime/move,3,core
+cpp,lifetime,cx_move_exchange,a,exchange 的旧值与目标新值,completeness/lifetime/move,2,core
+cpp,lifetime,cx_dtor_exit,a,离开内层块时执行析构写回,accuracy/lifetime/destruct,2,review
+cpp,lifetime,cx_dtor_order,b,同层局部对象按构造逆序析构,accuracy/lifetime/destruct,3,review
+cpp,lifetime,cx_dtor_return,a,返回值初始化早于局部析构,accuracy/lifetime/destruct,3,review
+cpp,lifetime,cx_dtor_loop,a,循环 continue 也触发离开作用域,accuracy/lifetime/destruct,3,review
+cpp,lifetime,cx_temp_elide,a,不可复制对象的保证复制消除,accuracy/lifetime/temporary,2,core
+cpp,lifetime,cx_temp_const,a,常量引用延长聚合临时对象生命周期,accuracy/lifetime/temporary,2,core
+cpp,lifetime,cx_temp_sub,a,直接绑定临时对象的子对象,accuracy/lifetime/temporary,3,core
+cpp,lifetime,cx_temp_full,b,完整表达式结束才销毁临时量,accuracy/lifetime/temporary,3,core
+cpp,lifetime,cx_new_init,a,标量 new 调用显式构造函数,completeness/lifetime/allocation,1,core
+cpp,lifetime,cx_new_array,b,带元素初始化的数组 new 和 delete[],completeness/lifetime/allocation,2,core
+cpp,lifetime,cx_new_placement,b,定位构造两次并遵守对象生存期,completeness/lifetime/allocation,3,core
+cpp,lifetime,cx_new_deleter,b,独占指针自定义删除器回写数值,completeness/lifetime/allocation,3,core
+cpp,dispatch,cx_call_overload,b,同名函数由精确参数类型决定,completeness/dispatch/overloads,2,core
+cpp,dispatch,cx_call_default,b,显式给出参数与省略末尾实参,completeness/dispatch/overloads,2,core
+cpp,dispatch,cx_call_default_expr,a,默认表达式本身包含重载调用,completeness/dispatch/overloads,3,core
+cpp,dispatch,cx_call_default_ctor,b,默认对象在调用处构造,completeness/dispatch/overloads,3,core
+cpp,dispatch,cx_method_const,a,按对象 const 属性选择成员函数,completeness/dispatch/qualifiers,2,core
+cpp,dispatch,cx_method_ref,a,按对象值类别选择成员函数,completeness/dispatch/qualifiers,2,core
+cpp,dispatch,cx_method_volatile,b,volatile 对象的限定成员重载,completeness/dispatch/qualifiers,2,core
+cpp,dispatch,cx_method_ptr,a,显式消歧后调用重载成员指针,completeness/dispatch/qualifiers,3,core
+cpp,dispatch,cx_virt_ref,b,基类引用虚调用与限定基类调用,accuracy/dispatch/virtuals,2,core
+cpp,dispatch,cx_virt_slice,a,按值传递发生对象切片,accuracy/dispatch/virtuals,3,core
+cpp,dispatch,cx_virt_defaults,b,动态分派与默认实参按静态类型绑定,accuracy/dispatch/virtuals,3,core
+cpp,dispatch,cx_virt_select,b,按分支选择多态对象指针,accuracy/dispatch/virtuals,3,core
+cpp,dispatch,cx_inherit_hide,a,同名字段隐藏和基类限定访问,accuracy/dispatch/inheritance,2,review
+cpp,dispatch,cx_inherit_diamond,a,菱形继承共享虚基类子对象,accuracy/dispatch/inheritance,3,review
+cpp,dispatch,cx_inherit_cross,a,dynamic_cast 跨基类访问兄弟子对象,accuracy/dispatch/inheritance,3,review
+cpp,dispatch,cx_inherit_type,b,typeid 经多态引用取得动态类型,accuracy/dispatch/inheritance,3,review
+cpp,operators,cx_op_sum,b,成员加号和隐藏友元组合,completeness/operators/arithmetic,2,core
+cpp,operators,cx_op_assign,a,复合赋值运算符自定义写回,completeness/operators/arithmetic,2,core
+cpp,operators,cx_op_prefix,a,前置自增返回原对象引用,completeness/operators/arithmetic,2,core
+cpp,operators,cx_op_postfix,b,后置自增返回更新前的对象,completeness/operators/arithmetic,2,core
+cpp,operators,cx_op_subscript,b,下标重载返回左值并写入,accuracy/operators/index,2,core
+cpp,operators,cx_op_const,b,常量对象触发不同下标重载,accuracy/operators/index,2,core
+cpp,operators,cx_op_arrow,a,箭头与解引用重载指向同一对象,accuracy/operators/index,2,core
+cpp,operators,cx_op_proxy,a,按值返回的代理持有原成员引用,accuracy/operators/index,3,core
+cpp,operators,cx_conv_context,a,条件上下文选择显式布尔转换,completeness/operators/conversion,2,core
+cpp,operators,cx_conv_int,b,隐式整型转换与封装值之间的差,completeness/operators/conversion,2,core
+cpp,operators,cx_conv_ctor,b,非 explicit 构造作为实参转换,completeness/operators/conversion,2,core
+cpp,operators,cx_conv_spaceship,b,三路比较生成关系运算符,completeness/operators/conversion,3,core
+cpp,operators,cx_order_bool,a,逻辑与的重载形式仍求值右操作数,accuracy/operators/order,3,review
+cpp,operators,cx_order_comma,a,重载逗号与内建逗号的结果差异,accuracy/operators/order,2,review
+cpp,operators,cx_order_conditional,a,条件运算只执行选中的分支,accuracy/operators/order,2,review
+cpp,operators,cx_order_assign,a,赋值先求右侧再求左侧的下标,accuracy/operators/order,3,review
+cpp,closures,cx_lambda_byval,b,按值捕获后外部变量被覆盖,accuracy/closures/capture,1,core
+cpp,closures,cx_lambda_byref,b,引用捕获跟随原变量写入,accuracy/closures/capture,1,core
+cpp,closures,cx_lambda_mixed,b,同一闭包内同时使用值捕获与引用捕获,accuracy/closures/capture,2,core
+cpp,closures,cx_lambda_init,a,初始化捕获表达式在创建时求值,accuracy/closures/capture,2,core
+cpp,closures,cx_lambda_mutable,b,mutable 修改副本不写回原变量,accuracy/closures/state,2,core
+cpp,closures,cx_lambda_copy,a,闭包拷贝隔离累计状态,accuracy/closures/state,2,core
+cpp,closures,cx_lambda_move,b,移动捕获独占资源,accuracy/closures/state,3,core
+cpp,closures,cx_lambda_nested,b,嵌套闭包保存不同时间点的值,accuracy/closures/state,3,core
+cpp,closures,cx_lambda_this,b,this 与星号 this 捕获对对象修改的可见性,completeness/closures/objects,2,core
+cpp,closures,cx_lambda_object,a,闭包同时引用成员与按值捕获形参,completeness/closures/objects,2,core
+cpp,closures,cx_lambda_generic,a,泛型 lambda 推导引用参数并交换值,completeness/closures/objects,2,core
+cpp,closures,cx_lambda_template,b,模板 lambda 显式选择非类型实参,completeness/closures/objects,3,core
+cpp,closures,cx_functor_state,a,函数对象的数据成员参与调用,completeness/closures/callables,1,core
+cpp,closures,cx_function_assign,b,std::function 先复制再替换目标,completeness/closures/callables,2,core
+cpp,closures,cx_function_capture,b,闭包通过函数包装器传递跨函数调用,completeness/closures/callables,2,core
+cpp,closures,cx_function_ref,b,函数包装器中保存引用或保存副本,completeness/closures/callables,3,core
+cpp,closures,cx_compose_order,b,高阶函数组合次序改变输入贡献,completeness/closures/compose,3,review
+cpp,closures,cx_compose_overload,b,多个 lambda 组合为重载集,completeness/closures/compose,3,review
+cpp,closures,cx_compose_recursive,a,显式 self 参数实现递归闭包,completeness/closures/compose,3,review
+cpp,closures,cx_compose_bind_front,b,bind_front 固定实参顺序,completeness/closures/compose,3,review
+cpp,templates,cx_spec_full,b,类模板主模板与完整特化,completeness/templates/specialization,2,core
+cpp,templates,cx_spec_partial,a,不同指针形式匹配更具体的偏特化,completeness/templates/specialization,3,core
+cpp,templates,cx_spec_function,b,函数模板显式特化替换函数体,completeness/templates/specialization,2,core
+cpp,templates,cx_spec_default,b,默认模板参数经另一层模板转发,completeness/templates/specialization,3,core
+cpp,templates,cx_tmpl_if,a,if constexpr 丢弃未选中的分支,completeness/templates/constants,2,core
+cpp,templates,cx_tmpl_index,b,非类型实参指定数组位置,completeness/templates/constants,2,core
+cpp,templates,cx_tmpl_struct,a,结构化类类型作为非类型模板实参,completeness/templates/constants,3,core
+cpp,templates,cx_tmpl_member,a,成员指针作为 auto 非类型模板实参,completeness/templates/constants,3,core
+cpp,templates,cx_dep_typename,b,typename 指定依赖类型后构造对象,completeness/templates/dependent,3,core
+cpp,templates,cx_dep_template,b,template 消歧符指定依赖成员模板,completeness/templates/dependent,3,core
+cpp,templates,cx_dep_base,b,this 指针查找依赖基类成员,completeness/templates/dependent,3,core
+cpp,templates,cx_dep_using,b,using 引入依赖基类名称,completeness/templates/dependent,3,core
+cpp,templates,cx_dep_write,a,泛型对象按值访问字段并写回,accuracy/templates/dependentWrite,2,review
+cpp,templates,cx_dep_ref,b,依赖下标产生的引用作为赋值左侧,accuracy/templates/dependentWrite,3,review
+cpp,templates,cx_dep_ctor,a,依赖类型以圆括号执行聚合初始化,accuracy/templates/dependentWrite,3,review
+cpp,templates,cx_dep_pointer,b,模板成员指针写入目标字段,accuracy/templates/dependentWrite,3,review
+cpp,templates,cx_concept_overload,a,满足成员约束的模板重载优先,completeness/templates/constraints,3,core
+cpp,templates,cx_concept_local,b,requires 表达式控制编译期分支,completeness/templates/constraints,3,core
+cpp,templates,cx_concept_clause,a,requires 子句按整型或浮点选重载,completeness/templates/constraints,2,core
+cpp,templates,cx_concept_auto,b,受约束的 auto 占位形参按符号分派,completeness/templates/constraints,2,core
+cpp,templates,cx_sfinae_enable,b,enable_if 筛选指针形参,completeness/templates/substitution,3,review
+cpp,templates,cx_sfinae_trail,a,尾置返回类型替换失败回退到省略参数,completeness/templates/substitution,3,review
+cpp,templates,cx_sfinae_void,a,void_t 检查成员存在并选择偏特化,completeness/templates/substitution,3,review
+cpp,templates,cx_sfinae_cv,b,移除类型限定后进行类型比较,completeness/templates/substitution,2,review
+cpp,templates,cx_pack_sum,a,加法折叠的每个实参和抵消项,completeness/templates/packs,2,core
+cpp,templates,cx_pack_order,b,逗号折叠只保留最后一次写入,completeness/templates/packs,3,core
+cpp,templates,cx_pack_expand,a,包展开对每一项应用同一倍数,completeness/templates/packs,3,core
+cpp,templates,cx_pack_indices,b,index_sequence 选择元组的子序列,completeness/templates/packs,3,core
+cpp,templates,cx_ctad_reference,a,显式推导指引产生引用成员,completeness/templates/deduction,3,core
+cpp,templates,cx_ctad_type,b,按值推导与显式引用类型区分,completeness/templates/deduction,2,core
+cpp,templates,cx_ctad_pair,b,标准 pair 类模板参数推导,completeness/templates/deduction,1,core
+cpp,templates,cx_ctad_template,a,模板模板形参接收类模板,completeness/templates/deduction,3,core
+cpp,templates,cx_const_eval,a,consteval 结果选择数组索引,completeness/templates/constexpr,2,core
+cpp,templates,cx_const_runtime,a,constexpr 函数在运行时使用实参,completeness/templates/constexpr,2,core
+cpp,templates,cx_const_is,a,运行时分支与显式常量求值的结果隔离,completeness/templates/constexpr,3,core
+cpp,templates,cx_const_uneval,a,noexcept 和 decltype 内部不执行函数调用,completeness/templates/constexpr,2,core
+cpp,templates,cx_lookup_adl,b,命名空间通过实参类型参与查找,completeness/templates/lookup,3,review
+cpp,templates,cx_lookup_friend,b,模板实例化时找到隐藏友元,completeness/templates/lookup,3,review
+cpp,templates,cx_lookup_using,b,using 恢复基类同名重载,completeness/templates/lookup,3,review
+cpp,templates,cx_lookup_inline,a,内联命名空间与显式限定候选不同,completeness/templates/lookup,2,review
+cpp,containers,cx_vector_insert,b,在向量中间插入并移动后续元素,accuracy/containers/vector,2,core
+cpp,containers,cx_vector_erase,a,erase 返回下一个有效迭代器,accuracy/containers/vector,2,core
+cpp,containers,cx_vector_resize,a,resize 只为新增位置填充值,accuracy/containers/vector,2,core
+cpp,containers,cx_vector_emplace,a,emplace_back 返回新元素引用,accuracy/containers/vector,2,core
+cpp,containers,cx_proxy_vector,b,vector<bool> 的 auto 保留代理语义,accuracy/containers/proxies,3,review
+cpp,containers,cx_proxy_flip,a,按位翻转一个代理对象,accuracy/containers/proxies,2,review
+cpp,containers,cx_proxy_bits,a,bitset 的引用对象和布尔值拷贝,accuracy/containers/proxies,3,review
+cpp,containers,cx_proxy_mask,b,位掩码和 count 的组合,accuracy/containers/proxies,2,review
+cpp,containers,cx_map_keys,b,映射键相邻但对应不同值,accuracy/containers/associative,1,core
+cpp,containers,cx_map_emplace,b,try_emplace 对已有键不覆盖,accuracy/containers/associative,2,core
+cpp,containers,cx_map_assign,a,insert_or_assign 改写既有键,accuracy/containers/associative,2,core
+cpp,containers,cx_map_extract,a,节点句柄取出并改名后重新插入,accuracy/containers/associative,3,core
+cpp,containers,cx_list_splice,a,splice 将单个节点转交另一个链表,accuracy/containers/linked,3,core
+cpp,containers,cx_list_insert,a,单向链表 insert_after 的插入位置,accuracy/containers/linked,2,core
+cpp,containers,cx_deque_rotate,a,双端队列取出头部后追加,accuracy/containers/linked,2,core
+cpp,containers,cx_stack_lifo,b,栈顶修改与弹栈前后的状态,accuracy/containers/linked,2,core
+cpp,containers,cx_iter_copy,a,范围 for 的副本与元素引用写入,completeness/containers/iteration,2,core
+cpp,containers,cx_iter_pair,b,对映射进行结构化绑定遍历,completeness/containers/iteration,2,core
+cpp,containers,cx_iter_adl,b,自定义范围由自由 begin 和 end 参与展开,completeness/containers/iteration,3,core
+cpp,containers,cx_iter_temporary,a,范围循环直接绑定临时数组对象,completeness/containers/iteration,2,core
+cpp,containers,cx_iter_reverse,a,反向迭代器的基准位置,completeness/containers/iterators,2,core
+cpp,containers,cx_iter_back,a,back_inserter 向已有向量末尾复制,completeness/containers/iterators,2,core
+cpp,containers,cx_iter_advance,b,迭代器推进和距离计算,completeness/containers/iterators,2,core
+cpp,containers,cx_iter_move,b,移动迭代器转移独占指针,completeness/containers/iterators,3,core
+cpp,containers,cx_algo_transform,a,transform 回调与写入区间,completeness/containers/algorithms,2,core
+cpp,containers,cx_algo_acc,b,accumulate 的初始值和用户二元操作,completeness/containers/algorithms,2,core
+cpp,containers,cx_algo_for,a,for_each 返回累计状态的函数对象,completeness/containers/algorithms,3,core
+cpp,containers,cx_algo_partition,b,copy_if 选出满足谓词的元素,completeness/containers/algorithms,3,core
+cpp,containers,cx_ranges_lazy,a,惰性 transform 在迭代时读取更新后的值,completeness/containers/ranges,3,review
+cpp,containers,cx_ranges_drop,b,管道串联 drop 和 take,completeness/containers/ranges,3,review
+cpp,containers,cx_ranges_filter,b,filter 根据捕获值选择首个元素,completeness/containers/ranges,3,review
+cpp,containers,cx_ranges_projection,a,ranges 算法通过成员指针投影,completeness/containers/ranges,3,review
+cpp,containers,cx_text_view,b,string_view 引用原字符串中的字符,accuracy/containers/text,2,core
+cpp,containers,cx_text_sub,b,substr 建立独立字符串副本,accuracy/containers/text,2,core
+cpp,containers,cx_text_prefix,b,视图移除前缀只调整起点,accuracy/containers/text,2,core
+cpp,containers,cx_text_insert,b,插入字符后的位置与长度,accuracy/containers/text,2,core
+cpp,containers,cx_tuple_apply,a,apply 展开为两个函数实参,completeness/containers/tuple,2,core
+cpp,containers,cx_tuple_concat,a,tuple_cat 后的位置变化,completeness/containers/tuple,2,core
+cpp,containers,cx_tuple_ref,a,make_tuple 自动解开引用包装器,completeness/containers/tuple,3,core
+cpp,containers,cx_tuple_construct,b,make_from_tuple 构造聚合对象,completeness/containers/tuple,3,core
+cpp,state,cx_opt_default,b,value_or 只在空状态采用备用值,accuracy/state/optional,2,core
+cpp,state,cx_opt_reset,b,reset 前的快照与之后的空状态,accuracy/state/optional,2,core
+cpp,state,cx_opt_emplace,a,emplace 返回新对象引用,accuracy/state/optional,2,core
+cpp,state,cx_opt_nested,b,外层有值不代表内层可选值存在,accuracy/state/optional,3,core
+cpp,state,cx_variant_get,b,按索引区分重复类型的变体,accuracy/state/variant,2,core
+cpp,state,cx_variant_visit,b,访问器的重载按当前备选类型选择,accuracy/state/variant,3,core
+cpp,state,cx_variant_if,b,get_if 失败时采用固定值,accuracy/state/variant,2,core
+cpp,state,cx_variant_reassign,b,变体赋值切换活动成员,accuracy/state/variant,2,core
+cpp,state,cx_any_get,b,any_cast 指针形式匹配底层类型,completeness/state/erased,2,review
+cpp,state,cx_any_copy,b,类型擦除对象按值复制后独立更新,completeness/state/erased,3,review
+cpp,state,cx_any_type,a,动态存储的值与其类型标识,completeness/state/erased,2,review
+cpp,state,cx_enum_class,a,有作用域枚举转底层类型,completeness/state/erased,1,review
+cpp,state,cx_throw_object,a,异常对象携带字段的按值传递,accuracy/state/exceptions,2,core
+cpp,state,cx_throw_branch,a,跨函数抛出选择 catch 或正常返回,accuracy/state/exceptions,3,core
+cpp,state,cx_throw_inherit,a,派生异常匹配具体处理器或基类引用,accuracy/state/exceptions,3,core
+cpp,state,cx_throw_rethrow,a,重抛原对象与抛出新异常对象,accuracy/state/exceptions,3,core
+cpp,state,cx_unwind_scope,a,栈展开时析构先于处理器执行,accuracy/state/unwind,3,review
+cpp,state,cx_unwind_pointer,a,exception_ptr 保存并恢复异常值,accuracy/state/unwind,3,review
+cpp,state,cx_unwind_optional,b,空可选值触发标准异常的备用分支,accuracy/state/unwind,2,review
+cpp,state,cx_unwind_copy,a,处理器的值副本与异常引用修改,accuracy/state/unwind,3,review
+cpp,state,cx_atomic_exchange,b,exchange 的返回值和最终存储值,completeness/state/atomic,2,core
+cpp,state,cx_atomic_fetch,b,fetch_add 先返回旧值再修改,completeness/state/atomic,2,core
+cpp,state,cx_atomic_compare,b,比较交换失败后写回 expected 值,completeness/state/atomic,3,core
+cpp,state,cx_atomic_reference,a,atomic_ref 写回原有的对齐存储,completeness/state/atomic,3,core
+cpp,state,cx_promise_value,a,promise 设置值后 future 取回拷贝,completeness/state/deferred,2,review
+cpp,state,cx_future_shared,a,shared_future 的多次读取保持同一结果,completeness/state/deferred,3,review
+cpp,state,cx_future_deferred,b,延迟执行时分别读取捕获副本和引用,completeness/state/deferred,3,review
+cpp,state,cx_future_task,b,packaged_task 实参与结果渠道,completeness/state/deferred,3,review
+cpp,state,cx_coro_yield,a,生成器恢复次数决定当前产出,completeness/state/coroutine,3,core
+cpp,state,cx_coro_args,b,协程按值形参存储在协程帧中,completeness/state/coroutine,3,core
+cpp,state,cx_coro_refs,a,挂起后按引用访问仍存活的外部对象,completeness/state/coroutine,3,core
+cpp,state,cx_coro_wait,a,co_await 先挂起再进入 co_yield,completeness/state/coroutine,3,core
+cpp,linkage,cx_link_overload,b,另一个源文件定义的同名重载,completeness/linkage/split,2,core
+cpp,linkage,cx_link_default,a,头文件提供默认实参而实现位于源文件,completeness/linkage/split,2,core
+cpp,linkage,cx_link_instance,a,extern template 在单独单元显式实例化,completeness/linkage/split,3,core
+cpp,linkage,cx_link_special,b,特化声明写在头文件而定义位于另一单元,completeness/linkage/split,3,core
+cpp,linkage,cx_link_mutate,a,跨文件写回引用成员只覆盖一处,accuracy/linkage/sideEffects,2,core
+cpp,linkage,cx_link_value,b,按值跨单元传递并重排聚合字段,accuracy/linkage/sideEffects,2,core
+cpp,linkage,cx_link_static,b,库内局部函数和头文件内联函数分辨,accuracy/linkage/sideEffects,3,core
+cpp,linkage,cx_link_inline,b,内联变量跨翻译单元共享同一实例,accuracy/linkage/sideEffects,3,core
+cpp,linkage,cx_link_factory,a,工厂返回抽象引用再虚调用,completeness/linkage/factory,3,review
+cpp,linkage,cx_link_multi,b,跨单元多层调用沿用动态类型,completeness/linkage/factory,3,review
+cpp,linkage,cx_link_reader,a,工厂返回函数指针再读取结构体字段,completeness/linkage/factory,3,review
+cpp,linkage,cx_link_score,a,外部定义的构造函数和运算符链,completeness/linkage/factory,3,review
+cpp,linkage,cx_ffi_record,a,C 函数按值接收结构并返回重排结果,completeness/linkage/cabi,2,core
+cpp,linkage,cx_ffi_outputs,a,C 函数通过指针写回两个独立输出,completeness/linkage/cabi,2,core
+cpp,linkage,cx_ffi_static,a,C 和 C++ 文件的内部同名函数互不覆盖,completeness/linkage/cabi,3,core
+cpp,linkage,cx_ffi_storage,b,C 文件内部静态状态跨三次接口调用,completeness/linkage/cabi,3,core
+cpp,linkage,cx_ffi_cb,b,C 接收 C++ 导出的两种 C 链接回调,accuracy/linkage/callback,3,review
+cpp,linkage,cx_ffi_context,b,C 转交无类型上下文给 C++ 回调,accuracy/linkage/callback,3,review
+cpp,linkage,cx_ffi_dispatch,b,跨语言回调表按控制参数选择,accuracy/linkage/callback,3,review
+cpp,linkage,cx_ffi_roundtrip,b,C++ 内联包装器再调用 C 回调,accuracy/linkage/callback,3,review
+cpp,linkage,cx_pp_reinclude,b,两次包含同一策略头按宏选择不同实现,completeness/linkage/macros,3,core
+cpp,linkage,cx_pp_include,a,宏列表文件生成同族函数,completeness/linkage/macros,3,core
+cpp,linkage,cx_pp_template,a,宏展开生成模板实参和调用实参,completeness/linkage/macros,2,core
+cpp,linkage,cx_pp_vaopt,a,C++20 可选变参参与算术表达式,completeness/linkage/macros,2,core
+cpp,linkage,cx_scope_names,b,命名空间别名解析同名函数,accuracy/linkage/lookup,2,core
+cpp,linkage,cx_scope_global,a,不同命名空间的同名内联变量,accuracy/linkage/lookup,2,core
+cpp,linkage,cx_scope_this,a,形参遮蔽成员时显式 this 区分,accuracy/linkage/lookup,2,core
+cpp,linkage,cx_scope_init,a,if 初始化语句中的局部名称遮蔽,accuracy/linkage/lookup,2,core
+cpp,linkage,cx_custom_swap,b,未限定 swap 通过 ADL 找到仅交换一个成员的友元,completeness/linkage/customize,3,core
+cpp,linkage,cx_custom_ranges,a,ranges swap 定制点选择对象的友元,completeness/linkage/customize,3,core
+cpp,linkage,cx_custom_list,b,列表初始化优先选择 initializer_list 重载,completeness/linkage/customize,2,core
+cpp,linkage,cx_custom_literal,b,用户定义字面量参与下标计算,completeness/linkage/customize,2,core
+cpp,numeric,cx_bit_pop,b,popcount 与常量掩码投影,completeness/numeric/bits,2,core
+cpp,numeric,cx_bit_rotate,a,固定宽度循环移位保持位的对应,completeness/numeric/bits,2,core
+cpp,numeric,cx_bit_width,b,bit_width 处理零和正值,completeness/numeric/bits,2,core
+cpp,numeric,cx_bit_cast,a,bit_cast 字节往返与对象大小,completeness/numeric/bits,3,core
+cpp,numeric,cx_time_cast,a,整秒截断保留粗粒度部分,accuracy/numeric/chrono,2,core
+cpp,numeric,cx_time_point,b,时间点相减和初始偏移,accuracy/numeric/chrono,2,core
+cpp,numeric,cx_time_floor,a,持续时间向下和向上取整,accuracy/numeric/chrono,3,core
+cpp,numeric,cx_time_literals,b,标准时长字面量参与混合单位运算,accuracy/numeric/chrono,2,core
+cpp,numeric,cx_char_to,a,to_chars 写入数字与返回末端指针,completeness/numeric/conversions,2,core
+cpp,numeric,cx_char_from,b,from_chars 只解析分隔符前的字段,completeness/numeric/conversions,2,core
+cpp,numeric,cx_stream_round,b,字符串流依次写入和读取两个整数,completeness/numeric/conversions,2,core
+cpp,numeric,cx_number_text,b,整数转字符串后读取字符与长度,completeness/numeric/conversions,2,core
+cpp,numeric,cx_math_clamp,a,clamp 非退化和退化区间,completeness/numeric/maths,2,core
+cpp,numeric,cx_math_midpoint,a,midpoint 的舍入方向与对称端点,completeness/numeric/maths,2,core
+cpp,numeric,cx_math_gcd,b,整型公约数运算和恒等约束,completeness/numeric/maths,2,core
+cpp,numeric,cx_math_minmax,b,有序限制下 minmax 的两个结果,completeness/numeric/maths,2,core
+cpp,numeric,cx_complex_parts,b,复数实部与虚部分开读取,accuracy/numeric/complex,1,review
+cpp,numeric,cx_complex_conj,b,共轭后实部与虚部符号,accuracy/numeric/complex,2,review
+cpp,numeric,cx_complex_rotate,a,复数乘虚数单位后分量交换,accuracy/numeric/complex,2,review
+cpp,numeric,cx_complex_norm,a,模方与分量抵消,accuracy/numeric/complex,2,review
+cpp,numeric,cx_path_join,b,拼接后的末段和上级目录各自取值,accuracy/numeric/paths,2,core
+cpp,numeric,cx_path_normal,b,词法归一化消去上一级目录,accuracy/numeric/paths,3,core
+cpp,numeric,cx_path_ext,b,文件名主体与扩展名的分离,accuracy/numeric/paths,2,core
+cpp,numeric,cx_path_replace,b,副本替换文件名后与原路径隔离,accuracy/numeric/paths,2,core
+cpp,numeric,cx_order_sort,a,稳定排序中相等键保持输入次序,completeness/numeric/ordering,2,core
+cpp,numeric,cx_order_lower,b,lower_bound 返回插入位置,completeness/numeric/ordering,2,core
+cpp,numeric,cx_order_set,a,有序集合的重复插入和固定元素,completeness/numeric/ordering,2,core
+cpp,numeric,cx_order_equal,b,equal_range 在已有和缺失键上的跨度,completeness/numeric/ordering,2,core
+cpp,numeric,cx_scan_partial,a,partial_sum 计算前缀和,completeness/numeric/scans,2,core
+cpp,numeric,cx_scan_exclusive,b,exclusive_scan 输出不包含当前位置,completeness/numeric/scans,3,core
+cpp,numeric,cx_scan_diff,b,相邻差分中前一位置被抵消,completeness/numeric/scans,3,core
+cpp,numeric,cx_scan_dot,a,内积的零权重与非零权重,completeness/numeric/scans,2,core
+cpp,models,cx_image_pitch,a,带填充的两行图像与实际列,accuracy/models/image,3,review
+cpp,models,cx_image_copy,b,图像值拷贝与行视图写回,accuracy/models/image,3,review
+cpp,models,cx_image_split,b,不同区域上的视图共享同一底层数组,accuracy/models/image,3,review
+cpp,models,cx_image_padding,b,图像行末填充不参与可见像素求和,accuracy/models/image,3,review
+cpp,models,cx_event_targets,a,多个监听器写入独立的状态,accuracy/models/events,3,review
+cpp,models,cx_event_clear,a,移除监听后不会触发被删除的回调,accuracy/models/events,3,review
+cpp,models,cx_event_defer,b,延迟调用持有快照或现场引用,accuracy/models/events,3,review
+cpp,models,cx_event_phase,b,同一数值在通知前后的状态,accuracy/models/events,3,review
+cpp,models,cx_shape_transpose,b,转置后行列语义对换,accuracy/models/shapes,3,review
+cpp,models,cx_shape_offset,b,行主序坐标映射使用列数,accuracy/models/shapes,3,review
+cpp,models,cx_shape_reshape,b,保持总元素数并合并两个维度,accuracy/models/shapes,3,review
+cpp,models,cx_shape_slice,a,分块偏移与局部索引分离,accuracy/models/shapes,3,review
+cpp,models,cx_save_commit,b,正常离开作用域时选择保留或恢复,accuracy/models/transaction,3,review
+cpp,models,cx_save_nested,b,内外两层对象依次恢复旧状态,accuracy/models/transaction,3,review
+cpp,models,cx_save_unwind,a,抛出异常前改变提交标记,accuracy/models/transaction,3,review
+cpp,models,cx_save_snapshot,b,返回的局部副本先于回滚保存,accuracy/models/transaction,3,review
+cpp,models,cx_path_ifinit,a,if 初始化对象在 else 内仍然有效,accuracy/models/paths,2,review
+cpp,models,cx_path_equal,a,相同判定重复出现时的不可达分支,accuracy/models/paths,3,review
+cpp,models,cx_path_switch,a,switch 初始化器和显式 fallthrough,accuracy/models/paths,3,review
+cpp,models,cx_path_exit,b,提前退出避免后续覆盖,accuracy/models/paths,2,review
+cpp,models,cx_ring_wrap,a,覆盖最早位置后仍保留另一元素,accuracy/models/buffer,3,review
+cpp,models,cx_ring_state,b,相同下标的前后两次写入,accuracy/models/buffer,2,review
+cpp,models,cx_ring_copy,a,复制环形容器的值和写指针,accuracy/models/buffer,3,review
+cpp,models,cx_ring_count,a,以输入控制循环次数和下一写入位置,accuracy/models/buffer,3,review
+cpp,models,cx_parse_tokens,b,分隔符两侧分别转换为数值,accuracy/models/parse,3,review
+cpp,models,cx_parse_duplicate,a,两个字段相同导致差值归零,accuracy/models/parse,3,review
+cpp,models,cx_parse_slice,b,同一内存中不同起点的字段视图,accuracy/models/parse,3,review
+cpp,models,cx_parse_fallback,b,完整分隔符和缺失分隔符分支,accuracy/models/parse,3,review
+cpp,idioms,cx_crtp_project,a,从模板基类静态转换到具体派生类型,completeness/idioms/crtp,3,core
+cpp,idioms,cx_crtp_route,b,基类模板实参由派生对象推导,completeness/idioms/crtp,3,core
+cpp,idioms,cx_crtp_adapter,b,多层依赖基类中的名称解析,completeness/idioms/crtp,3,core
+cpp,idioms,cx_crtp_table,b,变量模板存储静态策略对象,completeness/idioms/crtp,3,core
+cpp,idioms,cx_pack_lam_snapshot,a,按值初始化捕获包与按引用初始化捕获包,completeness/idioms/capturePack,3,core
+cpp,idioms,cx_pack_lam_alias,a,同一对象多次出现在引用参数包,completeness/idioms/capturePack,3,core
+cpp,idioms,cx_pack_lam_operation,b,初始化捕获展开时逐项计算表达式,completeness/idioms/capturePack,3,core
+cpp,idioms,cx_pack_lam_get,b,包捕获和模板 lambda 索引共同决定结果,completeness/idioms/capturePack,3,core
+cpp,idioms,cx_rec_tree,a,递归累加指针子树和仅读取根节点,completeness/idioms/recursion,3,core
+cpp,idioms,cx_rec_release,a,移走子节点后的不同子树,completeness/idioms/recursion,3,core
+cpp,idioms,cx_rec_template,a,以编译期整数为终止条件的模板递归,completeness/idioms/recursion,3,core
+cpp,idioms,cx_rec_mutual,b,互递归的奇偶深度影响最终选择,completeness/idioms/recursion,3,core
+cpp,idioms,cx_resource_self,b,shared_from_this 返回同一对象的另一个所有者,accuracy/idioms/resource,3,review
+cpp,idioms,cx_resource_weak,a,weak_from_this 在持有者替换后锁定旧对象,accuracy/idioms/resource,3,review
+cpp,idioms,cx_resource_cast,b,共享指针动态转换可能产生空指针,accuracy/idioms/resource,3,review
+cpp,idioms,cx_resource_swap,a,独占对象交换所有权后读取,accuracy/idioms/resource,2,review
+cpp,idioms,cx_state_template,a,类模板各实例拥有独立静态成员,accuracy/idioms/static,3,core
+cpp,idioms,cx_state_constinit,b,constinit 变量仍可在运行时重新赋值,accuracy/idioms/static,2,core
+cpp,idioms,cx_state_thread,b,单线程下线程局部对象与普通全局量隔离,accuracy/idioms/static,2,core
+cpp,idioms,cx_state_function,b,函数静态对象按引用返回并重复访问,accuracy/idioms/static,3,core
+cpp,idioms,cx_fields_binding,b,位域结构化绑定作为可写左值,accuracy/idioms/bitfields,3,core
+cpp,idioms,cx_fields_mask,a,有限宽度位域截取显式掩码,accuracy/idioms/bitfields,2,core
+cpp,idioms,cx_fields_attribute,a,no_unique_address 空成员不影响逻辑字段选择,accuracy/idioms/bitfields,2,core
+cpp,idioms,cx_fields_offset,a,字段偏移常量与字段保存的实际数值,accuracy/idioms/bitfields,2,core
+c,layout,ce_offset_array,b,数组成员两个固定下标的偏移差,completeness/layout/offset,2,core
+c,layout,ce_offset_nested,b,数组内嵌结构体字段的偏移选择,completeness/layout/offset,3,core
+c,layout,ce_offset_matrix,a,二维数组行内固定元素间距,completeness/layout/offset,3,core
+c,layout,ce_offset_tail,b,成员数组末元素和尾字段相对位置,completeness/layout/offset,2,core
+c,layout,ce_union_anonymous,b,匿名联合嵌套匿名结构体的字段访问,accuracy/layout/union,2,core
+c,layout,ce_union_tag,b,以标签控制并仅读取当前活动成员,accuracy/layout/union,3,core
+c,layout,ce_union_switch,b,联合成员切换前保留值快照,accuracy/layout/union,3,core
+c,layout,ce_union_copy,a,复制含联合的结构体后切换一个对象的成员,accuracy/layout/union,3,core
+c,layout,ce_bytes_right,b,memmove 向右重叠移动按原序列复制,accuracy/layout/bytes,2,core
+c,layout,ce_bytes_left,b,memmove 左移后末尾未写入位置,accuracy/layout/bytes,2,core
+c,layout,ce_bytes_round,a,固定宽度对象的字节序无关恢复,accuracy/layout/bytes,3,core
+c,layout,ce_bytes_clear,a,部分清空字节数组后读取左右边界,accuracy/layout/bytes,2,core
+c,layout,ce_vla_subtype,b,变长数组 typedef 捕获声明时的边界,completeness/layout/vla,2,core
+c,layout,ce_vla_pointer,a,指向变长行的指针和二维行距,completeness/layout/vla,3,core
+c,layout,ce_vla_static,a,数组形参 static 约束和运行时行宽,completeness/layout/vla,3,core
+c,layout,ce_vla_3d,a,动态维度三维数组的下标传递,completeness/layout/vla,3,core
+c,layout,ce_init_designators,b,多层成员设计符以及相邻字段隐式补零,accuracy/layout/aggregate,2,core
+c,layout,ce_init_continuation,b,数组指定初始化后按声明顺序延续,accuracy/layout/aggregate,2,core
+c,layout,ce_init_literal,b,同块中的两个复合字面量保有独立存储,accuracy/layout/aggregate,2,core
+c,layout,ce_init_record,b,结构赋值整体替换含嵌套数组的对象,accuracy/layout/aggregate,3,core
+c,layout,ce_flex_header,a,柔性数组数据项和独立长度字段,completeness/layout/flexible,2,review
+c,layout,ce_flex_realloc,b,扩容后只访问已初始化的元素,completeness/layout/flexible,3,review
+c,layout,ce_flex_independent,a,两个独立尾部数组中的同位置元素,completeness/layout/flexible,3,review
+c,layout,ce_flex_shift,a,保留数组槽位先前状态再写回,completeness/layout/flexible,3,review
+c,macros,ce_generic_func,a,泛型选择的结果继续作为函数调用,completeness/macros/generic,2,core
+c,macros,ce_generic_pointee,a,指针所指对象的 const 决定匹配函数,completeness/macros/generic,2,core
+c,macros,ce_generic_lvalue,b,泛型选择结果作为赋值左侧,completeness/macros/generic,3,core
+c,macros,ce_generic_side,a,未选中的泛型关联表达式不执行赋值,completeness/macros/generic,2,core
+c,macros,ce_macro_double,b,宏参数预展开后参与拼接,completeness/macros/indirection,2,core
+c,macros,ce_macro_literal,b,一次和二次字符串化得到不同长度,completeness/macros/indirection,3,core
+c,macros,ce_macro_hide,b,函数名加括号阻止函数式宏展开,completeness/macros/indirection,3,core
+c,macros,ce_macro_ptr,a,同名函数式宏不影响函数地址,completeness/macros/indirection,3,core
+c,macros,ce_macro_block,a,do while 宏在 if else 两侧写入,completeness/macros/block,2,core
+c,macros,ce_macro_variadic,b,标准可变参数宏透传另一个宏调用,completeness/macros/block,2,core
+c,macros,ce_macro_init,b,宏展开为复合字面量再动态取值,completeness/macros/block,2,core
+c,macros,ce_macro_max,b,同一宏在比较边界两侧的输出,completeness/macros/block,2,core
+c,macros,ce_multi_enum,b,同一列表头构造枚举索引,completeness/macros/multiple,2,review
+c,macros,ce_multi_access,b,列表头的第二次展开生成字段读取器,completeness/macros/multiple,2,review
+c,macros,ce_multi_address,a,标记拼接后形成回调参数,completeness/macros/multiple,3,review
+c,macros,ce_multi_table,b,生成函数构成静态局部回调表,completeness/macros/multiple,3,review
+c,macros,ce_generic_promote,b,小整数提升后再按表达式类型选择,accuracy/macros/classification,2,review
+c,macros,ce_generic_cond,b,条件表达式的共同类型决定泛型分支,accuracy/macros/classification,3,review
+c,macros,ce_generic_array,b,数组对象地址与首元素指针地址类型不同,accuracy/macros/classification,2,review
+c,macros,ce_generic_decay,a,数组形参调整成指针后再取地址,accuracy/macros/classification,3,review
+c,macros,ce_inline_field,b,宏选择内联函数并传递结构地址,accuracy/macros/inline,2,core
+c,macros,ce_inline_multi,b,单个宏展开成多个函数实参,accuracy/macros/inline,3,core
+c,macros,ce_inline_store,a,宏内局部对象整体写回后再读取,accuracy/macros/inline,3,core
+c,macros,ce_inline_shadow,b,宏体局部变量遮蔽同名外部变量,accuracy/macros/inline,3,core
+c,callback,ce_fn_object,b,函数类型别名作为形参时调整为函数指针,completeness/callback/declarators,2,core
+c,callback,ce_fn_raw,a,复杂返回声明符产生可调用函数指针,completeness/callback/declarators,2,core
+c,callback,ce_fn_factories,b,工厂函数指针数组的两层间接调用,completeness/callback/declarators,3,core
+c,callback,ce_fn_ref,a,通过指向函数指针的指针替换回调,completeness/callback/declarators,3,core
+c,callback,ce_cb_opaque,b,回调跨源文件写回指定字段,accuracy/callback/context,3,review
+c,callback,ce_cb_context,b,相同回调绑定不同上下文实例,accuracy/callback/context,3,review
+c,callback,ce_cb_table,b,不同回调共用同一个无类型上下文,accuracy/callback/context,3,review
+c,callback,ce_cb_rebind,a,复制事件后替换其中一个回调,accuracy/callback/context,3,review
+c,callback,ce_frame_record,a,跨单元返回结构再覆盖部分成员,accuracy/callback/frames,3,core
+c,callback,ce_frame_alias,a,同一地址作为两个输出实参按写入顺序决定结果,accuracy/callback/frames,3,core
+c,callback,ce_frame_state,a,交错重置和读取外部私有计数器,accuracy/callback/frames,3,core
+c,callback,ce_frame_nested,b,嵌套跨文件调用先交换再应用回调,accuracy/callback/frames,3,core
+c,callback,ce_args_index,b,按索引顺序消费提升后的多个实参,completeness/callback/variadic,2,review
+c,callback,ce_args_record,b,按值穿过省略参数的结构对象,completeness/callback/variadic,3,review
+c,callback,ce_args_outputs,b,省略参数携带两个不同写回指针,completeness/callback/variadic,3,review
+c,callback,ce_args_cursor,b,通过 va_list 指针跨函数推进游标,completeness/callback/variadic,3,review
+c,callback,ce_machine_depth,b,回调互递归按剩余层数终止,accuracy/callback/indirect,3,review
+c,callback,ce_machine_replace,b,替换回调表成员影响下次间接调用,accuracy/callback/indirect,3,review
+c,callback,ce_machine_clone,b,复制回调表后显式传入不同接收者,accuracy/callback/indirect,3,review
+c,callback,ce_machine_cycle,a,只切换方法指针保持接收者不变,accuracy/callback/indirect,3,review
+c,callback,ce_slots_select,b,返回行指针再按列读取,accuracy/callback/arrays,2,core
+c,callback,ce_slots_swap,a,交换指针数组槽位保留被指对象原值,accuracy/callback/arrays,2,core
+c,callback,ce_slots_replace,a,多级输出参数重定向到另一局部量,accuracy/callback/arrays,3,core
+c,callback,ce_slots_copy,b,复制行内容与指向行的别名不同,accuracy/callback/arrays,3,core
+c,execution,ce_atom_strong,b,强比较交换成功时实际存储值与期望副本,completeness/execution/atomic,3,core
+c,execution,ce_atom_bits,b,原子或操作返回修改前的位模式,completeness/execution/atomic,2,core
+c,execution,ce_atom_xor,a,异或原子操作重复后恢复原值,completeness/execution/atomic,3,core
+c,execution,ce_atom_pointer,b,指针本身的原子交换与所指对象读取,completeness/execution/atomic,3,core
+c,execution,ce_sequence_comma,a,逗号操作符隔开同一对象的读写,accuracy/execution/sequence,2,core
+c,execution,ce_sequence_and,b,逻辑与右侧函数的条件性副作用,accuracy/execution/sequence,2,core
+c,execution,ce_sequence_or,a,逻辑或右操作数只在左边为零时执行,accuracy/execution/sequence,2,core
+c,execution,ce_sequence_cond,a,条件运算按选中分支更新不同目标,accuracy/execution/sequence,2,core
+c,execution,ce_labels_back,b,后向 goto 执行固定或零次累加,completeness/execution/labels,3,review
+c,execution,ce_labels_block,b,跨层退出在不同位置保留最近一次写入,completeness/execution/labels,3,review
+c,execution,ce_labels_jump,b,标签指向复合语句并就地声明局部量,completeness/execution/labels,2,review
+c,execution,ce_labels_case,a,从显式跳转进入 switch 内部普通标签,completeness/execution/labels,3,review
+c,execution,ce_result_div,b,div 返回结构体中的商和余数,completeness/execution/library,2,core
+c,execution,ce_result_modf,b,modf 拆分精确二进制小数和整数,completeness/execution/library,2,core
+c,execution,ce_result_strtol,b,strtol 解析数值和终止游标位置,completeness/execution/library,2,core
+c,execution,ce_result_text,b,固定格式写入的字符与输出长度,completeness/execution/library,2,core
+c,execution,ce_image_pack,b,整数编码到两个独立的字节槽,accuracy/execution/samples,2,review
+c,execution,ce_image_unpack,b,两个字节复原后分别投影高低位,accuracy/execution/samples,2,review
+c,execution,ce_image_row,b,行跨度回调只修改行首指定通道,accuracy/execution/samples,3,review
+c,execution,ce_image_stride,a,结构数组每行额外的填充元素,accuracy/execution/samples,3,review
+c,execution,ce_pipe_order,a,两次更新后跨文件输出新旧值,accuracy/execution/pipeline,3,review
+c,execution,ce_pipe_shift,b,早期样本移出窗口后仍影响累加值,accuracy/execution/pipeline,3,review
+c,execution,ce_pipe_copy,a,流水线分支以值拷贝保留独立状态,accuracy/execution/pipeline,3,review
+c,execution,ce_pipe_reset,a,复合字面量重置后旧值只保留在快照中,accuracy/execution/pipeline,3,review
+c,execution,ce_nested_braces,b,嵌套块内的标签和外层 default,accuracy/execution/switchlabels,3,review
+c,execution,ce_nested_do,a,跳入 do 语句内部时忽略标签前的一次累加,accuracy/execution/switchlabels,3,review
+c,execution,ce_nested_if,b,直接跳到条件体内的标签会跳过条件求值,accuracy/execution/switchlabels,3,review
+c,execution,ce_nested_mask,a,嵌套选择的结果被第二次选择覆盖,accuracy/execution/switchlabels,3,review
+c,execution,ce_joined_local,a,新线程写入自己的线程局部量,completeness/execution/threads,3,review
+c,execution,ce_joined_copy,a,启动参数指向副本或原对象,completeness/execution/threads,3,review
+c,execution,ce_joined_total,b,汇合后观察原子加法和重置之前的值,completeness/execution/threads,3,review
+c,execution,ce_joined_second,b,两个依次完成的线程独立初始化线程局部量,completeness/execution/threads,3,review
+c,layout,ce_aligned_off,a,对齐填充后的成员使用真实偏移读取,completeness/layout/alignment,2,core
+c,layout,ce_aligned_array,b,结构体数组跨度包含尾部填充,completeness/layout/alignment,3,core
+c,layout,ce_aligned_type,b,区分对象的值和静态类型对齐值,completeness/layout/alignment,1,core
+c,layout,ce_aligned_round,b,对齐的字符缓冲区按完整类型往返复制,completeness/layout/alignment,2,core
+c,callback,ce_scan_fields,a,多输出形参分别接收冒号两侧的数值,accuracy/callback/scan,2,core
+c,callback,ce_scan_skip,a,抑制赋值的格式项不消耗输出指针,accuracy/callback/scan,2,core
+c,callback,ce_scan_count,b,已读取字符数与读出的整数数值不同,accuracy/callback/scan,2,core
+c,callback,ce_scan_next,a,数值转换停止指针作为下一次解析的起点,accuracy/callback/scan,3,core
+cpp,dispatch,cx_switch_unset,a,首标签前只做声明并在各分支内完成赋值,accuracy/dispatch/switchinit,2,core
+cpp,dispatch,cx_switch_init,a,switch 初始化语句中的局部量参与选择,accuracy/dispatch/switchinit,2,core
+cpp,dispatch,cx_switch_nested,a,标签进入另一层作用域后的写入,accuracy/dispatch/switchinit,3,core
+cpp,dispatch,cx_switch_shadow,b,选择语句内部的同名量离开作用域后失效,accuracy/dispatch/switchinit,3,core
+cpp,numeric,cx_bits_std,a,非负整数在有符号与无符号表示之间转换,completeness/numeric/bitcast,1,review
+cpp,numeric,cx_bits_record,a,单字段记录与无填充整数表示的互换,completeness/numeric/bitcast,2,review
+cpp,numeric,cx_bits_back,b,转换为字节数组后按同一宽度还原,completeness/numeric/bitcast,2,review
+cpp,numeric,cx_bits_reset,a,视图的值复制先于原始对象覆写,completeness/numeric/bitcast,3,review
+cpp,templates,cx_tgt_bracket,a,下标操作符在模板实例化后返回引用,completeness/templates/target,3,review
+cpp,templates,cx_tgt_call,a,依赖函数对象通过引用返回值复合赋值,completeness/templates/target,3,review
+cpp,templates,cx_tgt_star,b,重载解引用作为模板赋值左操作数,completeness/templates/target,3,review
+cpp,templates,cx_tgt_copy,a,模板对值形参与引用形参的依赖写入,completeness/templates/target,3,review
+cpp,lifetime,cx_dfl_after,b,省略的默认成员在离开作用域时写回,accuracy/lifetime/defaults,3,review
+cpp,lifetime,cx_dfl_replace,a,显式成员初始化取代默认初始化器,accuracy/lifetime/defaults,3,review
+cpp,lifetime,cx_dfl_frame,b,外层聚合销毁时释放内层默认初始化对象,accuracy/lifetime/defaults,3,review
+cpp,lifetime,cx_dfl_order,a,相同目的对象按逆构造顺序更新,accuracy/lifetime/defaults,3,review
+cpp,lifetime,cx_pseudo_old,a,同一存储连续放置整数并保留前一次的副本,completeness/lifetime/pseudo,3,review
+cpp,lifetime,cx_pseudo_record,b,模板替换为记录类型后的显式析构,completeness/lifetime/pseudo,3,review
+cpp,lifetime,cx_pseudo_scalar,a,标量伪析构后的读取仅使用新对象或旧副本,completeness/lifetime/pseudo,3,review
+cpp,lifetime,cx_pseudo_scope,b,两次重建选择不同的初始内容,completeness/lifetime/pseudo,3,review
+cpp,templates,cx_inst_row,a,类模板的实例化点之前已有成员函数体,completeness/templates/instances,2,core
+cpp,templates,cx_inst_direct,b,独立的函数模板显式实例化保留实参位置,completeness/templates/instances,2,core
+cpp,templates,cx_inst_static,a,已实例化类型的静态方法仍按实参计算,completeness/templates/instances,2,core
+cpp,templates,cx_inst_wrap,a,函数模板接收已实例化的聚合对象,completeness/templates/instances,3,core
+cpp,operators,cx_glv_cond,a,条件表达式保留两个可选写入位置,accuracy/operators/glvalues,2,core
+cpp,operators,cx_glv_comma,a,逗号表达式右侧是实际写入目标,accuracy/operators/glvalues,2,core
+cpp,operators,cx_glv_call,b,引用返回值经过函数调用后再次选择,accuracy/operators/glvalues,3,core
+cpp,operators,cx_glv_chained,b,赋值本身的返回引用可再次参与赋值,accuracy/operators/glvalues,2,core
+cpp,lifetime,cx_union_old,b,切换活动成员前保留数值副本,accuracy/lifetime/unionobject,2,core
+cpp,lifetime,cx_union_rebuild,b,使用构造结果而非旧成员读取新内容,accuracy/lifetime/unionobject,3,core
+cpp,lifetime,cx_union_twice,b,第二次改变活动成员前保留第一次的副本,accuracy/lifetime/unionobject,3,core
+cpp,lifetime,cx_union_copy,a,平凡联合体复制各自保留活动成员值,accuracy/lifetime/unionobject,2,core
+cpp,dispatch,cx_list_ctor,a,两个参数使用圆括号与花括号选择不同构造函数,accuracy/dispatch/listinit,2,core
+cpp,dispatch,cx_list_arg,b,传参时显式对象与裸列表应用不同重载,accuracy/dispatch/listinit,2,core
+cpp,dispatch,cx_list_alloc,a,动态分配使用不同初始化形式,accuracy/dispatch/listinit,3,core
+cpp,dispatch,cx_list_field,b,指定初始化时显式值覆盖成员默认值,accuracy/dispatch/listinit,2,core
+cpp,binding,cx_tuple_judge,b,自定义 get 调换结构化绑定可见的成员次序,completeness/binding/tupleprotocol,3,review
+cpp,binding,cx_tuple_alias,b,按引用分解后修改映射的原始字段,completeness/binding/tupleprotocol,3,review
+cpp,binding,cx_tuple_const,a,只读绑定观察原记录的后续改变,completeness/binding/tupleprotocol,3,review
+cpp,binding,cx_tuple_rvalue,b,临时对象通过右值分解延长生存期,completeness/binding/tupleprotocol,3,review
+cpp,operators,cx_lit_suffix,a,整数后缀转换为重载下标的参数,completeness/operators/literal,2,core
+cpp,operators,cx_lit_string,a,用户自定义字符串字面量传递长度,completeness/operators/literal,2,core
+cpp,operators,cx_lit_flip,b,字面量返回值作为后续成员调用的接收者,completeness/operators/literal,3,core
+cpp,operators,cx_lit_select,b,条件运算符在字面量对象之间选择,completeness/operators/literal,3,core
+cpp,operators,cx_rewritten_eq,a,反向候选把左侧整数转换为比较实参,completeness/operators/rewritten,2,core
+cpp,operators,cx_rewritten_ne,b,不等比较复用等号候选再取反,completeness/operators/rewritten,2,core
+cpp,operators,cx_rewritten_less,a,小于关系使用反向三路比较结果,completeness/operators/rewritten,3,core
+cpp,operators,cx_rewritten_cat,a,显式比较类别转换为布尔判断,completeness/operators/rewritten,3,core
+cpp,state,cx_worker_tls,b,工作线程和调用线程拥有不同的 thread_local 实例,accuracy/state/joined,3,review
+cpp,state,cx_worker_ref,b,引用包装显式指定由哪一个对象接收新值,accuracy/state/joined,3,review
+cpp,state,cx_worker_atomic,a,线程对象析构并汇合后再交换原子计数器,accuracy/state/joined,3,review
+cpp,state,cx_worker_read,b,线程构造时按值复制与汇合后的独立赋值,accuracy/state/joined,3,review
+cpp,state,cx_task_fn,a,打包任务按绑定的函数签名选取值,completeness/state/task,2,core
+cpp,state,cx_task_move,b,任务移动后由接收者履约,completeness/state/task,3,core
+cpp,state,cx_task_shared,a,共享结果允许在原值改变后重复读取,completeness/state/task,2,core
+cpp,state,cx_task_reset,a,任务重置前后各有独立的共享状态,completeness/state/task,3,core
+cpp,containers,cx_map_key,a,节点句柄修改键后重新插入,accuracy/containers/nodes,3,review
+cpp,containers,cx_map_collision,b,合并时重复键保留在原容器,accuracy/containers/nodes,3,review
+cpp,containers,cx_map_failed,b,插入失败通过结果对象交还节点,accuracy/containers/nodes,3,review
+cpp,containers,cx_map_splice,b,链表节点移动后原迭代器仍指向该元素,accuracy/containers/nodes,3,review
+cpp,state,cx_await_ready,b,自定义等待器直接返回计算值,completeness/state/awaiter,3,review
+cpp,state,cx_await_paused,b,保存挂起前的副本并在恢复时读取引用,completeness/state/awaiter,3,review
+cpp,state,cx_await_return,b,立即启动的协程通过 promise 传递返回值,completeness/state/awaiter,2,review
+cpp,state,cx_await_nested,a,上一次协程的同步结果作为下一次调用的参数,completeness/state/awaiter,3,review

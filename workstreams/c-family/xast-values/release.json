@@ -1,0 +1,125 @@
+{
+  "version": "c-family-values-1.0",
+  "scope": "return_value_dependence",
+  "dataset_sha256": "27dd7f0bbf66384de4e2fd37aa93c90d8e6b28b83600f0aeeffb9fbeb1c26800",
+  "base_sha256": "f76bfb1b95818fabfa9372b0132243264cc50ec013758672b60886aec4fbab2c",
+  "protocol_sha256": "057b4fec70ca901fa042ea427d80f5514f6f51f5431cd82206ed68327713a596",
+  "overall": {
+    "items": 200,
+    "scenes": 800,
+    "judgments": 1600,
+    "symbols": 1598,
+    "splits": {
+      "core": 564,
+      "review": 236
+    },
+    "axes": {
+      "accuracy": 372,
+      "completeness": 428
+    },
+    "levels": {
+      "2": 376,
+      "3": 378,
+      "1": 46
+    }
+  },
+  "languages": {
+    "c": {
+      "items": 100,
+      "scenes": 400,
+      "judgments": 800,
+      "symbols": 798,
+      "splits": {
+        "core": 296,
+        "review": 104
+      },
+      "axes": {
+        "accuracy": 176,
+        "completeness": 224
+      },
+      "levels": {
+        "2": 194,
+        "3": 175,
+        "1": 31
+      }
+    },
+    "cpp": {
+      "items": 100,
+      "scenes": 400,
+      "judgments": 800,
+      "symbols": 800,
+      "splits": {
+        "core": 268,
+        "review": 132
+      },
+      "axes": {
+        "accuracy": 196,
+        "completeness": 204
+      },
+      "levels": {
+        "1": 15,
+        "2": 182,
+        "3": 203
+      }
+    }
+  },
+  "cohorts": {
+    "c11-base": {
+      "items": 72,
+      "scenes": 288,
+      "judgments": 576,
+      "symbols": 574,
+      "splits": {
+        "core": 228,
+        "review": 60
+      },
+      "axes": {
+        "accuracy": 120,
+        "completeness": 168
+      },
+      "levels": {
+        "2": 148,
+        "3": 110,
+        "1": 30
+      }
+    },
+    "cpp20": {
+      "items": 100,
+      "scenes": 400,
+      "judgments": 800,
+      "symbols": 800,
+      "splits": {
+        "core": 268,
+        "review": 132
+      },
+      "axes": {
+        "accuracy": 196,
+        "completeness": 204
+      },
+      "levels": {
+        "1": 15,
+        "2": 182,
+        "3": 203
+      }
+    },
+    "c11-extension": {
+      "items": 28,
+      "scenes": 112,
+      "judgments": 224,
+      "symbols": 224,
+      "splits": {
+        "core": 68,
+        "review": 44
+      },
+      "axes": {
+        "completeness": 56,
+        "accuracy": 56
+      },
+      "levels": {
+        "2": 46,
+        "3": 65,
+        "1": 1
+      }
+    }
+  }
+}

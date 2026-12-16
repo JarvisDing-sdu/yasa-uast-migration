@@ -1,0 +1,173 @@
+{
+  "version": "c11-values-2.0",
+  "dataset_sha256": "f76bfb1b95818fabfa9372b0132243264cc50ec013758672b60886aec4fbab2c",
+  "protocol_sha256": "f52651109676ba1d98318faea2ff974aa091057cb1e36edc66fb2cde8deb7447",
+  "items": 72,
+  "function_count": 574,
+  "scenes": 288,
+  "judgments": 576,
+  "core": 228,
+  "review": 60,
+  "system": "Linux",
+  "machine": "x86_64",
+  "python": "3.14.4",
+  "flags": [
+    "-std=c11",
+    "-pedantic",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "inputs": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      1
+    ]
+  ],
+  "orders": [
+    "forward",
+    "reverse",
+    "rotate"
+  ],
+  "builds": [
+    {
+      "compiler": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+      "optimization": "-O0",
+      "configurations": [
+        0,
+        1
+      ],
+      "checked": 576,
+      "values_sha256": "407449033272f1f59e07db2d3e66ab1165a904834765754afafd5191936eaf69"
+    },
+    {
+      "compiler": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+      "optimization": "-O2",
+      "configurations": [
+        0,
+        1
+      ],
+      "checked": 576,
+      "values_sha256": "407449033272f1f59e07db2d3e66ab1165a904834765754afafd5191936eaf69"
+    },
+    {
+      "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "optimization": "-O0",
+      "configurations": [
+        0,
+        1
+      ],
+      "checked": 576,
+      "values_sha256": "407449033272f1f59e07db2d3e66ab1165a904834765754afafd5191936eaf69"
+    },
+    {
+      "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "optimization": "-O2",
+      "configurations": [
+        0,
+        1
+      ],
+      "checked": 576,
+      "values_sha256": "407449033272f1f59e07db2d3e66ab1165a904834765754afafd5191936eaf69"
+    }
+  ],
+  "observations_sha256": "71791b1de1f6f3d86befff883706c931ab6ee97210d16b413f444e450c46cdd0",
+  "controls": {
+    "always_T": {
+      "TP": 288,
+      "FP": 288,
+      "FN": 0,
+      "TN": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "F1": 0.6666666666666666,
+      "specificity": 0.0,
+      "accuracy": 0.5,
+      "pairs_passed": 0,
+      "pairs": 288,
+      "pair_rate": 0.0
+    },
+    "always_F": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 288,
+      "TN": 288,
+      "precision": null,
+      "recall": 0.0,
+      "F1": 0.0,
+      "specificity": 1.0,
+      "accuracy": 0.5,
+      "pairs_passed": 0,
+      "pairs": 288,
+      "pair_rate": 0.0
+    },
+    "only_k0": {
+      "TP": 272,
+      "FP": 0,
+      "FN": 16,
+      "TN": 288,
+      "precision": 1.0,
+      "recall": 0.9444444444444444,
+      "F1": 0.9714285714285714,
+      "specificity": 1.0,
+      "accuracy": 0.9722222222222222,
+      "pairs_passed": 272,
+      "pairs": 288,
+      "pair_rate": 0.9444444444444444
+    },
+    "mix_k": {
+      "TP": 288,
+      "FP": 237,
+      "FN": 0,
+      "TN": 51,
+      "precision": 0.5485714285714286,
+      "recall": 1.0,
+      "F1": 0.7084870848708487,
+      "specificity": 0.17708333333333334,
+      "accuracy": 0.5885416666666666,
+      "pairs_passed": 51,
+      "pairs": 288,
+      "pair_rate": 0.17708333333333334
+    }
+  },
+  "levels": {
+    "2": 148,
+    "3": 110,
+    "1": 30
+  },
+  "groups": {
+    "memory": 72,
+    "control": 36,
+    "calls": 84,
+    "language": 68,
+    "application": 28
+  }
+}

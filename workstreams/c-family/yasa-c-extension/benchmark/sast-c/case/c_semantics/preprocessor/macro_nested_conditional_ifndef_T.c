@@ -1,6 +1,6 @@
 /*
  * evaluation information start
- * real case = false
+ * real case = true
  * evaluation item = 条件环境
  * scene introduction = 嵌套的未决条件组之后：#ifndef 的分支可能编译（宏可能未定义）
  * bind_url = c_semantics/preprocessor/macro_nested_conditional_ifndef_T

@@ -2,12 +2,17 @@
 
 目标：让 YASA 用污点分析扫描 C++ 项目，并按 C 扩展的四项验收方式评估；现有 C 支持的行为保持不变。
 
+- [C 和 C++ 语言语义评测](../xast-values/README.md)包含 100 个 C++20 评价项、400 组对照和真实库运行记录。
 - 设计：[docs/2026-11-08-cpp-support-design.md](docs/2026-11-08-cpp-support-design.md)
 - M0 + M1 实施计划：[docs/2026-11-08-cpp-m0-m1-plan.md](docs/2026-11-08-cpp-m0-m1-plan.md)
 
-## C 回归
+## 当前 C 和 C++ 靶场回归
 
-`scripts/c_regression.sh OUT [--compare BASE] [--skip juliet,curl]` 检查 C 支持是否保持不变：
+在父仓库根目录运行 `npm --prefix engine run test-c-cpp`。原来的 `bash scripts/c_regression.sh OUT` 也转到同一个 `c-cpp` 入口，输出目录必须为空。三组结果分别统计 C 语义、C++ 语义和 C API。详见[统一测试说明](../../../engine/test/c-family/README.md)和 [C++ 配对表](../../../engine/test/c-family/benchmarks/sast-cpp/catalog.json)。
+
+## 历史 C 回归
+
+[旧版本](../yasa-c-extension/benchmark/README.md#历史复现)曾使用以下六项验收和基线对比，当前靶场命令按分组单独评分。
 
 | 项 | 内容 |
 | --- | --- |
@@ -23,17 +28,6 @@ UAST 快照语料：sast-c；curl `b052c835`；Redis `ad49ff0d`；SQLite `9626d8
 路径通过环境变量指定，默认值对应原评测工作区：`YASA_ROOT`、`CORPUS`、`JULIET`、`CURL_LARGE`、`NODE_BUNDLE`。
 
 基线：`results/c-baseline/summary.json`，在未改动的代码（engine `8efda87`、uast `36b3cee`）上生成。仓库只保存 summary，原始输出可重新运行脚本生成。
-
-## 使用
-
-```bash
-cd engine
-npx tsx src/main.ts --sourcePath <项目> --language cpp \
-  --ruleConfigFile resource/example-rule-config/rule_config_cpp.json \
-  --checkerPackIds taint-flow-cpp-default --report <输出目录>
-```
-
-cpp 模式扫描 `.cpp .cc .cxx .c++ .hpp .hh .hxx .h .inl`，`.h` 按 C++ 解析，`.c` 不参与；预处理选项（`--cIncludeDir`、`-D/-U`）与 C 相同，并定义 `__cplusplus=201703L`。
 
 ## M1 检查点（2026-11-08）
 

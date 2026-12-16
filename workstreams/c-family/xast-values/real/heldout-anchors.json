@@ -1,0 +1,6 @@
+{
+  "openjpeg": ["opj_image_create", "opj_image_destroy"],
+  "zstd": ["ZSTD_compress", "ZSTD_isError", "ZSTD_getFrameContentSize", "ZSTD_decompress"],
+  "onetbb": ["parallel_for", "parallel_reduce"],
+  "rocksdb": ["remove_prefix", "size", "Put", "ok", "SetSavePoint", "Count", "RollbackToSavePoint"]
+}

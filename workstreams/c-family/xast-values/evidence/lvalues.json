@@ -1,0 +1,360 @@
+{
+  "scope": "C++20 context variations; no score",
+  "spec_sha256": "54e01398ff04f0547fa849df45383b95c555135953aa47e24c6ca57ab9674f50",
+  "cases": {
+    "reference_simple": {
+      "group": "simple",
+      "header": "",
+      "mode": null,
+      "code": "int observe(int x,int k){\n    int a = 3, b = 7;\n    int &slot = k ? a : b;\n    slot = x;\n    return a + 10 * b;\n}\n",
+      "expected": [
+        3,
+        13,
+        23,
+        33,
+        70,
+        71,
+        72,
+        73
+      ]
+    },
+    "reference_compound": {
+      "group": "compound",
+      "header": "",
+      "mode": null,
+      "code": "int observe(int x,int k){\n    int a = 3, b = 7;\n    int &slot = k ? a : b;\n    slot += x;\n    return a + 10 * b;\n}\n",
+      "expected": [
+        73,
+        83,
+        93,
+        103,
+        73,
+        74,
+        75,
+        76
+      ]
+    },
+    "conditional_simple": {
+      "group": "simple",
+      "header": "",
+      "mode": null,
+      "code": "int observe(int x,int k){\n    int a = 3, b = 7;\n    \n    (k ? a : b) = x;\n    return a + 10 * b;\n}\n",
+      "expected": [
+        3,
+        13,
+        23,
+        33,
+        70,
+        71,
+        72,
+        73
+      ]
+    },
+    "conditional_compound": {
+      "group": "compound",
+      "header": "",
+      "mode": null,
+      "code": "int observe(int x,int k){\n    int a = 3, b = 7;\n    \n    (k ? a : b) += x;\n    return a + 10 * b;\n}\n",
+      "expected": [
+        73,
+        83,
+        93,
+        103,
+        73,
+        74,
+        75,
+        76
+      ]
+    },
+    "comma_simple": {
+      "group": "simple",
+      "header": "",
+      "mode": null,
+      "code": "int observe(int x,int k){\n    int a = 3, b = 7;\n    int &slot = k ? a : b;\n    (static_cast<void>(k), slot) = x;\n    return a + 10 * b;\n}\n",
+      "expected": [
+        3,
+        13,
+        23,
+        33,
+        70,
+        71,
+        72,
+        73
+      ]
+    },
+    "comma_compound": {
+      "group": "compound",
+      "header": "",
+      "mode": null,
+      "code": "int observe(int x,int k){\n    int a = 3, b = 7;\n    int &slot = k ? a : b;\n    (static_cast<void>(k), slot) += x;\n    return a + 10 * b;\n}\n",
+      "expected": [
+        73,
+        83,
+        93,
+        103,
+        73,
+        74,
+        75,
+        76
+      ]
+    },
+    "indirect_simple": {
+      "group": "simple",
+      "header": "",
+      "mode": null,
+      "code": "int observe(int x,int k){\n    int a = 3, b = 7;\n    int *slot = k ? &a : &b;\n    *slot = x;\n    return a + 10 * b;\n}\n",
+      "expected": [
+        3,
+        13,
+        23,
+        33,
+        70,
+        71,
+        72,
+        73
+      ]
+    },
+    "indirect_compound": {
+      "group": "compound",
+      "header": "",
+      "mode": null,
+      "code": "int observe(int x,int k){\n    int a = 3, b = 7;\n    int *slot = k ? &a : &b;\n    *slot += x;\n    return a + 10 * b;\n}\n",
+      "expected": [
+        73,
+        83,
+        93,
+        103,
+        73,
+        74,
+        75,
+        76
+      ]
+    },
+    "return_reference_simple": {
+      "group": "simple",
+      "header": "",
+      "mode": null,
+      "code": "int observe(int x,int k){\n    int a = 3, b = 7;\n    auto choose = [&]() -> int& { return k ? a : b; };\n    choose() = x;\n    return a + 10 * b;\n}\n",
+      "expected": [
+        3,
+        13,
+        23,
+        33,
+        70,
+        71,
+        72,
+        73
+      ]
+    },
+    "return_reference_compound": {
+      "group": "compound",
+      "header": "",
+      "mode": null,
+      "code": "int observe(int x,int k){\n    int a = 3, b = 7;\n    auto choose = [&]() -> int& { return k ? a : b; };\n    choose() += x;\n    return a + 10 * b;\n}\n",
+      "expected": [
+        73,
+        83,
+        93,
+        103,
+        73,
+        74,
+        75,
+        76
+      ]
+    },
+    "return_pointer_simple": {
+      "group": "simple",
+      "header": "",
+      "mode": null,
+      "code": "int observe(int x,int k){\n    int a = 3, b = 7;\n    auto choose = [&]() { return k ? &a : &b; };\n    *choose() = x;\n    return a + 10 * b;\n}\n",
+      "expected": [
+        3,
+        13,
+        23,
+        33,
+        70,
+        71,
+        72,
+        73
+      ]
+    },
+    "return_pointer_compound": {
+      "group": "compound",
+      "header": "",
+      "mode": null,
+      "code": "int observe(int x,int k){\n    int a = 3, b = 7;\n    auto choose = [&]() { return k ? &a : &b; };\n    *choose() += x;\n    return a + 10 * b;\n}\n",
+      "expected": [
+        73,
+        83,
+        93,
+        103,
+        73,
+        74,
+        75,
+        76
+      ]
+    }
+  },
+  "backends": {
+    "required": {
+      "environment": {
+        "engine": {
+          "head": "508b006fd86f678e5a718eaba2a63be7af21650a",
+          "dirty": true,
+          "source_sha256": "928c807a7924e69f60740478ba6af9b12c09cc9674bda86ccdb9cf11ee0ac9a6"
+        },
+        "uast": {
+          "head": "7c70b427eecc6b4b9165f0244f5e1e618e73739a",
+          "dirty": true,
+          "source_sha256": "383f938c452d3e88baae0cf58f43f47562f3151be99fdbbd6a6b61326167dcb0"
+        },
+        "compiler": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+        "node": "v22.22.1",
+        "native": "required",
+        "extractor_sha256": "e40f31434ac20d9cbfec752fb3ffe942a6734a3b343a492c660ce77907c41c9a"
+      },
+      "summary": {
+        "failures": {},
+        "units": 12,
+        "files": 12,
+        "roots": 12,
+        "states": {
+          "no_syntax_errors": 6,
+          "partial_conversion": 6
+        },
+        "frontends": {
+          "native": 12
+        },
+        "syntax": 0,
+        "missing_syntax_counts": 0,
+        "partial_units": 6,
+        "conversion_reports": 6,
+        "reasons": {
+          "BinaryOperator": 2,
+          "CompoundAssignOperator": 2,
+          "assignment_location_semantics": 2
+        },
+        "affected_units": {
+          "BinaryOperator": 2,
+          "CompoundAssignOperator": 2,
+          "assignment_location_semantics": 2
+        }
+      },
+      "conversions": {
+        "reference_simple": {},
+        "reference_compound": {},
+        "conditional_simple": {
+          "BinaryOperator": 1
+        },
+        "conditional_compound": {
+          "CompoundAssignOperator": 1
+        },
+        "comma_simple": {
+          "BinaryOperator": 1
+        },
+        "comma_compound": {
+          "CompoundAssignOperator": 1
+        },
+        "indirect_simple": {},
+        "indirect_compound": {},
+        "return_reference_simple": {
+          "assignment_location_semantics": 1
+        },
+        "return_reference_compound": {
+          "assignment_location_semantics": 1
+        },
+        "return_pointer_simple": {},
+        "return_pointer_compound": {}
+      }
+    },
+    "off": {
+      "environment": {
+        "engine": {
+          "head": "508b006fd86f678e5a718eaba2a63be7af21650a",
+          "dirty": true,
+          "source_sha256": "928c807a7924e69f60740478ba6af9b12c09cc9674bda86ccdb9cf11ee0ac9a6"
+        },
+        "uast": {
+          "head": "7c70b427eecc6b4b9165f0244f5e1e618e73739a",
+          "dirty": true,
+          "source_sha256": "383f938c452d3e88baae0cf58f43f47562f3151be99fdbbd6a6b61326167dcb0"
+        },
+        "compiler": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+        "node": "v22.22.1",
+        "native": "off",
+        "extractor_sha256": null
+      },
+      "summary": {
+        "failures": {},
+        "units": 12,
+        "files": 12,
+        "roots": 12,
+        "states": {
+          "no_syntax_errors": 6,
+          "partial_conversion": 6
+        },
+        "frontends": {
+          "cli": 12
+        },
+        "syntax": 0,
+        "missing_syntax_counts": 0,
+        "partial_units": 6,
+        "conversion_reports": 6,
+        "reasons": {
+          "BinaryOperator": 2,
+          "CompoundAssignOperator": 2,
+          "assignment_location_semantics": 2
+        },
+        "affected_units": {
+          "BinaryOperator": 2,
+          "CompoundAssignOperator": 2,
+          "assignment_location_semantics": 2
+        }
+      },
+      "conversions": {
+        "reference_simple": {},
+        "reference_compound": {},
+        "conditional_simple": {
+          "BinaryOperator": 1
+        },
+        "conditional_compound": {
+          "CompoundAssignOperator": 1
+        },
+        "comma_simple": {
+          "BinaryOperator": 1
+        },
+        "comma_compound": {
+          "CompoundAssignOperator": 1
+        },
+        "indirect_simple": {},
+        "indirect_compound": {},
+        "return_reference_simple": {
+          "assignment_location_semantics": 1
+        },
+        "return_reference_compound": {
+          "assignment_location_semantics": 1
+        },
+        "return_pointer_simple": {},
+        "return_pointer_compound": {}
+      }
+    }
+  },
+  "runtime": {
+    "clang++ -O0": {
+      "compiler": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+      "vectors_sha256": "39a16788d7dfdfd658aa3eea201366e02fdd65eaea83de79a9a51700c0c567f4"
+    },
+    "clang++ -O2": {
+      "compiler": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+      "vectors_sha256": "39a16788d7dfdfd658aa3eea201366e02fdd65eaea83de79a9a51700c0c567f4"
+    },
+    "g++ -O0": {
+      "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "vectors_sha256": "39a16788d7dfdfd658aa3eea201366e02fdd65eaea83de79a9a51700c0c567f4"
+    },
+    "g++ -O2": {
+      "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "vectors_sha256": "39a16788d7dfdfd658aa3eea201366e02fdd65eaea83de79a9a51700c0c567f4"
+    }
+  }
+}

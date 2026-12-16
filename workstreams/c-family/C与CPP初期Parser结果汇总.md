@@ -21,7 +21,7 @@
 
 1. **C parser**：[代码和使用说明](../../uast/parser-C/README.md)。使用 `tree-sitter-c` 将 C 源码转换成 UAST，包括函数、声明、表达式和预处理相关处理。
 2. **C++ parser**：[代码和使用说明](../../uast/parser-CPP/README.md)。使用 `tree-sitter-cpp`，作为独立包提供接口，同时依赖 C parser、复用其 visitor 并增加 C++ 节点处理。
-3. **Engine 接入**：[C 分析器](../../engine/src/engine/analyzer/c/common/c-analyzer.ts)、[C++ 分析器](../../engine/src/engine/analyzer/cpp/common/cpp-analyzer.ts)。负责进一步生成调用图及进行污点分析；parser 本身不等于漏洞检测引擎。
+3. **Engine 接入**：[C 分析器](../../engine/src/engine/analyzer/c-family/c/c-analyzer.ts)、[C++ 分析器](../../engine/src/engine/analyzer/c-family/cpp/cpp-analyzer.ts)。负责进一步生成调用图及进行污点分析；parser 本身不等于漏洞检测引擎。
 4. **混合扫描**：[实现与检查点](yasa-cpp-extension/docs/2026-11-09-c-cpp-mixed-hardening.md)。实验入口使用编译配置和 Clang 预处理，函数体仍交给 C / C++ parser。真实 zlib 目标完整数据流分析尚未在现有堆限制下完成。
 
 ## C 和 C++ 怎样转换为 UAST

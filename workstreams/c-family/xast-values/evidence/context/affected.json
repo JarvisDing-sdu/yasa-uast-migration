@@ -1,0 +1,5634 @@
+[
+  {
+    "id": "atomic_add.a",
+    "language": "c",
+    "source": "../yasa-c-extension/benchmark/value-flow/cases/completeness/objects/atomic.c",
+    "scene": "原子累加前的值和更新后的值",
+    "observed": {
+      "atomic_memory_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "atomic_memory_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "atomic_add.b",
+    "language": "c",
+    "source": "../yasa-c-extension/benchmark/value-flow/cases/completeness/objects/atomic.c",
+    "scene": "原子累加前的值和更新后的值",
+    "observed": {
+      "atomic_memory_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "atomic_memory_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "atomic_compare.a",
+    "language": "c",
+    "source": "../yasa-c-extension/benchmark/value-flow/cases/completeness/objects/atomic.c",
+    "scene": "强比较交换失败时更新期望参数",
+    "observed": {
+      "atomic_memory_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "atomic_memory_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "atomic_compare.b",
+    "language": "c",
+    "source": "../yasa-c-extension/benchmark/value-flow/cases/completeness/objects/atomic.c",
+    "scene": "强比较交换失败时更新期望参数",
+    "observed": {
+      "atomic_memory_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "atomic_memory_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "atomic_exchange.a",
+    "language": "c",
+    "source": "../yasa-c-extension/benchmark/value-flow/cases/completeness/objects/atomic.c",
+    "scene": "原子交换返回旧值",
+    "observed": {
+      "atomic_memory_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "atomic_memory_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "atomic_exchange.b",
+    "language": "c",
+    "source": "../yasa-c-extension/benchmark/value-flow/cases/completeness/objects/atomic.c",
+    "scene": "原子交换返回旧值",
+    "observed": {
+      "atomic_memory_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "atomic_memory_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "atomic_store.a",
+    "language": "c",
+    "source": "../yasa-c-extension/benchmark/value-flow/cases/completeness/objects/atomic.c",
+    "scene": "对一个原子对象的更新不影响另一个对象",
+    "observed": {
+      "atomic_memory_semantics": 2
+    },
+    "context": {},
+    "additional": {
+      "atomic_memory_semantics": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "atomic_store.b",
+    "language": "c",
+    "source": "../yasa-c-extension/benchmark/value-flow/cases/completeness/objects/atomic.c",
+    "scene": "对一个原子对象的更新不影响另一个对象",
+    "observed": {
+      "atomic_memory_semantics": 2
+    },
+    "context": {},
+    "additional": {
+      "atomic_memory_semantics": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "ce_atom_pointer.a",
+    "language": "c",
+    "source": "cases/c/completeness/execution/atomic.c",
+    "scene": "指针本身的原子交换与所指对象读取",
+    "observed": {
+      "atomic_memory_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "atomic_memory_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "ce_atom_pointer.b",
+    "language": "c",
+    "source": "cases/c/completeness/execution/atomic.c",
+    "scene": "指针本身的原子交换与所指对象读取",
+    "observed": {
+      "atomic_memory_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "atomic_memory_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "ce_atom_strong.a",
+    "language": "c",
+    "source": "cases/c/completeness/execution/atomic.c",
+    "scene": "强比较交换成功时实际存储值与期望副本",
+    "observed": {
+      "atomic_memory_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "atomic_memory_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "ce_atom_strong.b",
+    "language": "c",
+    "source": "cases/c/completeness/execution/atomic.c",
+    "scene": "强比较交换成功时实际存储值与期望副本",
+    "observed": {
+      "atomic_memory_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "atomic_memory_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "ce_atom_xor.a",
+    "language": "c",
+    "source": "cases/c/completeness/execution/atomic.c",
+    "scene": "异或原子操作重复后恢复原值",
+    "observed": {
+      "atomic_memory_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "atomic_memory_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "ce_atom_xor.b",
+    "language": "c",
+    "source": "cases/c/completeness/execution/atomic.c",
+    "scene": "异或原子操作重复后恢复原值",
+    "observed": {
+      "atomic_memory_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "atomic_memory_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "ce_nested_braces.a",
+    "language": "c",
+    "source": "cases/c/accuracy/execution/switchlabels.c",
+    "scene": "嵌套块内的标签和外层 default",
+    "observed": {
+      "nested_switch_label_control_flow": 3
+    },
+    "context": {
+      "nested_switch_label_control_flow": 3
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "ce_nested_braces.b",
+    "language": "c",
+    "source": "cases/c/accuracy/execution/switchlabels.c",
+    "scene": "嵌套块内的标签和外层 default",
+    "observed": {
+      "nested_switch_label_control_flow": 3
+    },
+    "context": {
+      "nested_switch_label_control_flow": 3
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "ce_nested_do.a",
+    "language": "c",
+    "source": "cases/c/accuracy/execution/switchlabels.c",
+    "scene": "跳入 do 语句内部时忽略标签前的一次累加",
+    "observed": {
+      "nested_switch_label_control_flow": 3
+    },
+    "context": {
+      "nested_switch_label_control_flow": 3
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "ce_nested_do.b",
+    "language": "c",
+    "source": "cases/c/accuracy/execution/switchlabels.c",
+    "scene": "跳入 do 语句内部时忽略标签前的一次累加",
+    "observed": {
+      "nested_switch_label_control_flow": 3
+    },
+    "context": {
+      "nested_switch_label_control_flow": 3
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "ce_nested_if.a",
+    "language": "c",
+    "source": "cases/c/accuracy/execution/switchlabels.c",
+    "scene": "直接跳到条件体内的标签会跳过条件求值",
+    "observed": {
+      "nested_switch_label_control_flow": 3
+    },
+    "context": {
+      "nested_switch_label_control_flow": 3
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "ce_nested_if.b",
+    "language": "c",
+    "source": "cases/c/accuracy/execution/switchlabels.c",
+    "scene": "直接跳到条件体内的标签会跳过条件求值",
+    "observed": {
+      "nested_switch_label_control_flow": 3
+    },
+    "context": {
+      "nested_switch_label_control_flow": 3
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "ce_nested_mask.a",
+    "language": "c",
+    "source": "cases/c/accuracy/execution/switchlabels.c",
+    "scene": "嵌套选择的结果被第二次选择覆盖",
+    "observed": {
+      "nested_switch_label_control_flow": 3
+    },
+    "context": {
+      "nested_switch_label_control_flow": 3
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "ce_nested_mask.b",
+    "language": "c",
+    "source": "cases/c/accuracy/execution/switchlabels.c",
+    "scene": "嵌套选择的结果被第二次选择覆盖",
+    "observed": {
+      "nested_switch_label_control_flow": 3
+    },
+    "context": {
+      "nested_switch_label_control_flow": 3
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "ce_offset_array.a",
+    "language": "c",
+    "source": "cases/c/completeness/layout/offset.c",
+    "scene": "数组成员两个固定下标的偏移差",
+    "observed": {
+      "offsetof_index_evaluation": 2
+    },
+    "context": {},
+    "additional": {
+      "offsetof_index_evaluation": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "ce_offset_array.b",
+    "language": "c",
+    "source": "cases/c/completeness/layout/offset.c",
+    "scene": "数组成员两个固定下标的偏移差",
+    "observed": {
+      "offsetof_index_evaluation": 2
+    },
+    "context": {},
+    "additional": {
+      "offsetof_index_evaluation": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "ce_offset_matrix.a",
+    "language": "c",
+    "source": "cases/c/completeness/layout/offset.c",
+    "scene": "二维数组行内固定元素间距",
+    "observed": {
+      "offsetof_index_evaluation": 2
+    },
+    "context": {},
+    "additional": {
+      "offsetof_index_evaluation": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "ce_offset_matrix.b",
+    "language": "c",
+    "source": "cases/c/completeness/layout/offset.c",
+    "scene": "二维数组行内固定元素间距",
+    "observed": {
+      "offsetof_index_evaluation": 2
+    },
+    "context": {},
+    "additional": {
+      "offsetof_index_evaluation": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "ce_offset_nested.a",
+    "language": "c",
+    "source": "cases/c/completeness/layout/offset.c",
+    "scene": "数组内嵌结构体字段的偏移选择",
+    "observed": {
+      "offsetof_index_evaluation": 2
+    },
+    "context": {},
+    "additional": {
+      "offsetof_index_evaluation": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "ce_offset_nested.b",
+    "language": "c",
+    "source": "cases/c/completeness/layout/offset.c",
+    "scene": "数组内嵌结构体字段的偏移选择",
+    "observed": {
+      "offsetof_index_evaluation": 2
+    },
+    "context": {},
+    "additional": {
+      "offsetof_index_evaluation": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "ce_offset_tail.a",
+    "language": "c",
+    "source": "cases/c/completeness/layout/offset.c",
+    "scene": "成员数组末元素和尾字段相对位置",
+    "observed": {
+      "offsetof_index_evaluation": 1
+    },
+    "context": {},
+    "additional": {
+      "offsetof_index_evaluation": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "ce_offset_tail.b",
+    "language": "c",
+    "source": "cases/c/completeness/layout/offset.c",
+    "scene": "成员数组末元素和尾字段相对位置",
+    "observed": {
+      "offsetof_index_evaluation": 1
+    },
+    "context": {},
+    "additional": {
+      "offsetof_index_evaluation": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "complex_value.a",
+    "language": "c",
+    "source": "../yasa-c-extension/benchmark/value-flow/cases/completeness/types/floating.c",
+    "scene": "复数的实部与虚部分开读取",
+    "observed": {
+      "ImaginaryLiteral": 1
+    },
+    "context": {},
+    "additional": {
+      "ImaginaryLiteral": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "complex_value.b",
+    "language": "c",
+    "source": "../yasa-c-extension/benchmark/value-flow/cases/completeness/types/floating.c",
+    "scene": "复数的实部与虚部分开读取",
+    "observed": {
+      "ImaginaryLiteral": 1
+    },
+    "context": {},
+    "additional": {
+      "ImaginaryLiteral": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_addr_member.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/address.cpp",
+    "scene": "指向成员的数据指针运行期选择",
+    "observed": {
+      "member_pointer_resolution": 1
+    },
+    "context": {},
+    "additional": {
+      "member_pointer_resolution": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_addr_method.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/address.cpp",
+    "scene": "指向成员的函数指针和对象指针",
+    "observed": {
+      "member_pointer_resolution": 1
+    },
+    "context": {},
+    "additional": {
+      "member_pointer_resolution": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_addr_method.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/address.cpp",
+    "scene": "指向成员的函数指针和对象指针",
+    "observed": {
+      "member_pointer_resolution": 1
+    },
+    "context": {},
+    "additional": {
+      "member_pointer_resolution": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_any_copy.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/state/erased.cpp",
+    "scene": "类型擦除对象按值复制后独立更新",
+    "observed": {
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_any_copy.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/state/erased.cpp",
+    "scene": "类型擦除对象按值复制后独立更新",
+    "observed": {
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_any_type.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/state/erased.cpp",
+    "scene": "动态存储的值与其类型标识",
+    "observed": {
+      "typeid_rtti_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "typeid_rtti_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_bind_array.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/decomposition.cpp",
+    "scene": "按引用解构数组并写回",
+    "observed": {
+      "structured_binding_reference_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "structured_binding_reference_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_bind_array.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/decomposition.cpp",
+    "scene": "按引用解构数组并写回",
+    "observed": {
+      "structured_binding_reference_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "structured_binding_reference_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_bind_pair.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/decomposition.cpp",
+    "scene": "pair 结构化绑定后保留拷贝",
+    "observed": {
+      "structured_binding_reference_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "structured_binding_reference_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_bind_pair.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/decomposition.cpp",
+    "scene": "pair 结构化绑定后保留拷贝",
+    "observed": {
+      "structured_binding_reference_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "structured_binding_reference_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_bind_record.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/decomposition.cpp",
+    "scene": "自定义聚合中的引用成员",
+    "observed": {
+      "structured_binding_reference_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "structured_binding_reference_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_bind_record.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/decomposition.cpp",
+    "scene": "自定义聚合中的引用成员",
+    "observed": {
+      "structured_binding_reference_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "structured_binding_reference_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_bits_back.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/numeric/bitcast.cpp",
+    "scene": "转换为字节数组后按同一宽度还原",
+    "observed": {
+      "bit_cast_representation": 3
+    },
+    "context": {
+      "bit_cast_representation": 1
+    },
+    "additional": {
+      "bit_cast_representation": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_bits_back.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/numeric/bitcast.cpp",
+    "scene": "转换为字节数组后按同一宽度还原",
+    "observed": {
+      "bit_cast_representation": 3
+    },
+    "context": {
+      "bit_cast_representation": 1
+    },
+    "additional": {
+      "bit_cast_representation": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_bits_record.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/numeric/bitcast.cpp",
+    "scene": "单字段记录与无填充整数表示的互换",
+    "observed": {
+      "bit_cast_representation": 2
+    },
+    "context": {
+      "bit_cast_representation": 1
+    },
+    "additional": {
+      "bit_cast_representation": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_bits_record.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/numeric/bitcast.cpp",
+    "scene": "单字段记录与无填充整数表示的互换",
+    "observed": {
+      "bit_cast_representation": 2
+    },
+    "context": {
+      "bit_cast_representation": 1
+    },
+    "additional": {
+      "bit_cast_representation": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_bits_reset.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/numeric/bitcast.cpp",
+    "scene": "视图的值复制先于原始对象覆写",
+    "observed": {
+      "bit_cast_representation": 2
+    },
+    "context": {
+      "bit_cast_representation": 1
+    },
+    "additional": {
+      "bit_cast_representation": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_bits_reset.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/numeric/bitcast.cpp",
+    "scene": "视图的值复制先于原始对象覆写",
+    "observed": {
+      "bit_cast_representation": 2
+    },
+    "context": {
+      "bit_cast_representation": 1
+    },
+    "additional": {
+      "bit_cast_representation": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_bits_std.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/numeric/bitcast.cpp",
+    "scene": "非负整数在有符号与无符号表示之间转换",
+    "observed": {
+      "bit_cast_representation": 1
+    },
+    "context": {
+      "bit_cast_representation": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_bits_std.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/numeric/bitcast.cpp",
+    "scene": "非负整数在有符号与无符号表示之间转换",
+    "observed": {
+      "bit_cast_representation": 1
+    },
+    "context": {
+      "bit_cast_representation": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_compose_bind_front.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/closures/compose.cpp",
+    "scene": "bind_front 固定实参顺序",
+    "observed": {
+      "dependent_parenthesized_initialization": 2,
+      "lambda_capture_semantics": 1,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1
+    },
+    "context": {
+      "dependent_parenthesized_initialization": 2,
+      "lambda_capture_semantics": 1,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_compose_bind_front.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/closures/compose.cpp",
+    "scene": "bind_front 固定实参顺序",
+    "observed": {
+      "dependent_parenthesized_initialization": 2,
+      "lambda_capture_semantics": 1,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1
+    },
+    "context": {
+      "dependent_parenthesized_initialization": 2,
+      "lambda_capture_semantics": 1,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_compose_order.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/closures/compose.cpp",
+    "scene": "高阶函数组合次序改变输入贡献",
+    "observed": {
+      "dependent_parenthesized_initialization": 2,
+      "lambda_capture_semantics": 2,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1
+    },
+    "context": {
+      "dependent_parenthesized_initialization": 2,
+      "lambda_capture_semantics": 1,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1
+    },
+    "additional": {
+      "lambda_capture_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_compose_order.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/closures/compose.cpp",
+    "scene": "高阶函数组合次序改变输入贡献",
+    "observed": {
+      "dependent_parenthesized_initialization": 2,
+      "lambda_capture_semantics": 2,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1
+    },
+    "context": {
+      "dependent_parenthesized_initialization": 2,
+      "lambda_capture_semantics": 1,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1
+    },
+    "additional": {
+      "lambda_capture_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_compose_overload.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/closures/compose.cpp",
+    "scene": "多个 lambda 组合为重载集",
+    "observed": {
+      "dependent_parenthesized_initialization": 2,
+      "lambda_capture_semantics": 1,
+      "cpp_baseclass_semantics": 2,
+      "dependent_using_resolution": 1,
+      "UsingPackDecl": 1
+    },
+    "context": {
+      "dependent_parenthesized_initialization": 2,
+      "lambda_capture_semantics": 1,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1
+    },
+    "additional": {
+      "cpp_baseclass_semantics": 1,
+      "UsingPackDecl": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_compose_overload.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/closures/compose.cpp",
+    "scene": "多个 lambda 组合为重载集",
+    "observed": {
+      "dependent_parenthesized_initialization": 2,
+      "lambda_capture_semantics": 1,
+      "cpp_baseclass_semantics": 2,
+      "dependent_using_resolution": 1,
+      "UsingPackDecl": 1
+    },
+    "context": {
+      "dependent_parenthesized_initialization": 2,
+      "lambda_capture_semantics": 1,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1
+    },
+    "additional": {
+      "cpp_baseclass_semantics": 1,
+      "UsingPackDecl": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_compose_recursive.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/closures/compose.cpp",
+    "scene": "显式 self 参数实现递归闭包",
+    "observed": {
+      "dependent_parenthesized_initialization": 2,
+      "lambda_capture_semantics": 1,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1,
+      "generic_lambda_instantiation": 1
+    },
+    "context": {
+      "dependent_parenthesized_initialization": 2,
+      "lambda_capture_semantics": 1,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1
+    },
+    "additional": {
+      "generic_lambda_instantiation": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_compose_recursive.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/closures/compose.cpp",
+    "scene": "显式 self 参数实现递归闭包",
+    "observed": {
+      "dependent_parenthesized_initialization": 2,
+      "lambda_capture_semantics": 1,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1,
+      "generic_lambda_instantiation": 1
+    },
+    "context": {
+      "dependent_parenthesized_initialization": 2,
+      "lambda_capture_semantics": 1,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1
+    },
+    "additional": {
+      "generic_lambda_instantiation": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_concept_auto.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/constraints.cpp",
+    "scene": "受约束的 auto 占位形参按符号分派",
+    "observed": {
+      "ConceptDecl": 1,
+      "dependent_member_resolution": 2,
+      "template_parameter_constraint": 3,
+      "RequiresExpr": 1,
+      "dependent_construction": 1
+    },
+    "context": {
+      "ConceptDecl": 1,
+      "dependent_member_resolution": 2,
+      "template_parameter_constraint": 3,
+      "RequiresExpr": 1,
+      "dependent_construction": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_concept_auto.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/constraints.cpp",
+    "scene": "受约束的 auto 占位形参按符号分派",
+    "observed": {
+      "ConceptDecl": 1,
+      "dependent_member_resolution": 2,
+      "template_parameter_constraint": 3,
+      "RequiresExpr": 1,
+      "dependent_construction": 1
+    },
+    "context": {
+      "ConceptDecl": 1,
+      "dependent_member_resolution": 2,
+      "template_parameter_constraint": 3,
+      "RequiresExpr": 1,
+      "dependent_construction": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_concept_clause.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/constraints.cpp",
+    "scene": "requires 子句按整型或浮点选重载",
+    "observed": {
+      "ConceptDecl": 1,
+      "dependent_member_resolution": 2,
+      "template_parameter_constraint": 3,
+      "RequiresExpr": 1,
+      "dependent_construction": 1
+    },
+    "context": {
+      "ConceptDecl": 1,
+      "dependent_member_resolution": 2,
+      "template_parameter_constraint": 3,
+      "RequiresExpr": 1,
+      "dependent_construction": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_concept_clause.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/constraints.cpp",
+    "scene": "requires 子句按整型或浮点选重载",
+    "observed": {
+      "ConceptDecl": 1,
+      "dependent_member_resolution": 2,
+      "template_parameter_constraint": 3,
+      "RequiresExpr": 1,
+      "dependent_construction": 1
+    },
+    "context": {
+      "ConceptDecl": 1,
+      "dependent_member_resolution": 2,
+      "template_parameter_constraint": 3,
+      "RequiresExpr": 1,
+      "dependent_construction": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_concept_local.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/constraints.cpp",
+    "scene": "requires 表达式控制编译期分支",
+    "observed": {
+      "ConceptDecl": 1,
+      "dependent_member_resolution": 2,
+      "template_parameter_constraint": 3,
+      "RequiresExpr": 1,
+      "dependent_construction": 1
+    },
+    "context": {
+      "ConceptDecl": 1,
+      "dependent_member_resolution": 2,
+      "template_parameter_constraint": 3,
+      "RequiresExpr": 1,
+      "dependent_construction": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_concept_local.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/constraints.cpp",
+    "scene": "requires 表达式控制编译期分支",
+    "observed": {
+      "ConceptDecl": 1,
+      "dependent_member_resolution": 2,
+      "template_parameter_constraint": 3,
+      "RequiresExpr": 1,
+      "dependent_construction": 1
+    },
+    "context": {
+      "ConceptDecl": 1,
+      "dependent_member_resolution": 2,
+      "template_parameter_constraint": 3,
+      "RequiresExpr": 1,
+      "dependent_construction": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_concept_overload.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/constraints.cpp",
+    "scene": "满足成员约束的模板重载优先",
+    "observed": {
+      "ConceptDecl": 1,
+      "dependent_member_resolution": 2,
+      "template_parameter_constraint": 3,
+      "RequiresExpr": 1,
+      "dependent_construction": 1
+    },
+    "context": {
+      "ConceptDecl": 1,
+      "dependent_member_resolution": 2,
+      "template_parameter_constraint": 3,
+      "RequiresExpr": 1,
+      "dependent_construction": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_concept_overload.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/constraints.cpp",
+    "scene": "满足成员约束的模板重载优先",
+    "observed": {
+      "ConceptDecl": 1,
+      "dependent_member_resolution": 2,
+      "template_parameter_constraint": 3,
+      "RequiresExpr": 1,
+      "dependent_construction": 1
+    },
+    "context": {
+      "ConceptDecl": 1,
+      "dependent_member_resolution": 2,
+      "template_parameter_constraint": 3,
+      "RequiresExpr": 1,
+      "dependent_construction": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_const_uneval.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/constexpr.cpp",
+    "scene": "noexcept 和 decltype 内部不执行函数调用",
+    "observed": {
+      "noexcept_value_unresolved": 1
+    },
+    "context": {},
+    "additional": {
+      "noexcept_value_unresolved": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_conv_spaceship.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/operators/conversion.cpp",
+    "scene": "三路比较生成关系运算符",
+    "observed": {
+      "three_way_comparison_category": 2
+    },
+    "context": {},
+    "additional": {
+      "three_way_comparison_category": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_crtp_adapter.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/idioms/crtp.cpp",
+    "scene": "多层依赖基类中的名称解析",
+    "observed": {
+      "dependent_member_resolution": 3,
+      "cpp_baseclass_semantics": 4,
+      "variable_template_pattern": 1
+    },
+    "context": {
+      "dependent_member_resolution": 3,
+      "cpp_baseclass_semantics": 3,
+      "variable_template_pattern": 1
+    },
+    "additional": {
+      "cpp_baseclass_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_crtp_adapter.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/idioms/crtp.cpp",
+    "scene": "多层依赖基类中的名称解析",
+    "observed": {
+      "dependent_member_resolution": 3,
+      "cpp_baseclass_semantics": 4,
+      "variable_template_pattern": 1
+    },
+    "context": {
+      "dependent_member_resolution": 3,
+      "cpp_baseclass_semantics": 3,
+      "variable_template_pattern": 1
+    },
+    "additional": {
+      "cpp_baseclass_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_crtp_project.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/idioms/crtp.cpp",
+    "scene": "从模板基类静态转换到具体派生类型",
+    "observed": {
+      "dependent_member_resolution": 3,
+      "cpp_baseclass_semantics": 3,
+      "variable_template_pattern": 1
+    },
+    "context": {
+      "dependent_member_resolution": 3,
+      "cpp_baseclass_semantics": 3,
+      "variable_template_pattern": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_crtp_project.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/idioms/crtp.cpp",
+    "scene": "从模板基类静态转换到具体派生类型",
+    "observed": {
+      "dependent_member_resolution": 3,
+      "cpp_baseclass_semantics": 3,
+      "variable_template_pattern": 1
+    },
+    "context": {
+      "dependent_member_resolution": 3,
+      "cpp_baseclass_semantics": 3,
+      "variable_template_pattern": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_crtp_route.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/idioms/crtp.cpp",
+    "scene": "基类模板实参由派生对象推导",
+    "observed": {
+      "dependent_member_resolution": 3,
+      "cpp_baseclass_semantics": 3,
+      "variable_template_pattern": 1
+    },
+    "context": {
+      "dependent_member_resolution": 3,
+      "cpp_baseclass_semantics": 3,
+      "variable_template_pattern": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_crtp_route.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/idioms/crtp.cpp",
+    "scene": "基类模板实参由派生对象推导",
+    "observed": {
+      "dependent_member_resolution": 3,
+      "cpp_baseclass_semantics": 3,
+      "variable_template_pattern": 1
+    },
+    "context": {
+      "dependent_member_resolution": 3,
+      "cpp_baseclass_semantics": 3,
+      "variable_template_pattern": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_crtp_table.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/idioms/crtp.cpp",
+    "scene": "变量模板存储静态策略对象",
+    "observed": {
+      "dependent_member_resolution": 3,
+      "cpp_baseclass_semantics": 3,
+      "variable_template_pattern": 1,
+      "VarTemplateSpecializationDecl": 1
+    },
+    "context": {
+      "dependent_member_resolution": 3,
+      "cpp_baseclass_semantics": 3,
+      "variable_template_pattern": 1
+    },
+    "additional": {
+      "VarTemplateSpecializationDecl": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_crtp_table.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/idioms/crtp.cpp",
+    "scene": "变量模板存储静态策略对象",
+    "observed": {
+      "dependent_member_resolution": 3,
+      "cpp_baseclass_semantics": 3,
+      "variable_template_pattern": 1,
+      "VarTemplateSpecializationDecl": 1
+    },
+    "context": {
+      "dependent_member_resolution": 3,
+      "cpp_baseclass_semantics": 3,
+      "variable_template_pattern": 1
+    },
+    "additional": {
+      "VarTemplateSpecializationDecl": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_ctad_pair.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/deduction.cpp",
+    "scene": "标准 pair 类模板参数推导",
+    "observed": {
+      "dependent_name_resolution": 1,
+      "dependent_member_resolution": 3
+    },
+    "context": {
+      "dependent_name_resolution": 1,
+      "dependent_member_resolution": 3
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_ctad_pair.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/deduction.cpp",
+    "scene": "标准 pair 类模板参数推导",
+    "observed": {
+      "dependent_name_resolution": 1,
+      "dependent_member_resolution": 3
+    },
+    "context": {
+      "dependent_name_resolution": 1,
+      "dependent_member_resolution": 3
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_ctad_reference.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/deduction.cpp",
+    "scene": "显式推导指引产生引用成员",
+    "observed": {
+      "dependent_name_resolution": 1,
+      "dependent_member_resolution": 3
+    },
+    "context": {
+      "dependent_name_resolution": 1,
+      "dependent_member_resolution": 3
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_ctad_reference.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/deduction.cpp",
+    "scene": "显式推导指引产生引用成员",
+    "observed": {
+      "dependent_name_resolution": 1,
+      "dependent_member_resolution": 3
+    },
+    "context": {
+      "dependent_name_resolution": 1,
+      "dependent_member_resolution": 3
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_ctad_template.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/deduction.cpp",
+    "scene": "模板模板形参接收类模板",
+    "observed": {
+      "dependent_name_resolution": 1,
+      "dependent_member_resolution": 3
+    },
+    "context": {
+      "dependent_name_resolution": 1,
+      "dependent_member_resolution": 3
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_ctad_template.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/deduction.cpp",
+    "scene": "模板模板形参接收类模板",
+    "observed": {
+      "dependent_name_resolution": 1,
+      "dependent_member_resolution": 3
+    },
+    "context": {
+      "dependent_name_resolution": 1,
+      "dependent_member_resolution": 3
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_ctad_type.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/deduction.cpp",
+    "scene": "按值推导与显式引用类型区分",
+    "observed": {
+      "dependent_name_resolution": 1,
+      "dependent_member_resolution": 3
+    },
+    "context": {
+      "dependent_name_resolution": 1,
+      "dependent_member_resolution": 3
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_ctad_type.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/deduction.cpp",
+    "scene": "按值推导与显式引用类型区分",
+    "observed": {
+      "dependent_name_resolution": 1,
+      "dependent_member_resolution": 3
+    },
+    "context": {
+      "dependent_name_resolution": 1,
+      "dependent_member_resolution": 3
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_custom_list.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/linkage/customize.cpp",
+    "scene": "列表初始化优先选择 initializer_list 重载",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_custom_list.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/linkage/customize.cpp",
+    "scene": "列表初始化优先选择 initializer_list 重载",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_ded_auto.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/deduction.cpp",
+    "scene": "auto 拷贝与 auto 引用",
+    "observed": {
+      "dependent_member_resolution": 2
+    },
+    "context": {
+      "dependent_member_resolution": 2
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_ded_auto.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/deduction.cpp",
+    "scene": "auto 拷贝与 auto 引用",
+    "observed": {
+      "dependent_member_resolution": 2
+    },
+    "context": {
+      "dependent_member_resolution": 2
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_ded_forward.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/deduction.cpp",
+    "scene": "auto 双引用绑定左值与纯右值",
+    "observed": {
+      "dependent_member_resolution": 2
+    },
+    "context": {
+      "dependent_member_resolution": 2
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_ded_forward.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/deduction.cpp",
+    "scene": "auto 双引用绑定左值与纯右值",
+    "observed": {
+      "dependent_member_resolution": 2
+    },
+    "context": {
+      "dependent_member_resolution": 2
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_ded_parens.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/deduction.cpp",
+    "scene": "decltype 成员表达式的括号改变结果",
+    "observed": {
+      "dependent_member_resolution": 2
+    },
+    "context": {
+      "dependent_member_resolution": 2
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_ded_parens.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/deduction.cpp",
+    "scene": "decltype 成员表达式的括号改变结果",
+    "observed": {
+      "dependent_member_resolution": 2
+    },
+    "context": {
+      "dependent_member_resolution": 2
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_ded_return.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/deduction.cpp",
+    "scene": "decltype(auto) 函数返回对象或引用",
+    "observed": {
+      "dependent_member_resolution": 2
+    },
+    "context": {
+      "dependent_member_resolution": 2
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_ded_return.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/deduction.cpp",
+    "scene": "decltype(auto) 函数返回对象或引用",
+    "observed": {
+      "dependent_member_resolution": 2
+    },
+    "context": {
+      "dependent_member_resolution": 2
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_dep_base.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/dependent.cpp",
+    "scene": "this 指针查找依赖基类成员",
+    "observed": {
+      "dependent_member_resolution": 4,
+      "cpp_baseclass_semantics": 2,
+      "dependent_using_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 4,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1
+    },
+    "additional": {
+      "cpp_baseclass_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_dep_base.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/dependent.cpp",
+    "scene": "this 指针查找依赖基类成员",
+    "observed": {
+      "dependent_member_resolution": 4,
+      "cpp_baseclass_semantics": 2,
+      "dependent_using_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 4,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1
+    },
+    "additional": {
+      "cpp_baseclass_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_dep_ctor.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/templates/dependentWrite.cpp",
+    "scene": "依赖类型以圆括号执行聚合初始化",
+    "observed": {
+      "dependent_member_resolution": 2,
+      "dependent_construction": 1,
+      "CXXParenListInitExpr": 1,
+      "member_pointer_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 2,
+      "dependent_construction": 1,
+      "member_pointer_resolution": 1
+    },
+    "additional": {
+      "CXXParenListInitExpr": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_dep_ctor.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/templates/dependentWrite.cpp",
+    "scene": "依赖类型以圆括号执行聚合初始化",
+    "observed": {
+      "dependent_member_resolution": 2,
+      "dependent_construction": 1,
+      "CXXParenListInitExpr": 1,
+      "member_pointer_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 2,
+      "dependent_construction": 1,
+      "member_pointer_resolution": 1
+    },
+    "additional": {
+      "CXXParenListInitExpr": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_dep_pointer.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/templates/dependentWrite.cpp",
+    "scene": "模板成员指针写入目标字段",
+    "observed": {
+      "dependent_member_resolution": 2,
+      "dependent_construction": 1,
+      "member_pointer_resolution": 2
+    },
+    "context": {
+      "dependent_member_resolution": 2,
+      "dependent_construction": 1,
+      "member_pointer_resolution": 1
+    },
+    "additional": {
+      "member_pointer_resolution": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_dep_pointer.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/templates/dependentWrite.cpp",
+    "scene": "模板成员指针写入目标字段",
+    "observed": {
+      "dependent_member_resolution": 2,
+      "dependent_construction": 1,
+      "member_pointer_resolution": 2
+    },
+    "context": {
+      "dependent_member_resolution": 2,
+      "dependent_construction": 1,
+      "member_pointer_resolution": 1
+    },
+    "additional": {
+      "member_pointer_resolution": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_dep_ref.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/templates/dependentWrite.cpp",
+    "scene": "依赖下标产生的引用作为赋值左侧",
+    "observed": {
+      "dependent_member_resolution": 2,
+      "dependent_construction": 1,
+      "member_pointer_resolution": 1,
+      "assignment_location_semantics": 1
+    },
+    "context": {
+      "dependent_member_resolution": 2,
+      "dependent_construction": 1,
+      "member_pointer_resolution": 1
+    },
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_dep_ref.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/templates/dependentWrite.cpp",
+    "scene": "依赖下标产生的引用作为赋值左侧",
+    "observed": {
+      "dependent_member_resolution": 2,
+      "dependent_construction": 1,
+      "member_pointer_resolution": 1,
+      "assignment_location_semantics": 1
+    },
+    "context": {
+      "dependent_member_resolution": 2,
+      "dependent_construction": 1,
+      "member_pointer_resolution": 1
+    },
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_dep_template.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/dependent.cpp",
+    "scene": "template 消歧符指定依赖成员模板",
+    "observed": {
+      "dependent_member_resolution": 4,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 4,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_dep_template.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/dependent.cpp",
+    "scene": "template 消歧符指定依赖成员模板",
+    "observed": {
+      "dependent_member_resolution": 4,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 4,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_dep_typename.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/dependent.cpp",
+    "scene": "typename 指定依赖类型后构造对象",
+    "observed": {
+      "dependent_member_resolution": 4,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 4,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_dep_typename.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/dependent.cpp",
+    "scene": "typename 指定依赖类型后构造对象",
+    "observed": {
+      "dependent_member_resolution": 4,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 4,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_dep_using.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/dependent.cpp",
+    "scene": "using 引入依赖基类名称",
+    "observed": {
+      "dependent_member_resolution": 4,
+      "cpp_baseclass_semantics": 2,
+      "dependent_using_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 4,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1
+    },
+    "additional": {
+      "cpp_baseclass_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_dep_using.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/dependent.cpp",
+    "scene": "using 引入依赖基类名称",
+    "observed": {
+      "dependent_member_resolution": 4,
+      "cpp_baseclass_semantics": 2,
+      "dependent_using_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 4,
+      "cpp_baseclass_semantics": 1,
+      "dependent_using_resolution": 1
+    },
+    "additional": {
+      "cpp_baseclass_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_dep_write.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/templates/dependentWrite.cpp",
+    "scene": "泛型对象按值访问字段并写回",
+    "observed": {
+      "dependent_member_resolution": 2,
+      "dependent_construction": 1,
+      "member_pointer_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 2,
+      "dependent_construction": 1,
+      "member_pointer_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_dep_write.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/templates/dependentWrite.cpp",
+    "scene": "泛型对象按值访问字段并写回",
+    "observed": {
+      "dependent_member_resolution": 2,
+      "dependent_construction": 1,
+      "member_pointer_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 2,
+      "dependent_construction": 1,
+      "member_pointer_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_deque_rotate.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/linked.cpp",
+    "scene": "双端队列取出头部后追加",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_deque_rotate.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/linked.cpp",
+    "scene": "双端队列取出头部后追加",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_dfl_after.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/lifetime/defaults.cpp",
+    "scene": "省略的默认成员在离开作用域时写回",
+    "observed": {
+      "CXXDefaultInitExpr": 1
+    },
+    "context": {},
+    "additional": {
+      "CXXDefaultInitExpr": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_dfl_after.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/lifetime/defaults.cpp",
+    "scene": "省略的默认成员在离开作用域时写回",
+    "observed": {
+      "CXXDefaultInitExpr": 1
+    },
+    "context": {},
+    "additional": {
+      "CXXDefaultInitExpr": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_dfl_frame.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/lifetime/defaults.cpp",
+    "scene": "外层聚合销毁时释放内层默认初始化对象",
+    "observed": {
+      "CXXDefaultInitExpr": 1
+    },
+    "context": {},
+    "additional": {
+      "CXXDefaultInitExpr": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_dfl_frame.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/lifetime/defaults.cpp",
+    "scene": "外层聚合销毁时释放内层默认初始化对象",
+    "observed": {
+      "CXXDefaultInitExpr": 1
+    },
+    "context": {},
+    "additional": {
+      "CXXDefaultInitExpr": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_dfl_order.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/lifetime/defaults.cpp",
+    "scene": "相同目的对象按逆构造顺序更新",
+    "observed": {
+      "CXXDefaultInitExpr": 2
+    },
+    "context": {},
+    "additional": {
+      "CXXDefaultInitExpr": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_dfl_order.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/lifetime/defaults.cpp",
+    "scene": "相同目的对象按逆构造顺序更新",
+    "observed": {
+      "CXXDefaultInitExpr": 2
+    },
+    "context": {},
+    "additional": {
+      "CXXDefaultInitExpr": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_fields_binding.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/idioms/bitfields.cpp",
+    "scene": "位域结构化绑定作为可写左值",
+    "observed": {
+      "structured_binding_reference_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "structured_binding_reference_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_fields_binding.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/idioms/bitfields.cpp",
+    "scene": "位域结构化绑定作为可写左值",
+    "observed": {
+      "structured_binding_reference_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "structured_binding_reference_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_glv_call.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/operators/glvalues.cpp",
+    "scene": "引用返回值经过函数调用后再次选择",
+    "observed": {
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_glv_call.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/operators/glvalues.cpp",
+    "scene": "引用返回值经过函数调用后再次选择",
+    "observed": {
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_glv_comma.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/operators/glvalues.cpp",
+    "scene": "逗号表达式右侧是实际写入目标",
+    "observed": {
+      "BinaryOperator": 1
+    },
+    "context": {},
+    "additional": {
+      "BinaryOperator": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_glv_comma.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/operators/glvalues.cpp",
+    "scene": "逗号表达式右侧是实际写入目标",
+    "observed": {
+      "BinaryOperator": 1
+    },
+    "context": {},
+    "additional": {
+      "BinaryOperator": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_glv_cond.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/operators/glvalues.cpp",
+    "scene": "条件表达式保留两个可选写入位置",
+    "observed": {
+      "BinaryOperator": 1
+    },
+    "context": {},
+    "additional": {
+      "BinaryOperator": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_glv_cond.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/operators/glvalues.cpp",
+    "scene": "条件表达式保留两个可选写入位置",
+    "observed": {
+      "BinaryOperator": 1
+    },
+    "context": {},
+    "additional": {
+      "BinaryOperator": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_image_copy.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/models/image.cpp",
+    "scene": "图像值拷贝与行视图写回",
+    "observed": {
+      "assignment_location_semantics": 2
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_image_copy.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/models/image.cpp",
+    "scene": "图像值拷贝与行视图写回",
+    "observed": {
+      "assignment_location_semantics": 2
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_image_padding.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/models/image.cpp",
+    "scene": "图像行末填充不参与可见像素求和",
+    "observed": {
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_image_padding.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/models/image.cpp",
+    "scene": "图像行末填充不参与可见像素求和",
+    "observed": {
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_image_pitch.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/models/image.cpp",
+    "scene": "带填充的两行图像与实际列",
+    "observed": {
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_image_pitch.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/models/image.cpp",
+    "scene": "带填充的两行图像与实际列",
+    "observed": {
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_image_split.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/models/image.cpp",
+    "scene": "不同区域上的视图共享同一底层数组",
+    "observed": {
+      "assignment_location_semantics": 2
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_image_split.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/models/image.cpp",
+    "scene": "不同区域上的视图共享同一底层数组",
+    "observed": {
+      "assignment_location_semantics": 2
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_inherit_cross.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/inheritance.cpp",
+    "scene": "dynamic_cast 跨基类访问兄弟子对象",
+    "observed": {
+      "cpp_virtual_dispatch": 1,
+      "cpp_baseclass_semantics": 4,
+      "base_or_delegating_constructor": 1
+    },
+    "context": {
+      "cpp_baseclass_semantics": 4,
+      "base_or_delegating_constructor": 1
+    },
+    "additional": {
+      "cpp_virtual_dispatch": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_inherit_cross.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/inheritance.cpp",
+    "scene": "dynamic_cast 跨基类访问兄弟子对象",
+    "observed": {
+      "cpp_virtual_dispatch": 1,
+      "cpp_baseclass_semantics": 4,
+      "base_or_delegating_constructor": 1
+    },
+    "context": {
+      "cpp_baseclass_semantics": 4,
+      "base_or_delegating_constructor": 1
+    },
+    "additional": {
+      "cpp_virtual_dispatch": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_inherit_diamond.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/inheritance.cpp",
+    "scene": "菱形继承共享虚基类子对象",
+    "observed": {
+      "cpp_virtual_dispatch": 1,
+      "cpp_baseclass_semantics": 4,
+      "base_or_delegating_constructor": 1
+    },
+    "context": {
+      "cpp_baseclass_semantics": 4,
+      "base_or_delegating_constructor": 1
+    },
+    "additional": {
+      "cpp_virtual_dispatch": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_inherit_diamond.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/inheritance.cpp",
+    "scene": "菱形继承共享虚基类子对象",
+    "observed": {
+      "cpp_virtual_dispatch": 1,
+      "cpp_baseclass_semantics": 4,
+      "base_or_delegating_constructor": 1
+    },
+    "context": {
+      "cpp_baseclass_semantics": 4,
+      "base_or_delegating_constructor": 1
+    },
+    "additional": {
+      "cpp_virtual_dispatch": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_inherit_hide.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/inheritance.cpp",
+    "scene": "同名字段隐藏和基类限定访问",
+    "observed": {
+      "cpp_baseclass_semantics": 4,
+      "base_or_delegating_constructor": 1
+    },
+    "context": {
+      "cpp_baseclass_semantics": 4,
+      "base_or_delegating_constructor": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_inherit_hide.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/inheritance.cpp",
+    "scene": "同名字段隐藏和基类限定访问",
+    "observed": {
+      "cpp_baseclass_semantics": 4,
+      "base_or_delegating_constructor": 1
+    },
+    "context": {
+      "cpp_baseclass_semantics": 4,
+      "base_or_delegating_constructor": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_inherit_type.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/inheritance.cpp",
+    "scene": "typeid 经多态引用取得动态类型",
+    "observed": {
+      "cpp_virtual_dispatch": 1,
+      "cpp_baseclass_semantics": 4,
+      "base_or_delegating_constructor": 1,
+      "typeid_rtti_semantics": 2
+    },
+    "context": {
+      "cpp_baseclass_semantics": 4,
+      "base_or_delegating_constructor": 1
+    },
+    "additional": {
+      "cpp_virtual_dispatch": 1,
+      "typeid_rtti_semantics": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_inherit_type.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/inheritance.cpp",
+    "scene": "typeid 经多态引用取得动态类型",
+    "observed": {
+      "cpp_virtual_dispatch": 1,
+      "cpp_baseclass_semantics": 4,
+      "base_or_delegating_constructor": 1,
+      "typeid_rtti_semantics": 2
+    },
+    "context": {
+      "cpp_baseclass_semantics": 4,
+      "base_or_delegating_constructor": 1
+    },
+    "additional": {
+      "cpp_virtual_dispatch": 1,
+      "typeid_rtti_semantics": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_inst_direct.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/instances.cpp",
+    "scene": "独立的函数模板显式实例化保留实参位置",
+    "observed": {
+      "dependent_member_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_inst_direct.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/instances.cpp",
+    "scene": "独立的函数模板显式实例化保留实参位置",
+    "observed": {
+      "dependent_member_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_inst_row.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/instances.cpp",
+    "scene": "类模板的实例化点之前已有成员函数体",
+    "observed": {
+      "dependent_member_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_inst_row.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/instances.cpp",
+    "scene": "类模板的实例化点之前已有成员函数体",
+    "observed": {
+      "dependent_member_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_inst_static.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/instances.cpp",
+    "scene": "已实例化类型的静态方法仍按实参计算",
+    "observed": {
+      "dependent_member_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_inst_static.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/instances.cpp",
+    "scene": "已实例化类型的静态方法仍按实参计算",
+    "observed": {
+      "dependent_member_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_inst_wrap.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/instances.cpp",
+    "scene": "函数模板接收已实例化的聚合对象",
+    "observed": {
+      "dependent_member_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_inst_wrap.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/instances.cpp",
+    "scene": "函数模板接收已实例化的聚合对象",
+    "observed": {
+      "dependent_member_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_iter_back.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/containers/iterators.cpp",
+    "scene": "back_inserter 向已有向量末尾复制",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_iter_back.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/containers/iterators.cpp",
+    "scene": "back_inserter 向已有向量末尾复制",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_iter_pair.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/containers/iteration.cpp",
+    "scene": "对映射进行结构化绑定遍历",
+    "observed": {
+      "initializer_list_object_semantics": 1,
+      "structured_binding_reference_semantics": 1,
+      "range_iterator_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1,
+      "structured_binding_reference_semantics": 1,
+      "range_iterator_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_iter_pair.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/containers/iteration.cpp",
+    "scene": "对映射进行结构化绑定遍历",
+    "observed": {
+      "initializer_list_object_semantics": 1,
+      "structured_binding_reference_semantics": 1,
+      "range_iterator_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1,
+      "structured_binding_reference_semantics": 1,
+      "range_iterator_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_lambda_copy.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/closures/state.cpp",
+    "scene": "闭包拷贝隔离累计状态",
+    "observed": {
+      "lambda_capture_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "lambda_capture_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_lambda_copy.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/closures/state.cpp",
+    "scene": "闭包拷贝隔离累计状态",
+    "observed": {
+      "lambda_capture_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "lambda_capture_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_lambda_generic.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/closures/objects.cpp",
+    "scene": "泛型 lambda 推导引用参数并交换值",
+    "observed": {
+      "lambda_capture_semantics": 1,
+      "generic_lambda_instantiation": 1
+    },
+    "context": {
+      "lambda_capture_semantics": 1
+    },
+    "additional": {
+      "generic_lambda_instantiation": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_lambda_generic.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/closures/objects.cpp",
+    "scene": "泛型 lambda 推导引用参数并交换值",
+    "observed": {
+      "lambda_capture_semantics": 1,
+      "generic_lambda_instantiation": 1
+    },
+    "context": {
+      "lambda_capture_semantics": 1
+    },
+    "additional": {
+      "generic_lambda_instantiation": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_lambda_init.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/closures/capture.cpp",
+    "scene": "初始化捕获表达式在创建时求值",
+    "observed": {
+      "lambda_capture_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "lambda_capture_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_lambda_init.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/closures/capture.cpp",
+    "scene": "初始化捕获表达式在创建时求值",
+    "observed": {
+      "lambda_capture_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "lambda_capture_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_lambda_move.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/closures/state.cpp",
+    "scene": "移动捕获独占资源",
+    "observed": {
+      "lambda_capture_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "lambda_capture_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_lambda_move.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/closures/state.cpp",
+    "scene": "移动捕获独占资源",
+    "observed": {
+      "lambda_capture_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "lambda_capture_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_lambda_nested.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/closures/state.cpp",
+    "scene": "嵌套闭包保存不同时间点的值",
+    "observed": {
+      "lambda_capture_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "lambda_capture_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_lambda_nested.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/closures/state.cpp",
+    "scene": "嵌套闭包保存不同时间点的值",
+    "observed": {
+      "lambda_capture_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "lambda_capture_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_lambda_object.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/closures/objects.cpp",
+    "scene": "闭包同时引用成员与按值捕获形参",
+    "observed": {
+      "lambda_capture_semantics": 1
+    },
+    "context": {
+      "lambda_capture_semantics": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_lambda_object.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/closures/objects.cpp",
+    "scene": "闭包同时引用成员与按值捕获形参",
+    "observed": {
+      "lambda_capture_semantics": 1
+    },
+    "context": {
+      "lambda_capture_semantics": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_lambda_template.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/closures/objects.cpp",
+    "scene": "模板 lambda 显式选择非类型实参",
+    "observed": {
+      "lambda_capture_semantics": 1,
+      "generic_lambda_instantiation": 1
+    },
+    "context": {
+      "lambda_capture_semantics": 1
+    },
+    "additional": {
+      "generic_lambda_instantiation": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_lambda_template.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/closures/objects.cpp",
+    "scene": "模板 lambda 显式选择非类型实参",
+    "observed": {
+      "lambda_capture_semantics": 1,
+      "generic_lambda_instantiation": 1
+    },
+    "context": {
+      "lambda_capture_semantics": 1
+    },
+    "additional": {
+      "generic_lambda_instantiation": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_lambda_this.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/closures/objects.cpp",
+    "scene": "this 与星号 this 捕获对对象修改的可见性",
+    "observed": {
+      "lambda_capture_semantics": 1
+    },
+    "context": {
+      "lambda_capture_semantics": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_lambda_this.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/closures/objects.cpp",
+    "scene": "this 与星号 this 捕获对对象修改的可见性",
+    "observed": {
+      "lambda_capture_semantics": 1
+    },
+    "context": {
+      "lambda_capture_semantics": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_list_alloc.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/listinit.cpp",
+    "scene": "动态分配使用不同初始化形式",
+    "observed": {
+      "cpp_allocation_semantics": 1,
+      "cpp_delete_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "cpp_allocation_semantics": 1,
+      "cpp_delete_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_list_alloc.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/listinit.cpp",
+    "scene": "动态分配使用不同初始化形式",
+    "observed": {
+      "initializer_list_object_semantics": 1,
+      "cpp_allocation_semantics": 1,
+      "cpp_delete_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1,
+      "cpp_allocation_semantics": 1,
+      "cpp_delete_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_list_arg.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/listinit.cpp",
+    "scene": "传参时显式对象与裸列表应用不同重载",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_list_ctor.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/listinit.cpp",
+    "scene": "两个参数使用圆括号与花括号选择不同构造函数",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_list_field.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/listinit.cpp",
+    "scene": "指定初始化时显式值覆盖成员默认值",
+    "observed": {
+      "CXXDefaultInitExpr": 1
+    },
+    "context": {},
+    "additional": {
+      "CXXDefaultInitExpr": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_list_insert.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/linked.cpp",
+    "scene": "单向链表 insert_after 的插入位置",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_list_insert.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/linked.cpp",
+    "scene": "单向链表 insert_after 的插入位置",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_list_splice.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/linked.cpp",
+    "scene": "splice 将单个节点转交另一个链表",
+    "observed": {
+      "initializer_list_object_semantics": 2
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_list_splice.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/linked.cpp",
+    "scene": "splice 将单个节点转交另一个链表",
+    "observed": {
+      "initializer_list_object_semantics": 2
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_lookup_adl.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/lookup.cpp",
+    "scene": "命名空间通过实参类型参与查找",
+    "observed": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    },
+    "context": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_lookup_adl.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/lookup.cpp",
+    "scene": "命名空间通过实参类型参与查找",
+    "observed": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    },
+    "context": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_lookup_friend.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/lookup.cpp",
+    "scene": "模板实例化时找到隐藏友元",
+    "observed": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    },
+    "context": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_lookup_friend.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/lookup.cpp",
+    "scene": "模板实例化时找到隐藏友元",
+    "observed": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    },
+    "context": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_lookup_inline.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/lookup.cpp",
+    "scene": "内联命名空间与显式限定候选不同",
+    "observed": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    },
+    "context": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_lookup_inline.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/lookup.cpp",
+    "scene": "内联命名空间与显式限定候选不同",
+    "observed": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    },
+    "context": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_lookup_using.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/lookup.cpp",
+    "scene": "using 恢复基类同名重载",
+    "observed": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    },
+    "context": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_lookup_using.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/lookup.cpp",
+    "scene": "using 恢复基类同名重载",
+    "observed": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    },
+    "context": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_map_assign.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/associative.cpp",
+    "scene": "insert_or_assign 改写既有键",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_map_assign.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/associative.cpp",
+    "scene": "insert_or_assign 改写既有键",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_map_collision.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/nodes.cpp",
+    "scene": "合并时重复键保留在原容器",
+    "observed": {
+      "initializer_list_object_semantics": 2
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_map_collision.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/nodes.cpp",
+    "scene": "合并时重复键保留在原容器",
+    "observed": {
+      "initializer_list_object_semantics": 2
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_map_emplace.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/associative.cpp",
+    "scene": "try_emplace 对已有键不覆盖",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_map_emplace.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/associative.cpp",
+    "scene": "try_emplace 对已有键不覆盖",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_map_extract.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/associative.cpp",
+    "scene": "节点句柄取出并改名后重新插入",
+    "observed": {
+      "initializer_list_object_semantics": 1,
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1,
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_map_extract.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/associative.cpp",
+    "scene": "节点句柄取出并改名后重新插入",
+    "observed": {
+      "initializer_list_object_semantics": 1,
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1,
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_map_failed.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/nodes.cpp",
+    "scene": "插入失败通过结果对象交还节点",
+    "observed": {
+      "initializer_list_object_semantics": 2
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_map_failed.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/nodes.cpp",
+    "scene": "插入失败通过结果对象交还节点",
+    "observed": {
+      "initializer_list_object_semantics": 2
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_map_key.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/nodes.cpp",
+    "scene": "节点句柄修改键后重新插入",
+    "observed": {
+      "initializer_list_object_semantics": 1,
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1,
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_map_key.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/nodes.cpp",
+    "scene": "节点句柄修改键后重新插入",
+    "observed": {
+      "initializer_list_object_semantics": 1,
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1,
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_map_keys.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/associative.cpp",
+    "scene": "映射键相邻但对应不同值",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_map_keys.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/associative.cpp",
+    "scene": "映射键相邻但对应不同值",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_map_splice.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/nodes.cpp",
+    "scene": "链表节点移动后原迭代器仍指向该元素",
+    "observed": {
+      "initializer_list_object_semantics": 2
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_map_splice.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/nodes.cpp",
+    "scene": "链表节点移动后原迭代器仍指向该元素",
+    "observed": {
+      "initializer_list_object_semantics": 2
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_method_ptr.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/dispatch/qualifiers.cpp",
+    "scene": "显式消歧后调用重载成员指针",
+    "observed": {
+      "member_pointer_resolution": 1
+    },
+    "context": {},
+    "additional": {
+      "member_pointer_resolution": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_method_ptr.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/dispatch/qualifiers.cpp",
+    "scene": "显式消歧后调用重载成员指针",
+    "observed": {
+      "member_pointer_resolution": 1
+    },
+    "context": {},
+    "additional": {
+      "member_pointer_resolution": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_move_assign.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/lifetime/move.cpp",
+    "scene": "移动赋值从旧对象取出并写回固定值",
+    "observed": {
+      "dependent_name_resolution": 2
+    },
+    "context": {
+      "dependent_name_resolution": 2
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_move_assign.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/lifetime/move.cpp",
+    "scene": "移动赋值从旧对象取出并写回固定值",
+    "observed": {
+      "dependent_name_resolution": 2
+    },
+    "context": {
+      "dependent_name_resolution": 2
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_move_custom.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/lifetime/move.cpp",
+    "scene": "自定义移动构造显式重置源对象",
+    "observed": {
+      "dependent_name_resolution": 2
+    },
+    "context": {
+      "dependent_name_resolution": 2
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_move_custom.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/lifetime/move.cpp",
+    "scene": "自定义移动构造显式重置源对象",
+    "observed": {
+      "dependent_name_resolution": 2
+    },
+    "context": {
+      "dependent_name_resolution": 2
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_move_exchange.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/lifetime/move.cpp",
+    "scene": "exchange 的旧值与目标新值",
+    "observed": {
+      "dependent_name_resolution": 2
+    },
+    "context": {
+      "dependent_name_resolution": 2
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_move_exchange.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/lifetime/move.cpp",
+    "scene": "exchange 的旧值与目标新值",
+    "observed": {
+      "dependent_name_resolution": 2
+    },
+    "context": {
+      "dependent_name_resolution": 2
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_move_forward.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/lifetime/move.cpp",
+    "scene": "完美转发选择右值或左值重载",
+    "observed": {
+      "dependent_name_resolution": 2
+    },
+    "context": {
+      "dependent_name_resolution": 2
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_move_forward.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/lifetime/move.cpp",
+    "scene": "完美转发选择右值或左值重载",
+    "observed": {
+      "dependent_name_resolution": 2
+    },
+    "context": {
+      "dependent_name_resolution": 2
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_new_deleter.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/lifetime/allocation.cpp",
+    "scene": "独占指针自定义删除器回写数值",
+    "observed": {
+      "cpp_allocation_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "cpp_allocation_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_new_deleter.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/lifetime/allocation.cpp",
+    "scene": "独占指针自定义删除器回写数值",
+    "observed": {
+      "cpp_allocation_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "cpp_allocation_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_new_init.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/lifetime/allocation.cpp",
+    "scene": "标量 new 调用显式构造函数",
+    "observed": {
+      "cpp_allocation_semantics": 1,
+      "cpp_delete_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "cpp_allocation_semantics": 1,
+      "cpp_delete_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_new_init.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/lifetime/allocation.cpp",
+    "scene": "标量 new 调用显式构造函数",
+    "observed": {
+      "cpp_allocation_semantics": 1,
+      "cpp_delete_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "cpp_allocation_semantics": 1,
+      "cpp_delete_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_new_placement.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/lifetime/allocation.cpp",
+    "scene": "定位构造两次并遵守对象生存期",
+    "observed": {
+      "cpp_allocation_semantics": 2
+    },
+    "context": {},
+    "additional": {
+      "cpp_allocation_semantics": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_new_placement.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/lifetime/allocation.cpp",
+    "scene": "定位构造两次并遵守对象生存期",
+    "observed": {
+      "cpp_allocation_semantics": 2
+    },
+    "context": {},
+    "additional": {
+      "cpp_allocation_semantics": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_order_set.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/numeric/ordering.cpp",
+    "scene": "有序集合的重复插入和固定元素",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_order_set.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/numeric/ordering.cpp",
+    "scene": "有序集合的重复插入和固定元素",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_owner_array.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/storage.cpp",
+    "scene": "数组独占指针下标访问",
+    "observed": {
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_owner_array.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/storage.cpp",
+    "scene": "数组独占指针下标访问",
+    "observed": {
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_owner_local.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/storage.cpp",
+    "scene": "独占指针解引用与局部快照",
+    "observed": {
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_owner_local.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/storage.cpp",
+    "scene": "独占指针解引用与局部快照",
+    "observed": {
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_pack_expand.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/packs.cpp",
+    "scene": "包展开对每一项应用同一倍数",
+    "observed": {
+      "CXXFoldExpr": 2,
+      "dependent_name_resolution": 3,
+      "PackExpansionExpr": 2
+    },
+    "context": {
+      "CXXFoldExpr": 2,
+      "dependent_name_resolution": 3,
+      "PackExpansionExpr": 2
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_pack_expand.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/packs.cpp",
+    "scene": "包展开对每一项应用同一倍数",
+    "observed": {
+      "CXXFoldExpr": 2,
+      "dependent_name_resolution": 3,
+      "PackExpansionExpr": 2
+    },
+    "context": {
+      "CXXFoldExpr": 2,
+      "dependent_name_resolution": 3,
+      "PackExpansionExpr": 2
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_pack_indices.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/packs.cpp",
+    "scene": "index_sequence 选择元组的子序列",
+    "observed": {
+      "CXXFoldExpr": 2,
+      "dependent_name_resolution": 3,
+      "PackExpansionExpr": 2
+    },
+    "context": {
+      "CXXFoldExpr": 2,
+      "dependent_name_resolution": 3,
+      "PackExpansionExpr": 2
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_pack_indices.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/packs.cpp",
+    "scene": "index_sequence 选择元组的子序列",
+    "observed": {
+      "CXXFoldExpr": 2,
+      "dependent_name_resolution": 3,
+      "PackExpansionExpr": 2
+    },
+    "context": {
+      "CXXFoldExpr": 2,
+      "dependent_name_resolution": 3,
+      "PackExpansionExpr": 2
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_pack_lam_alias.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/idioms/capturePack.cpp",
+    "scene": "同一对象多次出现在引用参数包",
+    "observed": {
+      "CXXFoldExpr": 3,
+      "lambda_capture_semantics": 5,
+      "dependent_name_resolution": 1,
+      "dependent_construction": 1,
+      "PackExpansionExpr": 1,
+      "generic_lambda_instantiation": 1,
+      "dependent_parenthesized_initialization": 1
+    },
+    "context": {
+      "CXXFoldExpr": 3,
+      "lambda_capture_semantics": 4,
+      "dependent_name_resolution": 1,
+      "dependent_construction": 1,
+      "PackExpansionExpr": 1,
+      "generic_lambda_instantiation": 1,
+      "dependent_parenthesized_initialization": 1
+    },
+    "additional": {
+      "lambda_capture_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_pack_lam_alias.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/idioms/capturePack.cpp",
+    "scene": "同一对象多次出现在引用参数包",
+    "observed": {
+      "CXXFoldExpr": 3,
+      "lambda_capture_semantics": 5,
+      "dependent_name_resolution": 1,
+      "dependent_construction": 1,
+      "PackExpansionExpr": 1,
+      "generic_lambda_instantiation": 1,
+      "dependent_parenthesized_initialization": 1
+    },
+    "context": {
+      "CXXFoldExpr": 3,
+      "lambda_capture_semantics": 4,
+      "dependent_name_resolution": 1,
+      "dependent_construction": 1,
+      "PackExpansionExpr": 1,
+      "generic_lambda_instantiation": 1,
+      "dependent_parenthesized_initialization": 1
+    },
+    "additional": {
+      "lambda_capture_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_pack_lam_get.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/idioms/capturePack.cpp",
+    "scene": "包捕获和模板 lambda 索引共同决定结果",
+    "observed": {
+      "CXXFoldExpr": 3,
+      "lambda_capture_semantics": 5,
+      "dependent_name_resolution": 2,
+      "dependent_construction": 1,
+      "PackExpansionExpr": 1,
+      "generic_lambda_instantiation": 2,
+      "dependent_parenthesized_initialization": 1
+    },
+    "context": {
+      "CXXFoldExpr": 3,
+      "lambda_capture_semantics": 4,
+      "dependent_name_resolution": 1,
+      "dependent_construction": 1,
+      "PackExpansionExpr": 1,
+      "generic_lambda_instantiation": 1,
+      "dependent_parenthesized_initialization": 1
+    },
+    "additional": {
+      "lambda_capture_semantics": 1,
+      "dependent_name_resolution": 1,
+      "generic_lambda_instantiation": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_pack_lam_get.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/idioms/capturePack.cpp",
+    "scene": "包捕获和模板 lambda 索引共同决定结果",
+    "observed": {
+      "CXXFoldExpr": 3,
+      "lambda_capture_semantics": 5,
+      "dependent_name_resolution": 2,
+      "dependent_construction": 1,
+      "PackExpansionExpr": 1,
+      "generic_lambda_instantiation": 2,
+      "dependent_parenthesized_initialization": 1
+    },
+    "context": {
+      "CXXFoldExpr": 3,
+      "lambda_capture_semantics": 4,
+      "dependent_name_resolution": 1,
+      "dependent_construction": 1,
+      "PackExpansionExpr": 1,
+      "generic_lambda_instantiation": 1,
+      "dependent_parenthesized_initialization": 1
+    },
+    "additional": {
+      "lambda_capture_semantics": 1,
+      "dependent_name_resolution": 1,
+      "generic_lambda_instantiation": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_pack_lam_operation.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/idioms/capturePack.cpp",
+    "scene": "初始化捕获展开时逐项计算表达式",
+    "observed": {
+      "CXXFoldExpr": 3,
+      "lambda_capture_semantics": 5,
+      "dependent_name_resolution": 1,
+      "dependent_construction": 1,
+      "PackExpansionExpr": 1,
+      "generic_lambda_instantiation": 1,
+      "dependent_parenthesized_initialization": 1
+    },
+    "context": {
+      "CXXFoldExpr": 3,
+      "lambda_capture_semantics": 4,
+      "dependent_name_resolution": 1,
+      "dependent_construction": 1,
+      "PackExpansionExpr": 1,
+      "generic_lambda_instantiation": 1,
+      "dependent_parenthesized_initialization": 1
+    },
+    "additional": {
+      "lambda_capture_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_pack_lam_operation.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/idioms/capturePack.cpp",
+    "scene": "初始化捕获展开时逐项计算表达式",
+    "observed": {
+      "CXXFoldExpr": 3,
+      "lambda_capture_semantics": 5,
+      "dependent_name_resolution": 1,
+      "dependent_construction": 1,
+      "PackExpansionExpr": 1,
+      "generic_lambda_instantiation": 1,
+      "dependent_parenthesized_initialization": 1
+    },
+    "context": {
+      "CXXFoldExpr": 3,
+      "lambda_capture_semantics": 4,
+      "dependent_name_resolution": 1,
+      "dependent_construction": 1,
+      "PackExpansionExpr": 1,
+      "generic_lambda_instantiation": 1,
+      "dependent_parenthesized_initialization": 1
+    },
+    "additional": {
+      "lambda_capture_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_pack_lam_snapshot.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/idioms/capturePack.cpp",
+    "scene": "按值初始化捕获包与按引用初始化捕获包",
+    "observed": {
+      "CXXFoldExpr": 3,
+      "lambda_capture_semantics": 6,
+      "dependent_name_resolution": 1,
+      "dependent_construction": 1,
+      "PackExpansionExpr": 1,
+      "generic_lambda_instantiation": 1,
+      "dependent_parenthesized_initialization": 1
+    },
+    "context": {
+      "CXXFoldExpr": 3,
+      "lambda_capture_semantics": 4,
+      "dependent_name_resolution": 1,
+      "dependent_construction": 1,
+      "PackExpansionExpr": 1,
+      "generic_lambda_instantiation": 1,
+      "dependent_parenthesized_initialization": 1
+    },
+    "additional": {
+      "lambda_capture_semantics": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_pack_lam_snapshot.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/idioms/capturePack.cpp",
+    "scene": "按值初始化捕获包与按引用初始化捕获包",
+    "observed": {
+      "CXXFoldExpr": 3,
+      "lambda_capture_semantics": 6,
+      "dependent_name_resolution": 1,
+      "dependent_construction": 1,
+      "PackExpansionExpr": 1,
+      "generic_lambda_instantiation": 1,
+      "dependent_parenthesized_initialization": 1
+    },
+    "context": {
+      "CXXFoldExpr": 3,
+      "lambda_capture_semantics": 4,
+      "dependent_name_resolution": 1,
+      "dependent_construction": 1,
+      "PackExpansionExpr": 1,
+      "generic_lambda_instantiation": 1,
+      "dependent_parenthesized_initialization": 1
+    },
+    "additional": {
+      "lambda_capture_semantics": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_pack_order.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/packs.cpp",
+    "scene": "逗号折叠只保留最后一次写入",
+    "observed": {
+      "CXXFoldExpr": 2,
+      "dependent_name_resolution": 3,
+      "PackExpansionExpr": 2
+    },
+    "context": {
+      "CXXFoldExpr": 2,
+      "dependent_name_resolution": 3,
+      "PackExpansionExpr": 2
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_pack_order.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/packs.cpp",
+    "scene": "逗号折叠只保留最后一次写入",
+    "observed": {
+      "CXXFoldExpr": 2,
+      "dependent_name_resolution": 3,
+      "PackExpansionExpr": 2
+    },
+    "context": {
+      "CXXFoldExpr": 2,
+      "dependent_name_resolution": 3,
+      "PackExpansionExpr": 2
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_pack_sum.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/packs.cpp",
+    "scene": "加法折叠的每个实参和抵消项",
+    "observed": {
+      "CXXFoldExpr": 2,
+      "dependent_name_resolution": 3,
+      "PackExpansionExpr": 2
+    },
+    "context": {
+      "CXXFoldExpr": 2,
+      "dependent_name_resolution": 3,
+      "PackExpansionExpr": 2
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_pack_sum.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/packs.cpp",
+    "scene": "加法折叠的每个实参和抵消项",
+    "observed": {
+      "CXXFoldExpr": 2,
+      "dependent_name_resolution": 3,
+      "PackExpansionExpr": 2
+    },
+    "context": {
+      "CXXFoldExpr": 2,
+      "dependent_name_resolution": 3,
+      "PackExpansionExpr": 2
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_proxy_flip.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/proxies.cpp",
+    "scene": "按位翻转一个代理对象",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_proxy_flip.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/proxies.cpp",
+    "scene": "按位翻转一个代理对象",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_pseudo_old.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/lifetime/pseudo.cpp",
+    "scene": "同一存储连续放置整数并保留前一次的副本",
+    "observed": {
+      "dependent_parenthesized_initialization": 2,
+      "cpp_allocation_semantics": 4,
+      "pseudo_destructor_lifetime": 4
+    },
+    "context": {
+      "dependent_parenthesized_initialization": 2,
+      "cpp_allocation_semantics": 2,
+      "pseudo_destructor_lifetime": 2
+    },
+    "additional": {
+      "cpp_allocation_semantics": 2,
+      "pseudo_destructor_lifetime": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_pseudo_old.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/lifetime/pseudo.cpp",
+    "scene": "同一存储连续放置整数并保留前一次的副本",
+    "observed": {
+      "dependent_parenthesized_initialization": 2,
+      "cpp_allocation_semantics": 4,
+      "pseudo_destructor_lifetime": 4
+    },
+    "context": {
+      "dependent_parenthesized_initialization": 2,
+      "cpp_allocation_semantics": 2,
+      "pseudo_destructor_lifetime": 2
+    },
+    "additional": {
+      "cpp_allocation_semantics": 2,
+      "pseudo_destructor_lifetime": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_pseudo_record.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/lifetime/pseudo.cpp",
+    "scene": "模板替换为记录类型后的显式析构",
+    "observed": {
+      "dependent_parenthesized_initialization": 2,
+      "cpp_allocation_semantics": 4,
+      "pseudo_destructor_lifetime": 2
+    },
+    "context": {
+      "dependent_parenthesized_initialization": 2,
+      "cpp_allocation_semantics": 2,
+      "pseudo_destructor_lifetime": 2
+    },
+    "additional": {
+      "cpp_allocation_semantics": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_pseudo_record.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/lifetime/pseudo.cpp",
+    "scene": "模板替换为记录类型后的显式析构",
+    "observed": {
+      "dependent_parenthesized_initialization": 2,
+      "cpp_allocation_semantics": 4,
+      "pseudo_destructor_lifetime": 2
+    },
+    "context": {
+      "dependent_parenthesized_initialization": 2,
+      "cpp_allocation_semantics": 2,
+      "pseudo_destructor_lifetime": 2
+    },
+    "additional": {
+      "cpp_allocation_semantics": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_pseudo_scalar.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/lifetime/pseudo.cpp",
+    "scene": "标量伪析构后的读取仅使用新对象或旧副本",
+    "observed": {
+      "dependent_parenthesized_initialization": 2,
+      "cpp_allocation_semantics": 4,
+      "pseudo_destructor_lifetime": 4
+    },
+    "context": {
+      "dependent_parenthesized_initialization": 2,
+      "cpp_allocation_semantics": 2,
+      "pseudo_destructor_lifetime": 2
+    },
+    "additional": {
+      "cpp_allocation_semantics": 2,
+      "pseudo_destructor_lifetime": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_pseudo_scalar.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/lifetime/pseudo.cpp",
+    "scene": "标量伪析构后的读取仅使用新对象或旧副本",
+    "observed": {
+      "dependent_parenthesized_initialization": 2,
+      "cpp_allocation_semantics": 4,
+      "pseudo_destructor_lifetime": 4
+    },
+    "context": {
+      "dependent_parenthesized_initialization": 2,
+      "cpp_allocation_semantics": 2,
+      "pseudo_destructor_lifetime": 2
+    },
+    "additional": {
+      "cpp_allocation_semantics": 2,
+      "pseudo_destructor_lifetime": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_pseudo_scope.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/lifetime/pseudo.cpp",
+    "scene": "两次重建选择不同的初始内容",
+    "observed": {
+      "dependent_parenthesized_initialization": 2,
+      "cpp_allocation_semantics": 4,
+      "pseudo_destructor_lifetime": 4
+    },
+    "context": {
+      "dependent_parenthesized_initialization": 2,
+      "cpp_allocation_semantics": 2,
+      "pseudo_destructor_lifetime": 2
+    },
+    "additional": {
+      "cpp_allocation_semantics": 2,
+      "pseudo_destructor_lifetime": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_pseudo_scope.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/lifetime/pseudo.cpp",
+    "scene": "两次重建选择不同的初始内容",
+    "observed": {
+      "dependent_parenthesized_initialization": 2,
+      "cpp_allocation_semantics": 4,
+      "pseudo_destructor_lifetime": 4
+    },
+    "context": {
+      "dependent_parenthesized_initialization": 2,
+      "cpp_allocation_semantics": 2,
+      "pseudo_destructor_lifetime": 2
+    },
+    "additional": {
+      "cpp_allocation_semantics": 2,
+      "pseudo_destructor_lifetime": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_rec_mutual.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/idioms/recursion.cpp",
+    "scene": "互递归的奇偶深度影响最终选择",
+    "observed": {
+      "dependent_name_resolution": 1
+    },
+    "context": {
+      "dependent_name_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_rec_mutual.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/idioms/recursion.cpp",
+    "scene": "互递归的奇偶深度影响最终选择",
+    "observed": {
+      "dependent_name_resolution": 1
+    },
+    "context": {
+      "dependent_name_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_rec_release.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/idioms/recursion.cpp",
+    "scene": "移走子节点后的不同子树",
+    "observed": {
+      "dependent_name_resolution": 1
+    },
+    "context": {
+      "dependent_name_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_rec_release.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/idioms/recursion.cpp",
+    "scene": "移走子节点后的不同子树",
+    "observed": {
+      "dependent_name_resolution": 1
+    },
+    "context": {
+      "dependent_name_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_rec_template.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/idioms/recursion.cpp",
+    "scene": "以编译期整数为终止条件的模板递归",
+    "observed": {
+      "dependent_name_resolution": 1
+    },
+    "context": {
+      "dependent_name_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_rec_template.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/idioms/recursion.cpp",
+    "scene": "以编译期整数为终止条件的模板递归",
+    "observed": {
+      "dependent_name_resolution": 1
+    },
+    "context": {
+      "dependent_name_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_rec_tree.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/idioms/recursion.cpp",
+    "scene": "递归累加指针子树和仅读取根节点",
+    "observed": {
+      "dependent_name_resolution": 1
+    },
+    "context": {
+      "dependent_name_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_rec_tree.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/idioms/recursion.cpp",
+    "scene": "递归累加指针子树和仅读取根节点",
+    "observed": {
+      "dependent_name_resolution": 1
+    },
+    "context": {
+      "dependent_name_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_resource_cast.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/idioms/resource.cpp",
+    "scene": "共享指针动态转换可能产生空指针",
+    "observed": {
+      "cpp_baseclass_semantics": 1,
+      "base_or_delegating_constructor": 1,
+      "cpp_virtual_dispatch": 1
+    },
+    "context": {
+      "cpp_baseclass_semantics": 1,
+      "base_or_delegating_constructor": 1,
+      "cpp_virtual_dispatch": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_resource_cast.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/idioms/resource.cpp",
+    "scene": "共享指针动态转换可能产生空指针",
+    "observed": {
+      "cpp_baseclass_semantics": 1,
+      "base_or_delegating_constructor": 1,
+      "cpp_virtual_dispatch": 1
+    },
+    "context": {
+      "cpp_baseclass_semantics": 1,
+      "base_or_delegating_constructor": 1,
+      "cpp_virtual_dispatch": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_resource_self.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/idioms/resource.cpp",
+    "scene": "shared_from_this 返回同一对象的另一个所有者",
+    "observed": {
+      "cpp_baseclass_semantics": 1,
+      "base_or_delegating_constructor": 1,
+      "cpp_virtual_dispatch": 1
+    },
+    "context": {
+      "cpp_baseclass_semantics": 1,
+      "base_or_delegating_constructor": 1,
+      "cpp_virtual_dispatch": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_resource_self.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/idioms/resource.cpp",
+    "scene": "shared_from_this 返回同一对象的另一个所有者",
+    "observed": {
+      "cpp_baseclass_semantics": 1,
+      "base_or_delegating_constructor": 1,
+      "cpp_virtual_dispatch": 1
+    },
+    "context": {
+      "cpp_baseclass_semantics": 1,
+      "base_or_delegating_constructor": 1,
+      "cpp_virtual_dispatch": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_resource_swap.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/idioms/resource.cpp",
+    "scene": "独占对象交换所有权后读取",
+    "observed": {
+      "cpp_baseclass_semantics": 1,
+      "base_or_delegating_constructor": 1,
+      "cpp_virtual_dispatch": 1
+    },
+    "context": {
+      "cpp_baseclass_semantics": 1,
+      "base_or_delegating_constructor": 1,
+      "cpp_virtual_dispatch": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_resource_swap.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/idioms/resource.cpp",
+    "scene": "独占对象交换所有权后读取",
+    "observed": {
+      "cpp_baseclass_semantics": 1,
+      "base_or_delegating_constructor": 1,
+      "cpp_virtual_dispatch": 1
+    },
+    "context": {
+      "cpp_baseclass_semantics": 1,
+      "base_or_delegating_constructor": 1,
+      "cpp_virtual_dispatch": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_resource_weak.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/idioms/resource.cpp",
+    "scene": "weak_from_this 在持有者替换后锁定旧对象",
+    "observed": {
+      "cpp_baseclass_semantics": 1,
+      "base_or_delegating_constructor": 1,
+      "cpp_virtual_dispatch": 1
+    },
+    "context": {
+      "cpp_baseclass_semantics": 1,
+      "base_or_delegating_constructor": 1,
+      "cpp_virtual_dispatch": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_resource_weak.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/idioms/resource.cpp",
+    "scene": "weak_from_this 在持有者替换后锁定旧对象",
+    "observed": {
+      "cpp_baseclass_semantics": 1,
+      "base_or_delegating_constructor": 1,
+      "cpp_virtual_dispatch": 1
+    },
+    "context": {
+      "cpp_baseclass_semantics": 1,
+      "base_or_delegating_constructor": 1,
+      "cpp_virtual_dispatch": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_rewritten_cat.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/operators/rewritten.cpp",
+    "scene": "显式比较类别转换为布尔判断",
+    "observed": {
+      "three_way_comparison_category": 1
+    },
+    "context": {
+      "three_way_comparison_category": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_rewritten_cat.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/operators/rewritten.cpp",
+    "scene": "显式比较类别转换为布尔判断",
+    "observed": {
+      "three_way_comparison_category": 1
+    },
+    "context": {
+      "three_way_comparison_category": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_rewritten_eq.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/operators/rewritten.cpp",
+    "scene": "反向候选把左侧整数转换为比较实参",
+    "observed": {
+      "three_way_comparison_category": 1
+    },
+    "context": {
+      "three_way_comparison_category": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_rewritten_eq.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/operators/rewritten.cpp",
+    "scene": "反向候选把左侧整数转换为比较实参",
+    "observed": {
+      "three_way_comparison_category": 1
+    },
+    "context": {
+      "three_way_comparison_category": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_rewritten_less.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/operators/rewritten.cpp",
+    "scene": "小于关系使用反向三路比较结果",
+    "observed": {
+      "three_way_comparison_category": 1
+    },
+    "context": {
+      "three_way_comparison_category": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_rewritten_less.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/operators/rewritten.cpp",
+    "scene": "小于关系使用反向三路比较结果",
+    "observed": {
+      "three_way_comparison_category": 1
+    },
+    "context": {
+      "three_way_comparison_category": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_rewritten_ne.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/operators/rewritten.cpp",
+    "scene": "不等比较复用等号候选再取反",
+    "observed": {
+      "three_way_comparison_category": 1
+    },
+    "context": {
+      "three_way_comparison_category": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_rewritten_ne.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/operators/rewritten.cpp",
+    "scene": "不等比较复用等号候选再取反",
+    "observed": {
+      "three_way_comparison_category": 1
+    },
+    "context": {
+      "three_way_comparison_category": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_sfinae_cv.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/substitution.cpp",
+    "scene": "移除类型限定后进行类型比较",
+    "observed": {
+      "dependent_member_resolution": 2,
+      "dependent_name_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 2,
+      "dependent_name_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_sfinae_cv.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/substitution.cpp",
+    "scene": "移除类型限定后进行类型比较",
+    "observed": {
+      "dependent_member_resolution": 2,
+      "dependent_name_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 2,
+      "dependent_name_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_sfinae_enable.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/substitution.cpp",
+    "scene": "enable_if 筛选指针形参",
+    "observed": {
+      "dependent_member_resolution": 2,
+      "dependent_name_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 2,
+      "dependent_name_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_sfinae_enable.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/substitution.cpp",
+    "scene": "enable_if 筛选指针形参",
+    "observed": {
+      "dependent_member_resolution": 2,
+      "dependent_name_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 2,
+      "dependent_name_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_sfinae_trail.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/substitution.cpp",
+    "scene": "尾置返回类型替换失败回退到省略参数",
+    "observed": {
+      "dependent_member_resolution": 2,
+      "dependent_name_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 2,
+      "dependent_name_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_sfinae_trail.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/substitution.cpp",
+    "scene": "尾置返回类型替换失败回退到省略参数",
+    "observed": {
+      "dependent_member_resolution": 2,
+      "dependent_name_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 2,
+      "dependent_name_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_sfinae_void.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/substitution.cpp",
+    "scene": "void_t 检查成员存在并选择偏特化",
+    "observed": {
+      "dependent_member_resolution": 2,
+      "dependent_name_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 2,
+      "dependent_name_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_sfinae_void.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/substitution.cpp",
+    "scene": "void_t 检查成员存在并选择偏特化",
+    "observed": {
+      "dependent_member_resolution": 2,
+      "dependent_name_resolution": 1
+    },
+    "context": {
+      "dependent_member_resolution": 2,
+      "dependent_name_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_shared_copy.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/shared.cpp",
+    "scene": "共享指针复制后经副本修改",
+    "observed": {
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_shared_copy.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/shared.cpp",
+    "scene": "共享指针复制后经副本修改",
+    "observed": {
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_shared_weak.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/shared.cpp",
+    "scene": "弱引用锁定和对象更新",
+    "observed": {
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_shared_weak.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/shared.cpp",
+    "scene": "弱引用锁定和对象更新",
+    "observed": {
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_spec_default.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/specialization.cpp",
+    "scene": "默认模板参数经另一层模板转发",
+    "observed": {
+      "dependent_name_resolution": 1
+    },
+    "context": {
+      "dependent_name_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_spec_default.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/specialization.cpp",
+    "scene": "默认模板参数经另一层模板转发",
+    "observed": {
+      "dependent_name_resolution": 1
+    },
+    "context": {
+      "dependent_name_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_spec_full.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/specialization.cpp",
+    "scene": "类模板主模板与完整特化",
+    "observed": {
+      "dependent_name_resolution": 1
+    },
+    "context": {
+      "dependent_name_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_spec_full.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/specialization.cpp",
+    "scene": "类模板主模板与完整特化",
+    "observed": {
+      "dependent_name_resolution": 1
+    },
+    "context": {
+      "dependent_name_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_spec_function.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/specialization.cpp",
+    "scene": "函数模板显式特化替换函数体",
+    "observed": {
+      "dependent_name_resolution": 1
+    },
+    "context": {
+      "dependent_name_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_spec_function.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/specialization.cpp",
+    "scene": "函数模板显式特化替换函数体",
+    "observed": {
+      "dependent_name_resolution": 1
+    },
+    "context": {
+      "dependent_name_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_spec_partial.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/specialization.cpp",
+    "scene": "不同指针形式匹配更具体的偏特化",
+    "observed": {
+      "dependent_name_resolution": 1
+    },
+    "context": {
+      "dependent_name_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_spec_partial.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/specialization.cpp",
+    "scene": "不同指针形式匹配更具体的偏特化",
+    "observed": {
+      "dependent_name_resolution": 1
+    },
+    "context": {
+      "dependent_name_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_state_function.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/idioms/static.cpp",
+    "scene": "函数静态对象按引用返回并重复访问",
+    "observed": {
+      "assignment_location_semantics": 2
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_state_function.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/idioms/static.cpp",
+    "scene": "函数静态对象按引用返回并重复访问",
+    "observed": {
+      "assignment_location_semantics": 2
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 2
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_switch_init.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/switchinit.cpp",
+    "scene": "switch 初始化语句中的局部量参与选择",
+    "observed": {
+      "switch_pre_label_statement": 1,
+      "nested_switch_label_control_flow": 1
+    },
+    "context": {
+      "switch_pre_label_statement": 1,
+      "nested_switch_label_control_flow": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_switch_init.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/switchinit.cpp",
+    "scene": "switch 初始化语句中的局部量参与选择",
+    "observed": {
+      "switch_pre_label_statement": 1,
+      "nested_switch_label_control_flow": 1
+    },
+    "context": {
+      "switch_pre_label_statement": 1,
+      "nested_switch_label_control_flow": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_switch_nested.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/switchinit.cpp",
+    "scene": "标签进入另一层作用域后的写入",
+    "observed": {
+      "switch_pre_label_statement": 1,
+      "nested_switch_label_control_flow": 1
+    },
+    "context": {
+      "switch_pre_label_statement": 1,
+      "nested_switch_label_control_flow": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_switch_nested.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/switchinit.cpp",
+    "scene": "标签进入另一层作用域后的写入",
+    "observed": {
+      "switch_pre_label_statement": 1,
+      "nested_switch_label_control_flow": 1
+    },
+    "context": {
+      "switch_pre_label_statement": 1,
+      "nested_switch_label_control_flow": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_switch_shadow.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/switchinit.cpp",
+    "scene": "选择语句内部的同名量离开作用域后失效",
+    "observed": {
+      "switch_pre_label_statement": 1,
+      "nested_switch_label_control_flow": 1
+    },
+    "context": {
+      "switch_pre_label_statement": 1,
+      "nested_switch_label_control_flow": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_switch_shadow.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/switchinit.cpp",
+    "scene": "选择语句内部的同名量离开作用域后失效",
+    "observed": {
+      "switch_pre_label_statement": 1,
+      "nested_switch_label_control_flow": 1
+    },
+    "context": {
+      "switch_pre_label_statement": 1,
+      "nested_switch_label_control_flow": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_switch_unset.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/switchinit.cpp",
+    "scene": "首标签前只做声明并在各分支内完成赋值",
+    "observed": {
+      "switch_pre_label_statement": 1,
+      "nested_switch_label_control_flow": 1
+    },
+    "context": {
+      "switch_pre_label_statement": 1,
+      "nested_switch_label_control_flow": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_switch_unset.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/switchinit.cpp",
+    "scene": "首标签前只做声明并在各分支内完成赋值",
+    "observed": {
+      "switch_pre_label_statement": 1,
+      "nested_switch_label_control_flow": 1
+    },
+    "context": {
+      "switch_pre_label_statement": 1,
+      "nested_switch_label_control_flow": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_tgt_bracket.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/target.cpp",
+    "scene": "下标操作符在模板实例化后返回引用",
+    "observed": {
+      "dependent_assignment_target": 1
+    },
+    "context": {
+      "dependent_assignment_target": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_tgt_bracket.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/target.cpp",
+    "scene": "下标操作符在模板实例化后返回引用",
+    "observed": {
+      "dependent_assignment_target": 1
+    },
+    "context": {
+      "dependent_assignment_target": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_tgt_call.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/target.cpp",
+    "scene": "依赖函数对象通过引用返回值复合赋值",
+    "observed": {
+      "dependent_assignment_target": 1,
+      "assignment_location_semantics": 1
+    },
+    "context": {
+      "dependent_assignment_target": 1
+    },
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_tgt_call.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/target.cpp",
+    "scene": "依赖函数对象通过引用返回值复合赋值",
+    "observed": {
+      "dependent_assignment_target": 1,
+      "assignment_location_semantics": 1
+    },
+    "context": {
+      "dependent_assignment_target": 1
+    },
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_tgt_copy.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/target.cpp",
+    "scene": "模板对值形参与引用形参的依赖写入",
+    "observed": {
+      "dependent_assignment_target": 1
+    },
+    "context": {
+      "dependent_assignment_target": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_tgt_copy.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/target.cpp",
+    "scene": "模板对值形参与引用形参的依赖写入",
+    "observed": {
+      "dependent_assignment_target": 1
+    },
+    "context": {
+      "dependent_assignment_target": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_tgt_star.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/target.cpp",
+    "scene": "重载解引用作为模板赋值左操作数",
+    "observed": {
+      "dependent_assignment_target": 1,
+      "assignment_location_semantics": 1
+    },
+    "context": {
+      "dependent_assignment_target": 1
+    },
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_tgt_star.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/target.cpp",
+    "scene": "重载解引用作为模板赋值左操作数",
+    "observed": {
+      "dependent_assignment_target": 1,
+      "assignment_location_semantics": 1
+    },
+    "context": {
+      "dependent_assignment_target": 1
+    },
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_tmpl_if.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/constants.cpp",
+    "scene": "if constexpr 丢弃未选中的分支",
+    "observed": {
+      "dependent_name_resolution": 1,
+      "member_pointer_resolution": 1
+    },
+    "context": {
+      "dependent_name_resolution": 1,
+      "member_pointer_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_tmpl_if.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/constants.cpp",
+    "scene": "if constexpr 丢弃未选中的分支",
+    "observed": {
+      "dependent_name_resolution": 1,
+      "member_pointer_resolution": 1
+    },
+    "context": {
+      "dependent_name_resolution": 1,
+      "member_pointer_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_tmpl_index.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/constants.cpp",
+    "scene": "非类型实参指定数组位置",
+    "observed": {
+      "dependent_name_resolution": 1,
+      "member_pointer_resolution": 1
+    },
+    "context": {
+      "dependent_name_resolution": 1,
+      "member_pointer_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_tmpl_index.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/constants.cpp",
+    "scene": "非类型实参指定数组位置",
+    "observed": {
+      "dependent_name_resolution": 1,
+      "member_pointer_resolution": 1
+    },
+    "context": {
+      "dependent_name_resolution": 1,
+      "member_pointer_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_tmpl_member.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/constants.cpp",
+    "scene": "成员指针作为 auto 非类型模板实参",
+    "observed": {
+      "dependent_name_resolution": 1,
+      "member_pointer_resolution": 2
+    },
+    "context": {
+      "dependent_name_resolution": 1,
+      "member_pointer_resolution": 1
+    },
+    "additional": {
+      "member_pointer_resolution": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_tmpl_member.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/constants.cpp",
+    "scene": "成员指针作为 auto 非类型模板实参",
+    "observed": {
+      "dependent_name_resolution": 1,
+      "member_pointer_resolution": 2
+    },
+    "context": {
+      "dependent_name_resolution": 1,
+      "member_pointer_resolution": 1
+    },
+    "additional": {
+      "member_pointer_resolution": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_tmpl_struct.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/constants.cpp",
+    "scene": "结构化类类型作为非类型模板实参",
+    "observed": {
+      "dependent_name_resolution": 1,
+      "member_pointer_resolution": 1
+    },
+    "context": {
+      "dependent_name_resolution": 1,
+      "member_pointer_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_tmpl_struct.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/templates/constants.cpp",
+    "scene": "结构化类类型作为非类型模板实参",
+    "observed": {
+      "dependent_name_resolution": 1,
+      "member_pointer_resolution": 1
+    },
+    "context": {
+      "dependent_name_resolution": 1,
+      "member_pointer_resolution": 1
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_tuple_alias.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/binding/tupleprotocol.cpp",
+    "scene": "按引用分解后修改映射的原始字段",
+    "observed": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1,
+      "structured_binding_reference_semantics": 1
+    },
+    "context": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    },
+    "additional": {
+      "structured_binding_reference_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_tuple_alias.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/binding/tupleprotocol.cpp",
+    "scene": "按引用分解后修改映射的原始字段",
+    "observed": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1,
+      "structured_binding_reference_semantics": 1
+    },
+    "context": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    },
+    "additional": {
+      "structured_binding_reference_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_tuple_const.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/binding/tupleprotocol.cpp",
+    "scene": "只读绑定观察原记录的后续改变",
+    "observed": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1,
+      "structured_binding_reference_semantics": 1
+    },
+    "context": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    },
+    "additional": {
+      "structured_binding_reference_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_tuple_const.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/binding/tupleprotocol.cpp",
+    "scene": "只读绑定观察原记录的后续改变",
+    "observed": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1,
+      "structured_binding_reference_semantics": 1
+    },
+    "context": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    },
+    "additional": {
+      "structured_binding_reference_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_tuple_judge.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/binding/tupleprotocol.cpp",
+    "scene": "自定义 get 调换结构化绑定可见的成员次序",
+    "observed": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1,
+      "structured_binding_reference_semantics": 1
+    },
+    "context": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    },
+    "additional": {
+      "structured_binding_reference_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_tuple_judge.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/binding/tupleprotocol.cpp",
+    "scene": "自定义 get 调换结构化绑定可见的成员次序",
+    "observed": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1,
+      "structured_binding_reference_semantics": 1
+    },
+    "context": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    },
+    "additional": {
+      "structured_binding_reference_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_tuple_rvalue.a",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/binding/tupleprotocol.cpp",
+    "scene": "临时对象通过右值分解延长生存期",
+    "observed": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1,
+      "structured_binding_reference_semantics": 1
+    },
+    "context": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    },
+    "additional": {
+      "structured_binding_reference_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_tuple_rvalue.b",
+    "language": "cpp",
+    "source": "cases/cpp/completeness/binding/tupleprotocol.cpp",
+    "scene": "临时对象通过右值分解延长生存期",
+    "observed": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1,
+      "structured_binding_reference_semantics": 1
+    },
+    "context": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    },
+    "additional": {
+      "structured_binding_reference_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_vector_emplace.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/vector.cpp",
+    "scene": "emplace_back 返回新元素引用",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_vector_emplace.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/vector.cpp",
+    "scene": "emplace_back 返回新元素引用",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_vector_erase.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/vector.cpp",
+    "scene": "erase 返回下一个有效迭代器",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_vector_erase.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/vector.cpp",
+    "scene": "erase 返回下一个有效迭代器",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_vector_insert.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/vector.cpp",
+    "scene": "在向量中间插入并移动后续元素",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_vector_insert.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/containers/vector.cpp",
+    "scene": "在向量中间插入并移动后续元素",
+    "observed": {
+      "initializer_list_object_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "initializer_list_object_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_view_overlap.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/views.cpp",
+    "scene": "部分重叠的两个切片分别读取",
+    "observed": {
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_view_overlap.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/views.cpp",
+    "scene": "部分重叠的两个切片分别读取",
+    "observed": {
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_view_sub.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/views.cpp",
+    "scene": "span 子视图与原数组共享存储",
+    "observed": {
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_view_sub.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/views.cpp",
+    "scene": "span 子视图与原数组共享存储",
+    "observed": {
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_virt_defaults.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/virtuals.cpp",
+    "scene": "动态分派与默认实参按静态类型绑定",
+    "observed": {
+      "cpp_virtual_dispatch": 3
+    },
+    "context": {
+      "cpp_virtual_dispatch": 3
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_virt_defaults.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/virtuals.cpp",
+    "scene": "动态分派与默认实参按静态类型绑定",
+    "observed": {
+      "cpp_virtual_dispatch": 3
+    },
+    "context": {
+      "cpp_virtual_dispatch": 3
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_virt_ref.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/virtuals.cpp",
+    "scene": "基类引用虚调用与限定基类调用",
+    "observed": {
+      "cpp_virtual_dispatch": 3
+    },
+    "context": {
+      "cpp_virtual_dispatch": 3
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_virt_ref.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/virtuals.cpp",
+    "scene": "基类引用虚调用与限定基类调用",
+    "observed": {
+      "cpp_virtual_dispatch": 3
+    },
+    "context": {
+      "cpp_virtual_dispatch": 3
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_virt_select.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/virtuals.cpp",
+    "scene": "按分支选择多态对象指针",
+    "observed": {
+      "cpp_virtual_dispatch": 3
+    },
+    "context": {
+      "cpp_virtual_dispatch": 3
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_virt_select.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/virtuals.cpp",
+    "scene": "按分支选择多态对象指针",
+    "observed": {
+      "cpp_virtual_dispatch": 3
+    },
+    "context": {
+      "cpp_virtual_dispatch": 3
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_virt_slice.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/virtuals.cpp",
+    "scene": "按值传递发生对象切片",
+    "observed": {
+      "cpp_virtual_dispatch": 3
+    },
+    "context": {
+      "cpp_virtual_dispatch": 3
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_virt_slice.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/dispatch/virtuals.cpp",
+    "scene": "按值传递发生对象切片",
+    "observed": {
+      "cpp_virtual_dispatch": 3
+    },
+    "context": {
+      "cpp_virtual_dispatch": 3
+    },
+    "additional": {},
+    "removed": {}
+  },
+  {
+    "id": "cx_wrap_table.a",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/wrappers.cpp",
+    "scene": "引用包装器数组对不同位置写回",
+    "observed": {
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  },
+  {
+    "id": "cx_wrap_table.b",
+    "language": "cpp",
+    "source": "cases/cpp/accuracy/binding/wrappers.cpp",
+    "scene": "引用包装器数组对不同位置写回",
+    "observed": {
+      "assignment_location_semantics": 1
+    },
+    "context": {},
+    "additional": {
+      "assignment_location_semantics": 1
+    },
+    "removed": {}
+  }
+]

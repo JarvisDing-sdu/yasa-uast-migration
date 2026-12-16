@@ -1,6 +1,6 @@
 /*
  * evaluation information start
- * real case = false
+ * real case = true
  * evaluation item = 宏替换
  * scene introduction = GNU 具名变参 args...：收集其余全部实参
  * bind_url = c_semantics/preprocessor/macro_gnu_named_variadic_T

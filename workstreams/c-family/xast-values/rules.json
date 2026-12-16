@@ -1,0 +1,16 @@
+{
+  "version": "c-family-values-1.0",
+  "scope": "return_value_dependence",
+  "standards": {"c": "c11", "cpp": "c++20"},
+  "observation": {"function": "int f(int x, int k)", "x": [0, 1, 2, 3], "k": [0, 1], "order": "k_then_x"},
+  "T": "exists_fixed_k_with_two_distinct_return_values",
+  "F": "constant_within_every_fixed_k",
+  "pair": "both_members_correct",
+  "prediction": {"columns": ["id", "prediction"], "labels": ["T", "F"], "missing": "reject", "duplicates": "reject", "extra": "reject"},
+  "splits": ["core", "review"],
+  "axes": ["accuracy", "completeness"],
+  "levels": [1, 2, 3],
+  "cohorts": ["c11-base", "c11-extension", "cpp20"],
+  "audit": {"compilers": [["clang", "clang++"], ["gcc", "g++"]], "optimization": ["0", "2"], "orders": ["forward", "reverse", "rotate"]},
+  "exclude_from_score": ["parser_diagnostics", "external_library_observations", "boundary_probes"]
+}

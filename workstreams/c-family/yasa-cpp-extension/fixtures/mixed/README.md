@@ -9,7 +9,7 @@ Node crypto; it imports no production ID, parser, or runner helpers.
 Run from `engine`:
 
 ```text
-node --import tsx node_modules/mocha/bin/mocha test/c-family/test-mixed-cli.ts
+node --import tsx node_modules/mocha/bin/mocha test/c-family/analyzer/test-mixed-cli.ts
 ```
 
 The public scanner command exercised by each case is:

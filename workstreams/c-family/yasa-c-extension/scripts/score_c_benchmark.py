@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Score a YASA SARIF report against the xAST-style C benchmark.
+"""Score a historical, unsplit YASA C benchmark report.
+
+For the current c-cpp entry, use the generated summary.md and summary.json.
 
 A case is a `.c` file or a directory whose name ends in `_T` (must be
 detected) or `_F` (must not be detected). A case counts as detected when any
@@ -46,6 +48,12 @@ def finding_case(uri, root, cases):
 
 def main():
     sarif_path, root = sys.argv[1], sys.argv[2]
+    manifest = os.path.join(os.path.dirname(sarif_path), 'analysis-manifest.json')
+    if os.path.isfile(manifest):
+        with open(manifest, encoding='utf-8') as stream:
+            profile = json.load(stream).get('profileId') or ''
+        if profile.startswith(('sast-c-', 'sast-cpp-', 'semantics-cases-')) and profile.endswith(('-markers-v1', '-api-v1')):
+            sys.exit('This report covers one group only. Use the summary.json produced by test-c-cpp.')
     cases = collect_cases(root)
     detected = set()
     report = json.load(open(sarif_path))

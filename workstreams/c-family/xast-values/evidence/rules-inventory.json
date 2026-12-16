@@ -1,0 +1,64 @@
+{
+  "scope": "Configuration inventory only. Entry counts do not measure detection quality.",
+  "registry_sha256": "56b037b16c662d69238c2c8fba984538eb3c6362dcc72a65f4b2b413e0813144",
+  "configurations": [
+    {
+      "file": "engine/resource/example-rule-config/rule_config_c.json",
+      "sha256": "197ba66ba913506e0b913927de5ed9b92450e00e1c19007fb8d5a8b08e59d5cb",
+      "ids": [
+        "taint_flow_c_input"
+      ],
+      "registered": true,
+      "entry_counts": {
+        "sources": 28,
+        "sinks": 77
+      },
+      "without_ids_sha256": "0a3533412dbe968f6edaa8f5435d0060621c2cd672fa3c8503f4d59ba6f0cc9c"
+    },
+    {
+      "file": "engine/resource/example-rule-config/rule_config_cpp.json",
+      "sha256": "05b560d1266c107a09a1bd36c7600decfcab01475c18fb0e391e8e1b6c1aa83b",
+      "ids": [
+        "taint_flow_cpp_input"
+      ],
+      "registered": true,
+      "entry_counts": {
+        "sources": 28,
+        "sinks": 77
+      },
+      "without_ids_sha256": "0a3533412dbe968f6edaa8f5435d0060621c2cd672fa3c8503f4d59ba6f0cc9c"
+    },
+    {
+      "file": "engine/resource/example-rule-config/rule_config_c_family.json",
+      "sha256": "6d7e9503c98b79f97ef57469eda702173b2bd3ff0aaf59ad5ffc3681458f6cea",
+      "ids": [
+        "taint_flow_c_cpp_input"
+      ],
+      "registered": true,
+      "entry_counts": {
+        "sources": 28,
+        "sinks": 77
+      },
+      "without_ids_sha256": "0a3533412dbe968f6edaa8f5435d0060621c2cd672fa3c8503f4d59ba6f0cc9c"
+    },
+    {
+      "file": "engine/test/c-family/config/rule_config_xast_c.json",
+      "sha256": "1ca13307ee9624a3542d779067eada4796609fc09cbf1ac1f5a1311b134e1282",
+      "ids": [
+        "taint_flow_c_cpp_input"
+      ],
+      "registered": true,
+      "entry_counts": {
+        "sources": 1,
+        "sinks": 1
+      },
+      "without_ids_sha256": "b6c2ccd1cc7af4af0a9e5812e9a159ab7d5d71f66d70d6bb2bf6ab632e3787fc"
+    }
+  ],
+  "example_contents_match": true,
+  "direct_inputs_to_value_score": [
+    "rules.json",
+    "expected.csv",
+    "../yasa-c-extension/benchmark/value-flow/expected.csv"
+  ]
+}

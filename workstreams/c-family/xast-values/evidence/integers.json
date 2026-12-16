@@ -1,0 +1,1185 @@
+{
+  "scope": "integer serialization and UAST literal fields only",
+  "expected": {
+    "direct_7.c": "7",
+    "direct_7.cpp": "7",
+    "argument_7.cpp": "7",
+    "constant_7.cpp": "7",
+    "direct_9007199254740991.c": "9007199254740991",
+    "direct_9007199254740991.cpp": "9007199254740991",
+    "argument_9007199254740991.cpp": "9007199254740991",
+    "constant_9007199254740991.cpp": "9007199254740991",
+    "direct_9007199254740992.c": "9007199254740992",
+    "direct_9007199254740992.cpp": "9007199254740992",
+    "argument_9007199254740992.cpp": "9007199254740992",
+    "constant_9007199254740992.cpp": "9007199254740992",
+    "direct_9007199254740993.c": "9007199254740993",
+    "direct_9007199254740993.cpp": "9007199254740993",
+    "argument_9007199254740993.cpp": "9007199254740993",
+    "constant_9007199254740993.cpp": "9007199254740993",
+    "direct_9007199254740994.c": "9007199254740994",
+    "direct_9007199254740994.cpp": "9007199254740994",
+    "argument_9007199254740994.cpp": "9007199254740994",
+    "constant_9007199254740994.cpp": "9007199254740994",
+    "direct_4611686018427387907.c": "4611686018427387907",
+    "direct_4611686018427387907.cpp": "4611686018427387907",
+    "argument_4611686018427387907.cpp": "4611686018427387907",
+    "constant_4611686018427387907.cpp": "4611686018427387907",
+    "direct_9223372036854775807.c": "9223372036854775807",
+    "direct_9223372036854775807.cpp": "9223372036854775807",
+    "argument_9223372036854775807.cpp": "9223372036854775807",
+    "constant_9223372036854775807.cpp": "9223372036854775807",
+    "direct_18446744073709551615.c": "18446744073709551615",
+    "direct_18446744073709551615.cpp": "18446744073709551615",
+    "argument_18446744073709551615.cpp": "18446744073709551615",
+    "constant_18446744073709551615.cpp": "18446744073709551615"
+  },
+  "spec_sha256": "c6e2edca6469b61b4453bf2b717b73c7ca68283005c3dedd5951d57712522e5d",
+  "runtime_builds": 64,
+  "environment": {
+    "engine": {
+      "head": "508b006fd86f678e5a718eaba2a63be7af21650a",
+      "dirty": true,
+      "source_sha256": "928c807a7924e69f60740478ba6af9b12c09cc9674bda86ccdb9cf11ee0ac9a6"
+    },
+    "uast": {
+      "head": "7c70b427eecc6b4b9165f0244f5e1e618e73739a",
+      "dirty": true,
+      "source_sha256": "383f938c452d3e88baae0cf58f43f47562f3151be99fdbbd6a6b61326167dcb0"
+    },
+    "compiler": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+    "node": "v22.22.1",
+    "native": "required",
+    "extractor_sha256": "e40f31434ac20d9cbfec752fb3ffe942a6734a3b343a492c660ce77907c41c9a"
+  },
+  "modes": {
+    "required": {
+      "direct_7.c": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "number",
+          "digits": "7",
+          "exact": true
+        }
+      },
+      "direct_7.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "number",
+          "digits": "7",
+          "exact": true
+        }
+      },
+      "argument_7.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": null
+      },
+      "constant_7.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "partial_conversion",
+        "syntax": 0,
+        "reports": {
+          "variable_template_pattern": 1
+        },
+        "error": [],
+        "literal": null
+      },
+      "direct_9007199254740991.c": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "number",
+          "digits": "9007199254740991",
+          "exact": true
+        }
+      },
+      "direct_9007199254740991.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "number",
+          "digits": "9007199254740991",
+          "exact": true
+        }
+      },
+      "argument_9007199254740991.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": null
+      },
+      "constant_9007199254740991.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "partial_conversion",
+        "syntax": 0,
+        "reports": {
+          "variable_template_pattern": 1
+        },
+        "error": [],
+        "literal": null
+      },
+      "direct_9007199254740992.c": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "9007199254740992",
+          "exact": true
+        }
+      },
+      "direct_9007199254740992.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "9007199254740992",
+          "exact": true
+        }
+      },
+      "argument_9007199254740992.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": null
+      },
+      "constant_9007199254740992.cpp": {
+        "frontend": null,
+        "root": false,
+        "status": "failed",
+        "syntax": null,
+        "reports": {},
+        "error": [
+          "Unsupported native constant _Z4codeIiE: outside-js-safe-integer"
+        ],
+        "literal": null
+      },
+      "direct_9007199254740993.c": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "9007199254740993",
+          "exact": true
+        }
+      },
+      "direct_9007199254740993.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "9007199254740993",
+          "exact": true
+        }
+      },
+      "argument_9007199254740993.cpp": {
+        "frontend": null,
+        "root": false,
+        "status": "failed",
+        "syntax": null,
+        "reports": {},
+        "error": [
+          "Native AST integer cannot be represented exactly"
+        ],
+        "literal": null
+      },
+      "constant_9007199254740993.cpp": {
+        "frontend": null,
+        "root": false,
+        "status": "failed",
+        "syntax": null,
+        "reports": {},
+        "error": [
+          "Unsupported native constant _Z4codeIiE: outside-js-safe-integer"
+        ],
+        "literal": null
+      },
+      "direct_9007199254740994.c": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "9007199254740994",
+          "exact": true
+        }
+      },
+      "direct_9007199254740994.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "9007199254740994",
+          "exact": true
+        }
+      },
+      "argument_9007199254740994.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": null
+      },
+      "constant_9007199254740994.cpp": {
+        "frontend": null,
+        "root": false,
+        "status": "failed",
+        "syntax": null,
+        "reports": {},
+        "error": [
+          "Unsupported native constant _Z4codeIiE: outside-js-safe-integer"
+        ],
+        "literal": null
+      },
+      "direct_4611686018427387907.c": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "4611686018427387907",
+          "exact": true
+        }
+      },
+      "direct_4611686018427387907.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "4611686018427387907",
+          "exact": true
+        }
+      },
+      "argument_4611686018427387907.cpp": {
+        "frontend": null,
+        "root": false,
+        "status": "failed",
+        "syntax": null,
+        "reports": {},
+        "error": [
+          "Native AST integer cannot be represented exactly"
+        ],
+        "literal": null
+      },
+      "constant_4611686018427387907.cpp": {
+        "frontend": null,
+        "root": false,
+        "status": "failed",
+        "syntax": null,
+        "reports": {},
+        "error": [
+          "Unsupported native constant _Z4codeIiE: outside-js-safe-integer"
+        ],
+        "literal": null
+      },
+      "direct_9223372036854775807.c": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "9223372036854775807",
+          "exact": true
+        }
+      },
+      "direct_9223372036854775807.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "9223372036854775807",
+          "exact": true
+        }
+      },
+      "argument_9223372036854775807.cpp": {
+        "frontend": null,
+        "root": false,
+        "status": "failed",
+        "syntax": null,
+        "reports": {},
+        "error": [
+          "Native AST integer cannot be represented exactly"
+        ],
+        "literal": null
+      },
+      "constant_9223372036854775807.cpp": {
+        "frontend": null,
+        "root": false,
+        "status": "failed",
+        "syntax": null,
+        "reports": {},
+        "error": [
+          "Unsupported native constant _Z4codeIiE: outside-js-safe-integer"
+        ],
+        "literal": null
+      },
+      "direct_18446744073709551615.c": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "18446744073709551615",
+          "exact": true
+        }
+      },
+      "direct_18446744073709551615.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "18446744073709551615",
+          "exact": true
+        }
+      },
+      "argument_18446744073709551615.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": null
+      },
+      "constant_18446744073709551615.cpp": {
+        "frontend": null,
+        "root": false,
+        "status": "failed",
+        "syntax": null,
+        "reports": {},
+        "error": [
+          "Unsupported native constant _Z4codeIiE: outside-js-safe-integer"
+        ],
+        "literal": null
+      }
+    },
+    "auto": {
+      "direct_7.c": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "number",
+          "digits": "7",
+          "exact": true
+        }
+      },
+      "direct_7.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "number",
+          "digits": "7",
+          "exact": true
+        }
+      },
+      "argument_7.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": null
+      },
+      "constant_7.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "partial_conversion",
+        "syntax": 0,
+        "reports": {
+          "variable_template_pattern": 1
+        },
+        "error": [],
+        "literal": null
+      },
+      "direct_9007199254740991.c": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "number",
+          "digits": "9007199254740991",
+          "exact": true
+        }
+      },
+      "direct_9007199254740991.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "number",
+          "digits": "9007199254740991",
+          "exact": true
+        }
+      },
+      "argument_9007199254740991.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": null
+      },
+      "constant_9007199254740991.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "partial_conversion",
+        "syntax": 0,
+        "reports": {
+          "variable_template_pattern": 1
+        },
+        "error": [],
+        "literal": null
+      },
+      "direct_9007199254740992.c": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "9007199254740992",
+          "exact": true
+        }
+      },
+      "direct_9007199254740992.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "9007199254740992",
+          "exact": true
+        }
+      },
+      "argument_9007199254740992.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": null
+      },
+      "constant_9007199254740992.cpp": {
+        "frontend": "cli-fallback",
+        "root": true,
+        "status": "partial_conversion",
+        "syntax": 0,
+        "reports": {
+          "variable_template_pattern": 1,
+          "variable_template_constant_value": 1
+        },
+        "error": [],
+        "literal": null
+      },
+      "direct_9007199254740993.c": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "9007199254740993",
+          "exact": true
+        }
+      },
+      "direct_9007199254740993.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "9007199254740993",
+          "exact": true
+        }
+      },
+      "argument_9007199254740993.cpp": {
+        "frontend": "cli-fallback",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": null
+      },
+      "constant_9007199254740993.cpp": {
+        "frontend": "cli-fallback",
+        "root": true,
+        "status": "partial_conversion",
+        "syntax": 0,
+        "reports": {
+          "variable_template_pattern": 1,
+          "variable_template_constant_value": 1
+        },
+        "error": [],
+        "literal": null
+      },
+      "direct_9007199254740994.c": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "9007199254740994",
+          "exact": true
+        }
+      },
+      "direct_9007199254740994.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "9007199254740994",
+          "exact": true
+        }
+      },
+      "argument_9007199254740994.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": null
+      },
+      "constant_9007199254740994.cpp": {
+        "frontend": "cli-fallback",
+        "root": true,
+        "status": "partial_conversion",
+        "syntax": 0,
+        "reports": {
+          "variable_template_pattern": 1,
+          "variable_template_constant_value": 1
+        },
+        "error": [],
+        "literal": null
+      },
+      "direct_4611686018427387907.c": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "4611686018427387907",
+          "exact": true
+        }
+      },
+      "direct_4611686018427387907.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "4611686018427387907",
+          "exact": true
+        }
+      },
+      "argument_4611686018427387907.cpp": {
+        "frontend": "cli-fallback",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": null
+      },
+      "constant_4611686018427387907.cpp": {
+        "frontend": "cli-fallback",
+        "root": true,
+        "status": "partial_conversion",
+        "syntax": 0,
+        "reports": {
+          "variable_template_pattern": 1,
+          "variable_template_constant_value": 1
+        },
+        "error": [],
+        "literal": null
+      },
+      "direct_9223372036854775807.c": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "9223372036854775807",
+          "exact": true
+        }
+      },
+      "direct_9223372036854775807.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "9223372036854775807",
+          "exact": true
+        }
+      },
+      "argument_9223372036854775807.cpp": {
+        "frontend": "cli-fallback",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": null
+      },
+      "constant_9223372036854775807.cpp": {
+        "frontend": "cli-fallback",
+        "root": true,
+        "status": "partial_conversion",
+        "syntax": 0,
+        "reports": {
+          "variable_template_pattern": 1,
+          "variable_template_constant_value": 1
+        },
+        "error": [],
+        "literal": null
+      },
+      "direct_18446744073709551615.c": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "18446744073709551615",
+          "exact": true
+        }
+      },
+      "direct_18446744073709551615.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "18446744073709551615",
+          "exact": true
+        }
+      },
+      "argument_18446744073709551615.cpp": {
+        "frontend": "native",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": null
+      },
+      "constant_18446744073709551615.cpp": {
+        "frontend": "cli-fallback",
+        "root": true,
+        "status": "partial_conversion",
+        "syntax": 0,
+        "reports": {
+          "variable_template_pattern": 1,
+          "variable_template_constant_value": 1
+        },
+        "error": [],
+        "literal": null
+      }
+    },
+    "off": {
+      "direct_7.c": {
+        "frontend": "cli",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "number",
+          "digits": "7",
+          "exact": true
+        }
+      },
+      "direct_7.cpp": {
+        "frontend": "cli",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "number",
+          "digits": "7",
+          "exact": true
+        }
+      },
+      "argument_7.cpp": {
+        "frontend": "cli",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": null
+      },
+      "constant_7.cpp": {
+        "frontend": "cli",
+        "root": true,
+        "status": "partial_conversion",
+        "syntax": 0,
+        "reports": {
+          "variable_template_pattern": 1
+        },
+        "error": [],
+        "literal": null
+      },
+      "direct_9007199254740991.c": {
+        "frontend": "cli",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "number",
+          "digits": "9007199254740991",
+          "exact": true
+        }
+      },
+      "direct_9007199254740991.cpp": {
+        "frontend": "cli",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "number",
+          "digits": "9007199254740991",
+          "exact": true
+        }
+      },
+      "argument_9007199254740991.cpp": {
+        "frontend": "cli",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": null
+      },
+      "constant_9007199254740991.cpp": {
+        "frontend": "cli",
+        "root": true,
+        "status": "partial_conversion",
+        "syntax": 0,
+        "reports": {
+          "variable_template_pattern": 1
+        },
+        "error": [],
+        "literal": null
+      },
+      "direct_9007199254740992.c": {
+        "frontend": "cli",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "9007199254740992",
+          "exact": true
+        }
+      },
+      "direct_9007199254740992.cpp": {
+        "frontend": "cli",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "9007199254740992",
+          "exact": true
+        }
+      },
+      "argument_9007199254740992.cpp": {
+        "frontend": "cli",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": null
+      },
+      "constant_9007199254740992.cpp": {
+        "frontend": "cli",
+        "root": true,
+        "status": "partial_conversion",
+        "syntax": 0,
+        "reports": {
+          "variable_template_pattern": 1,
+          "variable_template_constant_value": 1
+        },
+        "error": [],
+        "literal": null
+      },
+      "direct_9007199254740993.c": {
+        "frontend": "cli",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "9007199254740993",
+          "exact": true
+        }
+      },
+      "direct_9007199254740993.cpp": {
+        "frontend": "cli",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "9007199254740993",
+          "exact": true
+        }
+      },
+      "argument_9007199254740993.cpp": {
+        "frontend": "cli",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": null
+      },
+      "constant_9007199254740993.cpp": {
+        "frontend": "cli",
+        "root": true,
+        "status": "partial_conversion",
+        "syntax": 0,
+        "reports": {
+          "variable_template_pattern": 1,
+          "variable_template_constant_value": 1
+        },
+        "error": [],
+        "literal": null
+      },
+      "direct_9007199254740994.c": {
+        "frontend": "cli",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "9007199254740994",
+          "exact": true
+        }
+      },
+      "direct_9007199254740994.cpp": {
+        "frontend": "cli",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "9007199254740994",
+          "exact": true
+        }
+      },
+      "argument_9007199254740994.cpp": {
+        "frontend": "cli",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": null
+      },
+      "constant_9007199254740994.cpp": {
+        "frontend": "cli",
+        "root": true,
+        "status": "partial_conversion",
+        "syntax": 0,
+        "reports": {
+          "variable_template_pattern": 1,
+          "variable_template_constant_value": 1
+        },
+        "error": [],
+        "literal": null
+      },
+      "direct_4611686018427387907.c": {
+        "frontend": "cli",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "4611686018427387907",
+          "exact": true
+        }
+      },
+      "direct_4611686018427387907.cpp": {
+        "frontend": "cli",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "4611686018427387907",
+          "exact": true
+        }
+      },
+      "argument_4611686018427387907.cpp": {
+        "frontend": "cli",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": null
+      },
+      "constant_4611686018427387907.cpp": {
+        "frontend": "cli",
+        "root": true,
+        "status": "partial_conversion",
+        "syntax": 0,
+        "reports": {
+          "variable_template_pattern": 1,
+          "variable_template_constant_value": 1
+        },
+        "error": [],
+        "literal": null
+      },
+      "direct_9223372036854775807.c": {
+        "frontend": "cli",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "9223372036854775807",
+          "exact": true
+        }
+      },
+      "direct_9223372036854775807.cpp": {
+        "frontend": "cli",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "9223372036854775807",
+          "exact": true
+        }
+      },
+      "argument_9223372036854775807.cpp": {
+        "frontend": "cli",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": null
+      },
+      "constant_9223372036854775807.cpp": {
+        "frontend": "cli",
+        "root": true,
+        "status": "partial_conversion",
+        "syntax": 0,
+        "reports": {
+          "variable_template_pattern": 1,
+          "variable_template_constant_value": 1
+        },
+        "error": [],
+        "literal": null
+      },
+      "direct_18446744073709551615.c": {
+        "frontend": "cli",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "18446744073709551615",
+          "exact": true
+        }
+      },
+      "direct_18446744073709551615.cpp": {
+        "frontend": "cli",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": {
+          "form": "text",
+          "digits": "18446744073709551615",
+          "exact": true
+        }
+      },
+      "argument_18446744073709551615.cpp": {
+        "frontend": "cli",
+        "root": true,
+        "status": "no_syntax_errors",
+        "syntax": 0,
+        "reports": {},
+        "error": [],
+        "literal": null
+      },
+      "constant_18446744073709551615.cpp": {
+        "frontend": "cli",
+        "root": true,
+        "status": "partial_conversion",
+        "syntax": 0,
+        "reports": {
+          "variable_template_pattern": 1,
+          "variable_template_constant_value": 1
+        },
+        "error": [],
+        "literal": null
+      }
+    }
+  }
+}

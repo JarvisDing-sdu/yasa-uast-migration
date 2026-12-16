@@ -1,6 +1,6 @@
 /*
  * evaluation information start
- * real case = false
+ * real case = true
  * evaluation item = 宏替换
  * scene introduction = GNU , ## __VA_ARGS__：变参为空时去掉逗号
  * bind_url = c_semantics/preprocessor/macro_gnu_comma_paste_T
