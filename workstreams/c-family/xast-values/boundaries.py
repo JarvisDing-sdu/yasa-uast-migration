@@ -60,7 +60,7 @@ EXTRAS = {
 }
 
 
-def trial(tmp, backend, *, engine=None):
+def trial(tmp, backend, *, engine=None, extended=False):
     cases = {}
     db = []
     source = tmp / "src"
@@ -70,10 +70,16 @@ def trial(tmp, backend, *, engine=None):
     for lang in ("c", "cpp"):
         cc = LLVM / ("clang" if lang == "c" else "clang++")
         std = "-std=c11" if lang == "c" else "-std=c++20"
-        for name, (code, flags, nonempty, selected) in {
-            **SCENARIOS,
-            **EXTRAS[lang],
-        }.items():
+        scenarios = {**SCENARIOS, **EXTRAS[lang]}
+        if extended and lang == "cpp":
+            # Keep the original 42 probes unchanged for historical comparisons.
+            stack, control = "-fstack-clash-protection", "-fcf-protection=full"
+            scenarios.update(
+                stack_flag=(BODY, [stack], True, True),
+                control_flag=(BODY, [control], True, True),
+                combined_flags=(BODY, [stack, control], True, True),
+            )
+        for name, (code, flags, nonempty, selected) in scenarios.items():
             p = source / (name + "." + lang)
             p.write_text(code)
             args = [str(cc), std, *flags]
@@ -109,6 +115,8 @@ def trial(tmp, backend, *, engine=None):
     for r in results:
         name = Path(r["file"]).name
         case = cases[name]
+        if extended:
+            case["frontend"] = r["frontend"]
         case.update(
             status=r["status"],
             exported=r["root"],
@@ -130,6 +138,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("out", type=Path)
     p.add_argument("--strict", action="store_true")
+    p.add_argument("--extended", action="store_true",
+                   help="Also check auto fallback and three extra x86 Linux C++ flag combinations")
     args = p.parse_args()
     record = dict(
         scope="preprocessing and structural boundaries, independent of value judgments",
@@ -138,9 +148,11 @@ def main():
         ),
         backends={},
     )
-    for backend in ("required", "off"):
+    if args.extended:
+        record["base_spec_sha256"] = record.pop("spec_sha256")
+    for backend in (("required", "auto", "off") if args.extended else ("required", "off")):
         with tempfile.TemporaryDirectory(prefix="family-probe-") as folder:
-            results = trial(Path(folder), backend)
+            results = trial(Path(folder), backend, extended=args.extended)
         failed = [k for k, v in results.items() if not v["passed"]]
         record["backends"][backend] = dict(
             environment=environment(LLVM / "clang", backend),

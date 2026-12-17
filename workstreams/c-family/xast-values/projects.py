@@ -150,7 +150,7 @@ def matches_database(key, work, record):
     )
 
 
-def measure(key, work, dest, batch, workers, engine=ENGINE):
+def measure(key, work, dest, batch, workers, engine=ENGINE, *, backend="required"):
     full = select_target(key, work)
     rows, assembly = language_rows(full)
     source = work / "src" / key
@@ -166,6 +166,7 @@ def measure(key, work, dest, batch, workers, engine=ENGINE):
         batch=batch,
         workers=workers,
         engine=engine,
+        backend=backend,
     )
 
     def relative(f):
@@ -239,6 +240,10 @@ def main():
     a.add_argument("--jobs", type=int, default=5)
     a.add_argument("--workers", type=int, default=3)
     a.add_argument("--batch", type=int, default=32)
+    a.add_argument(
+        "--native-extractor", choices=("required", "auto"), default="required",
+        help="Native extractor policy for the benchmark. The original baseline uses required.",
+    )
     args = a.parse_args()
     if args.urls:
         urls(args.archives, args.projects)
@@ -253,7 +258,7 @@ def main():
     dest.mkdir(parents=True, exist_ok=False)
     summary = dict(
         scope="compile and UAST export only",
-        environment=environment(LLVM / "clang", "required"),
+        environment=environment(LLVM / "clang", args.native_extractor),
         batch=args.batch,
         workers=args.workers,
         plan_sha256=sha(PLAN.read_bytes()),
@@ -269,7 +274,7 @@ def main():
                 prepare(key, args.archives.resolve(), work)
                 build_target(key, work, args.jobs)
                 summary["projects"][key] = measure(
-                    key, work, dest, args.batch, args.workers
+                    key, work, dest, args.batch, args.workers, backend=args.native_extractor
                 )
                 save(dest / "summary.json", summary)
 

@@ -1,0 +1,231 @@
+{
+  "required": {
+    "no_syntax_errors": 888,
+    "partial_conversion": 462,
+    "failed": 216
+  },
+  "versus_baseline": {
+    "stable_status_and_counts": 1053,
+    "recovered": 297,
+    "failed_both": 216
+  },
+  "versus_experiment": {
+    "stable_status_and_counts": 1333,
+    "changed_diagnostics": 17,
+    "failed_both": 216
+  },
+  "auto_without_rocksdb": {
+    "no_syntax_errors": 873,
+    "partial_conversion": 350
+  },
+  "rocksdb_auto_sample_only": {
+    "cli-fallback": 4,
+    "native": 4
+  },
+  "projects": {
+    "zlib": {
+      "units": 15,
+      "roots": 15,
+      "versus_baseline": {
+        "stable_status_and_counts": 15
+      },
+      "versus_experiment": {
+        "stable_status_and_counts": 15
+      }
+    },
+    "libpng": {
+      "units": 17,
+      "roots": 17,
+      "versus_baseline": {
+        "stable_status_and_counts": 17
+      },
+      "versus_experiment": {
+        "stable_status_and_counts": 17
+      }
+    },
+    "box2d": {
+      "units": 35,
+      "roots": 35,
+      "versus_baseline": {
+        "recovered": 35
+      },
+      "versus_experiment": {
+        "stable_status_and_counts": 35
+      }
+    },
+    "libuv": {
+      "units": 35,
+      "roots": 35,
+      "versus_baseline": {
+        "stable_status_and_counts": 35
+      },
+      "versus_experiment": {
+        "stable_status_and_counts": 35
+      }
+    },
+    "libjpeg": {
+      "units": 101,
+      "roots": 101,
+      "versus_baseline": {
+        "stable_status_and_counts": 101
+      },
+      "versus_experiment": {
+        "stable_status_and_counts": 101
+      }
+    },
+    "webp": {
+      "units": 117,
+      "roots": 117,
+      "versus_baseline": {
+        "stable_status_and_counts": 117
+      },
+      "versus_experiment": {
+        "stable_status_and_counts": 117
+      }
+    },
+    "freetype": {
+      "units": 42,
+      "roots": 42,
+      "versus_baseline": {
+        "stable_status_and_counts": 42
+      },
+      "versus_experiment": {
+        "stable_status_and_counts": 42
+      }
+    },
+    "sdl": {
+      "units": 229,
+      "roots": 229,
+      "versus_baseline": {
+        "recovered": 229
+      },
+      "versus_experiment": {
+        "stable_status_and_counts": 229
+      }
+    },
+    "fmt": {
+      "units": 2,
+      "roots": 2,
+      "versus_baseline": {
+        "stable_status_and_counts": 2
+      },
+      "versus_experiment": {
+        "stable_status_and_counts": 2
+      }
+    },
+    "yaml": {
+      "units": 29,
+      "roots": 29,
+      "versus_baseline": {
+        "stable_status_and_counts": 29
+      },
+      "versus_experiment": {
+        "stable_status_and_counts": 29
+      }
+    },
+    "jsoncpp": {
+      "units": 3,
+      "roots": 3,
+      "versus_baseline": {
+        "stable_status_and_counts": 3
+      },
+      "versus_experiment": {
+        "stable_status_and_counts": 3
+      }
+    },
+    "leveldb": {
+      "units": 38,
+      "roots": 38,
+      "versus_baseline": {
+        "stable_status_and_counts": 38
+      },
+      "versus_experiment": {
+        "stable_status_and_counts": 38
+      }
+    },
+    "catch2": {
+      "units": 105,
+      "roots": 105,
+      "versus_baseline": {
+        "stable_status_and_counts": 105
+      },
+      "versus_experiment": {
+        "stable_status_and_counts": 105
+      }
+    },
+    "spdlog": {
+      "units": 7,
+      "roots": 7,
+      "versus_baseline": {
+        "stable_status_and_counts": 7
+      },
+      "versus_experiment": {
+        "stable_status_and_counts": 7
+      }
+    },
+    "abseil": {
+      "units": 157,
+      "roots": 157,
+      "versus_baseline": {
+        "stable_status_and_counts": 156,
+        "recovered": 1
+      },
+      "versus_experiment": {
+        "stable_status_and_counts": 157
+      }
+    },
+    "ncnn": {
+      "units": 200,
+      "roots": 200,
+      "versus_baseline": {
+        "stable_status_and_counts": 200
+      },
+      "versus_experiment": {
+        "stable_status_and_counts": 200
+      }
+    },
+    "openjpeg": {
+      "units": 22,
+      "roots": 22,
+      "versus_baseline": {
+        "stable_status_and_counts": 22
+      },
+      "versus_experiment": {
+        "stable_status_and_counts": 22
+      }
+    },
+    "zstd": {
+      "units": 37,
+      "roots": 37,
+      "versus_baseline": {
+        "stable_status_and_counts": 37
+      },
+      "versus_experiment": {
+        "stable_status_and_counts": 37
+      }
+    },
+    "onetbb": {
+      "units": 32,
+      "roots": 32,
+      "versus_baseline": {
+        "recovered": 32
+      },
+      "versus_experiment": {
+        "stable_status_and_counts": 15,
+        "changed_diagnostics": 17
+      }
+    },
+    "rocksdb": {
+      "units": 343,
+      "roots": 127,
+      "versus_baseline": {
+        "stable_status_and_counts": 127,
+        "failed_both": 216
+      },
+      "versus_experiment": {
+        "stable_status_and_counts": 127,
+        "failed_both": 216
+      }
+    }
+  }
+}

@@ -9,6 +9,7 @@ python3 -B assess.py check
 python3 -B assess.py verify evidence
 python3 -B -m unittest
 python3 -B verify_evidence.py
+python3 -B verify_retest.py evidence/retest/6e6a17a
 python3 -B verify_more.py
 python3 -B matrix.py --check
 python3 -B review.py dist/复核.html
@@ -112,7 +113,23 @@ python3 -B retry_sample.py "$work/buildB" "$work/heldout" "$work/sample.json" --
 
 真实库接口的独立预期见 [首批](real/expected.json) 和 [追加](real/heldout-expected.json)。`verify_more.py` 逐一重算文中展示的公式与八个期望值，避免说明与向量不符。调用方以两种编译器和两档优化链接到同一套已构建库。`client_trees.py` 仅识别自编样例中的固定单行写法。
 
-## 5　隔离副本验证
+### 4.1　复核 Engine #19 的导出结果
+
+YASA 的 C/C++ 统一入口日常默认使用自动模式。强制原生模式用于确认提取器本身能够完成导出。这里的项目评测脚本沿用旧基线，默认强制原生。两种方式都使用 Clang。单独关闭原生提取器时，Clang 通过命令行输出 AST。
+
+从干净的 Engine `6e6a17a` 或相同文件树的 `6c03d91` 开始。使用上面的 LLVM 工具链和[提取器构建说明](../../../engine/native/clang-extractor/README.md)，核对[实测版本和文件摘要](evidence/retest/6e6a17a/environment.json)。本次使用第 5 节的 `replay.build` 构建未附加补丁的源码副本。旧版两份实验补丁已合入，无需重复应用。
+
+先按第 4 节跑两个构建清单，再用下列命令复测 45 个边界样例和 19 个完整目标。RocksDB 自动模式沿用第 4 节的 8 个样本。复测时 RocksDB 强制原生每批 16 个单元，其他项目每批 32 个，每批 3 个工作进程。不同项目有并行运行，记录的耗时不用于比较性能。
+
+```bash
+python3 -B boundaries.py "$work/boundaries-full.json" --strict --extended
+python3 -B projects.py "$work/src-archives" --native-extractor auto --out "$work/projects-auto"
+python3 -B heldout.py "$work/src-archives" --native-extractor auto --projects openjpeg zstd onetbb --out "$work/heldout-auto"
+```
+
+本次复测复用了同一批构建目录。重新构建后，先核对规范化编译数据库摘要，再按数据库顺序及相对文件名对齐，保留同一源文件的不同配置。两种模式在 19 个完整目标上产生的逐单元 CSV 字节相同，两个汇总各自记录 SHA-256，CSV 只保存一份。第 1 节的 `verify_retest.py` 可离线核对版本记录、边界样例、逐单元表和汇总。历史证据仍保留在原位置。
+
+## 5　隔离副本验证（仅适用于旧工作区的实验）
 
 本步骤可选。`headers` 指向同时包含 `clang/AST/ASTContext.h` 与 `llvm/Support/JSON.h` 的 LLVM 23 头文件根目录。复测环境为 Linux x86_64。[版本清单](evidence/experiment/build.json)记录了实际开发包与本地编译器。二者同属 23.1.8，开发包与运行时的构建日期不同。对照与验证副本使用相同头文件。
 
