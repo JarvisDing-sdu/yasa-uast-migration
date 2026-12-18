@@ -2,7 +2,9 @@
 
 我们希望让一个 Agent 根据语言特性选择解析器、编写转换器，再用真实项目的验证结果改进 UAST 映射。这里汇集了方法、示例和实验记录。
 
-**第一次看**，建议先读 [8 页《流程与验证》](guides/YASA语言与框架接入研究-流程与验证.pdf)，再看 [五项目回归报告](validation-20261218/报告.md)。前者解释从源码到静态分析的整体流程，后者记录这次实际验证到哪一步。
+**先看 [一个 Agent 如何完成四步](论文依据与样例.md#一个-agent-如何完成四步)，重点读 [第四步如何决定改哪里](论文依据与样例.md#第四步如何决定改哪里)。** 原树能确定而 UAST 漏掉的行为，由转换器补齐。原树缺少静态信息时，先补上下文。需要根据对象来源或执行路径才能确定的行为，交给 Analyzer 推演。
+
+想了解整体研究计划，可以先读 [8 页《流程与验证》](guides/YASA语言与框架接入研究-流程与验证.pdf)，再看 [五项目回归报告](validation-20261218/报告.md)。前者解释从源码到静态分析的整体流程，后者记录这次实际验证到哪一步。
 
 | 想了解什么 | 从哪里看 |
 | --- | --- |
@@ -34,4 +36,4 @@ python3 -B "$BASE/validation-20261218/replay/check-gates.py" "$BASE/yasa-uast-ad
 bash workstreams/uast-adaptation/demo/run.sh
 ```
 
-复现两轮差异时，请先核对 [Engine 与 UAST 的基线版本](validation-20261218/results.json)。[Engine 补丁](validation-20261218/evidence/engine.patch)单独保存，包含转换器、消费端及测试修改。详见[复现说明](validation-20261218/replay/README.md)。
+复现两轮差异时，请先核对 [Engine 与 UAST 的基线版本](validation-20261218/results.json)。[Engine 补丁](validation-20261218/evidence/engine.patch)单独保存，包含转换器、消费端及测试修改。补丁已提交至 [Engine c0a789d](https://github.com/JarvisDing-sdu/yasa-engine/commit/c0a789db3c1063a0c91d8bc1862d4f0744ea36c3)，使用该版本时无需再打补丁。详见[复现说明](validation-20261218/replay/README.md)。

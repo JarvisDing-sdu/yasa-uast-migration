@@ -71,6 +71,8 @@ python3 scripts/check_dump.py "$OUT/batch/manifest.json" --expected "$EXPECTED"
 
 `failed` 先读错误。对 `syntax_errors` 检查解析器输入。对 `partial_conversion` 查 `conversionDiagnostics` 与树内的 `_meta.clangBackend.unsupported`。即便状态是 `syntax_errors` 也可能同时有转换诊断。相同头文件在多个单元展开会重复计数。
 
+清单脚本只核对计数、状态与产物。给语义问题归类时，按[三类原因怎样区分](project-feedback.md#三类原因怎样区分)回到具体表达式。检查下标写回时，可查 `clang-uast.ts` 的 `indexAccessor` 与 `clangIndexedReference`。检查模板名字时对照 Clang 的未决节点与 UAST 的 `clangLookup`。检查虚调用时区分声明和调用点，查看接收对象及 `clangExactVirtual`。单个字段的有无不能独立证明根因。
+
 ## 一个可复用的判断例子
 
 对默认参数 `int f(int x = choose());`，对照 `f()` 与 `f(7)`。只查调用者函数体中的相应实参，不把声明中的默认表达式也算进来。前者应有一次 `choose()`，后者应保留显式的 7 且没有该调用。若只有省略标记，先追到准确的形参声明，不能据同名函数推断重载目标。
