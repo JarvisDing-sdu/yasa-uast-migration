@@ -1,0 +1,13 @@
+
+
+  Engine consumption of Clang-produced UAST
+    ✓ uses the receiver type for a nested overloaded subscript (1020ms)
+    ✓ shares indexed storage between an owning array and its forwarding accessor (1371ms)
+    ✓ writes through a templated subscript once and isolates const reads of adjacent slots (1093ms)
+    ✓ honors prefix and postfix integer indices in C, including nested arrays (1081ms)
+    ✓ keeps std::array initializers, direct writes and forwarding references in the same storage (5790ms)
+    ✓ keeps the outer receiver when another subscript computes the index (2222ms)
+    ✓ writes through a void pointer view to its original backing array (2188ms)
+
+
+  7 passing (15s)

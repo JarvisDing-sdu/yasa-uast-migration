@@ -1,0 +1,2 @@
+# Keep the recorded patch byte-identical, including the prefix of blank context lines.
+engine.patch -text whitespace=-blank-at-eol

@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-16",
+  "description": "本地历史记录摘录。两轮结果按分组单列，未核定完整提交归属。",
+  "runs": [
+    {
+      "run": "c-semantics-1797425406988",
+      "summarySha256": "a9819a805a8eda7ed6e4f8dc8ef20fee369005bf06ceeb68459d978deacf925f",
+      "groups": [
+        {
+          "name": "sast-c",
+          "scenarios": 230,
+          "total": {
+            "TP": 115,
+            "FN": 0,
+            "TN": 115,
+            "FP": 0,
+            "incomplete": 0
+          },
+          "pairs": 115,
+          "pairTotal": {
+            "passed": 115,
+            "missed": 0,
+            "extra": 0,
+            "both": 0,
+            "incomplete": 0
+          }
+        },
+        {
+          "name": "sast-cpp",
+          "scenarios": 48,
+          "total": {
+            "TP": 24,
+            "FN": 0,
+            "TN": 24,
+            "FP": 0,
+            "incomplete": 0
+          },
+          "pairs": 24,
+          "pairTotal": {
+            "passed": 24,
+            "missed": 0,
+            "extra": 0,
+            "both": 0,
+            "incomplete": 0
+          }
+        }
+      ]
+    },
+    {
+      "run": "c-cpp-1797419710569",
+      "summarySha256": "d9127879cbf3b9141a8f43a957c757ddca01006e9e9b00ed7a5c88f4eea8a8e6",
+      "groups": [
+        {
+          "name": "c-api",
+          "scenarios": 20,
+          "total": {
+            "TP": 14,
+            "FN": 0,
+            "TN": 6,
+            "FP": 0,
+            "incomplete": 0
+          },
+          "pairs": 0,
+          "pairTotal": {
+            "passed": 0,
+            "missed": 0,
+            "extra": 0,
+            "both": 0,
+            "incomplete": 0
+          }
+        }
+      ]
+    }
+  ]
+}

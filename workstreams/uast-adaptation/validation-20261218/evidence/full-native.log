@@ -1,0 +1,112 @@
+
+
+  experimental Clang AST to UAST
+    ✓ names dependent array specializations after their own parameters, even with a reused canonical type
+    ✓ reports explicit template definitions without a specialization but leaves using directives alone
+    ✓ links explicit instantiation directives without evaluating template arguments or duplicating bodies (451ms)
+    ✓ distinguishes class template instantiations that have identical source ranges (446ms)
+    ✓ only marks concrete, nonvirtual member calls for cross-unit binding (444ms)
+    ✓ lowers fixed vector shuffle and conversion without duplicating the operands (867ms)
+[YASA][init] Loading checker: callgraph from /workspace/engine/src/checker/callgraph/callgraph-checker.ts
+Attention: no ruleConfig found
+[YASA][init] Successfully loaded 1 checker(s): [callgraph]
+    ✓ copies fixed scalar array members element by element from the bound constructor argument (609ms)
+    ✓ fills omitted aggregate fields from the compiler-selected initializer (454ms)
+    ✓ keeps nested object defaults, constructor operands and factory calls at the initialization site (461ms)
+    ✓ keeps a missing aggregate default visible when Clang supplies no initialization expression
+    ✓ retains nested template signatures without evaluating defaults or constraints (431ms)
+    ✓ preserves pseudo-destructor receivers and keeps concrete class destructor calls separate (446ms)
+    ✓ keeps noexcept operands unevaluated and only folds proven exception specifications (462ms)
+    ✓ distinguishes static, dynamic and dependent typeid operands (447ms)
+    ✓ uses the substituted value or object reference in an instantiated function body (427ms)
+    ✓ keeps the compiler-selected constexpr condition, the initializer, and ordinary runtime conditions (443ms)
+    ✓ preserves bit reinterpretation and evaluates its operand exactly once (441ms)
+    ✓ preserves the selected calls, argument binding and negation in rewritten comparisons (441ms)
+    ✓ retains both sides of assignment to a dependent temporary and binds the instantiated operator (443ms)
+    ✓ preserves both operands of dependent compound writes until Clang selects an overload (449ms)
+    ✓ exports C++20 three-way comparisons with both operands and the concrete result category (597ms)
+    ✓ maps user-defined literals to the selected overload and Clang-provided operands (445ms)
+    ✓ retains dependent using declarations and targets of each instantiated overload set (432ms)
+    ✓ maps proven scalar direct initialization and retains class construction and reference binding gaps (453ms)
+    ✓ preserves symbolic pack sizes and reads exact zero and nonzero sizes from Clang specializations (427ms)
+    ✓ emits the allocator for no-argument C++11 construction and preserves uncertain argument ordering (428ms)
+    ✓ models allocation and scalar field writes when a constructor body proves cleanup is unreachable (451ms)
+    ✓ retains dependent operator assignment operands and their side effects (429ms)
+    ✓ keeps dependent template arguments separate from the member and namespace being looked up (433ms)
+    ✓ preserves calls inside dependent pack expansion patterns without claiming complete semantics (425ms)
+    ✓ preserves C functions, macro calls and original source lines
+    ✓ retains loop control, compound assignments and function pointer types
+    ✓ preserves generic and instantiated template classes and their methods
+    ✓ preserves a captureless lambda body and its invocation through the closure variable
+    ✓ preserves bitfield widths, designated initializer positions and enum values
+    ✓ binds constexpr variable template reads to the selected specialization without changing addresses (535ms)
+    ✓ recovers concrete type predicates behind standard variable templates (537ms)
+    ✓ reads compiler-instantiated constant method returns without guessing from a method name (904ms)
+    ✓ reads the scalar returned by the exact constexpr conversion operator (557ms)
+    ✓ retains unresolved reads when auxiliary code generation would write a coverage file (428ms)
+    ✓ keeps exact integral values, per-specialization identity, and unresolved wide values (480ms)
+    ✓ copies simple structured bindings and projects lvalue bindings onto the original fields (435ms)
+    ✓ retains uncertain structured bindings when owner lookup or copy construction is not trivial (456ms)
+    ✓ retains structured binding producers, selected getters and the body of a dependent range (619ms)
+    ✓ binds array range references to the current element and keeps by-value iterations independent (443ms)
+    ✓ stores the referent of a scalar reference field and reads or writes through that location (426ms)
+    ✓ runs automatic object cleanup after initialization in reverse order, excluding static and elided objects (433ms)
+    ✓ retains C++ range and exception control flow
+    ✓ retains generic lambda bodies and records capture and instantiation limits (856ms)
+    ✓ keeps the compiler-selected generic association and constructor field initialization
+    ✓ preserves evaluated allocation operands while recording lifetime-model gaps (437ms)
+    ✓ retains guarded and opaque deletes and distinguishes allocation operands (449ms)
+    ✓ initializes implicit scalar record storage and retains unsupported object construction (454ms)
+    ✓ lowers ordinary scalar array allocations with safe byte counts (455ms)
+    ✓ preserves literal and immutable byte array bounds without trusting a shadowed or volatile variable (438ms)
+    ✓ handles C++11 array bounds that were not converted to size_t by Clang (430ms)
+    ✓ uses checked class enum values even when the member precedes their declaration (435ms)
+    ✓ resolves delete this inside an anonymous namespace with another same-name record outside (437ms)
+    ✓ uses the enclosing class for delete this without devirtualizing an open base (447ms)
+    ✓ separates placement storage from constructor arguments and preserves overload selection (451ms)
+    ✓ keeps the allocation call before the result of elided construction (432ms)
+    ✓ recognizes empty implicit interface constructors without dropping real initialization (448ms)
+    ✓ resolves exact virtual destructor chains and keeps an unknown dynamic type open (455ms)
+    ✓ binds array ownership and forwarding operators only with a proven unshifted raw index (1170ms)
+    ✓ binds a scalar std::array and a forwarding subscript to the same initialized elements (657ms)
+    ✓ tags only compiler-resolved standard basic_string methods (1283ms)
+    ✓ models real standard vector references while preserving proxy and custom subscript calls (1502ms)
+    ✓ preserves compound literals, variadic operand types and offsetof spelling (442ms)
+    ✓ retains atomic builtin operands in source argument order for c (447ms)
+    ✓ retains atomic builtin operands in source argument order for cpp (436ms)
+    ✓ keeps atomic operands with explicit diagnostics when source argument order is unavailable
+    ✓ retains C++ GNU statement expression scopes, nested values and lifetime boundaries (444ms)
+    ✓ fills scalar and nested array tails without unbounded expansion
+    ✓ preserves empty declarations, predefined names, constant choose expressions and aggregate array tails (436ms)
+    ✓ lowers simple backward branches and preserves switch condition scope (439ms)
+    ✓ retains case clauses wrapped by ordinary labels and fills typedef array tails (441ms)
+    ✓ expands bounded GNU case ranges and retains unsupported nested label bodies (426ms)
+    ✓ retains compiler-validated wide enumerator values without inventing dependent constants (436ms)
+    ✓ models scalar value captures and simple inheritance while keeping complex cases partial (432ms)
+    ✓ selects a virtual override only for an exact local receiver, including a reference upcast (880ms)
+    ✓ separates hidden scalar fields by declaration, including explicitly qualified reads (465ms)
+    ✓ distinguishes virtual overrides from name hiding and preserves unresolved constructor diagnostics (487ms)
+    ✓ keeps local lvalue references on the original scalar storage without merging copies or shadowed names (479ms)
+    ✓ separates the implicit receiver from explicit arguments for functors and user conversions (467ms)
+    ✓ preserves evaluation order and the call when assigning through a returned reference (456ms)
+    ✓ binds constant local member pointers by declaration, preserving address escapes and reassignment as dynamic (477ms)
+    ✓ exports member-pointer operands and records unresolved member-pointer semantics (468ms)
+    ✓ retains calls in standard initializer lists, alias defaults and dependent parenthesized initialization (476ms)
+    ✓ preserves calls on both sides of assignments to reference-returning expressions (464ms)
+    ✓ proves trailing-reference subscript bodies and rejects shifted, static and virtual storage (478ms)
+    ✓ distinguishes pointer snapshots, renamed captures, references and this from object copies (459ms)
+    ✓ uses each init-capture name while evaluating the original declaration in the outer scope (488ms)
+    ✓ binds only proven indexed storage to the selected overload, including a later definition (478ms)
+    ✓ keeps offsetof index evaluation visibly partial (477ms)
+    ✓ retains dependent enum expressions and extended floating values without invented constants (463ms)
+    ✓ restores inherited defaults, constructor defaults and in-class field initializers (477ms)
+    ✓ preserves GNU assembly operands and source metadata without unsupported diagnostics (475ms)
+    ✓ records general goto direction without treating control flow as unsupported (462ms)
+    ✓ preserves unresolved dependent enum initializers as explicit metadata (458ms)
+    ✓ records native batch failures and keeps later entries after goto lowering (548ms)
+    ✓ rejects incompatible compiler drivers and unknown backend names visibly (736ms)
+    ✓ produces identical metadata and UAST with one-pass and two-pass readers (71ms)
+    ✓ rejects malformed compiler AST input
+
+
+  103 passing (47s)

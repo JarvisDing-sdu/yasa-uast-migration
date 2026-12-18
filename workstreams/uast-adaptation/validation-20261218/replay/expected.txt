@@ -1,0 +1,5 @@
+leveldb util/coding.cc GetVarint32Ptr(p, limit, value) once in GetVarint32 plus write to input.
+box2d src/dynamics/b2_world.cpp Step -> Solve(step), SolveTOI(step), ClearForces() once each, two different m_locked writes.
+re2 re2/re2.cc FullMatchN vs PartialMatchN return re.DoMatch with five operands: text, different anchors, null, args, n
+libxml2 xmlstring.c xmlStrQEqual: conditional return xmlStrEqual(name,str), postfix increments pref/str/name.
+libgit2 src/libgit2/libgit2.c git_libgit2_version: writes *major,*minor,*rev once each and returns zero.

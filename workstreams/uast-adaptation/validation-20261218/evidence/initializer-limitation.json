@@ -1,0 +1,14 @@
+{
+  "cpp": "#include <memory>\nchar* mark_value();\nint main(){\n std::unique_ptr<char*[]> data(new char*[2]{nullptr, mark_value()});\n return data[1] != nullptr;\n}",
+  "frontend": "native",
+  "syntax": 0,
+  "conversion": {
+    "status": "partial",
+    "unsupported": {
+      "cpp_allocation_semantics": 1
+    },
+    "semanticCoverage": "experimental_subset",
+    "input": "compiler_preprocessed",
+    "locationSpace": "preprocessed"
+  }
+}

@@ -1,5 +1,7 @@
 # YASA UAST Migration Workspace
 
+**语言接入研究**　[阅读指南、Agent Skill、C/C++ 样例与五项目回归记录](workstreams/uast-adaptation/)
+
 **C/C++ 项目入口：** [Engine 源码](engine/) · [UAST 与解析器](uast/) · [C/C++ 阶段报告](workstreams/c-family/C与CPP解析器调研与实施规划.md)。看调用图结果，可直接打开 [11 月 27 日性能对照](workstreams/c-family/yasa-c-extension/callgraph-eval/results/mac-single-worker-comparison-2026-11-27.json) 或 [12 月 6 日批量评测及失败说明](workstreams/c-family/yasa-c-extension/callgraph-eval/reports/05-c-family-route-b-batch-20261206.md)。
 
 This workspace isolates the Python UAST migration from the Code Scanner application and

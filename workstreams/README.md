@@ -1,5 +1,9 @@
 # 工作流目录
 
+## 语言前端适配研究
+
+[研究资料目录](uast-adaptation/)集中保存接入指南、Agent Skill、最小样例和五个真实项目的回归结果。首次阅读推荐[流程与验证](uast-adaptation/guides/YASA语言与框架接入研究-流程与验证.pdf)。
+
 ## C 与 C++ 语言支持
 
 两种语言共用预处理、Clang AST 转 UAST 和混合项目验收流程。共同报告和分语言材料集中在 `c-family/`。

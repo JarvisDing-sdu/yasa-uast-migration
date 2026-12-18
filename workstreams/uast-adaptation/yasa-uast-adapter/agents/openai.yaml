@@ -1,0 +1,4 @@
+interface:
+  display_name: "YASA 语言前端适配"
+  short_description: "从语言特性设计 UAST 映射，验证导出结果并定位语义缺口"
+  default_prompt: "使用 $yasa-uast-adapter 按四个阶段核查当前语言前端，用一对最小样例验证映射，说明证据与未决项。"
