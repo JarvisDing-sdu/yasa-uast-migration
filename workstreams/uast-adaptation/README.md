@@ -6,7 +6,7 @@
 
 | 想了解什么 | 从哪里看 |
 | --- | --- |
-| 快速了解研究计划 | [6 页简版](guides/YASA新语言与框架接入研究-六页简版.pdf) · [18 页详细指南](guides/collaboration/YASA-guide.pdf) · [协作说明与记录模板](guides/collaboration/) |
+| 了解研究计划与分工 | [18 页详细指南](guides/collaboration/YASA-guide.pdf) · [协作说明与记录模板](guides/collaboration/) |
 | 怎样把流程写进 Skill | [论文依据与四个样例](论文依据与样例.md) · [Skill 主文件](yasa-uast-adapter/SKILL.md) |
 | 新语言怎样写转换器 | [选解析器、建立映射、实现与单测](yasa-uast-adapter/references/new-frontend.md) |
 | 已有前端怎样迭代 | [C/C++ 导出命令](yasa-uast-adapter/references/c-cpp.md) · [项目反馈与停止条件](yasa-uast-adapter/references/project-feedback.md) |
