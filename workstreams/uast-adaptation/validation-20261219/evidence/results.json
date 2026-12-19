@@ -1,0 +1,862 @@
+{
+  "experiment": "2026-12-19",
+  "baseline": "c0a789db3c1063a0c91d8bc1862d4f0744ea36c3",
+  "uast": "6f10528fa45e98312279163ffefbcd25cb128758",
+  "compiler": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+  "node": "v22.22.1",
+  "cmake": "cmake version 4.2.3",
+  "ninja": "1.13.2",
+  "native_extractor_sha256": "4ffaa7a677eb6f1c1071881f3a554f1faf229e34e966fc98de01adbf43380fe0",
+  "witnesses_sha256": "67ffc92241070beb8329989d4adff3f1f2775632c756b89bb09a09434ace5f5e",
+  "revisions": {
+    "before": {
+      "src/engine/parser/c-family/clang-uast.ts": "9ecf591f6ec66969aa44bb21d81483245672bd65ee9ea7839d2bac476a6ae0dd",
+      "src/engine/analyzer/c-family/c/c-analyzer.ts": "9c1ae0d6fd4f43a400a0f113ce6e11af8cd7cf1cd5ef3adcc351127115aed504"
+    },
+    "after": {
+      "src/engine/parser/c-family/clang-uast.ts": "8c71bd171edbf7c413c547aa410751569a9d2937726d95611a759d626a57435c",
+      "src/engine/analyzer/c-family/c/c-analyzer.ts": "8f40fd332d0a4cc47f60192f6d1d4bcb254b97142f73e9f6b60c5f380aefcd75"
+    }
+  },
+  "projects": {
+    "recast": {
+      "repository": "recastnavigation/recastnavigation",
+      "tag": "v1.6.0",
+      "source_sha256": "d48ca0121962fa0639502c0f56c4e3ae72f98e55d88727225444f500775c0074",
+      "group": "development",
+      "published_db_sha256": "bc69b0888fb390c065f26b33467858c8d9adefc53dc1a50fd29a9c4f08e8bd66",
+      "runs": {
+        "before": {
+          "commands_sha256": "3f5c08c245399ca547b608185e5dbcfbbb1705f53505c5ac9eb1fd13be554c40",
+          "languages": {
+            "cpp": 30
+          },
+          "verified": 30,
+          "syntax": 0,
+          "partial": 21,
+          "strict_exit": 3,
+          "conversion_total": 699,
+          "diagnostics": {
+            "cpp_allocation_semantics": 63,
+            "cpp_virtual_dispatch": 75,
+            "dependent_parenthesized_initialization": 111,
+            "dependent_member_resolution": 80,
+            "dependent_name_resolution": 140,
+            "pseudo_destructor_lifetime": 41,
+            "cpp_baseclass_semantics": 33,
+            "base_or_delegating_constructor": 124,
+            "assignment_location_semantics": 32
+          },
+          "frontend": {
+            "native": 30
+          },
+          "functions_checked": [
+            "rcSqrt"
+          ],
+          "calls": 6583,
+          "definitions": 3340,
+          "source_sites": {
+            "dependent member": {
+              "occurrences": 80,
+              "file_line_kind": 6,
+              "most_common": [
+                [
+                  "recast/Recast/Include/RecastAlloc.h|125|UnresolvedMemberExpr",
+                  30
+                ],
+                [
+                  "recast/Recast/Include/RecastAlloc.h|126|UnresolvedMemberExpr",
+                  10
+                ]
+              ]
+            },
+            "dependent identifier": {
+              "occurrences": 140,
+              "file_line_kind": 14,
+              "most_common": [
+                [
+                  "recast/Recast/Include/RecastAlloc.h|129|UnresolvedLookupExpr",
+                  10
+                ],
+                [
+                  "recast/Recast/Include/RecastAlloc.h|180|UnresolvedLookupExpr",
+                  10
+                ]
+              ]
+            }
+          }
+        },
+        "after": {
+          "commands_sha256": "3f5c08c245399ca547b608185e5dbcfbbb1705f53505c5ac9eb1fd13be554c40",
+          "languages": {
+            "cpp": 30
+          },
+          "verified": 30,
+          "syntax": 0,
+          "partial": 21,
+          "strict_exit": 3,
+          "conversion_total": 676,
+          "diagnostics": {
+            "cpp_allocation_semantics": 63,
+            "cpp_virtual_dispatch": 75,
+            "dependent_parenthesized_initialization": 111,
+            "dependent_member_resolution": 80,
+            "dependent_name_resolution": 140,
+            "pseudo_destructor_lifetime": 41,
+            "cpp_baseclass_semantics": 33,
+            "base_or_delegating_constructor": 124,
+            "index_conversion_semantics": 9
+          },
+          "frontend": {
+            "native": 30
+          },
+          "functions_checked": [
+            "rcSqrt"
+          ],
+          "calls": 6583,
+          "definitions": 3340,
+          "source_sites": {
+            "dependent member": {
+              "occurrences": 80,
+              "file_line_kind": 6,
+              "most_common": [
+                [
+                  "recast/Recast/Include/RecastAlloc.h|125|UnresolvedMemberExpr",
+                  30
+                ],
+                [
+                  "recast/Recast/Include/RecastAlloc.h|126|UnresolvedMemberExpr",
+                  10
+                ]
+              ]
+            },
+            "dependent identifier": {
+              "occurrences": 140,
+              "file_line_kind": 14,
+              "most_common": [
+                [
+                  "recast/Recast/Include/RecastAlloc.h|129|UnresolvedLookupExpr",
+                  10
+                ],
+                [
+                  "recast/Recast/Include/RecastAlloc.h|180|UnresolvedLookupExpr",
+                  10
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    "zxing": {
+      "repository": "zxing-cpp/zxing-cpp",
+      "tag": "v2.3.0",
+      "source_sha256": "64e4139103fdbc57752698ee15b5f0b0f7af9a0331ecbdc492047e0772c417ba",
+      "group": "development",
+      "published_db_sha256": "2f6aeee98e3530be6173312e5a27102e99e55300b4283795111528d168b1e18c",
+      "runs": {
+        "before": {
+          "commands_sha256": "76a5f34c21906410b9cab4add4a67a177cef065a9ea10c920573c10470625da6",
+          "languages": {
+            "cpp": 106,
+            "c": 1
+          },
+          "verified": 107,
+          "syntax": 0,
+          "partial": 101,
+          "strict_exit": 3,
+          "conversion_total": 20554,
+          "diagnostics": {
+            "dependent_name_resolution": 10323,
+            "dependent_member_resolution": 6416,
+            "dependent_assignment_target": 82,
+            "dependent_parenthesized_initialization": 920,
+            "dependent_construction": 1449,
+            "cpp_baseclass_semantics": 142,
+            "base_or_delegating_constructor": 342,
+            "dependent_using_resolution": 34,
+            "structured_binding_pattern": 68,
+            "initializer_list_object_semantics": 181,
+            "structured_binding_reference_semantics": 48,
+            "generic_lambda_instantiation": 86,
+            "lambda_capture_semantics": 77,
+            "BinaryOperator": 105,
+            "range_iterator_semantics": 10,
+            "assignment_location_semantics": 136,
+            "CompoundAssignOperator": 59,
+            "cpp_allocation_semantics": 22,
+            "cpp_virtual_dispatch": 31,
+            "CXXDefaultInitExpr": 16,
+            "OpaqueValueExpr": 5,
+            "template_parameter_constraint": 2
+          },
+          "frontend": {
+            "native": 107
+          },
+          "functions_checked": [
+            "bitwiseXOR",
+            "toBytes"
+          ],
+          "calls": 37183,
+          "definitions": 20979,
+          "source_sites": {
+            "dependent identifier": {
+              "occurrences": 10323,
+              "file_line_kind": 264,
+              "most_common": [
+                [
+                  "zxing/core/src/ZXAlgorithms.h|84|UnresolvedLookupExpr",
+                  480
+                ],
+                [
+                  "zxing/core/src/ZXAlgorithms.h|27|UnresolvedLookupExpr",
+                  288
+                ]
+              ]
+            },
+            "dependent member": {
+              "occurrences": 6311,
+              "file_line_kind": 166,
+              "most_common": [
+                [
+                  "zxing/core/src/Point.h|38|CXXDependentScopeMemberExpr",
+                  280
+                ],
+                [
+                  "zxing/core/src/Point.h|56|CXXDependentScopeMemberExpr",
+                  280
+                ]
+              ]
+            },
+            "unresolved construction": {
+              "occurrences": 1449,
+              "file_line_kind": 36,
+              "most_common": [
+                [
+                  "zxing/core/src/Flags.h|92|CXXUnresolvedConstructExpr",
+                  144
+                ],
+                [
+                  "zxing/core/src/Point.h|141|CXXUnresolvedConstructExpr",
+                  140
+                ]
+              ]
+            },
+            "missing operand or default": {
+              "occurrences": 180,
+              "file_line_kind": 20,
+              "most_common": [
+                [
+                  "zxing/core/src/BitArray.h|107|CompoundAssignOperator",
+                  59
+                ],
+                [
+                  "zxing/core/src/Matrix.h|82|BinaryOperator",
+                  48
+                ]
+              ]
+            }
+          }
+        },
+        "after": {
+          "commands_sha256": "76a5f34c21906410b9cab4add4a67a177cef065a9ea10c920573c10470625da6",
+          "languages": {
+            "cpp": 106,
+            "c": 1
+          },
+          "verified": 107,
+          "syntax": 0,
+          "partial": 101,
+          "strict_exit": 3,
+          "conversion_total": 20505,
+          "diagnostics": {
+            "dependent_name_resolution": 10323,
+            "dependent_member_resolution": 6416,
+            "dependent_assignment_target": 213,
+            "dependent_parenthesized_initialization": 920,
+            "dependent_construction": 1449,
+            "cpp_baseclass_semantics": 142,
+            "base_or_delegating_constructor": 342,
+            "dependent_using_resolution": 34,
+            "structured_binding_pattern": 68,
+            "initializer_list_object_semantics": 181,
+            "structured_binding_reference_semantics": 48,
+            "generic_lambda_instantiation": 86,
+            "lambda_capture_semantics": 77,
+            "range_iterator_semantics": 10,
+            "assignment_location_semantics": 136,
+            "cpp_allocation_semantics": 22,
+            "cpp_virtual_dispatch": 31,
+            "OpaqueValueExpr": 5,
+            "template_parameter_constraint": 2
+          },
+          "frontend": {
+            "native": 107
+          },
+          "functions_checked": [
+            "bitwiseXOR",
+            "toBytes"
+          ],
+          "calls": 37288,
+          "definitions": 20979,
+          "source_sites": {
+            "dependent identifier": {
+              "occurrences": 10323,
+              "file_line_kind": 264,
+              "most_common": [
+                [
+                  "zxing/core/src/ZXAlgorithms.h|84|UnresolvedLookupExpr",
+                  480
+                ],
+                [
+                  "zxing/core/src/ZXAlgorithms.h|27|UnresolvedLookupExpr",
+                  288
+                ]
+              ]
+            },
+            "dependent member": {
+              "occurrences": 6416,
+              "file_line_kind": 170,
+              "most_common": [
+                [
+                  "zxing/core/src/Point.h|38|CXXDependentScopeMemberExpr",
+                  280
+                ],
+                [
+                  "zxing/core/src/Point.h|56|CXXDependentScopeMemberExpr",
+                  280
+                ]
+              ]
+            },
+            "unresolved construction": {
+              "occurrences": 1449,
+              "file_line_kind": 36,
+              "most_common": [
+                [
+                  "zxing/core/src/Flags.h|92|CXXUnresolvedConstructExpr",
+                  144
+                ],
+                [
+                  "zxing/core/src/Point.h|141|CXXUnresolvedConstructExpr",
+                  140
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    "geographic": {
+      "repository": "geographiclib/geographiclib",
+      "tag": "v2.4",
+      "source_sha256": "aa7edc6d86fcc297be6e6d6d53ddb6e622a46ef36fe9317335cac91bf471b5a9",
+      "group": "development",
+      "published_db_sha256": "35be989d4607fbf05dafb51804a83e4cb2173c226b9cf70160d0c42824ba79e0",
+      "runs": {
+        "before": {
+          "commands_sha256": "8cf982867cec9be468c8d4346f7bcfbd01215c89aadb3a79a65c55f117168539",
+          "languages": {
+            "cpp": 77
+          },
+          "verified": 77,
+          "syntax": 0,
+          "partial": 76,
+          "strict_exit": 3,
+          "conversion_total": 23544,
+          "diagnostics": {
+            "dependent_name_resolution": 10847,
+            "dependent_construction": 11731,
+            "dependent_member_resolution": 651,
+            "cpp_baseclass_semantics": 76,
+            "base_or_delegating_constructor": 76,
+            "dependent_parenthesized_initialization": 45,
+            "assignment_location_semantics": 114,
+            "BinaryOperator": 3,
+            "initializer_list_object_semantics": 1
+          },
+          "frontend": {
+            "native": 77
+          },
+          "functions_checked": [
+            "DirectLine",
+            "ArcDirectLine"
+          ],
+          "calls": 43266,
+          "definitions": 9526,
+          "source_sites": {
+            "dependent identifier": {
+              "occurrences": 10847,
+              "file_line_kind": 4419,
+              "most_common": [
+                [
+                  "geographic/include/GeographicLib/Math.hpp|310|UnresolvedLookupExpr",
+                  152
+                ],
+                [
+                  "geographic/include/GeographicLib/Constants.hpp|240|UnresolvedLookupExpr",
+                  152
+                ]
+              ]
+            },
+            "unresolved construction": {
+              "occurrences": 11731,
+              "file_line_kind": 4832,
+              "most_common": [
+                [
+                  "geographic/include/GeographicLib/Math.hpp|201|CXXUnresolvedConstructExpr",
+                  152
+                ],
+                [
+                  "geographic/include/GeographicLib/Utility.hpp|143|CXXUnresolvedConstructExpr",
+                  114
+                ]
+              ]
+            },
+            "dependent member": {
+              "occurrences": 651,
+              "file_line_kind": 90,
+              "most_common": [
+                [
+                  "geographic/include/GeographicLib/Math.hpp|545|CXXDependentScopeMemberExpr",
+                  152
+                ],
+                [
+                  "geographic/include/GeographicLib/Math.hpp|543|CXXDependentScopeMemberExpr",
+                  76
+                ]
+              ]
+            },
+            "missing operand or default": {
+              "occurrences": 3,
+              "file_line_kind": 3,
+              "most_common": [
+                [
+                  "geographic/src/GeoCoords.cpp|52|BinaryOperator",
+                  1
+                ],
+                [
+                  "geographic/tools/ConicProj.cpp|53|BinaryOperator",
+                  1
+                ]
+              ]
+            }
+          }
+        },
+        "after": {
+          "commands_sha256": "8cf982867cec9be468c8d4346f7bcfbd01215c89aadb3a79a65c55f117168539",
+          "languages": {
+            "cpp": 77
+          },
+          "verified": 77,
+          "syntax": 0,
+          "partial": 76,
+          "strict_exit": 3,
+          "conversion_total": 23541,
+          "diagnostics": {
+            "dependent_name_resolution": 10847,
+            "dependent_construction": 11731,
+            "dependent_member_resolution": 651,
+            "cpp_baseclass_semantics": 76,
+            "base_or_delegating_constructor": 76,
+            "dependent_parenthesized_initialization": 45,
+            "assignment_location_semantics": 114,
+            "initializer_list_object_semantics": 1
+          },
+          "frontend": {
+            "native": 77
+          },
+          "functions_checked": [
+            "DirectLine",
+            "ArcDirectLine"
+          ],
+          "calls": 43271,
+          "definitions": 9526,
+          "source_sites": {
+            "dependent identifier": {
+              "occurrences": 10847,
+              "file_line_kind": 4419,
+              "most_common": [
+                [
+                  "geographic/include/GeographicLib/Math.hpp|310|UnresolvedLookupExpr",
+                  152
+                ],
+                [
+                  "geographic/include/GeographicLib/Constants.hpp|240|UnresolvedLookupExpr",
+                  152
+                ]
+              ]
+            },
+            "unresolved construction": {
+              "occurrences": 11731,
+              "file_line_kind": 4832,
+              "most_common": [
+                [
+                  "geographic/include/GeographicLib/Math.hpp|201|CXXUnresolvedConstructExpr",
+                  152
+                ],
+                [
+                  "geographic/include/GeographicLib/Utility.hpp|143|CXXUnresolvedConstructExpr",
+                  114
+                ]
+              ]
+            },
+            "dependent member": {
+              "occurrences": 651,
+              "file_line_kind": 90,
+              "most_common": [
+                [
+                  "geographic/include/GeographicLib/Math.hpp|545|CXXDependentScopeMemberExpr",
+                  152
+                ],
+                [
+                  "geographic/include/GeographicLib/Math.hpp|543|CXXDependentScopeMemberExpr",
+                  76
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    "haru": {
+      "repository": "libharu/libharu",
+      "tag": "v2.4.4",
+      "source_sha256": "227ab0ae62979ad65c27a9bc36d85aa77794db3375a0a30af18acdf4d871aee6",
+      "group": "additional",
+      "published_db_sha256": "3a22ca82142ee7e32f65243802494963a57cd552dd48ede01e0a432d2698d9b7",
+      "runs": {
+        "after": {
+          "commands_sha256": "2efceb5ff8d0b5b240a04d5b6075503c7689fb8cc9b4b953381725b00c9f1b1e",
+          "languages": {
+            "c": 59
+          },
+          "verified": 59,
+          "syntax": 0,
+          "partial": 0,
+          "strict_exit": 0,
+          "conversion_total": 0,
+          "diagnostics": {},
+          "frontend": {
+            "native": 59
+          },
+          "functions_checked": [
+            "HPDF_Page_SetLineWidth"
+          ],
+          "calls": 4653,
+          "definitions": 823,
+          "source_sites": {}
+        }
+      }
+    },
+    "xlsx": {
+      "repository": "jmcnamara/libxlsxwriter",
+      "tag": "RELEASE_1.1.5",
+      "source_sha256": "12843587d591cf679e6ec63ecc629245befec2951736804a837696cdb5d61946",
+      "group": "additional",
+      "published_db_sha256": "d6438100b2a33d3e0d1d6d1bb8524d670399ab70e8202bc606ea3f258627760c",
+      "runs": {
+        "after": {
+          "commands_sha256": "d3c7397296b082406a748ee3f5ae5622847ec8818d34c27e0d8947ab93c7cdb2",
+          "languages": {
+            "c": 26
+          },
+          "verified": 26,
+          "syntax": 0,
+          "partial": 0,
+          "strict_exit": 0,
+          "conversion_total": 0,
+          "diagnostics": {},
+          "frontend": {
+            "native": 26
+          },
+          "functions_checked": [
+            "format_set_font_size",
+            "format_set_font_color"
+          ],
+          "calls": 6151,
+          "definitions": 1229,
+          "source_sites": {}
+        }
+      }
+    },
+    "taglib": {
+      "repository": "taglib/taglib",
+      "tag": "v1.13.1",
+      "source_sha256": "c8da2b10f1bfec2cd7dbfcd33f4a2338db0765d851a50583d410bacf055cfd0b",
+      "group": "additional",
+      "published_db_sha256": "ba8953d6368ae954dca36d58b821c872100d120f6f7275bc966feb547b67677d",
+      "runs": {
+        "after": {
+          "commands_sha256": "a98e1709cd6c7ba0d43a7fc81717528c579a1cae67d678be72cd749522011c4b",
+          "languages": {
+            "cpp": 102
+          },
+          "verified": 102,
+          "syntax": 0,
+          "partial": 99,
+          "strict_exit": 3,
+          "conversion_total": 12472,
+          "diagnostics": {
+            "cpp_baseclass_semantics": 547,
+            "cpp_allocation_semantics": 788,
+            "dependent_parenthesized_initialization": 1043,
+            "base_or_delegating_constructor": 687,
+            "dependent_member_resolution": 8084,
+            "cpp_delete_semantics": 439,
+            "dependent_name_resolution": 588,
+            "dependent_construction": 197,
+            "assignment_location_semantics": 34,
+            "cpp_virtual_dispatch": 65
+          },
+          "frontend": {
+            "native": 102
+          },
+          "functions_checked": [
+            "isEmpty"
+          ],
+          "calls": 16084,
+          "definitions": 7743,
+          "source_sites": {
+            "dependent member": {
+              "occurrences": 8084,
+              "file_line_kind": 66,
+              "most_common": [
+                [
+                  "taglib/taglib/toolkit/tlist.tcc|224|CXXDependentScopeMemberExpr",
+                  456
+                ],
+                [
+                  "taglib/taglib/toolkit/tlist.tcc|168|CXXDependentScopeMemberExpr",
+                  304
+                ]
+              ]
+            },
+            "dependent identifier": {
+              "occurrences": 588,
+              "file_line_kind": 79,
+              "most_common": [
+                [
+                  "taglib/taglib/toolkit/tlist.tcc|212|UnresolvedLookupExpr",
+                  76
+                ],
+                [
+                  "taglib/taglib/toolkit/tlist.tcc|218|UnresolvedLookupExpr",
+                  76
+                ]
+              ]
+            },
+            "unresolved construction": {
+              "occurrences": 197,
+              "file_line_kind": 6,
+              "most_common": [
+                [
+                  "taglib/taglib/toolkit/tlist.tcc|286|CXXUnresolvedConstructExpr",
+                  76
+                ],
+                [
+                  "taglib/taglib/toolkit/tmap.h|162|CXXUnresolvedConstructExpr",
+                  59
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    "bullet": {
+      "repository": "bulletphysics/bullet3",
+      "tag": "3.25",
+      "source_sha256": "c45afb6399e3f68036ddb641c6bf6f552bf332d5ab6be62f7e6c54eda05ceb77",
+      "group": "additional",
+      "published_db_sha256": "8731561cba2d5a9d4f8ef2d663ccf2edf0429f5663d4a7012e01a0c9ccb621dc",
+      "runs": {
+        "after": {
+          "commands_sha256": "1940700711fb0bc1d838ed0169218e96fd110e3f79a11937cf096992f076b37c",
+          "languages": {
+            "cpp": 97
+          },
+          "verified": 97,
+          "syntax": 0,
+          "partial": 97,
+          "strict_exit": 3,
+          "conversion_total": 10665,
+          "diagnostics": {
+            "dependent_member_resolution": 1571,
+            "dependent_parenthesized_initialization": 343,
+            "cpp_allocation_semantics": 1228,
+            "pseudo_destructor_lifetime": 769,
+            "cpp_baseclass_semantics": 561,
+            "base_or_delegating_constructor": 355,
+            "dependent_name_resolution": 2338,
+            "cpp_virtual_dispatch": 3131,
+            "dependent_construction": 130,
+            "cpp_delete_semantics": 37,
+            "index_conversion_semantics": 104,
+            "assignment_location_semantics": 96,
+            "member_pointer_resolution": 2
+          },
+          "frontend": {
+            "native": 97
+          },
+          "functions_checked": [
+            "testAabbOverlap"
+          ],
+          "calls": 166752,
+          "definitions": 61389,
+          "source_sites": {
+            "dependent member": {
+              "occurrences": 1571,
+              "file_line_kind": 178,
+              "most_common": [
+                [
+                  "bullet/src/LinearMath/btScalar.h|826|CXXDependentScopeMemberExpr",
+                  97
+                ],
+                [
+                  "bullet/src/LinearMath/btScalar.h|827|CXXDependentScopeMemberExpr",
+                  97
+                ]
+              ]
+            },
+            "dependent identifier": {
+              "occurrences": 2338,
+              "file_line_kind": 98,
+              "most_common": [
+                [
+                  "bullet/src/LinearMath/btVector3.h|1256|UnresolvedLookupExpr",
+                  273
+                ],
+                [
+                  "bullet/src/LinearMath/btVector3.h|1269|UnresolvedLookupExpr",
+                  273
+                ]
+              ]
+            },
+            "unresolved construction": {
+              "occurrences": 130,
+              "file_line_kind": 4,
+              "most_common": [
+                [
+                  "bullet/src/LinearMath/btAlignedObjectArray.h|203|CXXUnresolvedConstructExpr",
+                  61
+                ],
+                [
+                  "bullet/src/LinearMath/btAlignedObjectArray.h|242|CXXUnresolvedConstructExpr",
+                  61
+                ]
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "comparison": {
+    "recast": {
+      "checked": {
+        "nested write": 32
+      },
+      "files_and_lines": 32,
+      "locations": {
+        "Recast/Source/RecastContour.cpp:350": 1,
+        "Recast/Source/RecastContour.cpp:351": 1,
+        "Recast/Source/RecastContour.cpp:352": 1,
+        "Recast/Source/RecastContour.cpp:353": 1,
+        "Recast/Source/RecastContour.cpp:356": 1,
+        "Recast/Source/RecastContour.cpp:357": 1,
+        "Recast/Source/RecastContour.cpp:358": 1,
+        "Recast/Source/RecastContour.cpp:359": 1,
+        "Recast/Source/RecastContour.cpp:424": 1,
+        "Recast/Source/RecastContour.cpp:425": 1,
+        "Recast/Source/RecastContour.cpp:426": 1,
+        "Recast/Source/RecastContour.cpp:427": 1,
+        "Recast/Source/RecastContour.cpp:430": 1,
+        "Recast/Source/RecastContour.cpp:431": 1,
+        "Recast/Source/RecastContour.cpp:432": 1,
+        "Recast/Source/RecastContour.cpp:433": 1,
+        "Recast/Source/RecastContour.cpp:448": 1,
+        "Recast/Source/RecastContour.cpp:593": 1,
+        "Recast/Source/RecastContour.cpp:594": 1,
+        "Recast/Source/RecastContour.cpp:595": 1,
+        "Recast/Source/RecastContour.cpp:596": 1,
+        "Recast/Source/RecastMeshDetail.cpp:483": 1,
+        "Recast/Source/RecastMeshDetail.cpp:859": 1,
+        "Recast/Source/RecastMeshDetail.cpp:1018": 1,
+        "Recast/Source/RecastMeshDetail.cpp:1019": 1,
+        "Recast/Source/RecastMeshDetail.cpp:1020": 1,
+        "Recast/Source/RecastRegion.cpp:557": 1,
+        "Recast/Source/RecastRegion.cpp:572": 1,
+        "Recast/Source/RecastRegion.cpp:579": 1,
+        "Recast/Source/RecastRegion.cpp:622": 1,
+        "Recast/Source/RecastRegion.cpp:778": 1,
+        "Recast/Source/RecastRegion.cpp:1149": 1
+      },
+      "affected_units": 3,
+      "extra_calls": {},
+      "renamed": 0,
+      "missing_calls": 0,
+      "definitions_unchanged": true
+    },
+    "zxing": {
+      "checked": {
+        "deferred": 131,
+        "chained": 33,
+        "enum": 16
+      },
+      "files_and_lines": 20,
+      "locations": {
+        "core/src/Matrix.h:82": 48,
+        "core/src/Matrix.h:90": 48,
+        "core/src/BitArray.h:107": 59,
+        "core/src/aztec/AZDecoder.cpp:307": 1,
+        "core/src/aztec/AZDecoder.cpp:352": 1,
+        "core/src/datamatrix/DMDecoder.cpp:278": 1,
+        "core/src/maxicode/MCDecoder.cpp:268": 1,
+        "core/src/oned/ODUPCEANCommon.h:71": 5,
+        "core/src/oned/ODCodabarReader.cpp:91": 1,
+        "core/src/oned/ODCode39Reader.cpp:136": 1,
+        "core/src/oned/ODCode93Reader.cpp:128": 1,
+        "core/src/oned/ODCode128Reader.cpp:41": 2,
+        "core/src/oned/ODDataBarCommon.h:162": 4,
+        "core/src/oned/ODDataBarReader.cpp:196": 1,
+        "core/src/oned/ODDataBarLimitedReader.cpp:157": 1,
+        "core/src/oned/ODDXFilmEdgeReader.cpp:222": 1,
+        "core/src/oned/ODITFReader.cpp:88": 1,
+        "core/src/oned/ODMultiUPCEANReader.cpp:300": 1,
+        "core/src/pdf417/PDFDecoder.cpp:651": 1,
+        "core/src/qrcode/QRDecoder.cpp:236": 1
+      },
+      "affected_units": 66,
+      "extra_calls": {
+        "operator()": 96,
+        "back": 9
+      },
+      "renamed": 96,
+      "missing_calls": 0,
+      "definitions_unchanged": true
+    },
+    "geographic": {
+      "checked": {
+        "conditional": 3
+      },
+      "files_and_lines": 3,
+      "locations": {
+        "src/GeoCoords.cpp:52": 1,
+        "tools/ConicProj.cpp:53": 1,
+        "tools/GeoidEval.cpp:224": 1
+      },
+      "affected_units": 3,
+      "extra_calls": {
+        "val": 2,
+        "operator[]": 1,
+        "Decode": 1,
+        "substr": 1
+      },
+      "renamed": 0,
+      "missing_calls": 0,
+      "definitions_unchanged": true
+    }
+  },
+  "engine_patch_sha256": "a5057557b78a7c42f81c062195c4a8cc853b6ef0e363d2950a4ed4ff2d35fde9",
+  "archive_sha256": "d24113c3e2fd65077513f0e288d873bbc91bbf46f9f4bdb3022508eefcfe9eab"
+}

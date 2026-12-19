@@ -1,0 +1,4 @@
+imath AcademySoftwareFoundation/Imath v3.1.12 8a1bc258f3149b5729c2f4f8ffd337c0e57f09096e4ba9784329f40c4a9035da
+capnp capnproto/capnproto v1.1.0 c0a0d78a07e821f7bae26c7fcac20a9202eb3d639a673b2606b76092a1f35b6b
+zng zlib-ng/zlib-ng 2.2.3 f2fb245c35082fe9ea7a22b332730f63cf1d42f04d84fe48294207d033cba4dd
+geos libgeos/geos 3.13.1 724788988fa32a59b3853b876b3d865595c11dfcda7883e4e6a78e44334ac8ce
