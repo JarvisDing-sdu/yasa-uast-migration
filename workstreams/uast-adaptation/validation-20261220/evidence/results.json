@@ -1,0 +1,1946 @@
+{
+  "environment": {
+    "engine": "db431928106a2ebbabbd9271ba003f5dc1e12efc",
+    "integration": "d82858d2be570c0d897f63ea248caee5952d849e",
+    "uast": "6f10528fa45e98312279163ffefbcd25cb128758",
+    "engine_patch_sha256": "1473aa3c4e9bf4807e910323b9c29c6cd18b5dfed90d13edb8f720089e40d809",
+    "checked_source_files": 363,
+    "tools": {
+      "node": "v22.22.1",
+      "clang": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+      "python": "Python 3.14.4",
+      "cmake": "cmake version 4.2.3",
+      "ninja": "1.13.2",
+      "machine": "x86_64"
+    },
+    "native_sha256": {
+      "baseline": "7cdc86a7d7cc3323d8d43a8e732512acf1d30d9ba274a20afa753b5eb25b1609",
+      "final": "1fded703b130469c459db0073dbff393c9abe6304b67b6938c81b058963995c9",
+      "plugin": "fad4ef7afa9c7964ffd6da546945bef6122418eb95b44a5957c26c0ab1bd9777"
+    },
+    "sanitized_db_sha256": {
+      "deflate": "ac90f134f4dc8b53fd2781cc690a37198294056e83b1eacd061d1ce5d4055a39",
+      "qhull": "e5b87c3b48743cb6b85fc9d2df89c7d45939631c7478f6635d5bd1bce5f47e2f",
+      "flac": "76b79e31d811f403021a77e81c369b81dbe5cd1870acf4d880fb5bbde1a06fd1",
+      "glog": "9e8c007624820f5e1781cab7a85c8429e0d3a09f2db4a8b3276afc7fd0297ebd",
+      "pugixml": "1bdceeafeb2f28805bbe54cc1b9de4d2fd26db1bf06e76d122f9473a1b9916e6",
+      "opensubdiv": "325514af064f801a9abdc9def5715b6d0c7440f3206ba127b3e685516fb405c8",
+      "leptonica": "f07e20cee66b8cb1030f39e39e22c56782b69e868fb77decc8c5c803a14472ab",
+      "exr": "d79eed18dc603190c908e31aefc8fde79d136c0a312701acbb0e3b26010bb5b6",
+      "mesh": "693d59de3fa412e64c02b12752d7f7b4869ffcbeefeda96dd89fe4793dc9a215"
+    },
+    "patch_by_run": {
+      "probe20": null,
+      "probe20b": null,
+      "probe20c": "opts20",
+      "final20": "final20",
+      "hold20": "final20",
+      "hold20b": "final20",
+      "betaexr": "beta21",
+      "rcexr": "rc22",
+      "blind22": "rc22",
+      "final23": "final23",
+      "finalexr": "final23",
+      "matched23": null,
+      "tested23": "final23",
+      "paired-matched": null,
+      "paired-final23": "final23"
+    },
+    "tests": {
+      "parser": 426,
+      "engine_selected": 71
+    }
+  },
+  "readbacks": {
+    "matched23": {
+      "all": {
+        "cases": 21,
+        "checks": 194,
+        "marked": 19,
+        "clear": 78,
+        "missed": 87,
+        "incorrect": 10,
+        "duplicate_sites": 2,
+        "partial": [
+          "named-pointer-view",
+          "vector-method-reference",
+          "displaced-reference",
+          "inherited-array-view",
+          "shifted-window",
+          "boolean-slots",
+          "own-field-view"
+        ]
+      },
+      "c": {
+        "cases": 6,
+        "checks": 58,
+        "marked": 8,
+        "clear": 23,
+        "missed": 24,
+        "incorrect": 3,
+        "duplicate_sites": 1,
+        "partial": []
+      },
+      "cpp": {
+        "cases": 15,
+        "checks": 136,
+        "marked": 11,
+        "clear": 55,
+        "missed": 63,
+        "incorrect": 7,
+        "duplicate_sites": 1,
+        "partial": [
+          "named-pointer-view",
+          "vector-method-reference",
+          "displaced-reference",
+          "inherited-array-view",
+          "shifted-window",
+          "boolean-slots",
+          "own-field-view"
+        ]
+      }
+    },
+    "tested23": {
+      "all": {
+        "cases": 21,
+        "checks": 194,
+        "marked": 106,
+        "clear": 88,
+        "missed": 0,
+        "incorrect": 0,
+        "duplicate_sites": 0,
+        "partial": [
+          "inherited-array-view"
+        ]
+      },
+      "c": {
+        "cases": 6,
+        "checks": 58,
+        "marked": 32,
+        "clear": 26,
+        "missed": 0,
+        "incorrect": 0,
+        "duplicate_sites": 0,
+        "partial": []
+      },
+      "cpp": {
+        "cases": 15,
+        "checks": 136,
+        "marked": 74,
+        "clear": 62,
+        "missed": 0,
+        "incorrect": 0,
+        "duplicate_sites": 0,
+        "partial": [
+          "inherited-array-view"
+        ]
+      }
+    }
+  },
+  "paired_readbacks": {
+    "paired-matched": {
+      "all": {
+        "cases": 4,
+        "checks": 38,
+        "marked": 4,
+        "clear": 18,
+        "missed": 14,
+        "incorrect": 2,
+        "duplicate_sites": 0,
+        "partial": [
+          "same-cpp",
+          "other-cpp"
+        ]
+      },
+      "c": {
+        "cases": 2,
+        "checks": 18,
+        "marked": 0,
+        "clear": 11,
+        "missed": 7,
+        "incorrect": 0,
+        "duplicate_sites": 0,
+        "partial": []
+      },
+      "cpp": {
+        "cases": 2,
+        "checks": 20,
+        "marked": 4,
+        "clear": 7,
+        "missed": 7,
+        "incorrect": 2,
+        "duplicate_sites": 0,
+        "partial": [
+          "same-cpp",
+          "other-cpp"
+        ]
+      }
+    },
+    "paired-final23": {
+      "all": {
+        "cases": 4,
+        "checks": 38,
+        "marked": 18,
+        "clear": 20,
+        "missed": 0,
+        "incorrect": 0,
+        "duplicate_sites": 0,
+        "partial": []
+      },
+      "c": {
+        "cases": 2,
+        "checks": 18,
+        "marked": 7,
+        "clear": 11,
+        "missed": 0,
+        "incorrect": 0,
+        "duplicate_sites": 0,
+        "partial": []
+      },
+      "cpp": {
+        "cases": 2,
+        "checks": 20,
+        "marked": 11,
+        "clear": 9,
+        "missed": 0,
+        "incorrect": 0,
+        "duplicate_sites": 0,
+        "partial": []
+      }
+    }
+  },
+  "phases": {
+    "initial": {
+      "total": {
+        "units": 139,
+        "files": 139,
+        "roots": 110,
+        "syntax": 0,
+        "partial": 75,
+        "by_language": {
+          "c": 57,
+          "cpp": 82
+        },
+        "native": 110,
+        "verified_pairs": 107,
+        "matching": 90,
+        "structural": 15,
+        "unresolved_differences": 2,
+        "witnesses": 14,
+        "occurrences": 9533,
+        "categories": {
+          "dependent_member_resolution": 4870,
+          "base_or_delegating_constructor": 855,
+          "dependent_assignment_target": 744,
+          "dependent_name_resolution": 703,
+          "assignment_location_semantics": 610,
+          "dependent_parenthesized_initialization": 602,
+          "dependent_construction": 479,
+          "cpp_baseclass_semantics": 341,
+          "cpp_allocation_semantics": 142,
+          "pseudo_destructor_lifetime": 99,
+          "cpp_delete_semantics": 59,
+          "cpp_virtual_dispatch": 22,
+          "cpp_statement_expression_lifetime": 4,
+          "lambda_capture_semantics": 2,
+          "member_pointer_resolution": 1
+        }
+      },
+      "projects": {
+        "deflate": {
+          "units": 11,
+          "files": 11,
+          "roots": 11,
+          "syntax": 0,
+          "partial": 0,
+          "by_language": {
+            "c": 11
+          },
+          "native": 11,
+          "verified_pairs": 11,
+          "matching": 11,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "libdeflate_zlib_compress_bound"
+          ],
+          "occurrences": 0,
+          "categories": {},
+          "run": "probe20",
+          "strict_exit": 0
+        },
+        "qhull": {
+          "units": 38,
+          "files": 38,
+          "roots": 38,
+          "syntax": 0,
+          "partial": 20,
+          "by_language": {
+            "c": 17,
+            "cpp": 21
+          },
+          "native": 38,
+          "verified_pairs": 38,
+          "matching": 28,
+          "structural": 8,
+          "unresolved_differences": 2,
+          "witnesses": [
+            "Coordinates::value",
+            "Coordinates::append"
+          ],
+          "occurrences": 2483,
+          "categories": {
+            "dependent_member_resolution": 1045,
+            "base_or_delegating_constructor": 529,
+            "dependent_construction": 362,
+            "dependent_parenthesized_initialization": 325,
+            "cpp_baseclass_semantics": 126,
+            "dependent_name_resolution": 75,
+            "assignment_location_semantics": 17,
+            "cpp_allocation_semantics": 2,
+            "cpp_delete_semantics": 2
+          },
+          "run": "probe20",
+          "strict_exit": 3
+        },
+        "flac": {
+          "units": 32,
+          "files": 32,
+          "roots": 3,
+          "syntax": 0,
+          "partial": 3,
+          "by_language": {
+            "c": 29,
+            "cpp": 3
+          },
+          "native": 3,
+          "verified_pairs": 0,
+          "matching": 0,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "StreamInfo::set_sample_rate",
+            "StreamInfo::get_sample_rate",
+            "StreamInfo::set_channels",
+            "StreamInfo::get_channels"
+          ],
+          "occurrences": 117,
+          "categories": {
+            "base_or_delegating_constructor": 75,
+            "cpp_allocation_semantics": 20,
+            "cpp_baseclass_semantics": 19,
+            "cpp_delete_semantics": 3
+          },
+          "run": "probe20",
+          "strict_exit": null
+        },
+        "glog": {
+          "units": 10,
+          "files": 10,
+          "roots": 10,
+          "syntax": 0,
+          "partial": 8,
+          "by_language": {
+            "cpp": 10
+          },
+          "native": 10,
+          "verified_pairs": 10,
+          "matching": 3,
+          "structural": 7,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "LogDestination::SetLogDestination",
+            "LogDestination::SetLogSymlink"
+          ],
+          "occurrences": 144,
+          "categories": {
+            "dependent_name_resolution": 71,
+            "base_or_delegating_constructor": 31,
+            "cpp_baseclass_semantics": 25,
+            "cpp_allocation_semantics": 5,
+            "cpp_statement_expression_lifetime": 4,
+            "cpp_delete_semantics": 3,
+            "lambda_capture_semantics": 2,
+            "member_pointer_resolution": 1,
+            "dependent_construction": 1,
+            "dependent_member_resolution": 1
+          },
+          "run": "probe20b",
+          "strict_exit": 3
+        },
+        "pugixml": {
+          "units": 1,
+          "files": 1,
+          "roots": 1,
+          "syntax": 0,
+          "partial": 1,
+          "by_language": {
+            "cpp": 1
+          },
+          "native": 1,
+          "verified_pairs": 1,
+          "matching": 1,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "append_attribute"
+          ],
+          "occurrences": 144,
+          "categories": {
+            "dependent_name_resolution": 62,
+            "dependent_member_resolution": 41,
+            "cpp_allocation_semantics": 19,
+            "base_or_delegating_constructor": 7,
+            "dependent_parenthesized_initialization": 6,
+            "cpp_baseclass_semantics": 6,
+            "dependent_construction": 2,
+            "pseudo_destructor_lifetime": 1
+          },
+          "run": "probe20b",
+          "strict_exit": 3
+        },
+        "opensubdiv": {
+          "units": 47,
+          "files": 47,
+          "roots": 47,
+          "syntax": 0,
+          "partial": 43,
+          "by_language": {
+            "cpp": 47
+          },
+          "native": 47,
+          "verified_pairs": 47,
+          "matching": 47,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "CpuVertexBuffer::UpdateData",
+            "CpuVertexBuffer::GetNumElements",
+            "CpuVertexBuffer::GetNumVertices",
+            "CpuVertexBuffer::BindCpuBuffer"
+          ],
+          "occurrences": 6645,
+          "categories": {
+            "dependent_member_resolution": 3783,
+            "dependent_assignment_target": 744,
+            "assignment_location_semantics": 593,
+            "dependent_name_resolution": 495,
+            "dependent_parenthesized_initialization": 271,
+            "base_or_delegating_constructor": 213,
+            "cpp_baseclass_semantics": 165,
+            "dependent_construction": 114,
+            "pseudo_destructor_lifetime": 98,
+            "cpp_allocation_semantics": 96,
+            "cpp_delete_semantics": 51,
+            "cpp_virtual_dispatch": 22
+          },
+          "run": "probe20b",
+          "strict_exit": 3
+        }
+      }
+    },
+    "accepted_flags": {
+      "total": {
+        "units": 139,
+        "files": 139,
+        "roots": 139,
+        "syntax": 0,
+        "partial": 75,
+        "by_language": {
+          "c": 57,
+          "cpp": 82
+        },
+        "native": 139,
+        "verified_pairs": 139,
+        "matching": 122,
+        "structural": 15,
+        "unresolved_differences": 2,
+        "witnesses": 14,
+        "occurrences": 9533,
+        "categories": {
+          "dependent_member_resolution": 4870,
+          "base_or_delegating_constructor": 855,
+          "dependent_assignment_target": 744,
+          "dependent_name_resolution": 703,
+          "assignment_location_semantics": 610,
+          "dependent_parenthesized_initialization": 602,
+          "dependent_construction": 479,
+          "cpp_baseclass_semantics": 341,
+          "cpp_allocation_semantics": 142,
+          "pseudo_destructor_lifetime": 99,
+          "cpp_delete_semantics": 59,
+          "cpp_virtual_dispatch": 22,
+          "cpp_statement_expression_lifetime": 4,
+          "lambda_capture_semantics": 2,
+          "member_pointer_resolution": 1
+        }
+      },
+      "projects": {
+        "deflate": {
+          "units": 11,
+          "files": 11,
+          "roots": 11,
+          "syntax": 0,
+          "partial": 0,
+          "by_language": {
+            "c": 11
+          },
+          "native": 11,
+          "verified_pairs": 11,
+          "matching": 11,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "libdeflate_zlib_compress_bound"
+          ],
+          "occurrences": 0,
+          "categories": {},
+          "run": "probe20",
+          "strict_exit": 0
+        },
+        "qhull": {
+          "units": 38,
+          "files": 38,
+          "roots": 38,
+          "syntax": 0,
+          "partial": 20,
+          "by_language": {
+            "c": 17,
+            "cpp": 21
+          },
+          "native": 38,
+          "verified_pairs": 38,
+          "matching": 28,
+          "structural": 8,
+          "unresolved_differences": 2,
+          "witnesses": [
+            "Coordinates::value",
+            "Coordinates::append"
+          ],
+          "occurrences": 2483,
+          "categories": {
+            "dependent_member_resolution": 1045,
+            "base_or_delegating_constructor": 529,
+            "dependent_construction": 362,
+            "dependent_parenthesized_initialization": 325,
+            "cpp_baseclass_semantics": 126,
+            "dependent_name_resolution": 75,
+            "assignment_location_semantics": 17,
+            "cpp_allocation_semantics": 2,
+            "cpp_delete_semantics": 2
+          },
+          "run": "probe20",
+          "strict_exit": 3
+        },
+        "flac": {
+          "units": 32,
+          "files": 32,
+          "roots": 32,
+          "syntax": 0,
+          "partial": 3,
+          "by_language": {
+            "c": 29,
+            "cpp": 3
+          },
+          "native": 32,
+          "verified_pairs": 32,
+          "matching": 32,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "StreamInfo::set_sample_rate",
+            "StreamInfo::get_sample_rate",
+            "StreamInfo::set_channels",
+            "StreamInfo::get_channels"
+          ],
+          "occurrences": 117,
+          "categories": {
+            "base_or_delegating_constructor": 75,
+            "cpp_allocation_semantics": 20,
+            "cpp_baseclass_semantics": 19,
+            "cpp_delete_semantics": 3
+          },
+          "run": "probe20c",
+          "strict_exit": 3
+        },
+        "glog": {
+          "units": 10,
+          "files": 10,
+          "roots": 10,
+          "syntax": 0,
+          "partial": 8,
+          "by_language": {
+            "cpp": 10
+          },
+          "native": 10,
+          "verified_pairs": 10,
+          "matching": 3,
+          "structural": 7,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "LogDestination::SetLogDestination",
+            "LogDestination::SetLogSymlink"
+          ],
+          "occurrences": 144,
+          "categories": {
+            "dependent_name_resolution": 71,
+            "base_or_delegating_constructor": 31,
+            "cpp_baseclass_semantics": 25,
+            "cpp_allocation_semantics": 5,
+            "cpp_statement_expression_lifetime": 4,
+            "cpp_delete_semantics": 3,
+            "lambda_capture_semantics": 2,
+            "member_pointer_resolution": 1,
+            "dependent_construction": 1,
+            "dependent_member_resolution": 1
+          },
+          "run": "probe20b",
+          "strict_exit": 3
+        },
+        "pugixml": {
+          "units": 1,
+          "files": 1,
+          "roots": 1,
+          "syntax": 0,
+          "partial": 1,
+          "by_language": {
+            "cpp": 1
+          },
+          "native": 1,
+          "verified_pairs": 1,
+          "matching": 1,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "append_attribute"
+          ],
+          "occurrences": 144,
+          "categories": {
+            "dependent_name_resolution": 62,
+            "dependent_member_resolution": 41,
+            "cpp_allocation_semantics": 19,
+            "base_or_delegating_constructor": 7,
+            "dependent_parenthesized_initialization": 6,
+            "cpp_baseclass_semantics": 6,
+            "dependent_construction": 2,
+            "pseudo_destructor_lifetime": 1
+          },
+          "run": "probe20b",
+          "strict_exit": 3
+        },
+        "opensubdiv": {
+          "units": 47,
+          "files": 47,
+          "roots": 47,
+          "syntax": 0,
+          "partial": 43,
+          "by_language": {
+            "cpp": 47
+          },
+          "native": 47,
+          "verified_pairs": 47,
+          "matching": 47,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "CpuVertexBuffer::UpdateData",
+            "CpuVertexBuffer::GetNumElements",
+            "CpuVertexBuffer::GetNumVertices",
+            "CpuVertexBuffer::BindCpuBuffer"
+          ],
+          "occurrences": 6645,
+          "categories": {
+            "dependent_member_resolution": 3783,
+            "dependent_assignment_target": 744,
+            "assignment_location_semantics": 593,
+            "dependent_name_resolution": 495,
+            "dependent_parenthesized_initialization": 271,
+            "base_or_delegating_constructor": 213,
+            "cpp_baseclass_semantics": 165,
+            "dependent_construction": 114,
+            "pseudo_destructor_lifetime": 98,
+            "cpp_allocation_semantics": 96,
+            "cpp_delete_semantics": 51,
+            "cpp_virtual_dispatch": 22
+          },
+          "run": "probe20b",
+          "strict_exit": 3
+        }
+      }
+    },
+    "first_fix": {
+      "total": {
+        "units": 139,
+        "files": 139,
+        "roots": 139,
+        "syntax": 0,
+        "partial": 75,
+        "by_language": {
+          "c": 57,
+          "cpp": 82
+        },
+        "native": 139,
+        "verified_pairs": 139,
+        "matching": 124,
+        "structural": 15,
+        "unresolved_differences": 0,
+        "witnesses": 14,
+        "occurrences": 8768,
+        "categories": {
+          "dependent_member_resolution": 4870,
+          "base_or_delegating_constructor": 767,
+          "dependent_assignment_target": 744,
+          "dependent_name_resolution": 703,
+          "dependent_parenthesized_initialization": 602,
+          "dependent_construction": 479,
+          "cpp_baseclass_semantics": 267,
+          "cpp_allocation_semantics": 142,
+          "pseudo_destructor_lifetime": 99,
+          "cpp_delete_semantics": 59,
+          "cpp_virtual_dispatch": 22,
+          "index_conversion_semantics": 7,
+          "cpp_statement_expression_lifetime": 4,
+          "lambda_capture_semantics": 2,
+          "member_pointer_resolution": 1
+        }
+      },
+      "projects": {
+        "deflate": {
+          "units": 11,
+          "files": 11,
+          "roots": 11,
+          "syntax": 0,
+          "partial": 0,
+          "by_language": {
+            "c": 11
+          },
+          "native": 11,
+          "verified_pairs": 11,
+          "matching": 11,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "libdeflate_zlib_compress_bound"
+          ],
+          "occurrences": 0,
+          "categories": {},
+          "run": "final20",
+          "strict_exit": 0
+        },
+        "qhull": {
+          "units": 38,
+          "files": 38,
+          "roots": 38,
+          "syntax": 0,
+          "partial": 20,
+          "by_language": {
+            "c": 17,
+            "cpp": 21
+          },
+          "native": 38,
+          "verified_pairs": 38,
+          "matching": 30,
+          "structural": 8,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "Coordinates::value",
+            "Coordinates::append"
+          ],
+          "occurrences": 2466,
+          "categories": {
+            "dependent_member_resolution": 1045,
+            "base_or_delegating_constructor": 529,
+            "dependent_construction": 362,
+            "dependent_parenthesized_initialization": 325,
+            "cpp_baseclass_semantics": 126,
+            "dependent_name_resolution": 75,
+            "cpp_allocation_semantics": 2,
+            "cpp_delete_semantics": 2
+          },
+          "run": "final20",
+          "strict_exit": 3
+        },
+        "flac": {
+          "units": 32,
+          "files": 32,
+          "roots": 32,
+          "syntax": 0,
+          "partial": 3,
+          "by_language": {
+            "c": 29,
+            "cpp": 3
+          },
+          "native": 32,
+          "verified_pairs": 32,
+          "matching": 32,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "StreamInfo::set_sample_rate",
+            "StreamInfo::get_sample_rate",
+            "StreamInfo::set_channels",
+            "StreamInfo::get_channels"
+          ],
+          "occurrences": 117,
+          "categories": {
+            "base_or_delegating_constructor": 75,
+            "cpp_allocation_semantics": 20,
+            "cpp_baseclass_semantics": 19,
+            "cpp_delete_semantics": 3
+          },
+          "run": "final20",
+          "strict_exit": 3
+        },
+        "glog": {
+          "units": 10,
+          "files": 10,
+          "roots": 10,
+          "syntax": 0,
+          "partial": 8,
+          "by_language": {
+            "cpp": 10
+          },
+          "native": 10,
+          "verified_pairs": 10,
+          "matching": 3,
+          "structural": 7,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "LogDestination::SetLogDestination",
+            "LogDestination::SetLogSymlink"
+          ],
+          "occurrences": 144,
+          "categories": {
+            "dependent_name_resolution": 71,
+            "base_or_delegating_constructor": 31,
+            "cpp_baseclass_semantics": 25,
+            "cpp_allocation_semantics": 5,
+            "cpp_statement_expression_lifetime": 4,
+            "cpp_delete_semantics": 3,
+            "lambda_capture_semantics": 2,
+            "member_pointer_resolution": 1,
+            "dependent_construction": 1,
+            "dependent_member_resolution": 1
+          },
+          "run": "final20",
+          "strict_exit": 3
+        },
+        "pugixml": {
+          "units": 1,
+          "files": 1,
+          "roots": 1,
+          "syntax": 0,
+          "partial": 1,
+          "by_language": {
+            "cpp": 1
+          },
+          "native": 1,
+          "verified_pairs": 1,
+          "matching": 1,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "append_attribute"
+          ],
+          "occurrences": 144,
+          "categories": {
+            "dependent_name_resolution": 62,
+            "dependent_member_resolution": 41,
+            "cpp_allocation_semantics": 19,
+            "base_or_delegating_constructor": 7,
+            "dependent_parenthesized_initialization": 6,
+            "cpp_baseclass_semantics": 6,
+            "dependent_construction": 2,
+            "pseudo_destructor_lifetime": 1
+          },
+          "run": "final20",
+          "strict_exit": 3
+        },
+        "opensubdiv": {
+          "units": 47,
+          "files": 47,
+          "roots": 47,
+          "syntax": 0,
+          "partial": 43,
+          "by_language": {
+            "cpp": 47
+          },
+          "native": 47,
+          "verified_pairs": 47,
+          "matching": 47,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "CpuVertexBuffer::UpdateData",
+            "CpuVertexBuffer::GetNumElements",
+            "CpuVertexBuffer::GetNumVertices",
+            "CpuVertexBuffer::BindCpuBuffer"
+          ],
+          "occurrences": 5897,
+          "categories": {
+            "dependent_member_resolution": 3783,
+            "dependent_assignment_target": 744,
+            "dependent_name_resolution": 495,
+            "dependent_parenthesized_initialization": 271,
+            "base_or_delegating_constructor": 125,
+            "dependent_construction": 114,
+            "pseudo_destructor_lifetime": 98,
+            "cpp_allocation_semantics": 96,
+            "cpp_baseclass_semantics": 91,
+            "cpp_delete_semantics": 51,
+            "cpp_virtual_dispatch": 22,
+            "index_conversion_semantics": 7
+          },
+          "run": "final20",
+          "strict_exit": 3
+        }
+      }
+    },
+    "first_seen_after_freeze": {
+      "total": {
+        "units": 333,
+        "files": 333,
+        "roots": 331,
+        "syntax": 0,
+        "partial": 93,
+        "by_language": {
+          "c": 215,
+          "cpp": 118
+        },
+        "native": 331,
+        "verified_pairs": 198,
+        "matching": 198,
+        "structural": 0,
+        "unresolved_differences": 0,
+        "witnesses": 5,
+        "occurrences": 10817,
+        "categories": {
+          "dependent_name_resolution": 3701,
+          "dependent_member_resolution": 1940,
+          "cpp_baseclass_semantics": 1830,
+          "base_or_delegating_constructor": 1332,
+          "dependent_parenthesized_initialization": 926,
+          "cpp_allocation_semantics": 546,
+          "cpp_delete_semantics": 331,
+          "cpp_virtual_dispatch": 125,
+          "dependent_construction": 66,
+          "assignment_location_semantics": 20
+        }
+      },
+      "projects": {
+        "leptonica": {
+          "units": 182,
+          "files": 182,
+          "roots": 182,
+          "syntax": 0,
+          "partial": 0,
+          "by_language": {
+            "c": 182
+          },
+          "native": 182,
+          "verified_pairs": 182,
+          "matching": 182,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "boxGetGeometry"
+          ],
+          "occurrences": 0,
+          "categories": {},
+          "run": "hold20",
+          "strict_exit": 0
+        },
+        "exr": {
+          "units": 135,
+          "files": 135,
+          "roots": 133,
+          "syntax": 0,
+          "partial": 77,
+          "by_language": {
+            "cpp": 102,
+            "c": 33
+          },
+          "native": 133,
+          "verified_pairs": 0,
+          "matching": 0,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "BaseExc::operator=(const&)",
+            "BaseExc::operator=(&&)"
+          ],
+          "occurrences": 8875,
+          "categories": {
+            "dependent_name_resolution": 3219,
+            "cpp_baseclass_semantics": 1830,
+            "base_or_delegating_constructor": 1332,
+            "dependent_member_resolution": 1232,
+            "cpp_allocation_semantics": 546,
+            "cpp_delete_semantics": 331,
+            "dependent_parenthesized_initialization": 222,
+            "cpp_virtual_dispatch": 125,
+            "assignment_location_semantics": 20,
+            "dependent_construction": 18
+          },
+          "run": "hold20b",
+          "strict_exit": null
+        },
+        "mesh": {
+          "units": 16,
+          "files": 16,
+          "roots": 16,
+          "syntax": 0,
+          "partial": 16,
+          "by_language": {
+            "cpp": 16
+          },
+          "native": 16,
+          "verified_pairs": 16,
+          "matching": 16,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "meshopt_optimizeVertexFetchRemap",
+            "meshopt_optimizeVertexFetch"
+          ],
+          "occurrences": 1942,
+          "categories": {
+            "dependent_member_resolution": 708,
+            "dependent_parenthesized_initialization": 704,
+            "dependent_name_resolution": 482,
+            "dependent_construction": 48
+          },
+          "run": "blind22",
+          "strict_exit": 3
+        }
+      }
+    },
+    "final_development": {
+      "total": {
+        "units": 139,
+        "files": 139,
+        "roots": 139,
+        "syntax": 0,
+        "partial": 75,
+        "by_language": {
+          "c": 57,
+          "cpp": 82
+        },
+        "native": 139,
+        "verified_pairs": 139,
+        "matching": 124,
+        "structural": 15,
+        "unresolved_differences": 0,
+        "witnesses": 14,
+        "occurrences": 8761,
+        "categories": {
+          "dependent_member_resolution": 4870,
+          "base_or_delegating_constructor": 767,
+          "dependent_assignment_target": 744,
+          "dependent_name_resolution": 703,
+          "dependent_parenthesized_initialization": 602,
+          "dependent_construction": 479,
+          "cpp_baseclass_semantics": 267,
+          "cpp_allocation_semantics": 142,
+          "pseudo_destructor_lifetime": 99,
+          "cpp_delete_semantics": 59,
+          "cpp_virtual_dispatch": 22,
+          "cpp_statement_expression_lifetime": 4,
+          "lambda_capture_semantics": 2,
+          "member_pointer_resolution": 1
+        }
+      },
+      "projects": {
+        "deflate": {
+          "units": 11,
+          "files": 11,
+          "roots": 11,
+          "syntax": 0,
+          "partial": 0,
+          "by_language": {
+            "c": 11
+          },
+          "native": 11,
+          "verified_pairs": 11,
+          "matching": 11,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "libdeflate_zlib_compress_bound"
+          ],
+          "occurrences": 0,
+          "categories": {},
+          "run": "final23",
+          "strict_exit": 0
+        },
+        "qhull": {
+          "units": 38,
+          "files": 38,
+          "roots": 38,
+          "syntax": 0,
+          "partial": 20,
+          "by_language": {
+            "c": 17,
+            "cpp": 21
+          },
+          "native": 38,
+          "verified_pairs": 38,
+          "matching": 30,
+          "structural": 8,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "Coordinates::value",
+            "Coordinates::append"
+          ],
+          "occurrences": 2466,
+          "categories": {
+            "dependent_member_resolution": 1045,
+            "base_or_delegating_constructor": 529,
+            "dependent_construction": 362,
+            "dependent_parenthesized_initialization": 325,
+            "cpp_baseclass_semantics": 126,
+            "dependent_name_resolution": 75,
+            "cpp_allocation_semantics": 2,
+            "cpp_delete_semantics": 2
+          },
+          "run": "final23",
+          "strict_exit": 3
+        },
+        "flac": {
+          "units": 32,
+          "files": 32,
+          "roots": 32,
+          "syntax": 0,
+          "partial": 3,
+          "by_language": {
+            "c": 29,
+            "cpp": 3
+          },
+          "native": 32,
+          "verified_pairs": 32,
+          "matching": 32,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "StreamInfo::set_sample_rate",
+            "StreamInfo::get_sample_rate",
+            "StreamInfo::set_channels",
+            "StreamInfo::get_channels"
+          ],
+          "occurrences": 117,
+          "categories": {
+            "base_or_delegating_constructor": 75,
+            "cpp_allocation_semantics": 20,
+            "cpp_baseclass_semantics": 19,
+            "cpp_delete_semantics": 3
+          },
+          "run": "final23",
+          "strict_exit": 3
+        },
+        "glog": {
+          "units": 10,
+          "files": 10,
+          "roots": 10,
+          "syntax": 0,
+          "partial": 8,
+          "by_language": {
+            "cpp": 10
+          },
+          "native": 10,
+          "verified_pairs": 10,
+          "matching": 3,
+          "structural": 7,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "LogDestination::SetLogDestination",
+            "LogDestination::SetLogSymlink"
+          ],
+          "occurrences": 144,
+          "categories": {
+            "dependent_name_resolution": 71,
+            "base_or_delegating_constructor": 31,
+            "cpp_baseclass_semantics": 25,
+            "cpp_allocation_semantics": 5,
+            "cpp_statement_expression_lifetime": 4,
+            "cpp_delete_semantics": 3,
+            "lambda_capture_semantics": 2,
+            "member_pointer_resolution": 1,
+            "dependent_construction": 1,
+            "dependent_member_resolution": 1
+          },
+          "run": "final23",
+          "strict_exit": 3
+        },
+        "pugixml": {
+          "units": 1,
+          "files": 1,
+          "roots": 1,
+          "syntax": 0,
+          "partial": 1,
+          "by_language": {
+            "cpp": 1
+          },
+          "native": 1,
+          "verified_pairs": 1,
+          "matching": 1,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "append_attribute"
+          ],
+          "occurrences": 144,
+          "categories": {
+            "dependent_name_resolution": 62,
+            "dependent_member_resolution": 41,
+            "cpp_allocation_semantics": 19,
+            "base_or_delegating_constructor": 7,
+            "dependent_parenthesized_initialization": 6,
+            "cpp_baseclass_semantics": 6,
+            "dependent_construction": 2,
+            "pseudo_destructor_lifetime": 1
+          },
+          "run": "final23",
+          "strict_exit": 3
+        },
+        "opensubdiv": {
+          "units": 47,
+          "files": 47,
+          "roots": 47,
+          "syntax": 0,
+          "partial": 43,
+          "by_language": {
+            "cpp": 47
+          },
+          "native": 47,
+          "verified_pairs": 47,
+          "matching": 47,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "CpuVertexBuffer::UpdateData",
+            "CpuVertexBuffer::GetNumElements",
+            "CpuVertexBuffer::GetNumVertices",
+            "CpuVertexBuffer::BindCpuBuffer"
+          ],
+          "occurrences": 5890,
+          "categories": {
+            "dependent_member_resolution": 3783,
+            "dependent_assignment_target": 744,
+            "dependent_name_resolution": 495,
+            "dependent_parenthesized_initialization": 271,
+            "base_or_delegating_constructor": 125,
+            "dependent_construction": 114,
+            "pseudo_destructor_lifetime": 98,
+            "cpp_allocation_semantics": 96,
+            "cpp_baseclass_semantics": 91,
+            "cpp_delete_semantics": 51,
+            "cpp_virtual_dispatch": 22
+          },
+          "run": "final23",
+          "strict_exit": 3
+        }
+      }
+    },
+    "final": {
+      "total": {
+        "units": 472,
+        "files": 472,
+        "roots": 472,
+        "syntax": 0,
+        "partial": 169,
+        "by_language": {
+          "c": 272,
+          "cpp": 200
+        },
+        "native": 470,
+        "verified_pairs": 472,
+        "matching": 457,
+        "structural": 15,
+        "unresolved_differences": 0,
+        "witnesses": 19,
+        "occurrences": 19727,
+        "categories": {
+          "dependent_member_resolution": 6833,
+          "dependent_name_resolution": 4464,
+          "cpp_baseclass_semantics": 2137,
+          "base_or_delegating_constructor": 2101,
+          "dependent_parenthesized_initialization": 1532,
+          "dependent_assignment_target": 744,
+          "cpp_allocation_semantics": 699,
+          "dependent_construction": 545,
+          "cpp_delete_semantics": 398,
+          "cpp_virtual_dispatch": 151,
+          "pseudo_destructor_lifetime": 99,
+          "assignment_location_semantics": 17,
+          "cpp_statement_expression_lifetime": 4,
+          "lambda_capture_semantics": 2,
+          "member_pointer_resolution": 1
+        }
+      },
+      "projects": {
+        "deflate": {
+          "units": 11,
+          "files": 11,
+          "roots": 11,
+          "syntax": 0,
+          "partial": 0,
+          "by_language": {
+            "c": 11
+          },
+          "native": 11,
+          "verified_pairs": 11,
+          "matching": 11,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "libdeflate_zlib_compress_bound"
+          ],
+          "occurrences": 0,
+          "categories": {},
+          "run": "final23",
+          "strict_exit": 0
+        },
+        "qhull": {
+          "units": 38,
+          "files": 38,
+          "roots": 38,
+          "syntax": 0,
+          "partial": 20,
+          "by_language": {
+            "c": 17,
+            "cpp": 21
+          },
+          "native": 38,
+          "verified_pairs": 38,
+          "matching": 30,
+          "structural": 8,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "Coordinates::value",
+            "Coordinates::append"
+          ],
+          "occurrences": 2466,
+          "categories": {
+            "dependent_member_resolution": 1045,
+            "base_or_delegating_constructor": 529,
+            "dependent_construction": 362,
+            "dependent_parenthesized_initialization": 325,
+            "cpp_baseclass_semantics": 126,
+            "dependent_name_resolution": 75,
+            "cpp_allocation_semantics": 2,
+            "cpp_delete_semantics": 2
+          },
+          "run": "final23",
+          "strict_exit": 3
+        },
+        "flac": {
+          "units": 32,
+          "files": 32,
+          "roots": 32,
+          "syntax": 0,
+          "partial": 3,
+          "by_language": {
+            "c": 29,
+            "cpp": 3
+          },
+          "native": 32,
+          "verified_pairs": 32,
+          "matching": 32,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "StreamInfo::set_sample_rate",
+            "StreamInfo::get_sample_rate",
+            "StreamInfo::set_channels",
+            "StreamInfo::get_channels"
+          ],
+          "occurrences": 117,
+          "categories": {
+            "base_or_delegating_constructor": 75,
+            "cpp_allocation_semantics": 20,
+            "cpp_baseclass_semantics": 19,
+            "cpp_delete_semantics": 3
+          },
+          "run": "final23",
+          "strict_exit": 3
+        },
+        "glog": {
+          "units": 10,
+          "files": 10,
+          "roots": 10,
+          "syntax": 0,
+          "partial": 8,
+          "by_language": {
+            "cpp": 10
+          },
+          "native": 10,
+          "verified_pairs": 10,
+          "matching": 3,
+          "structural": 7,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "LogDestination::SetLogDestination",
+            "LogDestination::SetLogSymlink"
+          ],
+          "occurrences": 144,
+          "categories": {
+            "dependent_name_resolution": 71,
+            "base_or_delegating_constructor": 31,
+            "cpp_baseclass_semantics": 25,
+            "cpp_allocation_semantics": 5,
+            "cpp_statement_expression_lifetime": 4,
+            "cpp_delete_semantics": 3,
+            "lambda_capture_semantics": 2,
+            "member_pointer_resolution": 1,
+            "dependent_construction": 1,
+            "dependent_member_resolution": 1
+          },
+          "run": "final23",
+          "strict_exit": 3
+        },
+        "pugixml": {
+          "units": 1,
+          "files": 1,
+          "roots": 1,
+          "syntax": 0,
+          "partial": 1,
+          "by_language": {
+            "cpp": 1
+          },
+          "native": 1,
+          "verified_pairs": 1,
+          "matching": 1,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "append_attribute"
+          ],
+          "occurrences": 144,
+          "categories": {
+            "dependent_name_resolution": 62,
+            "dependent_member_resolution": 41,
+            "cpp_allocation_semantics": 19,
+            "base_or_delegating_constructor": 7,
+            "dependent_parenthesized_initialization": 6,
+            "cpp_baseclass_semantics": 6,
+            "dependent_construction": 2,
+            "pseudo_destructor_lifetime": 1
+          },
+          "run": "final23",
+          "strict_exit": 3
+        },
+        "opensubdiv": {
+          "units": 47,
+          "files": 47,
+          "roots": 47,
+          "syntax": 0,
+          "partial": 43,
+          "by_language": {
+            "cpp": 47
+          },
+          "native": 47,
+          "verified_pairs": 47,
+          "matching": 47,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "CpuVertexBuffer::UpdateData",
+            "CpuVertexBuffer::GetNumElements",
+            "CpuVertexBuffer::GetNumVertices",
+            "CpuVertexBuffer::BindCpuBuffer"
+          ],
+          "occurrences": 5890,
+          "categories": {
+            "dependent_member_resolution": 3783,
+            "dependent_assignment_target": 744,
+            "dependent_name_resolution": 495,
+            "dependent_parenthesized_initialization": 271,
+            "base_or_delegating_constructor": 125,
+            "dependent_construction": 114,
+            "pseudo_destructor_lifetime": 98,
+            "cpp_allocation_semantics": 96,
+            "cpp_baseclass_semantics": 91,
+            "cpp_delete_semantics": 51,
+            "cpp_virtual_dispatch": 22
+          },
+          "run": "final23",
+          "strict_exit": 3
+        },
+        "leptonica": {
+          "units": 182,
+          "files": 182,
+          "roots": 182,
+          "syntax": 0,
+          "partial": 0,
+          "by_language": {
+            "c": 182
+          },
+          "native": 182,
+          "verified_pairs": 182,
+          "matching": 182,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "boxGetGeometry"
+          ],
+          "occurrences": 0,
+          "categories": {},
+          "run": "final23",
+          "strict_exit": 0
+        },
+        "exr": {
+          "units": 135,
+          "files": 135,
+          "roots": 135,
+          "syntax": 0,
+          "partial": 78,
+          "by_language": {
+            "cpp": 102,
+            "c": 33
+          },
+          "native": 133,
+          "verified_pairs": 135,
+          "matching": 135,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "BaseExc::operator=(const&)",
+            "BaseExc::operator=(&&)"
+          ],
+          "occurrences": 9024,
+          "categories": {
+            "dependent_name_resolution": 3279,
+            "cpp_baseclass_semantics": 1870,
+            "base_or_delegating_constructor": 1334,
+            "dependent_member_resolution": 1255,
+            "cpp_allocation_semantics": 557,
+            "cpp_delete_semantics": 339,
+            "dependent_parenthesized_initialization": 226,
+            "cpp_virtual_dispatch": 129,
+            "dependent_construction": 18,
+            "assignment_location_semantics": 17
+          },
+          "run": "finalexr",
+          "strict_exit": 3
+        },
+        "mesh": {
+          "units": 16,
+          "files": 16,
+          "roots": 16,
+          "syntax": 0,
+          "partial": 16,
+          "by_language": {
+            "cpp": 16
+          },
+          "native": 16,
+          "verified_pairs": 16,
+          "matching": 16,
+          "structural": 0,
+          "unresolved_differences": 0,
+          "witnesses": [
+            "meshopt_optimizeVertexFetchRemap",
+            "meshopt_optimizeVertexFetch"
+          ],
+          "occurrences": 1942,
+          "categories": {
+            "dependent_member_resolution": 708,
+            "dependent_parenthesized_initialization": 704,
+            "dependent_name_resolution": 482,
+            "dependent_construction": 48
+          },
+          "run": "final23",
+          "strict_exit": 3
+        }
+      }
+    }
+  },
+  "targets": {
+    "betaexr/exr": {
+      "counts": {
+        "assignment_location_semantics": {
+          "units": 8,
+          "lines": 20,
+          "occurrences": 20
+        },
+        "dependent_assignment_target": {
+          "units": 0,
+          "lines": 0,
+          "occurrences": 0
+        }
+      },
+      "metadata": {
+        "visibleDependentMembers": 1255,
+        "boundCallWrites": 58
+      }
+    },
+    "blind22/mesh": {
+      "counts": {
+        "assignment_location_semantics": {
+          "units": 0,
+          "lines": 0,
+          "occurrences": 0
+        },
+        "dependent_assignment_target": {
+          "units": 0,
+          "lines": 0,
+          "occurrences": 0
+        }
+      },
+      "metadata": {
+        "visibleDependentMembers": 708,
+        "boundReferences": 13
+      }
+    },
+    "final23/deflate": {
+      "counts": {
+        "assignment_location_semantics": {
+          "units": 0,
+          "lines": 0,
+          "occurrences": 0
+        },
+        "dependent_assignment_target": {
+          "units": 0,
+          "lines": 0,
+          "occurrences": 0
+        }
+      },
+      "metadata": {}
+    },
+    "final23/flac": {
+      "counts": {
+        "assignment_location_semantics": {
+          "units": 0,
+          "lines": 0,
+          "occurrences": 0
+        },
+        "dependent_assignment_target": {
+          "units": 0,
+          "lines": 0,
+          "occurrences": 0
+        }
+      },
+      "metadata": {}
+    },
+    "final23/glog": {
+      "counts": {
+        "assignment_location_semantics": {
+          "units": 0,
+          "lines": 0,
+          "occurrences": 0
+        },
+        "dependent_assignment_target": {
+          "units": 0,
+          "lines": 0,
+          "occurrences": 0
+        }
+      },
+      "metadata": {
+        "visibleDependentMembers": 1,
+        "boundReferences": 1
+      }
+    },
+    "final23/leptonica": {
+      "counts": {
+        "assignment_location_semantics": {
+          "units": 0,
+          "lines": 0,
+          "occurrences": 0
+        },
+        "dependent_assignment_target": {
+          "units": 0,
+          "lines": 0,
+          "occurrences": 0
+        }
+      },
+      "metadata": {}
+    },
+    "final23/mesh": {
+      "counts": {
+        "assignment_location_semantics": {
+          "units": 0,
+          "lines": 0,
+          "occurrences": 0
+        },
+        "dependent_assignment_target": {
+          "units": 0,
+          "lines": 0,
+          "occurrences": 0
+        }
+      },
+      "metadata": {
+        "visibleDependentMembers": 708,
+        "boundReferences": 13
+      }
+    },
+    "final23/opensubdiv": {
+      "counts": {
+        "assignment_location_semantics": {
+          "units": 0,
+          "lines": 0,
+          "occurrences": 0
+        },
+        "dependent_assignment_target": {
+          "units": 5,
+          "lines": 183,
+          "occurrences": 744
+        }
+      },
+      "metadata": {
+        "boundReferences": 24,
+        "visibleDependentMembers": 3783,
+        "boundCallWrites": 826
+      }
+    },
+    "final23/pugixml": {
+      "counts": {
+        "assignment_location_semantics": {
+          "units": 0,
+          "lines": 0,
+          "occurrences": 0
+        },
+        "dependent_assignment_target": {
+          "units": 0,
+          "lines": 0,
+          "occurrences": 0
+        }
+      },
+      "metadata": {
+        "visibleDependentMembers": 41,
+        "boundCallWrites": 1
+      }
+    },
+    "final23/qhull": {
+      "counts": {
+        "assignment_location_semantics": {
+          "units": 0,
+          "lines": 0,
+          "occurrences": 0
+        },
+        "dependent_assignment_target": {
+          "units": 0,
+          "lines": 0,
+          "occurrences": 0
+        }
+      },
+      "metadata": {
+        "boundCallWrites": 19,
+        "visibleDependentMembers": 1045
+      }
+    },
+    "finalexr/exr": {
+      "counts": {
+        "assignment_location_semantics": {
+          "units": 8,
+          "lines": 17,
+          "occurrences": 17
+        },
+        "dependent_assignment_target": {
+          "units": 0,
+          "lines": 0,
+          "occurrences": 0
+        }
+      },
+      "metadata": {
+        "visibleDependentMembers": 1255,
+        "boundCallWrites": 61
+      }
+    },
+    "probe20/qhull": {
+      "counts": {
+        "assignment_location_semantics": {
+          "units": 17,
+          "lines": 1,
+          "occurrences": 17
+        },
+        "dependent_assignment_target": {
+          "units": 0,
+          "lines": 0,
+          "occurrences": 0
+        }
+      },
+      "metadata": {
+        "boundCallWrites": 2,
+        "visibleDependentMembers": 1045
+      }
+    },
+    "probe20b/opensubdiv": {
+      "counts": {
+        "assignment_location_semantics": {
+          "units": 12,
+          "lines": 251,
+          "occurrences": 593
+        },
+        "dependent_assignment_target": {
+          "units": 5,
+          "lines": 183,
+          "occurrences": 744
+        }
+      },
+      "metadata": {
+        "visibleDependentMembers": 3783,
+        "boundCallWrites": 233
+      }
+    }
+  },
+  "languages": {
+    "c": {
+      "units": 272,
+      "files": 272,
+      "roots": 272,
+      "syntax": 0,
+      "partial": 0,
+      "by_language": {
+        "c": 272
+      },
+      "native": 271,
+      "verified_pairs": 272,
+      "matching": 272,
+      "structural": 0,
+      "unresolved_differences": 0,
+      "witnesses": 2,
+      "occurrences": 0,
+      "categories": {}
+    },
+    "cpp": {
+      "units": 200,
+      "files": 200,
+      "roots": 200,
+      "syntax": 0,
+      "partial": 169,
+      "by_language": {
+        "cpp": 200
+      },
+      "native": 199,
+      "verified_pairs": 200,
+      "matching": 185,
+      "structural": 15,
+      "unresolved_differences": 0,
+      "witnesses": 17,
+      "occurrences": 19727,
+      "categories": {
+        "dependent_member_resolution": 6833,
+        "dependent_name_resolution": 4464,
+        "cpp_baseclass_semantics": 2137,
+        "base_or_delegating_constructor": 2101,
+        "dependent_parenthesized_initialization": 1532,
+        "dependent_assignment_target": 744,
+        "cpp_allocation_semantics": 699,
+        "dependent_construction": 545,
+        "cpp_delete_semantics": 398,
+        "cpp_virtual_dispatch": 151,
+        "pseudo_destructor_lifetime": 99,
+        "assignment_location_semantics": 17,
+        "cpp_statement_expression_lifetime": 4,
+        "lambda_capture_semantics": 2,
+        "member_pointer_resolution": 1
+      }
+    }
+  },
+  "large_files": {
+    "checks": {
+      "header": "77f7066d6f34b28f8aa85b82dbdadb3aba14e1b24af7d84f8d44bf65eed20d34",
+      "tables": {
+        "dwaCompressorNoOp": {
+          "length": 65536,
+          "sha256": "c546a7acaebc6fea1813f78950c60c5edd9f2f5803f80d20ef7aaff065614482"
+        },
+        "dwaCompressorToLinear": {
+          "length": 65536,
+          "sha256": "59d0ee67a2415c0027a4d5f22638bd68dee260415bad0bd0f8045d92ae6fc98d"
+        },
+        "dwaCompressorToNonlinear": {
+          "length": 65536,
+          "sha256": "cef5ee6f0923630c574bec95a6ba2938fb05303cd839efed4343c88efe53a3ca"
+        },
+        "closestDataOffset": {
+          "length": 65536,
+          "sha256": "b05b25390ba445c5baa87ec48ecea453667841f4b6ec64fcd09cce66b301ade3"
+        },
+        "closestData": {
+          "length": 524288,
+          "sha256": "ec0a077747e89da9c476448dc097ac7fe91da545f47e12899f968fb662c2d7c8"
+        }
+      }
+    },
+    "runs": {
+      "betaexr": {
+        "internal_dwa.c": {
+          "entry": "a550afeb38905e0a7f4f9e6a6ac5526ba67fb12170b1d6b253083de41dd39b58",
+          "normalized": "a57506b48e10f7fc773887a5e1176dadb130292eb88c9c206311bfa85038d32b",
+          "bytes": 625068548,
+          "locations_ms": 166894,
+          "unit_ms": 251173
+        },
+        "ImfDwaCompressor.cpp": {
+          "entry": "8dec4315c5ab0850d9aed04a803495eaf2f3e78fa3647ae3549ff204f3efe90f",
+          "normalized": "eb5aa97c5f4cf8467de81af43cd02824c46276e07c61a78cfd7e4cc40b6f1332",
+          "bytes": 734447155,
+          "locations_ms": 156220,
+          "unit_ms": 247495
+        }
+      },
+      "rcexr": {
+        "internal_dwa.c": {
+          "entry": "a550afeb38905e0a7f4f9e6a6ac5526ba67fb12170b1d6b253083de41dd39b58",
+          "normalized": "a57506b48e10f7fc773887a5e1176dadb130292eb88c9c206311bfa85038d32b",
+          "bytes": 625068548,
+          "locations_ms": 1947,
+          "unit_ms": 102501
+        },
+        "ImfDwaCompressor.cpp": {
+          "entry": "8dec4315c5ab0850d9aed04a803495eaf2f3e78fa3647ae3549ff204f3efe90f",
+          "normalized": "eb5aa97c5f4cf8467de81af43cd02824c46276e07c61a78cfd7e4cc40b6f1332",
+          "bytes": 734447155,
+          "locations_ms": 1739,
+          "unit_ms": 117818
+        }
+      },
+      "finalexr": {
+        "internal_dwa.c": {
+          "entry": "a550afeb38905e0a7f4f9e6a6ac5526ba67fb12170b1d6b253083de41dd39b58",
+          "normalized": "a57506b48e10f7fc773887a5e1176dadb130292eb88c9c206311bfa85038d32b",
+          "bytes": 625068548,
+          "locations_ms": 1981,
+          "unit_ms": 87855
+        },
+        "ImfDwaCompressor.cpp": {
+          "entry": "8dec4315c5ab0850d9aed04a803495eaf2f3e78fa3647ae3549ff204f3efe90f",
+          "normalized": "eb5aa97c5f4cf8467de81af43cd02824c46276e07c61a78cfd7e4cc40b6f1332",
+          "bytes": 734447155,
+          "locations_ms": 2401,
+          "unit_ms": 139176
+        }
+      }
+    }
+  },
+  "write_locations": {
+    "projects": {
+      "qhull": {
+        "before": "probe20/qhull",
+        "after": "final23/qhull",
+        "initial": 17,
+        "remaining": 0,
+        "reduction": 17,
+        "distinct_lines": 1
+      },
+      "opensubdiv": {
+        "before": "probe20b/opensubdiv",
+        "after": "final23/opensubdiv",
+        "initial": 593,
+        "remaining": 0,
+        "reduction": 593,
+        "distinct_lines": 251
+      },
+      "exr": {
+        "before": "betaexr/exr",
+        "after": "finalexr/exr",
+        "initial": 20,
+        "remaining": 17,
+        "reduction": 3,
+        "distinct_lines": 3
+      }
+    },
+    "reduction": 613,
+    "distinct_lines": 255
+  }
+}

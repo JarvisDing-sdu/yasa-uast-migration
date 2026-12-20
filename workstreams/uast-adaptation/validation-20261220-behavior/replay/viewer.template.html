@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>YASA · C/C++ 行为对照</title>
+<style>
+  :root{color-scheme:light dark;--bg:light-dark(#f7f8f7,#141819);--paper:light-dark(#fff,#1d2325);--ink:light-dark(#162f3e,#e0ebee);--muted:light-dark(#496271,#a5b8bf);--border:light-dark(#d6dfe2,#425256);--ok:light-dark(#006651,#7fdec2);--bad:light-dark(#9c3616,#ffb496);--tint:color-mix(in srgb,var(--ok) 9%,var(--paper));--monospace:ui-monospace,Consolas,"DejaVu Sans Mono",monospace}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+  main{width:min(1220px,100%);margin:auto;padding:26px clamp(12px,3vw,40px) 42px}
+  h1,h2,p{margin:0}h1{font-size:clamp(22px,3vw,31px);font-weight:660;letter-spacing:.015em}
+  .brand{display:flex;justify-content:space-between;gap:5px 20px;flex-wrap:wrap;align-items:baseline;color:var(--ok);font-size:13px;font-weight:650}
+  header{padding:12px 0 18px}small,footer,.note{color:var(--muted);font-size:13px}
+  .tools{display:flex;flex-wrap:wrap;align-items:end;gap:14px;margin-bottom:18px}
+  label{min-width:0;display:grid;gap:5px;flex:1 1 180px;color:var(--muted);font-size:13px}
+  label+label{flex:2 1 300px}select,button{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--border);padding:8px 12px;border-radius:6px;min-height:42px;font-size:15px;max-width:100%}
+  select{width:100%;min-width:0}button:enabled:hover{background:var(--tint);border-color:var(--ok)}button:disabled{opacity:.4}
+  nav{display:flex;gap:6px;flex-wrap:wrap}nav button{flex:auto}
+  article{border-top:3px solid var(--ok);background:var(--paper);padding:15px 18px}
+  #name{font:600 18px/1.4 var(--monospace);overflow-wrap:anywhere}
+  #verdict{margin-top:7px;font-size:15px}#detail{margin-top:5px}.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:650}
+  .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+  section{min-width:0;background:var(--paper);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+  h2{font-size:16px;font-weight:650}section>div:first-child{padding:13px 14px 10px}
+  .line{display:grid;grid-template-columns:3.5em minmax(0,1fr);line-height:1.65;padding:1px 8px 1px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+  .num{text-align:right;padding-right:12px;color:var(--muted);user-select:none}
+  .line.sel{background:var(--tint);box-shadow:inset 3px 0 var(--ok);font-weight:650}
+  .code{font:13px/1.55 var(--monospace);padding-bottom:12px}
+  .file{border-block:1px solid var(--border);padding:7px 14px;font-weight:650;margin-bottom:8px}
+  table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+  th,td{border-top:1px solid var(--border);padding:8px 4px;text-align:center;word-break:normal}
+  th{color:var(--muted);font-weight:550;font-size:13px}
+  td button{font:inherit;font-weight:550;background:none;min-height:32px;padding:4px 7px;text-decoration:underline;text-underline-offset:3px;border:1px solid transparent}
+  td small{display:block;font-size:12px}
+  tr.sel{background:var(--tint)}.sel button{border-color:var(--ok);color:var(--ok)}
+  #fields{padding:0 14px}#fields button{margin:0 6px 8px 0;font-size:13px;min-height:34px}
+  footer{margin-top:15px}.note{margin-top:4px}
+  @media(max-width:870px){.grid{grid-template-columns:1fr}.tools{gap:10px}#values{grid-row:1}}
+  @media(max-width:480px){main{padding-top:13px}.tools>label,nav{flex:1 0 100%}article{padding:12px}table{font-size:13px}th,td{padding:7px 2px}td button{padding:4px}.code{font-size:12px}}
+  @media(pointer:coarse){button,select,td button,#fields button{min-height:44px}}
+  @media print{.tools{display:none}main{padding:0}.grid{display:block}section{overflow:visible;margin-top:12px}tr,.line{break-inside:avoid}}
+</style>
+<main id="behavior">
+  <div class="brand"><span>YASA &nbsp; / &nbsp; C 与 C++</span><span id="built"></span></div>
+  <header><h1>程序实际读出了什么？</h1><p class="note">逐次对照编译执行、修复前分析和当前分析。每份程序都用三种编译配置验证。</p></header>
+  <div class="tools">
+    <label>测试内容<select id="group"></select></label>
+    <label>构建样例<select id="choose"></select></label>
+    <nav aria-label="样例切换"><button id="prev" type="button">上一例</button><button id="next" type="button">下一例</button></nav>
+  </div>
+  <article aria-live="polite">
+    <div id="name"></div><p id="verdict"></p><p id="detail" class="note"></p>
+  </article>
+  <div class="grid">
+    <section id="source"><div><h2>被测源码</h2><p class="note" id="cursor"></p></div><div id="code"></div></section>
+    <section id="values">
+      <div><h2>按访问次序比较</h2><p class="note" id="legend"></p></div>
+      <div id="fields"></div>
+      <table><thead><tr><th>次序</th><th>源码行</th><th>执行</th><th id="earlier">修复前</th><th>当前</th></tr></thead><tbody id="body"></tbody></table>
+    </section>
+  </div>
+  <footer>当前列取默认提取结果，已逐项与 Clang 命令行提取结果核对。构建配置含成对变体。受控样例的结果不代表真实项目的全部路径。</footer>
+</main>
+<script id="records" type="application/json">@@CASES@@</script>
+<script>
+(()=>{
+  'use strict'
+  const by=id=>document.getElementById(id)
+  const records=JSON.parse(by('records').textContent)
+  const types={blind:'来源互换对照',twins:'来源和数值一起看',headers:'构造写入与头文件',numbers:'整数读回',unseen:'冻结后追加的整数',visits:'循环与重复调用',permutations:'四位置交换与还原',units:'跨编译单元',dev:'读写与下标',move:'指针和引用',combo:'复制与传参'}
+  const lang={c:'C',cpp:'C++','c+cpp':'C / C++'}
+  const grouped=Object.fromEntries(Object.keys(types).map(k=>[k,records.filter(r=>r.group===k)]))
+  const group=by('group'),choose=by('choose')
+  by('built').textContent=records.length+' 组构建　·　2026.12.20'
+  const add=(parent,tag,text,cls)=>{
+    const node=document.createElement(tag)
+    node.textContent=text
+    if(cls)node.className=cls
+    parent.append(node)
+    return node
+  }
+  for(const [k,label] of Object.entries(types))group.add(new Option(label+'　'+grouped[k].length,k))
+  const mark=v=>({'+':'A 和 B','_':'无',A:'A',B:'B'})[v]
+  const lines=new Map(),body=by('body')
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+  function point(file,rows,index,jump){
+    const target=lines.get(file)
+    for(const list of lines.values())list.forEach(n=>n.classList.remove('sel'))
+    rows.forEach(i=>target[i-1].classList.add('sel'))
+    Array.from(body.rows).forEach((r,j)=>{
+      r.classList.toggle('sel',j===index)
+      r.querySelector('button').setAttribute('aria-pressed',String(j===index))
+    })
+    by('cursor').textContent=file+' · 第 '+rows.join('、')+' 行'
+    if(jump){
+      const pos=target[rows[0]-1].getBoundingClientRect()
+      if(pos.top<0||pos.bottom>innerHeight)target[rows[0]-1].scrollIntoView({block:'center'})
+    }
+  }
+  function render(){
+    const r=grouped[group.value][choose.selectedIndex]
+    const g=r.group
+    by('prev').disabled=choose.selectedIndex===0
+    by('next').disabled=choose.selectedIndex===choose.options.length-1
+    by('name').textContent=r.name
+    const marker=r.mode==='marker',pair=r.mode==='fields',order=r.mode==='sequence'
+    const mismatches=r.reference.map((x,i)=>!same(r.base[i],x))
+    const count=r.reference.length
+    const score=r.now.filter((x,i)=>same(x,r.reference[i])).length
+    const exact=same(r.now,r.reference)
+    const verdict=by('verdict')
+    verdict.replaceChildren()
+    const before=pair?'冻结后追加，未测旧版':g==='headers'?'第 9 版读值一致，成员写入缺位置':order?'旧版记录 '+r.base.length+' 次，整段'+(same(r.base,r.reference)?'一致':'有差异'):'修复前 '+mismatches.filter(Boolean).length+' 处不符'
+    add(verdict,'span',before)
+    add(verdict,'span','　·　当前 '+score+' / '+count+(exact?' 吻合':' 有差异'),exact?'ok':'bad')
+    by('detail').textContent=pair?'依次读取同一对象的标记和整数。两项都对才计为吻合。':g==='headers'?'下方按执行顺序列出成员写入的文件行号。点击行号查看对应源码。':g==='units'?'三个编译单元共用一个头文件，本组 OFFSET = '+r.name.slice(-1):order?'同一行可多次执行。对照同一次序的行号和值，不能只看循环结束后的读数。':'点击观察行号，可定位到具体表达式。'
+    by('legend').textContent=marker||pair?'A、B 为不同来源。无表示实跑时为空，分析时未报 A 或 B。':'未定表示无法取得具体值。缺次表示该次序没有记录。'
+    by('earlier').textContent=g==='headers'?'第 9 版':'修复前'
+    const pane=by('code')
+    pane.replaceChildren()
+    lines.clear()
+    const list=[r.main,...Object.keys(r.files).filter(f=>f!==r.main)]
+    for(const f of list){
+      const section=add(pane,'div','','code')
+      add(section,'div',f,'file')
+      lines.set(f,r.files[f].map((line,i)=>{
+        const row=add(section,'div','','line')
+        add(row,'span',i+1,'num')
+        add(row,'span',line)
+        return row
+      }))
+    }
+    const extra=by('fields')
+    extra.replaceChildren()
+    for(const [field,n] of r.fields){
+      const b=add(extra,'button',field+' · 头文件第 '+n+' 行')
+      b.onclick=()=>point('cells.hpp',[n],-1,true)
+    }
+    function show(cell,value,i){
+      if(value===undefined){cell.textContent=pair?'—':'缺次';return}
+      if(marker){cell.textContent=mark(value);return}
+      if(pair){cell.textContent=mark(value[0])+' / '+value[1];return}
+      cell.textContent=value[1]===null?'未定':value[1]
+      if(value[0]!==r.positions[i][0])add(cell,'small','第 '+value[0]+' 行')
+    }
+    body.replaceChildren()
+    r.positions.forEach((rows,i)=>{
+      const tr=body.insertRow()
+      add(tr,'td',i+1)
+      const b=add(tr.insertCell(),'button',rows.join('、'))
+      b.setAttribute('aria-label','定位第 '+(i+1)+' 次读取，第 '+rows.join('、')+' 行')
+      b.onclick=()=>point(r.main,rows,i,true)
+      show(tr.insertCell(),r.reference[i],i)
+      const prev=tr.insertCell()
+      show(prev,r.base[i],i)
+      if(!pair&&mismatches[i]){prev.classList.add('bad');add(prev,'small','不符')}
+      show(add(tr,'td','','ok'),r.now[i],i)
+    })
+    point(r.main,r.positions[Math.max(0,mismatches.indexOf(true))],Math.max(0,mismatches.indexOf(true)),false)
+  }
+  function select(k,name){
+    group.value=k
+    choose.replaceChildren()
+    for(const r of grouped[k])choose.add(new Option(lang[r.lang]+' · '+r.name,r.name))
+    if(name)choose.value=name
+    render()
+  }
+  group.onchange=()=>select(group.value)
+  choose.onchange=render
+  by('prev').onclick=()=>{choose.selectedIndex--;render()}
+  by('next').onclick=()=>{choose.selectedIndex++;render()}
+  const first=records.find(r=>r.name===location.hash.slice(1))||records.find(r=>r.name==='write-via-selected-c')
+  select(first.group,first.name)
+})()
+</script>
+</html>

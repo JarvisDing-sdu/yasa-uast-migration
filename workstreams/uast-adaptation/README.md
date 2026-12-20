@@ -4,7 +4,7 @@
 
 **先看 [一个 Agent 如何完成四步](论文依据与样例.md#一个-agent-如何完成四步)，重点读 [第四步如何决定改哪里](论文依据与样例.md#第四步如何决定改哪里)。** 原树能确定而 UAST 漏掉的行为，由转换器补齐。原树缺少静态信息时，先补上下文。需要根据对象来源或执行路径才能确定的行为，交给 Analyzer 推演。
 
-**写论文先看 [真实项目中如何发现零诊断的遗漏](validation-20261219-perf/论文实验记录.md)**。从数组长度和闭包的反例了解语义验证，再看 [前一轮的 C/C++ 实验](validation-20261219/论文实验记录.md) 与 [智能体怎样分工和复核](validation-20261219/智能体协作记录.md)。整体研究计划见 [8 页《流程与验证》](guides/YASA语言与框架接入研究-流程与验证.pdf)。
+**写论文先看 [四个关键发现、样本划分和对应提交](validation-20261220-behavior/README.md)。** 再看 [树导出来了，程序里的值走对了吗？](validation-20261220-behavior/论文实验记录.md)，里面有源码示例、前后读数和九个项目的明细。研究计划见 [8 页《流程与验证》](guides/YASA语言与框架接入研究-流程与验证.pdf)，早期分工见 [智能体协作记录](validation-20261219/智能体协作记录.md)。
 
 | 想了解什么 | 从哪里看 |
 | --- | --- |
@@ -14,8 +14,12 @@
 | 已有前端怎样迭代 | [C/C++ 导出命令](yasa-uast-adapter/references/c-cpp.md) · [项目反馈与停止条件](yasa-uast-adapter/references/project-feedback.md) |
 | 12 月 18 日五项目回归 | [报告](validation-20261218/报告.md) · [统计与版本](validation-20261218/results.json) · [复核步骤](validation-20261218/replay/) · [测试记录与补丁](validation-20261218/evidence/) |
 | 12 月 19 日七项目复核 | [源码抽查约定](validation-20261219/replay/expect.md) · [结果](validation-20261219/evidence/results.json) · [复核步骤](validation-20261219/replay/README.md) · [清单与补丁](validation-20261219/evidence/records.zip) |
+| 12 月 20 日九项目与读写验证 | [实验记录](validation-20261220/论文实验记录.md) · [结果](validation-20261220/evidence/results.json) · [复核步骤](validation-20261220/replay/README.md) · [记录与补丁](validation-20261220/evidence/records.zip) |
+| 12 月 20 日实际行为验证 | [实验记录](validation-20261220-behavior/论文实验记录.md) · [303 组逐行对照](validation-20261220-behavior/evidence/examples.html) · [逐例数据](validation-20261220-behavior/evidence/cases.csv) · [结果](validation-20261220-behavior/evidence/results.json) · [复核与复跑](validation-20261220-behavior/replay/README.md) |
 
 ## 已经验证了什么
+
+12 月 20 日，126 组受控构建的来源判断从 505/823 提高到 823/823。最终版本冻结后又增加 36 组构建，540 个观察位置的来源和数值同时吻合。九个真实项目导出 472/472，C++ 中 169/200 个单元仍有转换缺口。小程序上的正确数不代表真实项目整体准确率。
 
 2026 年 12 月 18 日，我们使用现有 C/C++ 前端，在 libgit2、libxml2、LevelDB、RE2 和 Box2D 上跑了两轮。每轮 348 个编译单元全部导出，语法诊断为零。修正智能指针数组的下标映射后，RE2 的写入位置诊断由 68 次降到 18 次。三个 C++ 项目仍有 85 个单元是部分转换。
 
@@ -33,6 +37,9 @@ python3 -B "$BASE/validation-20261218/replay/check-records.py"
 python3 -B "$BASE/validation-20261218/replay/check-gates.py" "$BASE/yasa-uast-adapter"
 python3 -B "$BASE/validation-20261219/replay/check_records.py"
 python3 -B "$BASE/validation-20261219-perf/replay/check_records.py"
+python3 -B "$BASE/validation-20261220/replay/check_records.py"
+# 实际行为验证使用 Python 3.12 及以上版本
+python3 -B "$BASE/validation-20261220-behavior/replay/verify.py"
 ```
 
 在已配置 Engine、Node.js 和 Clang 的工作区中，可再运行四个 C++ 样例。每个样例分别检查单文件和批量导出。
