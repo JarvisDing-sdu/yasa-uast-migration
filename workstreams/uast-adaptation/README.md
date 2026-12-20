@@ -2,6 +2,10 @@
 
 我们希望让一个 Agent 根据语言特性选择解析器、编写转换器，再用真实项目的验证结果改进 UAST 映射。这里汇集了方法、示例和实验记录。
 
+**最新案例**　[数组写对了，为什么读不出来？](validation-20261221/README.md) Leptonica 的宏先写后读同一元素。R12 算对了写入，读回却是未知。R13 只调整分析器对只读指针的处理。打开[交互对照页](validation-20261221/readings.html)，可切换 152 个程序，逐行对照原生执行和各版本的读数。
+
+**上轮案例**　[调用图里已有这次调用，数组为什么没变？](validation-20261220-references/opensubdiv/README.md) 从 OpenSubdiv 的真实头文件追到构造函数和成员模板，再用换位、共享数组和省略调用检验修复。[十个头文件驱动的交互对照页](validation-20261220-references/opensubdiv/readings.html)和 [137 个小程序的逐行读数](validation-20261220-references/examples.html)均可下载后离线打开。
+
 **先看 [一个 Agent 如何完成四步](论文依据与样例.md#一个-agent-如何完成四步)，重点读 [第四步如何决定改哪里](论文依据与样例.md#第四步如何决定改哪里)。** 原树能确定而 UAST 漏掉的行为，由转换器补齐。原树缺少静态信息时，先补上下文。需要根据对象来源或执行路径才能确定的行为，交给 Analyzer 推演。
 
 **写论文先看 [四个关键发现、样本划分和对应提交](validation-20261220-behavior/README.md)。** 再看 [树导出来了，程序里的值走对了吗？](validation-20261220-behavior/论文实验记录.md)，里面有源码示例、前后读数和九个项目的明细。研究计划见 [8 页《流程与验证》](guides/YASA语言与框架接入研究-流程与验证.pdf)，早期分工见 [智能体协作记录](validation-20261219/智能体协作记录.md)。
@@ -18,6 +22,10 @@
 | 12 月 20 日实际行为验证 | [实验记录](validation-20261220-behavior/论文实验记录.md) · [303 组逐行对照](validation-20261220-behavior/evidence/examples.html) · [逐例数据](validation-20261220-behavior/evidence/cases.csv) · [结果](validation-20261220-behavior/evidence/results.json) · [复核与复跑](validation-20261220-behavior/replay/README.md) |
 
 ## 已经验证了什么
+
+12 月 21 日的[数组读写实验](validation-20261221/README.md)在同一组 152 个 C/C++ 程序上复核了 912 个位置。R12 有 18 个值未确定，R13 全部与原生执行一致。这些小程序的正确率不能外推到九个项目的全部语义。项目级导出结果另见 [472 个编译单元](validation-20261221/units.csv)。
+
+12 月 20 日至 21 日，[第三轮行为验证](validation-20261220-references/README.md)中，旧版零诊断的 80 个受控程序有 66 个出现读数偏差。在 OpenSubdiv 的两段原始模板中，修复前后诊断数相同，具体实例的 14 个写入读数却从全部不符变为全部吻合。这两项结果说明需要分别测量转换诊断、调用目标和实际读回的值。
 
 12 月 20 日，126 组受控构建的来源判断从 505/823 提高到 823/823。最终版本冻结后又增加 36 组构建，540 个观察位置的来源和数值同时吻合。九个真实项目导出 472/472，C++ 中 169/200 个单元仍有转换缺口。小程序上的正确数不代表真实项目整体准确率。
 
@@ -40,6 +48,8 @@ python3 -B "$BASE/validation-20261219-perf/replay/check_records.py"
 python3 -B "$BASE/validation-20261220/replay/check_records.py"
 # 实际行为验证使用 Python 3.12 及以上版本
 python3 -B "$BASE/validation-20261220-behavior/replay/verify.py"
+# 数组读写验证使用 Python 3.14
+python3 -B "$BASE/validation-20261221/replay/verify.py"
 ```
 
 在已配置 Engine、Node.js 和 Clang 的工作区中，可再运行四个 C++ 样例。每个样例分别检查单文件和批量导出。

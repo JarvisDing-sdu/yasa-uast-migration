@@ -1,0 +1,15 @@
+{
+  "opensubdiv/after.py": "d032a8d490a8347c722be97bb50ce146123d855cdd9da4755762ef9562480e99",
+  "opensubdiv/archive.py": "07c9d3296895dc038e20a3934862df4ec426a4260e01b30a56eccfc4abd809a5",
+  "opensubdiv/audit.py": "2d092075a8d678d651622de889466c07a92437e06d2e0597d96f680d0e852249",
+  "opensubdiv/experiment.py": "e78d9ff499e36d937c02699e4d177c033f8f4d67722abe6e82be75930f18777f",
+  "opensubdiv/header_view.py": "93889c6d0bb5a18883750782df7720930e75db619914f08701bfbb72d28ccbfe",
+  "opensubdiv/measure.py": "8609f77443a9e5e7cd3fc4ac604c4784b7e8461e0d1b5a5a7c5a6a9295267fd1",
+  "opensubdiv/pack_checks.py": "41f07a0abedc73799737185db74d44da1059360f5568d53cd7d4443ce1f14327",
+  "opensubdiv/permutation.py": "f202921bb1d6e4088f0ad3720e613b4895b3946ec8868140d1bb41e9ccc83f01",
+  "opensubdiv/verify_open.py": "96b9bb5ac55885525393884b6021da18284ed2332ad4247f3d9ff9e0c0f96d84",
+  "opensubdiv/readings.template.html": "83d71a3181591c7f20eace6a3c5c5d7a486daf1bebb5b16553c5525260127514",
+  "opensubdiv/readings.html": "2fa561b857bb4b0afc2ce3aeb178c65437f433f454c04f3ffd40fd43bfb30267",
+  "evidence/SHA256SUMS": "295aae3817c65c7a9ce99eeaa5a97d9b3cfd0ceaeb8bebe352ad6755bdc1f5af",
+  "evidence/sources.json": "9bec4ebc1926e5b061a6949e0d5461a609568186354c511a87509785eb477bac"
+}

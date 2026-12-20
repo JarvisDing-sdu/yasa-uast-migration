@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>同一行代码，读到了什么值？ · YASA 研究记录</title>
+<style>
+:root{--navy:#163042;--text:#193749;--teal:#006958;--ink:#172e41;--dim:#536877;--rule:#d7e0e4;--base:#f5f7f8;--hit:#e4f4ed;--warn:#a33b1e;--mono:ui-monospace,"Cascadia Code","Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--text);font:15px/1.6 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1280px;margin:auto;padding:22px clamp(14px,3vw,38px) 30px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;color:var(--teal);font-size:13px;font-weight:650}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,2.8vw,34px);line-height:1.32;letter-spacing:.018em;margin:12px 0 6px;color:var(--ink)}h2{font-size:19px;font-weight:680}
+.muted,small,footer{color:var(--dim)}small,footer{font-size:13px}.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:17px 0 14px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.summary div{padding:12px 16px 12px 0}.summary b{display:block;font-size:21px;color:var(--teal);letter-spacing:.03em}
+button,select{font:inherit;color:var(--text);background:white;border:1px solid #bdcbd2;border-radius:5px;min-height:38px;max-width:100%;padding:6px 11px}
+button{cursor:pointer;font-size:14px}button:disabled{opacity:.43;cursor:default}
+button[aria-pressed=true],button:enabled:hover{color:var(--teal);background:var(--hit);border-color:var(--teal)}
+:focus-visible{outline:3px solid #168b85;outline-offset:2px}
+nav,.filters,.actions,.head,.label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav{margin:10px 0 12px}nav span{color:var(--dim);margin-right:6px}
+.filters{align-items:end;margin:0 0 15px;gap:10px}
+label{min-width:0;display:grid;gap:4px;font-size:13px;color:var(--dim);flex:1}
+label.wide{flex:1.45}label.name{flex:2.4}
+select{font-size:14px;width:100%;min-width:0}.actions{flex-wrap:nowrap}
+article{background:white;border-top:3px solid var(--teal);padding:14px 18px 16px}
+.head,.label{justify-content:space-between}.head h2{overflow-wrap:anywhere}
+#context{margin:3px 0 6px;color:var(--dim);font-size:13px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:16px;margin-top:14px;align-items:start}
+section{border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.label{padding:10px 12px;border-bottom:1px solid var(--rule);font-size:14px;font-weight:650}
+.label small{font-weight:400}.scroll{overflow:auto}
+#code{display:block;padding:10px 0;background:#142b3c;min-width:100%;width:max-content;color:#f1f7fa;font:14px/1.7 var(--mono)}
+.ln{display:block;white-space:pre;padding:0 18px 0 10px;border-left:3px solid transparent}
+.num{display:inline-block;text-align:right;width:2ch;margin-right:14px;color:#99b4c6;user-select:none}
+.ln.site .num{color:#91e1c4}.ln.chosen{background:#244f5a;border-color:#9ae4cd}
+th,td{padding:9px 7px;text-align:center;border-bottom:1px solid #e3e9ec;line-height:1.4;white-space:nowrap;font:14px/1.5 var(--mono)}
+th{background:#f3f6f8;font:600 13px/1.5 system-ui,sans-serif}
+table{border-collapse:collapse;width:100%}td.bad{color:var(--warn);font-weight:bold;text-decoration:underline dashed;text-underline-offset:4px}
+td.ok{color:var(--teal);font-weight:bold}tr.selected{background:var(--hit)}
+tbody tr{cursor:pointer}tbody tr:hover{background:#edf6f6}td button{min-height:28px;padding:2px 7px;font:inherit;border-color:var(--rule)}
+.note{padding:11px 13px;font-size:13px;color:var(--dim);line-height:1.65}.note p+p{margin-top:6px}
+#run{color:var(--ink);font-weight:580;overflow-wrap:anywhere}footer{margin-top:15px}footer p+p{margin-top:5px}
+[hidden]{display:none!important}#none{padding:18px;background:#fff}
+@media(max-width:990px){.grid{grid-template-columns:1fr}.filters label{flex:1 1 25%}.filters label.name{flex:1 1 60%}.summary b{font-size:18px}}
+@media(max-width:640px){main{padding:15px 10px}.summary{display:block}.summary div{display:flex;align-items:baseline;justify-content:space-between;padding:5px 0;gap:6px}.summary b{font-size:14px;white-space:nowrap}.summary small{font-size:12px}.filters label{flex:1 1 42%}.filters label.name{flex:1 1 100%}.actions{width:100%}.actions button{flex:1}article{padding:12px 10px}.ln{padding-left:5px}.num{margin-right:8px}th,td{padding:8px 5px;font-size:12px}#code{font-size:12.5px}.label{padding:9px}.grid{gap:10px}nav,header{gap:5px}nav span{width:100%}#table{display:flex;flex-direction:column}.note{order:2}}
+@media print{main{padding:0}nav,.filters{display:none}body{background:white}#code,.ln.chosen{color:black;background:#fff}.grid{display:block}section{margin:8px 0;break-inside:avoid}.scroll{overflow:visible}.num{color:#555}#code{font-size:11px}th,td{padding:5px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>YASA　／　C 与 C++ 行为验证</span><span>2026.12.20　·　906c7a8 → R8</span></header>
+<h1>同一行代码，读到了什么值？</h1>
+<p class="muted">用 Clang 和 GCC 运行 137 个程序，逐行核对 YASA 的推演值。下方展示修复前后的吻合数 / 观察点总数。三组程序互不重复。</p>
+<div class="summary" id="summary"></div>
+<noscript>浏览逐例记录需要启用 JavaScript。也可离线打开 evidence/cases.csv 查看全部读数。</noscript>
+<nav id="quick" aria-label="代表样例"><span>先看这几个例子</span></nav>
+<div class="filters">
+<label>语言<select id="lang"><option value="">全部</option><option value="c">C</option><option value="cpp">C++</option></select></label>
+<label class="wide">实验分组<select id="phase"><option value="">全部分组</option></select></label>
+<label class="wide">旧版表现<select id="match"><option value="">全部表现</option><option value="silent">零诊断但读错</option><option value="wrong">有读数不符</option><option value="partial">有转换缺口</option><option value="pass">全部读对</option></select></label>
+<label class="name">程序名称<select id="pick"></select></label>
+<div class="actions"><button id="prev">上一个</button><button id="next">下一个</button><button id="clear">重置</button></div>
+</div>
+<p id="none" hidden>这个组合下没有程序，请调整筛选条件或点击重置。</p>
+<article id="example">
+<div class="head"><h2 id="title"></h2><small id="position" role="status"></small></div>
+<p id="context"></p>
+<p id="lesson"></p>
+<div class="grid">
+<section><div class="label"><span id="source"></span><small>高亮行对应选中的读数</small></div>
+<div class="scroll" id="source-scroll" tabindex="0" aria-label="程序源代码"><code id="code"></code></div></section>
+<section id="table"><div class="label"><span>逐行对照</span><small>点行号定位源码</small></div>
+<div class="scroll" tabindex="0" aria-label="读数对比"><table><thead id="columns"></thead><tbody id="values"></tbody></table></div>
+<div class="note"><p id="run" role="status"></p><p id="mid"></p>
+<p>虚线标出与运行结果不符的值。“未知”也计为不符。R8 的原生提取和命令行提取逐项一致，合并显示。</p></div>
+</section>
+</div>
+</article>
+<footer><p>这些程序专门检查指针、引用和写回。双输入组把两次执行的读数按行取集合，只检验这两个输入，不推断各行之间的路径关系。</p>
+<p>旧版为 Engine 906c7a8，R8 为本轮冻结的源码快照。样例来自开发和同类变体，不能据此估算真实项目的整体准确率。</p></footer>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const {cases,totals} = JSON.parse($('data').textContent);
+const phases = {'fixed-development':'固定输入 · 开发组','fixed-transfer':'冻结后 · 新变体','two-input':'双输入 · 值集合'};
+const topics = {
+ dev:'指针或引用返回后，写入落在哪里？', var:'通过别名再读一次，会看见新值吗？',
+ check:'写回数组元素与复合赋值', edge:'带副作用的表达式求值了几次？',
+ guard:'表达式决定写入的目标', paths:'分支未知时，哪些位置可能变化？',
+ aliases:'目标不确定，引用本身读到什么？', reserve:'冻结后首次运行的新组合'
+};
+const examples = {
+ 'aliases/names-read-cpp':['引用写回','引用 r 可能选中 a，也可能选中 b。写入 37 之后，通过 r 读取只能得到 37。单看 a 或 b，仍要保留它原来的值。'],
+ 'dev/index-plus-c':['C 指针偏移','三次 i++ 应该让 i 变成 3，写入还要分别落在正确的数组元素上。旧版算对了 i，但有四处数组读数与运行结果不符。'],
+ 'var/materialized-value-cpp':['临时量','同一个函数返回 int 引用。converted 绑定类型转换产生的临时量，保留 5。live 仍指向原变量，随它变成 39。'],
+ 'edge/evaluations-0-cpp':['自增副作用','两个下标各自只能自增一次。旧版为了重新定位写入目标，重复计算了实参，导致 i 和 j 都多走了一步。'],
+ 'reserve/channels-0-c':['新变体','这段 C 程序在 R8 冻结后首次运行。两个指针指向不同变量，先做复合赋值，再把一个变量的值写到另一个变量中。']
+};
+const el = (tag, text, cls) => {
+ const node = document.createElement(tag);
+ if (text !== undefined) node.textContent = text;
+ if (cls) node.className = cls;
+ return node;
+};
+const fmt = v => v === null ? '未知' : Array.isArray(v) ? '{'+v.join(', ')+'}' : String(v);
+const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+let visible = [], current;
+for(const [key, name] of Object.entries(phases)){
+ const {before:b,after:a} = totals[key], card=el('div');
+ card.append(el('small',name+'　'+a.programs+' 个程序'),el('b',b.matched+' / '+b.sites+' → '+a.matched+' / '+a.sites));
+ $('summary').append(card);
+ $('phase').add(new Option(name,key));
+}
+for(const [id,[caption]] of Object.entries(examples)){
+ const button=el('button',caption);
+ button.dataset.case=id;
+ button.onclick=()=>reset(id);
+ $('quick').append(button);
+}
+function selectSite(index){
+ const s=current.sites[index];
+ for(const cell of $('values').rows){
+   const on=cell.sectionRowIndex===index;
+   cell.classList.toggle('selected',on);
+   cell.querySelector('button').setAttribute('aria-pressed',String(on));
+ }
+ const code=$('code');
+ for(const entry of code.children)entry.classList.remove('chosen');
+ const line=code.children[s.line-1];
+ line.classList.add('chosen');
+ const main=current.lines[s.line-1].trim().replace(/^observe_integer\(/,'').replace(/,\s*__LINE__\s*\);$/,'');
+ const note=s.runs.length ? '不加参数时为 '+s.runs[0]+'，加一个参数时为 '+s.runs[1]+'。两次合起来得到 '+fmt(s.expected)+'。'
+             : '三种编译配置的实际读数都是 '+fmt(s.expected)+'。';
+ $('run').textContent='第 '+s.line+' 行读 '+main+'。'+note;
+}
+function display(){
+ current=visible[$('pick').selectedIndex];
+ $('none').hidden=!!current;
+ $('example').hidden=!current;
+ $('pick').disabled=!current;
+ $('prev').disabled=!current||$('pick').selectedIndex===0;
+ $('next').disabled=!current||$('pick').selectedIndex===visible.length-1;
+ for(const b of $('quick').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.case===current?.id));
+ if(!current)return;
+ const c=current, multiple=c.phase==='two-input', n=c.sites.length;
+ $('position').textContent='已选第 '+($('pick').selectedIndex+1)+' 个，共 '+visible.length+' 个程序';
+ $('title').textContent=topics[c.group];
+ $('context').textContent=c.id+'　·　'+(c.status==='complete'?'旧版零诊断':'旧版有转换缺口')+'　·　旧版吻合 '+(n-c.wrong)+'/'+n+'　·　R8 吻合 '+c.sites.filter(s=>same(s.expected,s.after)).length+'/'+n;
+ $('lesson').textContent=examples[c.id]?.[1] || (multiple?'分别看每个位置在两次执行中可能读到的值。':'请按行比较实际读数与 YASA 推演值。');
+ $('source').textContent='main.'+c.lang+'　·　'+(c.lang==='c'?'C11':'C++17');
+ const code=$('code');
+ code.replaceChildren();
+ const sites=new Set(c.sites.map(s=>s.line));
+ c.lines.forEach((s,i)=>{
+   const ln=el('span',undefined,'ln'+(sites.has(i+1)?' site':''));
+   ln.append(el('span',String(i+1),'num'),document.createTextNode(s));
+   code.append(ln);
+ });
+ $('source-scroll').scrollLeft=0;
+ const top=el('tr');
+ const stage=c.firstRun.replace(/^[a-z]+/,'R');
+ for(const name of ['行',multiple?'运行集合':'实际运行','旧版',...(c.mid?[stage]:[]),'R8']){
+    const th=el('th',name); th.scope='col'; top.append(th);
+ }
+ $('columns').replaceChildren(top);
+ $('values').replaceChildren();
+ c.sites.forEach((s,i)=>{
+   const row=el('tr'), cell=el('td'), btn=el('button',s.line);
+   btn.setAttribute('aria-label','查看第 '+s.line+' 行');
+   row.onclick=()=>selectSite(i);
+   cell.append(btn);row.append(cell,el('td',fmt(s.expected)));
+   for(const k of c.mid?['before','first','after']:['before','after']){
+     const mismatch=!same(s[k],s.expected);
+     const td=el('td',fmt(s[k]),mismatch?'bad':k==='after'?'ok':'');
+     td.title=mismatch?'与运行结果不符':'与运行结果吻合';
+     row.append(td);
+   }
+   $('values').append(row);
+ });
+ $('mid').textContent=c.mid ? stage+' 是本组首次测试时的开发版本。可在归档的 '+c.firstRun+' 目录核对中间读数。'
+  :c.group==='reserve'?'先在冻结的 R8 上执行，再回放旧版。新变体仍沿用已知的语言特性。':'本组首次测试使用旧版。';
+ const focus=c.sites.findIndex(s=>!same(s.expected,s.before)||!same(s.expected,s.first));
+ selectSite(focus<0?0:focus);
+}
+function filter(wanted){
+ const language=$('lang').value, phase=$('phase').value, match=$('match').value;
+ visible=cases.filter(c=>(!language||language===c.lang)&&(!phase||phase===c.phase)&&
+  (!match||{silent:c.status==='complete'&&c.wrong>0,wrong:c.wrong>0,partial:c.status==='partial',pass:c.wrong===0}[match]));
+ const pick=$('pick');
+ pick.replaceChildren(...visible.map(c=>new Option(c.id,c.id)));
+ if (visible.some(c=>c.id===wanted))pick.value=wanted;
+ display();
+}
+function reset(id){
+ for(const key of ['lang','phase','match'])$(key).value='';
+ filter(id);
+}
+for(const key of ['lang','phase','match'])$(key).onchange=()=>filter(current?.id);
+$('pick').onchange=display;
+$('prev').onclick=()=>{$('pick').selectedIndex--;display()};
+$('next').onclick=()=>{$('pick').selectedIndex++;display()};
+$('clear').onclick=()=>reset(Object.keys(examples)[0]);
+$('clear').click();
+</script>
+</body>
+</html>

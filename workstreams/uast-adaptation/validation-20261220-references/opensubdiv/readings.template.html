@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>七次调用，写进了哪个数组？ · YASA 实验记录</title>
+<style>
+:root{--navy:#12354a;--ink:#193a4e;--gray:#516775;--pine:#086952;--leaf:#dff2eb;--line:#d7e2e5;--dim:#edf3f5;--rust:#a33d18;--code:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f9f8;color:var(--ink);font:15px/1.55 system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif;border-top:5px solid var(--pine)}
+main{width:min(1100px,94%);margin:auto;padding:24px 0}
+.mast,.row,.blockhead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.mast{font:600 12px/1.6 var(--code);letter-spacing:.04em;color:var(--pine)}
+h1{font-size:clamp(24px,3vw,34px);letter-spacing:.015em;line-height:1.35;margin:11px 0 6px}
+h2,h3,p{margin:0}
+h2{font-size:18px}h3{font-size:15px}
+p{color:var(--gray)}
+.tabs{display:flex;gap:25px;border-bottom:1px solid #b8cacc;margin:15px 0}
+button,select{font:inherit;color:inherit;cursor:pointer;border-radius:7px;border:1px solid #c8d7dc;background:white;padding:6px 12px;font-size:14px;line-height:1.5}
+button:hover,select:hover{background:#edf6f4}
+:focus-visible{outline:3px solid #ba7318;outline-offset:2px}
+button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}
+.tabs button{background:transparent;border:0;border-bottom:3px solid transparent;padding:7px 0;font-size:16px;border-radius:0;color:var(--gray);font-weight:600}
+.tabs button[aria-pressed=true]{border-bottom-color:var(--pine);color:var(--pine)}
+#options{display:flex;gap:8px;flex-wrap:wrap}
+#types{font-size:13px;color:var(--gray)}
+#types select{color:var(--ink);min-width:90px}
+#explain{margin:14px 0 18px;color:#1d4a45;padding:11px 15px;background:#e6f3ee;border-left:4px solid var(--pine)}
+.grid{display:grid;grid-template-columns:minmax(340px,.93fr) minmax(400px,1.27fr);gap:20px;align-items:start}
+.card{background:white;border:1px solid var(--line);border-radius:10px;min-width:0;overflow:hidden}
+.blockhead{padding:13px 17px;border-bottom:1px solid var(--line)}
+small,.note{font-size:13px;color:var(--gray)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:center}
+th,td{border-bottom:1px solid #e5ecee;padding:6px 6px;font-size:14px}
+th{font-size:13px;background:var(--dim);font-weight:600}
+td{font:15px/1.5 var(--code)}
+th:first-child,td:first-child{text-align:left;padding-left:16px}
+td:first-child{padding-top:2px;padding-bottom:2px}
+td button{padding:3px 2px;background:transparent;border:1px solid transparent;color:var(--navy);font:600 14px/1.6 var(--code);text-decoration:underline;text-decoration-color:#afc3c6;text-underline-offset:3px}
+td.bad{color:var(--rust);background:#fff2ec;font-weight:700}
+td.hit{color:var(--pine);font-weight:700}
+tr.chosen{background:var(--leaf);box-shadow:inset 4px 0 var(--pine)}
+tr.chosen button{color:var(--pine);text-decoration:none}
+tr.chosen td.bad{background:#f9dcca}
+tr.keep td:first-child::after{content:"保留";display:inline-block;color:var(--gray);font:11px system-ui;margin-left:7px}
+.note{padding:11px 16px}
+#focus{padding:10px 16px;background:var(--navy);color:white;font-weight:500;font-size:14px}
+#code{margin:0;overflow:auto;max-height:310px;padding:9px 0;line-height:1.55;font-family:var(--code);font-size:13px;background:#f1f5f6;color:#25475b;scrollbar-width:thin}
+#lines{min-width:max-content}
+#lines span{display:block;white-space:pre;padding-right:13px}
+#lines span::before{display:inline-block;content:attr(data-line);color:#657d8b;min-width:2.2em;text-align:right;padding-right:12px;margin-right:7px;border-right:1px solid var(--line);user-select:none}
+#lines span.chosen{background:#ccecdf;font-weight:700;color:#064f40}
+#calls{padding:12px 16px;border-top:1px solid var(--line)}
+#bindings{font-size:13px;overflow-wrap:anywhere;margin-top:4px}
+#bindings div{margin-top:5px}
+#bindings b{color:var(--pine)}
+#counts{font-size:13px;color:var(--gray)}
+code{font-family:var(--code);font-size:.96em}
+footer{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:1px solid #c8d5d8;padding:15px 2px}
+footer p{font-size:13px;margin-top:5px}
+@media(max-width:850px){.grid,footer{grid-template-columns:minmax(0,1fr);gap:14px}main{max-width:670px}#code{max-height:355px}.tabs{gap:18px}body{font-size:14px}.mast{font-size:11px}#options{gap:6px}#options button{padding:6px 9px}#types{margin-left:auto}.blockhead{padding:10px 13px}}
+@media(max-width:400px){th,td{padding-left:3px;padding-right:3px}td{font-size:14px}td button{font-size:13px}.tabs button{font-size:15px}tr.keep td:first-child::after{margin-left:3px}th:first-child,td:first-child{padding-left:10px}}
+@media print{body{background:white}main{padding-top:10px}button:not([aria-pressed=true]){display:none}td button:not([aria-pressed]){display:inline}#code{max-height:unset;font-size:9px}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="mast"><span>YASA &nbsp; / &nbsp; C++ 行为验证</span><span>OpenSubdiv 3.6.0 &nbsp; · &nbsp; C++17</span></div>
+<h1>七次调用，写进了哪个数组？</h1>
+<p>R8 找到了七次成员调用，却仍把数组读成初值。看同一段代码在补齐构造函数和模板绑定后有何变化。</p>
+</header>
+<nav class="tabs" aria-label="实验组"><button id="mainGroup" aria-pressed="true">01　分层定位</button><button id="controlGroup" aria-pressed="false">02　换位与共享</button></nav>
+<div class="row">
+<div id="options" role="group" aria-label="选择驱动"></div>
+<label id="types">数组类型　<select id="valueType"><option value="int">int</option><option value="float">float</option></select></label>
+</div>
+<p id="explain" aria-live="polite"></p>
+<div class="grid">
+<section class="card">
+<div class="blockhead"><h2>十个位置的读数</h2><span id="counts"></span></div>
+<table aria-label="参考读数和静态推演值">
+<thead><tr><th>数组位置</th><th>运行参考</th><th id="before">R8</th><th>R9</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p class="note" id="legend"></p>
+</section>
+<section class="card">
+<div class="blockhead"><h2>驱动源码</h2><small id="file"></small></div>
+<div id="focus" role="status"></div>
+<div id="code" tabindex="0" aria-label="驱动源码，可滚动"><div id="lines"></div></div>
+<div id="calls"><h3>从 main 连到的库函数</h3><div id="bindings"></div></div>
+</section>
+</div>
+<footer><section><h3>本次观察与转换诊断</h3><p id="diagnostics"></p></section>
+<section><h3>怎样理解这批数字</h3><p>分层组覆盖两个真实模板中的七行写入。六个驱动共 42 处写入，R8 吻合 10 处，R9 吻合 42 处。另测的四个换位驱动只运行了 R9。所有数据来自已记录的运行，不能推算整个项目的准确率。</p></section></footer>
+<noscript>请启用 JavaScript 查看实验数据。此页面不需要网络连接。</noscript>
+</main>
+<script type="application/json" id="results">@@STUDY@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), all=JSON.parse($('results').textContent);
+const cases={
+ direct:['直接写数组','先跳过成员函数，直接写数组。R8 能读出 1 和 0，却没能确定两处负一。R9 在保留操作数求值的同时处理了这类负号。'],
+ accessor:['经成员写入','t1.EdgeWeight(0) 应返回 e1[0] 的引用。R8 找到了这个方法，却漏掉构造 t1 时保存的数组地址，所以读回了 21。R9 读回了 1。'],
+ template:['由库模板写入','这次 main 只调用两个模板。R9 连到了 bilinearScheme.h 第 83 和 117 行定义的具体实例，库里的七处写入都反映在数组里。'],
+ forward:['正序 a, b','所有数组以 13 开始。先传 a 再传 b，模板把 x 写成 [1, 0]，把 y 写成 [0, 1]。另外两次 FaceWeight 写入用来核对字段和对象。'],
+ reverse:['交换 b, a','只交换两个实参。现在 x 为 [0, 1]，y 为 [1, 0]。两个对象初值相同，结果却要随实参顺序改变。'],
+ shared:['共享 x','两个对象都指向 x。后一次写入覆盖前一次，x 最终为 [0, 1]。没有对象指向 y，两个元素都应保留 13。'],
+ skip:['略去模板调用','去掉模板调用后，只有 f[1] 和 g[0] 被写入。其余八个位置都应该保持初值 13。']
+};
+let trial,control=false,choice='accessor';
+function node(tag,txt){const el=document.createElement(tag);el.textContent=txt;return el;}
+const fmt=n=>n===null?'未知':String(n);
+function selectRow(i){
+ const r=trial.rows[i];
+ [...$('rows').rows].forEach((tr,j)=>{tr.classList.toggle('chosen',i===j);tr.querySelector('button').setAttribute('aria-current',String(i===j))});
+ const mark=$('lines').children[r.line-1];
+ for(const item of $('lines').children)item.classList.toggle('chosen',item===mark);
+ $('focus').textContent='第 '+r.line+' 行读取 '+r.var+'　·　参考 '+r.expected+(control?'':'　R8 '+fmt(r.r8))+'　R9 '+fmt(r.r9);
+ const viewer=$('code');
+ viewer.scrollTop=mark.getBoundingClientRect().top-viewer.getBoundingClientRect().top+viewer.scrollTop-viewer.clientHeight*.68;
+}
+function draw(){
+ const id=control?choice:$('valueType').value+'-'+choice;
+ trial=all[id];$('types').hidden=control;$('before').hidden=control;
+ $('mainGroup').setAttribute('aria-pressed',String(!control));
+ $('controlGroup').setAttribute('aria-pressed',String(control));
+ $('file').textContent=id+' / main.cpp';
+ $('explain').textContent=cases[choice][1];
+ const keys=control?['forward','reverse','shared','skip']:['direct','accessor','template'];
+ if($('options').dataset.group!==String(control)){
+  $('options').replaceChildren();
+  for(const k of keys){
+    const b=node('button',cases[k][0]);b.dataset.key=k;b.onclick=()=>{choice=k;draw()};$('options').append(b);
+  }
+  $('options').dataset.group=String(control);
+ }
+ for(const b of $('options').children)b.setAttribute('aria-pressed',String(b.dataset.key===choice));
+ $('lines').replaceChildren(...trial.lines.map((s,i)=>{const t=node('span',s);t.dataset.line=i+1;return t}));
+ $('code').scrollLeft=0;
+ $('rows').replaceChildren();$('bindings').replaceChildren();
+ const changed=trial.rows.filter(r=>r.changed), versions=Object.keys(trial.versions);
+ $('counts').textContent='写入吻合　'+versions.map(key=>key.toUpperCase()+' '+changed.filter(r=>r[key]===r.expected).length+'/'+changed.length).join('　');
+ trial.rows.forEach((r,i)=>{
+   const tr=node('tr',''), name=node('td',''), b=node('button',r.var);
+   b.onclick=()=>{
+    selectRow(i);
+    if(window.matchMedia('(max-width:850px)').matches)
+      $('lines').children[r.line-1].scrollIntoView({block:'nearest',inline:'nearest'});
+   };
+   b.setAttribute('aria-label','查看 '+r.var+' 第 '+r.line+' 行');name.append(b);
+   if(!r.changed)tr.className='keep';
+   tr.append(name,node('td',String(r.expected)));
+   for(const k of versions){
+    const td=node('td',fmt(r[k]));td.className=r[k]!==r.expected?'bad':k==='r9'?'hit':'';
+    if(td.className==='bad')td.setAttribute('aria-label',fmt(r[k])+'，与参考不一致');
+    tr.append(td);
+   }
+   $('rows').append(tr);
+ });
+ $('legend').textContent='点击数组位置，定位到读取它的那行源码。'+(control?'标有“保留”的位置应保持初值 13。':'橙色表示读数不符，未知也计入不符。“保留”是检查有无意外写入的对照。');
+ for(const v of versions){
+  const group=trial.versions[v], totals=new Map();
+  for(const [,method] of group.calls)totals.set(method,(totals.get(method)||0)+1);
+  const box=node('div','');box.append(node('b',v.toUpperCase()+'　'));
+  const calls=[...totals].map(([k,n])=>k+' × '+n);
+  box.append(node('code',calls.join(' · ')||'未连到这些库函数'));$('bindings').append(box);
+ }
+ const d=trial.versions.r9.diagnostics;
+ $('diagnostics').textContent='该驱动仍是部分转换。'+(control?'R9 的':'两版各自的')+'原生提取有 '+d.auto+' 条诊断，命令行提取有 '+d.off+' 条。两者在这十处读数上一致。运行参考经 Clang 和 GCC 核对，只比较整数观察值。';
+ selectRow(control?(choice==='skip'?7:2):choice==='direct'?1:3);
+}
+$('mainGroup').onclick=()=>{control=false;choice='accessor';draw()};
+$('controlGroup').onclick=()=>{control=true;choice='forward';draw()};
+$('valueType').onchange=draw;
+draw();
+</script>
+</body>
+</html>

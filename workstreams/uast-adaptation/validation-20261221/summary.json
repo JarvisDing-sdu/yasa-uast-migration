@@ -1,0 +1,2070 @@
+{
+  "measurements": {
+    "coverage_by_revision": {
+      "r10": {
+        "complete_but_wrong": 50,
+        "exact": 545,
+        "partial_but_exact": 12,
+        "partial_programs": 12,
+        "programs": 104,
+        "sites": 624,
+        "unknown": 16,
+        "wrong_programs": 50
+      },
+      "r11": {
+        "complete_but_wrong": 24,
+        "exact": 784,
+        "partial_but_exact": 12,
+        "partial_programs": 12,
+        "programs": 136,
+        "sites": 816,
+        "unknown": 6,
+        "wrong_programs": 24
+      },
+      "r12": {
+        "complete_but_wrong": 16,
+        "exact": 894,
+        "partial_but_exact": 12,
+        "partial_programs": 12,
+        "programs": 152,
+        "sites": 912,
+        "unknown": 18,
+        "wrong_programs": 16
+      },
+      "r13": {
+        "complete_but_wrong": 0,
+        "exact": 912,
+        "partial_but_exact": 12,
+        "partial_programs": 12,
+        "programs": 152,
+        "sites": 912,
+        "unknown": 0,
+        "wrong_programs": 0
+      },
+      "r9": {
+        "complete_but_wrong": 22,
+        "exact": 177,
+        "partial_but_exact": 1,
+        "partial_programs": 14,
+        "programs": 36,
+        "sites": 216,
+        "unknown": 1,
+        "wrong_programs": 35
+      }
+    },
+    "final152": {
+      "aliases": {
+        "after": 96,
+        "after_changed": 20,
+        "after_partial": 0,
+        "after_programs": 16,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 96,
+        "before_changed": 20,
+        "before_partial": 0,
+        "before_programs": 16,
+        "before_unresolved": 0,
+        "before_zero_diagnostics_wrong": 0,
+        "cases": 16,
+        "changes": 20,
+        "observations": 96
+      },
+      "all": {
+        "after": 912,
+        "after_changed": 216,
+        "after_partial": 12,
+        "after_programs": 152,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 894,
+        "before_changed": 198,
+        "before_partial": 12,
+        "before_programs": 136,
+        "before_unresolved": 18,
+        "before_zero_diagnostics_wrong": 16,
+        "cases": 152,
+        "changes": 216,
+        "observations": 912
+      },
+      "bounds": {
+        "after": 84,
+        "after_changed": 44,
+        "after_partial": 0,
+        "after_programs": 14,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 84,
+        "before_changed": 44,
+        "before_partial": 0,
+        "before_programs": 14,
+        "before_unresolved": 0,
+        "before_zero_diagnostics_wrong": 0,
+        "cases": 14,
+        "changes": 44,
+        "observations": 84
+      },
+      "dumps": {
+        "auto": {
+          "annotations": {
+            "integerType": 284
+          },
+          "pairs": 32
+        },
+        "off": {
+          "annotations": {
+            "integerType": 284
+          },
+          "pairs": 32
+        }
+      },
+      "equal_uast_callgraph_sarif": 304,
+      "fields": {
+        "after": 120,
+        "after_changed": 24,
+        "after_partial": 0,
+        "after_programs": 20,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 120,
+        "before_changed": 24,
+        "before_partial": 0,
+        "before_programs": 20,
+        "before_unresolved": 0,
+        "before_zero_diagnostics_wrong": 0,
+        "cases": 20,
+        "changes": 24,
+        "observations": 120
+      },
+      "glib": {
+        "after": 120,
+        "after_changed": 24,
+        "after_partial": 0,
+        "after_programs": 20,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 120,
+        "before_changed": 24,
+        "before_partial": 0,
+        "before_programs": 20,
+        "before_unresolved": 0,
+        "before_zero_diagnostics_wrong": 0,
+        "cases": 20,
+        "changes": 24,
+        "observations": 120
+      },
+      "languages": {
+        "c": {
+          "after": 396,
+          "after_changed": 94,
+          "after_partial": 0,
+          "after_programs": 66,
+          "after_zero_diagnostics_wrong": 0,
+          "before": 387,
+          "before_changed": 85,
+          "before_partial": 0,
+          "before_programs": 58,
+          "before_unresolved": 9,
+          "before_zero_diagnostics_wrong": 8,
+          "cases": 66,
+          "changes": 94,
+          "observations": 396
+        },
+        "cpp": {
+          "after": 516,
+          "after_changed": 122,
+          "after_partial": 12,
+          "after_programs": 86,
+          "after_zero_diagnostics_wrong": 0,
+          "before": 507,
+          "before_changed": 113,
+          "before_partial": 12,
+          "before_programs": 78,
+          "before_unresolved": 9,
+          "before_zero_diagnostics_wrong": 8,
+          "cases": 86,
+          "changes": 122,
+          "observations": 516
+        }
+      },
+      "limits": {
+        "after": 84,
+        "after_changed": 19,
+        "after_partial": 4,
+        "after_programs": 14,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 84,
+        "before_changed": 19,
+        "before_partial": 4,
+        "before_programs": 14,
+        "before_unresolved": 0,
+        "before_zero_diagnostics_wrong": 0,
+        "cases": 14,
+        "changes": 19,
+        "observations": 84
+      },
+      "matched_pairs": 304,
+      "oracle_executions": 456,
+      "qualifiers": {
+        "after": 96,
+        "after_changed": 22,
+        "after_partial": 0,
+        "after_programs": 16,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 82,
+        "before_changed": 8,
+        "before_partial": 0,
+        "before_programs": 4,
+        "before_unresolved": 14,
+        "before_zero_diagnostics_wrong": 12,
+        "cases": 16,
+        "changes": 22,
+        "observations": 96
+      },
+      "raster": {
+        "after": 96,
+        "after_changed": 18,
+        "after_partial": 0,
+        "after_programs": 16,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 92,
+        "before_changed": 14,
+        "before_partial": 0,
+        "before_programs": 12,
+        "before_unresolved": 4,
+        "before_zero_diagnostics_wrong": 4,
+        "cases": 16,
+        "changes": 18,
+        "observations": 96
+      },
+      "suite": {
+        "after": 132,
+        "after_changed": 25,
+        "after_partial": 8,
+        "after_programs": 22,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 132,
+        "before_changed": 25,
+        "before_partial": 8,
+        "before_programs": 22,
+        "before_unresolved": 0,
+        "before_zero_diagnostics_wrong": 0,
+        "cases": 22,
+        "changes": 25,
+        "observations": 132
+      },
+      "vision": {
+        "after": 84,
+        "after_changed": 20,
+        "after_partial": 0,
+        "after_programs": 14,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 84,
+        "before_changed": 20,
+        "before_partial": 0,
+        "before_programs": 14,
+        "before_unresolved": 0,
+        "before_zero_diagnostics_wrong": 0,
+        "cases": 14,
+        "changes": 20,
+        "observations": 84
+      }
+    },
+    "first120": {
+      "aliases": {
+        "after": 96,
+        "after_changed": 20,
+        "after_partial": 0,
+        "after_programs": 16,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 80,
+        "before_changed": 4,
+        "before_partial": 0,
+        "before_programs": 4,
+        "before_unresolved": 2,
+        "before_zero_diagnostics_wrong": 12,
+        "cases": 16,
+        "changes": 20,
+        "observations": 96
+      },
+      "all": {
+        "after": 720,
+        "after_changed": 176,
+        "after_partial": 12,
+        "after_programs": 120,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 702,
+        "before_changed": 158,
+        "before_partial": 12,
+        "before_programs": 106,
+        "before_unresolved": 2,
+        "before_zero_diagnostics_wrong": 14,
+        "cases": 120,
+        "changes": 176,
+        "observations": 720
+      },
+      "bounds": {
+        "after": 84,
+        "after_changed": 44,
+        "after_partial": 0,
+        "after_programs": 14,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 84,
+        "before_changed": 44,
+        "before_partial": 0,
+        "before_programs": 14,
+        "before_unresolved": 0,
+        "before_zero_diagnostics_wrong": 0,
+        "cases": 14,
+        "changes": 44,
+        "observations": 84
+      },
+      "fields": {
+        "after": 120,
+        "after_changed": 24,
+        "after_partial": 0,
+        "after_programs": 20,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 120,
+        "before_changed": 24,
+        "before_partial": 0,
+        "before_programs": 20,
+        "before_unresolved": 0,
+        "before_zero_diagnostics_wrong": 0,
+        "cases": 20,
+        "changes": 24,
+        "observations": 120
+      },
+      "glib": {
+        "after": 120,
+        "after_changed": 24,
+        "after_partial": 0,
+        "after_programs": 20,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 118,
+        "before_changed": 22,
+        "before_partial": 0,
+        "before_programs": 18,
+        "before_unresolved": 0,
+        "before_zero_diagnostics_wrong": 2,
+        "cases": 20,
+        "changes": 24,
+        "observations": 120
+      },
+      "languages": {
+        "c": {
+          "after": 300,
+          "after_changed": 74,
+          "after_partial": 0,
+          "after_programs": 50,
+          "after_zero_diagnostics_wrong": 0,
+          "before": 291,
+          "before_changed": 65,
+          "before_partial": 0,
+          "before_programs": 43,
+          "before_unresolved": 1,
+          "before_zero_diagnostics_wrong": 7,
+          "cases": 50,
+          "changes": 74,
+          "observations": 300
+        },
+        "cpp": {
+          "after": 420,
+          "after_changed": 102,
+          "after_partial": 12,
+          "after_programs": 70,
+          "after_zero_diagnostics_wrong": 0,
+          "before": 411,
+          "before_changed": 93,
+          "before_partial": 12,
+          "before_programs": 63,
+          "before_unresolved": 1,
+          "before_zero_diagnostics_wrong": 7,
+          "cases": 70,
+          "changes": 102,
+          "observations": 420
+        }
+      },
+      "limits": {
+        "after": 84,
+        "after_changed": 19,
+        "after_partial": 4,
+        "after_programs": 14,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 84,
+        "before_changed": 19,
+        "before_partial": 4,
+        "before_programs": 14,
+        "before_unresolved": 0,
+        "before_zero_diagnostics_wrong": 0,
+        "cases": 14,
+        "changes": 19,
+        "observations": 84
+      },
+      "matched_pairs": 240,
+      "suite": {
+        "after": 132,
+        "after_changed": 25,
+        "after_partial": 8,
+        "after_programs": 22,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 132,
+        "before_changed": 25,
+        "before_partial": 8,
+        "before_programs": 22,
+        "before_unresolved": 0,
+        "before_zero_diagnostics_wrong": 0,
+        "cases": 22,
+        "changes": 25,
+        "observations": 132
+      },
+      "vision": {
+        "after": 84,
+        "after_changed": 20,
+        "after_partial": 0,
+        "after_programs": 14,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 84,
+        "before_changed": 20,
+        "before_partial": 0,
+        "before_programs": 14,
+        "before_unresolved": 0,
+        "before_zero_diagnostics_wrong": 0,
+        "cases": 14,
+        "changes": 20,
+        "observations": 84
+      }
+    },
+    "first84": {
+      "bounds": {
+        "after": 84,
+        "after_changed": 44,
+        "after_partial": 0,
+        "after_programs": 14,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 58,
+        "before_changed": 18,
+        "before_partial": 0,
+        "before_programs": 2,
+        "before_unresolved": 6,
+        "before_zero_diagnostics_wrong": 12,
+        "cases": 14,
+        "changes": 44,
+        "observations": 84
+      },
+      "c": {
+        "exact": 192,
+        "programs": 32,
+        "sites": 192
+      },
+      "changed": 132,
+      "cpp": {
+        "exact": 312,
+        "programs": 52,
+        "sites": 312
+      },
+      "exact": 504,
+      "fields": {
+        "after": 120,
+        "after_changed": 24,
+        "after_partial": 0,
+        "after_programs": 20,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 104,
+        "before_changed": 8,
+        "before_partial": 0,
+        "before_programs": 10,
+        "before_unresolved": 0,
+        "before_zero_diagnostics_wrong": 10,
+        "cases": 20,
+        "changes": 24,
+        "observations": 120
+      },
+      "limits": {
+        "after": 84,
+        "after_changed": 19,
+        "after_partial": 4,
+        "after_programs": 14,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 68,
+        "before_changed": 3,
+        "before_partial": 4,
+        "before_programs": 0,
+        "before_unresolved": 1,
+        "before_zero_diagnostics_wrong": 10,
+        "cases": 14,
+        "changes": 19,
+        "observations": 84
+      },
+      "matched_pairs": 168,
+      "openexr": {
+        "after": 36,
+        "after_changed": 7,
+        "after_partial": 5,
+        "after_programs": 6,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 29,
+        "before_changed": 0,
+        "before_partial": 5,
+        "before_programs": 0,
+        "before_unresolved": 0,
+        "before_zero_diagnostics_wrong": 1,
+        "cases": 6,
+        "changes": 7,
+        "observations": 36
+      },
+      "oracle_executions": 252,
+      "programs": 84,
+      "r10_exact": 445,
+      "r10_to_r11": {
+        "after": 288,
+        "after_changed": 88,
+        "after_partial": 0,
+        "after_programs": 48,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 229,
+        "before_changed": 29,
+        "before_partial": 0,
+        "before_programs": 14,
+        "before_unresolved": 10,
+        "before_zero_diagnostics_wrong": 34,
+        "cases": 48,
+        "changes": 88,
+        "observations": 288
+      },
+      "r9_to_r11": {
+        "after": 216,
+        "after_changed": 44,
+        "after_partial": 12,
+        "after_programs": 36,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 177,
+        "before_changed": 5,
+        "before_partial": 14,
+        "before_programs": 1,
+        "before_unresolved": 1,
+        "before_zero_diagnostics_wrong": 22,
+        "cases": 36,
+        "changes": 44,
+        "observations": 216
+      },
+      "suite": {
+        "after": 132,
+        "after_changed": 25,
+        "after_partial": 8,
+        "after_programs": 22,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 109,
+        "before_changed": 2,
+        "before_partial": 10,
+        "before_programs": 1,
+        "before_unresolved": 0,
+        "before_zero_diagnostics_wrong": 12,
+        "cases": 22,
+        "changes": 25,
+        "observations": 132
+      },
+      "system": {
+        "global_initializers": 29,
+        "header": "/usr/include/c++/15/functional",
+        "lines": [
+          303,
+          331
+        ],
+        "sample": "mat-element"
+      },
+      "vision": {
+        "after": 84,
+        "after_changed": 20,
+        "after_partial": 0,
+        "after_programs": 14,
+        "after_zero_diagnostics_wrong": 0,
+        "before": 67,
+        "before_changed": 3,
+        "before_partial": 0,
+        "before_programs": 2,
+        "before_unresolved": 4,
+        "before_zero_diagnostics_wrong": 12,
+        "cases": 14,
+        "changes": 20,
+        "observations": 84
+      }
+    },
+    "glib": {
+      "after": 118,
+      "after_changed": 22,
+      "after_partial": 0,
+      "after_programs": 18,
+      "after_zero_diagnostics_wrong": 2,
+      "before": 100,
+      "before_changed": 4,
+      "before_partial": 0,
+      "before_programs": 4,
+      "before_unresolved": 6,
+      "before_zero_diagnostics_wrong": 16,
+      "cases": 20,
+      "changes": 24,
+      "dumps": {
+        "auto": {
+          "annotations": {
+            "clangDirectReceiver": 24
+          },
+          "pairs": 20
+        },
+        "off": {
+          "annotations": {
+            "clangDirectReceiver": 24
+          },
+          "pairs": 20
+        }
+      },
+      "languages": {
+        "c": {
+          "after": 59,
+          "after_changed": 11,
+          "after_partial": 0,
+          "after_programs": 9,
+          "after_zero_diagnostics_wrong": 1,
+          "before": 50,
+          "before_changed": 2,
+          "before_partial": 0,
+          "before_programs": 2,
+          "before_unresolved": 3,
+          "before_zero_diagnostics_wrong": 8,
+          "cases": 10,
+          "changes": 12,
+          "observations": 60
+        },
+        "cpp": {
+          "after": 59,
+          "after_changed": 11,
+          "after_partial": 0,
+          "after_programs": 9,
+          "after_zero_diagnostics_wrong": 1,
+          "before": 50,
+          "before_changed": 2,
+          "before_partial": 0,
+          "before_programs": 2,
+          "before_unresolved": 3,
+          "before_zero_diagnostics_wrong": 8,
+          "cases": 10,
+          "changes": 12,
+          "observations": 60
+        }
+      },
+      "matched_pairs": 40,
+      "observations": 120,
+      "oracle_executions": 60
+    },
+    "raster": {
+      "after": 92,
+      "after_changed": 14,
+      "after_partial": 0,
+      "after_programs": 12,
+      "after_zero_diagnostics_wrong": 4,
+      "before": 82,
+      "before_changed": 4,
+      "before_partial": 0,
+      "before_programs": 6,
+      "before_unresolved": 4,
+      "before_zero_diagnostics_wrong": 10,
+      "cases": 16,
+      "changes": 18,
+      "dumps": {
+        "auto": {
+          "annotations": {
+            "integerType": 158
+          },
+          "pairs": 16
+        },
+        "off": {
+          "annotations": {
+            "integerType": 158
+          },
+          "pairs": 16
+        }
+      },
+      "languages": {
+        "c": {
+          "after": 46,
+          "after_changed": 7,
+          "after_partial": 0,
+          "after_programs": 6,
+          "after_zero_diagnostics_wrong": 2,
+          "before": 41,
+          "before_changed": 2,
+          "before_partial": 0,
+          "before_programs": 3,
+          "before_unresolved": 2,
+          "before_zero_diagnostics_wrong": 5,
+          "cases": 8,
+          "changes": 9,
+          "observations": 48
+        },
+        "cpp": {
+          "after": 46,
+          "after_changed": 7,
+          "after_partial": 0,
+          "after_programs": 6,
+          "after_zero_diagnostics_wrong": 2,
+          "before": 41,
+          "before_changed": 2,
+          "before_partial": 0,
+          "before_programs": 3,
+          "before_unresolved": 2,
+          "before_zero_diagnostics_wrong": 5,
+          "cases": 8,
+          "changes": 9,
+          "observations": 48
+        }
+      },
+      "matched_pairs": 32,
+      "observations": 96,
+      "oracle_executions": 48
+    },
+    "scorer_checks": {
+      "count": 57,
+      "rejected": {
+        "boolean": 4,
+        "broken root": 4,
+        "changed left": 1,
+        "changed line": 1,
+        "changed operator": 1,
+        "changed right": 1,
+        "duplicate": 4,
+        "duplicate proof": 1,
+        "missing": 4,
+        "permuted": 4,
+        "syntax diagnostic": 4,
+        "unknown": 4,
+        "wrong clangIntegerCast": 2,
+        "wrong clangSizeBytes": 2,
+        "wrong declaration": 1,
+        "wrong desugaring": 1,
+        "wrong file": 4,
+        "wrong frontend": 4,
+        "wrong integer": 4,
+        "wrong integerType": 2,
+        "wrong line": 4
+      }
+    }
+  },
+  "previous_inputs": {
+    "validation-20261220-behavior/replay/align.py": "a37ec08f36f76c3ccb2158b0e06e529797107995d7a4100c4e079598249633f9",
+    "validation-20261220-behavior/replay/anchors.py": "5f824e8109524532b84c76d16ee3c30ccd4b9b268328b67431aa5e6065968b7e",
+    "validation-20261220-behavior/replay/bundle.py": "00bbcf64292523eb98632f6d56421e952f2487f15a64831bed267e4bf0b3429b",
+    "validation-20261220-behavior/replay/cases.py": "ca5e9af627ecfa003ce83b5980fa489b1530e62b5b76433788ca22238598adc7",
+    "validation-20261220-behavior/replay/catalog.py": "a649fc9ce87b75fa6360f019287e63919422766bccecbbcf34a07c044927dbc8",
+    "validation-20261220-behavior/replay/check_live.py": "2c9bdeda1c899a749966d4d1cf303ef1ded53e9a02b980035fb2c44481e006d7",
+    "validation-20261220-behavior/replay/check_pairs.py": "e29986dad046f732c048a5fa7b9004bb1b8213afaf6718ebe577daf833ea8268",
+    "validation-20261220-behavior/replay/compare.py": "b61ee20008c168ce8ba4d63ab23e235710ee5e640b16a503335a07a5c10af043",
+    "validation-20261220-behavior/replay/control.py": "486f84af7225a414f7e0880b588961ce71d5ee8c2ef1e82332253022e22b9298",
+    "validation-20261220-behavior/replay/fields.py": "f227c0439ff1b45855c4ab0de921f3e3a2058d80d6829a8c36dd721c99c00577",
+    "validation-20261220-behavior/replay/final.py": "69a00a8b58641273c1ee6424622021ad225ac61807f4e9d16c7918668ca742d3",
+    "validation-20261220-behavior/replay/final_projects.py": "ba43b1334d5dbc9627f95602828c4c453569ffc87f191232eea8cbd02479ea10",
+    "validation-20261220-behavior/replay/headers.py": "acd0e610defff88df3f602e354a7c48a4f9a524cf3587af0047f900e373beee1",
+    "validation-20261220-behavior/replay/holdout.py": "b25ae4c74b94bebbb7ff34540b76d1a62e07c299e130f09b22b18c63d17a550f",
+    "validation-20261220-behavior/replay/integer_cases.py": "663d3f5b8bdda74aa8956176ba55e4c512bd15cc18ef2b8b851b48180fcb9c7c",
+    "validation-20261220-behavior/replay/interactions.py": "a0ad438b0dd26245f3b0e096391d88e5cfd84318c97d9d151edca52304ef9fc8",
+    "validation-20261220-behavior/replay/live.py": "41e8c9ae3a61d33ea974a1c46f86471ccf8425ab18cf071df45cc1460fe0f618",
+    "validation-20261220-behavior/replay/multifile.py": "7786d9136c0340eb91fdb648086327bb3b86a4bcb16a06933454e9b52aff8f1b",
+    "validation-20261220-behavior/replay/numeric.py": "21872d0081d0b1364c1e579163ec541f1bb7ae959e9c17dfc0687f49256f202e",
+    "validation-20261220-behavior/replay/observe.cjs": "43523d04c93b94bbd3fcd0e43a5a01cfb76354131140bf93f204c11316961314",
+    "validation-20261220-behavior/replay/paired.py": "3f5e07a7f099c3feeac858820ad8fe47aa20a8d633a24c0f41311346999b11ff",
+    "validation-20261220-behavior/replay/paired_cases.py": "1e7b40be41083d88525245ee13e38696d2821d47cf32a0ce714b7dd824e15d34",
+    "validation-20261220-behavior/replay/permutation_cases.py": "0443446045aa034bb9e60dd3081153bc83acd96a2befef9d26508636dfc74f86",
+    "validation-20261220-behavior/replay/projects.py": "8e3ab3b88f8f77ffe21fb861bba2e6e9cb4698b25049ff187da447bc25f8128b",
+    "validation-20261220-behavior/replay/recheck.py": "1fa9edd37ce47abfa9845bbc9361b1de4d1df43742214bad576f696b296b363b",
+    "validation-20261220-behavior/replay/reference.py": "85f67752f8ec0bc7c4aa00564ab8b416d33045aef81a146b481e260c8e5fb8a7",
+    "validation-20261220-behavior/replay/regressions.py": "40c6c5d07d164f6798d4a6aba8b222438754f554a47644075822e3e76faf7e65",
+    "validation-20261220-behavior/replay/sequence_cases.py": "618383325876e93431ac921560acc509bf1beff244ef196016c1f45448c9ae01",
+    "validation-20261220-behavior/replay/sourcecheck.py": "e3c4c0fa351d01a90708da82890f0fc0a1a3b7352673098928cdf3411028fa8b",
+    "validation-20261220-behavior/replay/supplement.py": "98f913939e4ed419923158f2a1fdf8a3effde7aa5cdf79b8bac4e43dcb57d6d9",
+    "validation-20261220-behavior/replay/test_replay.py": "cdb6f4749183e691d7fa0d787ad71b77092f5f5cae1428f9296b98bad3c924e4",
+    "validation-20261220-behavior/replay/test_verification.py": "138f6218559cb5e609643c2e0f3483baf53491844e0633683f45cbc0f55b7c94",
+    "validation-20261220-behavior/replay/timeline.py": "5b19b782d1bc3e79d558ec0d259aac27eecf4c9dfaa6d023d3060bd7d0d62350",
+    "validation-20261220-behavior/replay/transfer.py": "f1890d2047d561f79d12f0a6883b6bb238b68207abdf137d9f40fc2877b4961a",
+    "validation-20261220-behavior/replay/units.py": "d58e99c646f39a12eaa70de076aa05bf4ec4e270f08bcd8564aa5c740a2ccf21",
+    "validation-20261220-behavior/replay/verify.py": "ee5b41af63868252f5947920d924909142b7840d2175729008437be8888e6038",
+    "validation-20261220-behavior/replay/versions.py": "ef36825ad0dd6f5b64c7a11e3f8806ade81913d96bba95106787fd01236d9725",
+    "validation-20261220-behavior/replay/viewer.py": "357f5ca4a9db35ba415bd86b60c78b6853ae0e2c6cc390b42d5dbf0ab6938ab7",
+    "validation-20261220-behavior/replay/visits.py": "78834849c7f643f3f0e32316cb0820309ed2b5af6e37f4251d62e32e2f1b913b",
+    "validation-20261220-references/evidence/final.tar.xz": "fdade021386f0578cb84f473d64c47fc22a1d8724e046be8f36a6dcb109ca21f",
+    "validation-20261220-references/evidence/summary.json": "e8acaa786b1591fa70ce78f49bdaae129327e0ae390bef02199125d993ee03da",
+    "validation-20261220-references/opensubdiv/after.py": "d032a8d490a8347c722be97bb50ce146123d855cdd9da4755762ef9562480e99",
+    "validation-20261220-references/opensubdiv/archive.py": "07c9d3296895dc038e20a3934862df4ec426a4260e01b30a56eccfc4abd809a5",
+    "validation-20261220-references/opensubdiv/audit.py": "2d092075a8d678d651622de889466c07a92437e06d2e0597d96f680d0e852249",
+    "validation-20261220-references/opensubdiv/evidence/changes.patch": "fc2cab034fa56b11a66ccb812f3508c2fedfd6cc643181dcb44a9af9fc83082e",
+    "validation-20261220-references/opensubdiv/evidence/engine.json": "d0fe8e8c68af8f2c3de9a21dc2326fc3a9877e42716f267314beebfd73ac6ade",
+    "validation-20261220-references/opensubdiv/evidence/permutation.tar.xz": "7877582aa17e5de93c54a8a426cc444e9019e4dc9285e47c2891e8b283f38034",
+    "validation-20261220-references/opensubdiv/evidence/projects.tar.xz": "b3738a12b95721c2d86f7bbdc179326ccbdfc635112126b17eca135c3b700415",
+    "validation-20261220-references/opensubdiv/evidence/r8.tar.xz": "230781ef37da585cfc0b4557c87ef00f534fbdda684c57177121b2c594e56de3",
+    "validation-20261220-references/opensubdiv/evidence/regression.tar.xz": "eef1185afeb6ad2904cafa32267c188ccafdc756384b001fa411c742bdb049b1",
+    "validation-20261220-references/opensubdiv/experiment.py": "e78d9ff499e36d937c02699e4d177c033f8f4d67722abe6e82be75930f18777f",
+    "validation-20261220-references/opensubdiv/header_view.py": "93889c6d0bb5a18883750782df7720930e75db619914f08701bfbb72d28ccbfe",
+    "validation-20261220-references/opensubdiv/measure.py": "8609f77443a9e5e7cd3fc4ac604c4784b7e8461e0d1b5a5a7c5a6a9295267fd1",
+    "validation-20261220-references/opensubdiv/pack_checks.py": "41f07a0abedc73799737185db74d44da1059360f5568d53cd7d4443ce1f14327",
+    "validation-20261220-references/opensubdiv/permutation.py": "f202921bb1d6e4088f0ad3720e613b4895b3946ec8868140d1bb41e9ccc83f01",
+    "validation-20261220-references/opensubdiv/verify_open.py": "96b9bb5ac55885525393884b6021da18284ed2332ad4247f3d9ff9e0c0f96d84",
+    "validation-20261220-references/replay/aliases.py": "3110e15c7dc0fd0747577ff86353e494ab9c05cee27327799f36c89b022136f3",
+    "validation-20261220-references/replay/audit_support.py": "83db889bfa19f7009b26be373adce66979eed9725abb49aaa34fbdda5e8901a8",
+    "validation-20261220-references/replay/audit_trials.py": "06466da80f5cf00c1e701a9ffa289ec28816532e6f4567ae0b36b3a69a6103f1",
+    "validation-20261220-references/replay/catalog.py": "ff21f83b6b16f6760e3973758c16890940fc62bf912b3c4468ec09a58d05dc99",
+    "validation-20261220-references/replay/checks.py": "cbc22772cf5401799f933df05bac93c81ce40b18241f9dc6a5338dbb8d613a4d",
+    "validation-20261220-references/replay/collect.py": "cbdfa7b8feda2d1a874965e2d92276053c48438b593af3be0fb57ef32c04fd50",
+    "validation-20261220-references/replay/dumps.py": "06d9ff14634db5b70dee95611942f73a95c4b33757822d119f12aa51be07112a",
+    "validation-20261220-references/replay/edges.py": "fc0ac5172cde9789ea33174df655e55a3a1f2ba90f992c06c37f2b1a7798d2c7",
+    "validation-20261220-references/replay/examples.py": "42c3ac12d2b84707c84b6ae7d88fa7286375bb9f449f379306698f5f6a04d40b",
+    "validation-20261220-references/replay/guards.py": "d24aca05d57dd550cac6e1c8e091ca6d59f670d8dec3e73d18033632839c6a9c",
+    "validation-20261220-references/replay/matrix.py": "26b3729145f6f4856bbe8520e13eae1ce122f164e834baa705558610818c1242",
+    "validation-20261220-references/replay/observe-set.cjs": "3cce26e036f16c6a337782a61ed7b7c2a5b032f81625f6ae38bf19d181a7f362",
+    "validation-20261220-references/replay/package.py": "27d62c35b13382c7a22da5b765b8d5b851e6772eef84e8412b666829e976ebaa",
+    "validation-20261220-references/replay/paths.py": "c272959b987dcd6fa23dbaaea5081c558c560b327f18fe1b3cd23325383f6a70",
+    "validation-20261220-references/replay/probes.py": "a89637c95341bdc0dff9cdd2663d4489f2c0171a18f59e13766462bcd777e427",
+    "validation-20261220-references/replay/regression.py": "f24c3c2f30e6a7a8a2ed26637d978918c023149bc86555bed19edfb721b70943",
+    "validation-20261220-references/replay/reserve.py": "48ff1fb71c678c68292c75a622e11823f399d5dc379b0eecee3fb37bd5091e18",
+    "validation-20261220-references/replay/test_controls.py": "b00dd6643ed355d319d58b752e4fe3523b26dac4cae0091d4b7f8cfe73f74795",
+    "validation-20261220-references/replay/variants.py": "d724ccbd1f8916eadf1da6e4c5b622c0ed04e38954d30a514ced064e29b77b70",
+    "validation-20261220-references/replay/verify.py": "9a080e4b721eabd1c4dc00d5db8cdd1ae77b9aad66a58451b080fbc01130eb6d"
+  },
+  "r12_diagnostics": {
+    "assignment_location_semantics": {
+      "occurrences": 17,
+      "units": 8
+    },
+    "base_or_delegating_constructor": {
+      "occurrences": 2101,
+      "units": 124
+    },
+    "cpp_allocation_semantics": {
+      "occurrences": 699,
+      "units": 96
+    },
+    "cpp_baseclass_semantics": {
+      "occurrences": 2137,
+      "units": 144
+    },
+    "cpp_delete_semantics": {
+      "occurrences": 398,
+      "units": 46
+    },
+    "cpp_statement_expression_lifetime": {
+      "occurrences": 4,
+      "units": 2
+    },
+    "cpp_virtual_dispatch": {
+      "occurrences": 151,
+      "units": 33
+    },
+    "dependent_assignment_target": {
+      "occurrences": 744,
+      "units": 5
+    },
+    "dependent_construction": {
+      "occurrences": 545,
+      "units": 57
+    },
+    "dependent_member_resolution": {
+      "occurrences": 6833,
+      "units": 122
+    },
+    "dependent_name_resolution": {
+      "occurrences": 4464,
+      "units": 140
+    },
+    "dependent_parenthesized_initialization": {
+      "occurrences": 1532,
+      "units": 124
+    },
+    "lambda_capture_semantics": {
+      "occurrences": 2,
+      "units": 1
+    },
+    "member_pointer_resolution": {
+      "occurrences": 1,
+      "units": 1
+    },
+    "pseudo_destructor_lifetime": {
+      "occurrences": 99,
+      "units": 21
+    }
+  },
+  "rounds": {
+    "r10": {
+      "abi": {
+        "entries": 10,
+        "pairs": 20,
+        "settings": 5,
+        "sources": 2
+      },
+      "history": {
+        "negative_controls": 30,
+        "pairs": 274,
+        "sites": {
+          "double": {
+            "positions": 96,
+            "programs": 27
+          },
+          "single": {
+            "positions": 646,
+            "programs": 110
+          }
+        },
+        "tools": {
+          "clang": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+          "clang++": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+          "g++": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "node": "v22.22.1",
+          "python3": "Python 3.14.4"
+        },
+        "trees": {
+          "auto": {
+            "facts": 1111,
+            "pairs": 137
+          },
+          "off": {
+            "facts": 1111,
+            "pairs": 137
+          }
+        }
+      },
+      "individual": {
+        "auto": {
+          "annotations": {
+            "clangElementBytes": 37,
+            "clangIntegerCast": 2,
+            "clangReferenceResult": 4,
+            "clangReturnedPointee": 16,
+            "clangSizeBytes": 55
+          },
+          "pairs": 36
+        },
+        "off": {
+          "annotations": {
+            "clangElementBytes": 37,
+            "clangIntegerCast": 2,
+            "clangReferenceResult": 4,
+            "clangReturnedPointee": 16,
+            "clangSizeBytes": 55
+          },
+          "pairs": 36
+        }
+      },
+      "opensubdiv_positions": 100,
+      "projects": {
+        "interrupted_manifest": 24,
+        "projects": [
+          {
+            "alias_pairs": 0,
+            "alias_references": 0,
+            "bytes": 32362273,
+            "c": 11,
+            "cpp": 0,
+            "diagnostics": 0,
+            "fallback": 0,
+            "name": "deflate",
+            "partial": 0,
+            "syntax": 0,
+            "units": 11,
+            "verified_singles": 11,
+            "witnesses": 1
+          },
+          {
+            "alias_pairs": 8,
+            "alias_references": 11,
+            "bytes": 230797049,
+            "c": 17,
+            "cpp": 21,
+            "diagnostics": 2466,
+            "fallback": 0,
+            "name": "qhull",
+            "partial": 20,
+            "syntax": 0,
+            "units": 38,
+            "verified_singles": 38,
+            "witnesses": 2
+          },
+          {
+            "alias_pairs": 0,
+            "alias_references": 0,
+            "bytes": 97114626,
+            "c": 29,
+            "cpp": 3,
+            "diagnostics": 117,
+            "fallback": 0,
+            "name": "flac",
+            "partial": 3,
+            "syntax": 0,
+            "units": 32,
+            "verified_singles": 32,
+            "witnesses": 4
+          },
+          {
+            "alias_pairs": 7,
+            "alias_references": 72,
+            "bytes": 16459257,
+            "c": 0,
+            "cpp": 10,
+            "diagnostics": 144,
+            "fallback": 0,
+            "name": "glog",
+            "partial": 8,
+            "syntax": 0,
+            "units": 10,
+            "verified_singles": 10,
+            "witnesses": 2
+          },
+          {
+            "alias_pairs": 0,
+            "alias_references": 0,
+            "bytes": 39879655,
+            "c": 0,
+            "cpp": 1,
+            "diagnostics": 144,
+            "fallback": 0,
+            "name": "pugixml",
+            "partial": 1,
+            "syntax": 0,
+            "units": 1,
+            "verified_singles": 1,
+            "witnesses": 1
+          },
+          {
+            "alias_pairs": 0,
+            "alias_references": 0,
+            "bytes": 330846617,
+            "c": 0,
+            "cpp": 47,
+            "diagnostics": 5890,
+            "fallback": 0,
+            "name": "opensubdiv",
+            "partial": 43,
+            "syntax": 0,
+            "units": 47,
+            "verified_singles": 47,
+            "witnesses": 4
+          },
+          {
+            "alias_pairs": 0,
+            "alias_references": 0,
+            "bytes": 995904315,
+            "c": 182,
+            "cpp": 0,
+            "diagnostics": 0,
+            "fallback": 0,
+            "name": "leptonica",
+            "partial": 0,
+            "syntax": 0,
+            "units": 182,
+            "verified_singles": 182,
+            "witnesses": 1
+          },
+          {
+            "alias_pairs": 0,
+            "alias_references": 0,
+            "bytes": 3116338909,
+            "c": 33,
+            "cpp": 102,
+            "diagnostics": 9024,
+            "fallback": 2,
+            "name": "exr",
+            "partial": 78,
+            "syntax": 0,
+            "units": 135,
+            "verified_singles": 0,
+            "witnesses": 0
+          },
+          {
+            "alias_pairs": 0,
+            "alias_references": 0,
+            "bytes": 37968793,
+            "c": 0,
+            "cpp": 16,
+            "diagnostics": 1942,
+            "fallback": 0,
+            "name": "mesh",
+            "partial": 16,
+            "syntax": 0,
+            "units": 16,
+            "verified_singles": 16,
+            "witnesses": 2
+          }
+        ],
+        "tables": [
+          {
+            "bytes": 1151106413,
+            "file": "internal_dwa.c",
+            "values": 786432,
+            "wrappers": 612846
+          },
+          {
+            "bytes": 1270028425,
+            "file": "ImfDwaCompressor.cpp",
+            "values": 786432,
+            "wrappers": 612846
+          }
+        ],
+        "totals": {
+          "alias_pairs": 15,
+          "alias_references": 83,
+          "bytes": 4897671494,
+          "c": 272,
+          "cpp": 200,
+          "diagnostics": 19727,
+          "fallback": 2,
+          "partial": 169,
+          "syntax": 0,
+          "units": 472,
+          "verified_singles": 337,
+          "witnesses": 17
+        }
+      },
+      "regression": {
+        "executables": {
+          "driver": "2f41349c33f2a88c05be10714d3575325191c515f44e88adbbb558ce33c8eafe",
+          "extractor": "1fded703b130469c459db0073dbff393c9abe6304b67b6938c81b058963995c9",
+          "plugin": "fad4ef7afa9c7964ffd6da546945bef6122418eb95b44a5957c26c0ab1bd9777"
+        },
+        "executions": 1818,
+        "prior_exit_codes": {
+          "pQuick": 4,
+          "parser10": 124,
+          "regression10-quota": 1
+        },
+        "programs": 303,
+        "tests": {
+          "analyzer": 279,
+          "parser": 439
+        },
+        "typecheck": true
+      }
+    },
+    "r11": {
+      "abi": {
+        "entries": 10,
+        "pairs": 20,
+        "settings": 5,
+        "sources": 2
+      },
+      "history": {
+        "negative_controls": 30,
+        "pairs": 274,
+        "sites": {
+          "double": {
+            "positions": 96,
+            "programs": 27
+          },
+          "single": {
+            "positions": 646,
+            "programs": 110
+          }
+        },
+        "tools": {
+          "clang": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+          "clang++": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+          "g++": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "node": "v22.22.1",
+          "python3": "Python 3.14.4"
+        },
+        "trees": {
+          "auto": {
+            "facts": 1111,
+            "pairs": 137
+          },
+          "off": {
+            "facts": 1111,
+            "pairs": 137
+          }
+        }
+      },
+      "individual": {
+        "auto": {
+          "annotations": {
+            "clangByteAlias": 28,
+            "clangDirectReceiver": 30,
+            "clangElementBytes": 79,
+            "clangIntegerCast": 8,
+            "clangIntegerFieldUpdate": 10,
+            "clangReferenceResult": 4,
+            "clangReturnedPointee": 16,
+            "clangSizeBytes": 103
+          },
+          "pairs": 84
+        },
+        "off": {
+          "annotations": {
+            "clangByteAlias": 28,
+            "clangDirectReceiver": 30,
+            "clangElementBytes": 79,
+            "clangIntegerCast": 8,
+            "clangIntegerFieldUpdate": 10,
+            "clangReferenceResult": 4,
+            "clangReturnedPointee": 16,
+            "clangSizeBytes": 103
+          },
+          "pairs": 84
+        }
+      },
+      "opensubdiv_positions": 100,
+      "projects": {
+        "projects": [
+          {
+            "alias_pairs": 0,
+            "alias_references": 0,
+            "bytes": 31907553,
+            "c": 11,
+            "cpp": 0,
+            "diagnostics": 0,
+            "fallback": 0,
+            "name": "deflate",
+            "partial": 0,
+            "syntax": 0,
+            "units": 11,
+            "verified_singles": 11,
+            "witnesses": 1
+          },
+          {
+            "alias_pairs": 8,
+            "alias_references": 11,
+            "bytes": 230813227,
+            "c": 17,
+            "cpp": 21,
+            "diagnostics": 2466,
+            "fallback": 0,
+            "name": "qhull",
+            "partial": 20,
+            "syntax": 0,
+            "units": 38,
+            "verified_singles": 38,
+            "witnesses": 2
+          },
+          {
+            "alias_pairs": 0,
+            "alias_references": 0,
+            "bytes": 95373189,
+            "c": 29,
+            "cpp": 3,
+            "diagnostics": 117,
+            "fallback": 0,
+            "name": "flac",
+            "partial": 3,
+            "syntax": 0,
+            "units": 32,
+            "verified_singles": 32,
+            "witnesses": 4
+          },
+          {
+            "alias_pairs": 7,
+            "alias_references": 72,
+            "bytes": 16459317,
+            "c": 0,
+            "cpp": 10,
+            "diagnostics": 144,
+            "fallback": 0,
+            "name": "glog",
+            "partial": 8,
+            "syntax": 0,
+            "units": 10,
+            "verified_singles": 10,
+            "witnesses": 2
+          },
+          {
+            "alias_pairs": 0,
+            "alias_references": 0,
+            "bytes": 39728606,
+            "c": 0,
+            "cpp": 1,
+            "diagnostics": 144,
+            "fallback": 0,
+            "name": "pugixml",
+            "partial": 1,
+            "syntax": 0,
+            "units": 1,
+            "verified_singles": 1,
+            "witnesses": 1
+          },
+          {
+            "alias_pairs": 0,
+            "alias_references": 0,
+            "bytes": 330847950,
+            "c": 0,
+            "cpp": 47,
+            "diagnostics": 5890,
+            "fallback": 0,
+            "name": "opensubdiv",
+            "partial": 43,
+            "syntax": 0,
+            "units": 47,
+            "verified_singles": 47,
+            "witnesses": 4
+          },
+          {
+            "alias_pairs": 0,
+            "alias_references": 0,
+            "bytes": 995846408,
+            "c": 182,
+            "cpp": 0,
+            "diagnostics": 0,
+            "fallback": 0,
+            "name": "leptonica",
+            "partial": 0,
+            "syntax": 0,
+            "units": 182,
+            "verified_singles": 182,
+            "witnesses": 1
+          },
+          {
+            "alias_pairs": 0,
+            "alias_references": 0,
+            "bytes": 1904401276,
+            "c": 33,
+            "cpp": 102,
+            "diagnostics": 9024,
+            "fallback": 2,
+            "name": "exr",
+            "partial": 78,
+            "syntax": 0,
+            "units": 135,
+            "verified_singles": 135,
+            "witnesses": 2
+          },
+          {
+            "alias_pairs": 0,
+            "alias_references": 0,
+            "bytes": 37962631,
+            "c": 0,
+            "cpp": 16,
+            "diagnostics": 1942,
+            "fallback": 0,
+            "name": "mesh",
+            "partial": 16,
+            "syntax": 0,
+            "units": 16,
+            "verified_singles": 16,
+            "witnesses": 2
+          }
+        ],
+        "tables": [
+          {
+            "bytes": 625080454,
+            "file": "internal_dwa.c",
+            "values": 786432,
+            "wrappers": 0
+          },
+          {
+            "bytes": 734563266,
+            "file": "ImfDwaCompressor.cpp",
+            "values": 786432,
+            "wrappers": 0
+          }
+        ],
+        "totals": {
+          "alias_pairs": 15,
+          "alias_references": 83,
+          "bytes": 3683340157,
+          "c": 272,
+          "cpp": 200,
+          "diagnostics": 19727,
+          "fallback": 2,
+          "partial": 169,
+          "syntax": 0,
+          "units": 472,
+          "verified_singles": 472,
+          "witnesses": 19
+        }
+      },
+      "regression": {
+        "executables": {
+          "driver": "2f41349c33f2a88c05be10714d3575325191c515f44e88adbbb558ce33c8eafe",
+          "extractor": "1fded703b130469c459db0073dbff393c9abe6304b67b6938c81b058963995c9",
+          "plugin": "fad4ef7afa9c7964ffd6da546945bef6122418eb95b44a5957c26c0ab1bd9777"
+        },
+        "executions": 1818,
+        "prior_exit_codes": {},
+        "programs": 303,
+        "tests": {
+          "analyzer": 281,
+          "parser": 442
+        },
+        "typecheck": true
+      }
+    },
+    "r12": {
+      "abi": {
+        "entries": 10,
+        "pairs": 20,
+        "settings": 5,
+        "sources": 2
+      },
+      "history": {
+        "negative_controls": 30,
+        "pairs": 274,
+        "sites": {
+          "double": {
+            "positions": 96,
+            "programs": 27
+          },
+          "single": {
+            "positions": 646,
+            "programs": 110
+          }
+        },
+        "tools": {
+          "clang": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+          "clang++": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+          "g++": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "node": "v22.22.1",
+          "python3": "Python 3.14.4"
+        },
+        "trees": {
+          "auto": {
+            "facts": 1111,
+            "pairs": 137
+          },
+          "off": {
+            "facts": 1111,
+            "pairs": 137
+          }
+        }
+      },
+      "individual": {
+        "auto": {
+          "annotations": {
+            "clangByteAlias": 28,
+            "clangDirectReceiver": 54,
+            "clangElementBytes": 81,
+            "clangIntegerCast": 8,
+            "clangIntegerFieldUpdate": 12,
+            "clangReferenceResult": 4,
+            "clangReturnedPointee": 16,
+            "clangSizeBytes": 105,
+            "integerType": 496
+          },
+          "pairs": 120
+        },
+        "off": {
+          "annotations": {
+            "clangByteAlias": 28,
+            "clangDirectReceiver": 54,
+            "clangElementBytes": 81,
+            "clangIntegerCast": 8,
+            "clangIntegerFieldUpdate": 12,
+            "clangReferenceResult": 4,
+            "clangReturnedPointee": 16,
+            "clangSizeBytes": 105,
+            "integerType": 496
+          },
+          "pairs": 120
+        }
+      },
+      "opensubdiv_positions": 100,
+      "projects": {
+        "integer_types": {
+          "projects": {
+            "deflate": {
+              "annotation_bytes": 254239,
+              "by_kind": {
+                "ArraySubscriptExpr": 244,
+                "BinaryOperator": 1935,
+                "CStyleCastExpr": 679,
+                "CallExpr": 398,
+                "DeclRefExpr": 2818,
+                "FieldDecl": 25,
+                "ImplicitCastExpr": 107,
+                "MemberExpr": 142,
+                "OffsetOfExpr": 2,
+                "ParmVarDecl": 340,
+                "UnaryExprOrTypeTraitExpr": 1612,
+                "UnaryOperator": 78,
+                "VarDecl": 247
+              },
+              "by_type": {
+                "const int": 5,
+                "const long": 7,
+                "const unsigned int": 86,
+                "const unsigned long": 4,
+                "const unsigned short": 12,
+                "int": 34,
+                "long": 106,
+                "short": 101,
+                "unsigned int": 3585,
+                "unsigned long": 4187,
+                "unsigned short": 483,
+                "volatile unsigned int": 17
+              },
+              "checked": 11,
+              "count": 8627,
+              "touched": 11
+            },
+            "exr": {
+              "annotation_bytes": 772538,
+              "by_kind": {
+                "ArraySubscriptExpr": 647,
+                "AtomicExpr": 6,
+                "BinaryOperator": 4636,
+                "CStyleCastExpr": 1967,
+                "CXXFunctionalCastExpr": 117,
+                "CXXMemberCallExpr": 615,
+                "CXXOperatorCallExpr": 154,
+                "CXXReinterpretCastExpr": 20,
+                "CXXStaticCastExpr": 613,
+                "CXXUnresolvedConstructExpr": 18,
+                "CallExpr": 2147,
+                "DeclRefExpr": 8399,
+                "FieldDecl": 2209,
+                "ImplicitCastExpr": 200,
+                "MemberExpr": 3730,
+                "ParmVarDecl": 758,
+                "UnaryExprOrTypeTraitExpr": 1445,
+                "UnaryOperator": 311,
+                "VarDecl": 1339
+              },
+              "by_type": {
+                "const int": 467,
+                "const long": 55,
+                "const short": 18,
+                "const unsigned int": 120,
+                "const unsigned long": 377,
+                "const unsigned short": 119,
+                "int": 7349,
+                "long": 3676,
+                "short": 264,
+                "unsigned int": 1741,
+                "unsigned long": 13736,
+                "unsigned short": 1409
+              },
+              "checked": 135,
+              "count": 29331,
+              "touched": 108
+            },
+            "flac": {
+              "annotation_bytes": 774776,
+              "by_kind": {
+                "ArraySubscriptExpr": 3206,
+                "BinaryOperator": 3269,
+                "CStyleCastExpr": 761,
+                "CXXStaticCastExpr": 4,
+                "CallExpr": 1023,
+                "DeclRefExpr": 10053,
+                "FieldDecl": 1394,
+                "ImplicitCastExpr": 74,
+                "MemberExpr": 4098,
+                "ParmVarDecl": 1023,
+                "UnaryExprOrTypeTraitExpr": 242,
+                "UnaryOperator": 504,
+                "VarDecl": 2573
+              },
+              "by_type": {
+                "const int": 2390,
+                "const long": 120,
+                "const unsigned int": 2914,
+                "const unsigned long": 223,
+                "const unsigned short": 33,
+                "int": 4607,
+                "long": 2282,
+                "short": 22,
+                "unsigned int": 11447,
+                "unsigned long": 4118,
+                "unsigned short": 68
+              },
+              "checked": 32,
+              "count": 28224,
+              "touched": 31
+            },
+            "glog": {
+              "annotation_bytes": 38143,
+              "by_kind": {
+                "ArraySubscriptExpr": 3,
+                "BinaryOperator": 110,
+                "CXXMemberCallExpr": 50,
+                "CXXOperatorCallExpr": 1,
+                "CXXReinterpretCastExpr": 3,
+                "CXXStaticCastExpr": 58,
+                "CallExpr": 54,
+                "DeclRefExpr": 413,
+                "FieldDecl": 21,
+                "ImplicitCastExpr": 4,
+                "MemberExpr": 288,
+                "ParmVarDecl": 72,
+                "UnaryExprOrTypeTraitExpr": 122,
+                "UnaryOperator": 11,
+                "VarDecl": 166
+              },
+              "by_type": {
+                "const long": 32,
+                "const unsigned int": 8,
+                "const unsigned long": 95,
+                "const unsigned short": 2,
+                "int": 165,
+                "long": 216,
+                "long long": 1,
+                "unsigned int": 88,
+                "unsigned long": 748,
+                "unsigned short": 21
+              },
+              "checked": 10,
+              "count": 1376,
+              "touched": 8
+            },
+            "leptonica": {
+              "annotation_bytes": 4354146,
+              "by_kind": {
+                "ArraySubscriptExpr": 1895,
+                "BinaryOperator": 19915,
+                "CStyleCastExpr": 6280,
+                "CallExpr": 15203,
+                "DeclRefExpr": 94492,
+                "FieldDecl": 33264,
+                "ImplicitCastExpr": 72,
+                "MemberExpr": 4604,
+                "ParmVarDecl": 5191,
+                "UnaryExprOrTypeTraitExpr": 3010,
+                "UnaryOperator": 4694,
+                "VarDecl": 15523
+              },
+              "by_type": {
+                "const int": 1676,
+                "const long long": 5,
+                "const unsigned int": 328,
+                "const unsigned long": 36,
+                "int": 175174,
+                "long": 36,
+                "long long": 226,
+                "short": 45,
+                "unsigned int": 15773,
+                "unsigned long": 9929,
+                "unsigned long long": 720,
+                "unsigned short": 195
+              },
+              "checked": 182,
+              "count": 204143,
+              "touched": 181
+            },
+            "mesh": {
+              "annotation_bytes": 273570,
+              "by_kind": {
+                "ArraySubscriptExpr": 23,
+                "BinaryOperator": 806,
+                "CXXFunctionalCastExpr": 145,
+                "CXXMemberCallExpr": 8,
+                "CallExpr": 44,
+                "DeclRefExpr": 4686,
+                "FieldDecl": 68,
+                "ImplicitCastExpr": 7,
+                "MemberExpr": 316,
+                "ParmVarDecl": 1709,
+                "UnaryExprOrTypeTraitExpr": 500,
+                "UnaryOperator": 318,
+                "VarDecl": 473
+              },
+              "by_type": {
+                "const unsigned long": 104,
+                "long": 16,
+                "unsigned long": 8983
+              },
+              "checked": 16,
+              "count": 9103,
+              "touched": 16
+            },
+            "opensubdiv": {
+              "annotation_bytes": 642744,
+              "by_kind": {
+                "ArraySubscriptExpr": 699,
+                "BinaryOperator": 517,
+                "CStyleCastExpr": 102,
+                "CXXFunctionalCastExpr": 19,
+                "CXXMemberCallExpr": 1732,
+                "CXXOperatorCallExpr": 2424,
+                "CallExpr": 64,
+                "DeclRefExpr": 8898,
+                "FieldDecl": 841,
+                "ImplicitCastExpr": 318,
+                "MemberExpr": 3830,
+                "ParmVarDecl": 3448,
+                "UnaryExprOrTypeTraitExpr": 1470,
+                "UnaryOperator": 362,
+                "VarDecl": 1163
+              },
+              "by_type": {
+                "const int": 2072,
+                "const long": 7,
+                "const short": 54,
+                "const unsigned int": 99,
+                "const unsigned long": 66,
+                "const unsigned short": 1070,
+                "int": 13272,
+                "long": 63,
+                "unsigned int": 3140,
+                "unsigned long": 3447,
+                "unsigned short": 2597
+              },
+              "checked": 47,
+              "count": 25887,
+              "touched": 44
+            },
+            "pugixml": {
+              "annotation_bytes": 88459,
+              "by_kind": {
+                "ArraySubscriptExpr": 12,
+                "BinaryOperator": 338,
+                "CXXMemberCallExpr": 51,
+                "CXXOperatorCallExpr": 2,
+                "CXXReinterpretCastExpr": 8,
+                "CXXStaticCastExpr": 70,
+                "CallExpr": 90,
+                "DeclRefExpr": 1141,
+                "FieldDecl": 22,
+                "ImplicitCastExpr": 6,
+                "MemberExpr": 446,
+                "OffsetOfExpr": 2,
+                "ParmVarDecl": 146,
+                "UnaryExprOrTypeTraitExpr": 360,
+                "UnaryOperator": 54,
+                "VarDecl": 205
+              },
+              "by_type": {
+                "const long": 2,
+                "const unsigned long": 176,
+                "const unsigned short": 10,
+                "long": 135,
+                "unsigned int": 126,
+                "unsigned long": 2414,
+                "unsigned short": 90
+              },
+              "checked": 1,
+              "count": 2953,
+              "touched": 1
+            },
+            "qhull": {
+              "annotation_bytes": 67229,
+              "by_kind": {
+                "ArraySubscriptExpr": 2,
+                "BinaryOperator": 144,
+                "CStyleCastExpr": 88,
+                "CXXMemberCallExpr": 234,
+                "CXXOperatorCallExpr": 43,
+                "CXXStaticCastExpr": 127,
+                "CallExpr": 64,
+                "DeclRefExpr": 967,
+                "FieldDecl": 3,
+                "MemberExpr": 12,
+                "ParmVarDecl": 640,
+                "UnaryExprOrTypeTraitExpr": 412,
+                "UnaryOperator": 104,
+                "VAArgExpr": 2,
+                "VarDecl": 107
+              },
+              "by_type": {
+                "const int": 11,
+                "const unsigned long": 1,
+                "int": 1907,
+                "long": 237,
+                "unsigned long": 793
+              },
+              "checked": 38,
+              "count": 2949,
+              "touched": 35
+            }
+          },
+          "totals": {
+            "annotation_bytes": 7265844,
+            "checked": 472,
+            "count": 312593,
+            "touched": 435
+          }
+        },
+        "interrupted_manifest": 69,
+        "projects": [
+          {
+            "alias_pairs": 0,
+            "alias_references": 0,
+            "bytes": 32161794,
+            "c": 11,
+            "cpp": 0,
+            "diagnostics": 0,
+            "fallback": 0,
+            "name": "deflate",
+            "partial": 0,
+            "syntax": 0,
+            "units": 11,
+            "verified_singles": 11,
+            "witnesses": 1
+          },
+          {
+            "alias_pairs": 8,
+            "alias_references": 11,
+            "bytes": 230880468,
+            "c": 17,
+            "cpp": 21,
+            "diagnostics": 2466,
+            "fallback": 0,
+            "name": "qhull",
+            "partial": 20,
+            "syntax": 0,
+            "units": 38,
+            "verified_singles": 38,
+            "witnesses": 2
+          },
+          {
+            "alias_pairs": 0,
+            "alias_references": 0,
+            "bytes": 96147963,
+            "c": 29,
+            "cpp": 3,
+            "diagnostics": 117,
+            "fallback": 0,
+            "name": "flac",
+            "partial": 3,
+            "syntax": 0,
+            "units": 32,
+            "verified_singles": 32,
+            "witnesses": 4
+          },
+          {
+            "alias_pairs": 7,
+            "alias_references": 72,
+            "bytes": 16497464,
+            "c": 0,
+            "cpp": 10,
+            "diagnostics": 144,
+            "fallback": 0,
+            "name": "glog",
+            "partial": 8,
+            "syntax": 0,
+            "units": 10,
+            "verified_singles": 10,
+            "witnesses": 2
+          },
+          {
+            "alias_pairs": 0,
+            "alias_references": 0,
+            "bytes": 39817065,
+            "c": 0,
+            "cpp": 1,
+            "diagnostics": 144,
+            "fallback": 0,
+            "name": "pugixml",
+            "partial": 1,
+            "syntax": 0,
+            "units": 1,
+            "verified_singles": 1,
+            "witnesses": 1
+          },
+          {
+            "alias_pairs": 0,
+            "alias_references": 0,
+            "bytes": 331490696,
+            "c": 0,
+            "cpp": 47,
+            "diagnostics": 5890,
+            "fallback": 0,
+            "name": "opensubdiv",
+            "partial": 43,
+            "syntax": 0,
+            "units": 47,
+            "verified_singles": 47,
+            "witnesses": 4
+          },
+          {
+            "alias_pairs": 0,
+            "alias_references": 0,
+            "bytes": 1000200558,
+            "c": 182,
+            "cpp": 0,
+            "diagnostics": 0,
+            "fallback": 0,
+            "name": "leptonica",
+            "partial": 0,
+            "syntax": 0,
+            "units": 182,
+            "verified_singles": 182,
+            "witnesses": 1
+          },
+          {
+            "alias_pairs": 0,
+            "alias_references": 0,
+            "bytes": 1905173764,
+            "c": 33,
+            "cpp": 102,
+            "diagnostics": 9024,
+            "fallback": 2,
+            "name": "exr",
+            "partial": 78,
+            "syntax": 0,
+            "units": 135,
+            "verified_singles": 135,
+            "witnesses": 2
+          },
+          {
+            "alias_pairs": 0,
+            "alias_references": 0,
+            "bytes": 38236199,
+            "c": 0,
+            "cpp": 16,
+            "diagnostics": 1942,
+            "fallback": 0,
+            "name": "mesh",
+            "partial": 16,
+            "syntax": 0,
+            "units": 16,
+            "verified_singles": 16,
+            "witnesses": 2
+          }
+        ],
+        "tables": [
+          {
+            "bytes": 625126001,
+            "file": "internal_dwa.c",
+            "values": 786432,
+            "wrappers": 0
+          },
+          {
+            "bytes": 734585391,
+            "file": "ImfDwaCompressor.cpp",
+            "values": 786432,
+            "wrappers": 0
+          }
+        ],
+        "totals": {
+          "alias_pairs": 15,
+          "alias_references": 83,
+          "bytes": 3690605971,
+          "c": 272,
+          "cpp": 200,
+          "diagnostics": 19727,
+          "fallback": 2,
+          "partial": 169,
+          "syntax": 0,
+          "units": 472,
+          "verified_singles": 472,
+          "witnesses": 19
+        }
+      },
+      "regression": {
+        "executables": {
+          "driver": "2f41349c33f2a88c05be10714d3575325191c515f44e88adbbb558ce33c8eafe",
+          "extractor": "1fded703b130469c459db0073dbff393c9abe6304b67b6938c81b058963995c9",
+          "plugin": "fad4ef7afa9c7964ffd6da546945bef6122418eb95b44a5957c26c0ab1bd9777"
+        },
+        "executions": 1818,
+        "prior_exit_codes": {
+          "parser12-interrupted": 143
+        },
+        "programs": 303,
+        "tests": {
+          "analyzer": 282,
+          "parser": 443
+        },
+        "typecheck": true
+      }
+    },
+    "r13": {
+      "history": {
+        "negative_controls": 30,
+        "pairs": 274,
+        "sites": {
+          "double": {
+            "positions": 96,
+            "programs": 27
+          },
+          "single": {
+            "positions": 646,
+            "programs": 110
+          }
+        },
+        "tools": {
+          "clang": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+          "clang++": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+          "g++": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "node": "v22.22.1",
+          "python3": "Python 3.14.4"
+        },
+        "trees": {
+          "auto": {
+            "facts": 1111,
+            "pairs": 137
+          },
+          "off": {
+            "facts": 1111,
+            "pairs": 137
+          }
+        }
+      },
+      "individual": {
+        "auto": {
+          "annotations": {
+            "integerType": 284
+          },
+          "pairs": 32
+        },
+        "off": {
+          "annotations": {
+            "integerType": 284
+          },
+          "pairs": 32
+        }
+      },
+      "opensubdiv_positions": 100,
+      "regression": {
+        "executables": {
+          "driver": "2f41349c33f2a88c05be10714d3575325191c515f44e88adbbb558ce33c8eafe",
+          "extractor": "1fded703b130469c459db0073dbff393c9abe6304b67b6938c81b058963995c9",
+          "plugin": "fad4ef7afa9c7964ffd6da546945bef6122418eb95b44a5957c26c0ab1bd9777"
+        },
+        "executions": 1818,
+        "prior_exit_codes": {
+          "parser13-first": 143,
+          "regression13-first": 143
+        },
+        "programs": 303,
+        "tests": {
+          "analyzer": 284,
+          "parser": 443
+        },
+        "typecheck": true
+      }
+    }
+  },
+  "snapshots": {
+    "changed_files": {
+      "r10": [
+        "src/engine/analyzer/c-family/c/c-analyzer.ts",
+        "src/engine/analyzer/c-family/c/element-offset.ts",
+        "src/engine/parser/c-family/c-family-ast-builder.ts",
+        "src/engine/parser/c-family/clang-uast.ts",
+        "src/engine/parser/c-family/compiler-version.ts",
+        "src/engine/parser/c-family/scalar-layout.ts",
+        "src/engine/parser/c-family/source-map.ts",
+        "src/interface/compiler-dump.ts"
+      ],
+      "r11": [
+        "src/engine/analyzer/c-family/c/c-analyzer.ts",
+        "src/engine/analyzer/c-family/c/element-offset.ts",
+        "src/engine/parser/c-family/clang-uast.ts"
+      ],
+      "r12": [
+        "src/engine/analyzer/c-family/c/c-analyzer.ts",
+        "src/engine/analyzer/c-family/c/element-offset.ts",
+        "src/engine/parser/c-family/clang-uast.ts"
+      ],
+      "r13": [
+        "src/engine/analyzer/c-family/c/c-analyzer.ts"
+      ]
+    },
+    "engine_base": "906c7a83d9d86c63c96412b69767f89b6cb47a0d",
+    "extractor": "1fded703b130469c459db0073dbff393c9abe6304b67b6938c81b058963995c9",
+    "fingerprints": {
+      "r10": "312f7400b0f695fc663b1db4d68fab7b43ff283ccbe931bfed65ad749d6ad008",
+      "r11": "bf653fe779ccf7cb5145e99057352a2e5eaf9be9925e67be2a2b70ebb902f374",
+      "r12": "13c83e2e1fdd0ba4ad2628d91804b602839e8357a27a9324f4cb0938cdfbd338",
+      "r13": "7dd803eb1965110a8ffcbf3bdf7a468281649aba7844e4c0d3f31cb1d2e5bec5",
+      "r9": "2ac1ce9ecc1c6d063a7ed3f3b50ae501c57b05e024dfec946e821fffa01a8e36"
+    },
+    "patch_sha256": {
+      "r10": "734a295c7027ed8941a5351e6e940bedf1a67ed826a433ae7bc581865155027e",
+      "r11": "915087d6f7f370fbcb8bfb9cdd619f855283c3bdfea4f78b6c8ccc64651d1de5",
+      "r12": "518bc6c9c88a74264df8a2fd3dcf0e8e86f2c3bc6673eff6ccbb4b6938b5ed89",
+      "r13": "cfec11e770d889e13d8458d62740e208aac693cbbc318d5e34e266219b128fe8",
+      "r9": "fc2cab034fa56b11a66ccb812f3508c2fedfd6cc643181dcb44a9af9fc83082e"
+    }
+  }
+}
