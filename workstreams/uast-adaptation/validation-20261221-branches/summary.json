@@ -1,0 +1,338 @@
+{
+  "groups": {
+    "first": {
+      "programs": 28,
+      "sites": 122,
+      "executions": 102,
+      "before": 70,
+      "final": 0,
+      "multiple": 14,
+      "oldMissing": 16,
+      "oldExtra": 70,
+      "newMissing": 0,
+      "newExtra": 0
+    },
+    "writes": {
+      "programs": 16,
+      "sites": 70,
+      "executions": 96,
+      "before": 26,
+      "final": 0,
+      "multiple": 26,
+      "oldMissing": 26,
+      "oldExtra": 0,
+      "newMissing": 0,
+      "newExtra": 0
+    },
+    "guards": {
+      "programs": 14,
+      "sites": 60,
+      "executions": 84,
+      "before": 34,
+      "final": 0,
+      "multiple": 32,
+      "oldMissing": 34,
+      "oldExtra": 4,
+      "newMissing": 0,
+      "newExtra": 0
+    },
+    "thresholds": {
+      "programs": 14,
+      "sites": 56,
+      "executions": 252,
+      "before": 28,
+      "final": 0,
+      "multiple": 28,
+      "oldMissing": 28,
+      "oldExtra": 0,
+      "newMissing": 0,
+      "newExtra": 0
+    },
+    "transfer": {
+      "programs": 10,
+      "sites": 90,
+      "executions": 30,
+      "before": 22,
+      "initial": 10,
+      "final": 0,
+      "multiple": 0,
+      "oldMissing": 12,
+      "oldExtra": 22,
+      "newMissing": 0,
+      "newExtra": 0
+    },
+    "variation": {
+      "programs": 12,
+      "sites": 84,
+      "executions": 216,
+      "before": 38,
+      "second": 6,
+      "final": 0,
+      "multiple": 42,
+      "oldMissing": 36,
+      "oldExtra": 2,
+      "newMissing": 0,
+      "newExtra": 0
+    },
+    "resample": {
+      "programs": 12,
+      "sites": 86,
+      "executions": 216,
+      "before": 36,
+      "final": 0,
+      "multiple": 44,
+      "oldMissing": 36,
+      "oldExtra": 0,
+      "newMissing": 0,
+      "newExtra": 0
+    }
+  },
+  "corrections": {
+    "unrelated-c": {
+      "initial": [
+        [
+          9,
+          [
+            11
+          ]
+        ],
+        [
+          10,
+          [
+            42
+          ]
+        ],
+        [
+          11,
+          [
+            13
+          ]
+        ],
+        [
+          12,
+          [
+            14,
+            31
+          ]
+        ]
+      ],
+      "expanded": [
+        [
+          9,
+          [
+            11
+          ]
+        ],
+        [
+          10,
+          [
+            31,
+            42
+          ]
+        ],
+        [
+          11,
+          [
+            13
+          ]
+        ],
+        [
+          12,
+          [
+            14,
+            31,
+            42
+          ]
+        ]
+      ],
+      "reported": [
+        [
+          9,
+          [
+            11
+          ]
+        ],
+        [
+          10,
+          [
+            31,
+            42
+          ]
+        ],
+        [
+          11,
+          [
+            13
+          ]
+        ],
+        [
+          12,
+          [
+            14,
+            31,
+            42
+          ]
+        ]
+      ]
+    },
+    "unrelated-cpp": {
+      "initial": [
+        [
+          9,
+          [
+            11
+          ]
+        ],
+        [
+          10,
+          [
+            42
+          ]
+        ],
+        [
+          11,
+          [
+            13
+          ]
+        ],
+        [
+          12,
+          [
+            14,
+            31
+          ]
+        ]
+      ],
+      "expanded": [
+        [
+          9,
+          [
+            11
+          ]
+        ],
+        [
+          10,
+          [
+            31,
+            42
+          ]
+        ],
+        [
+          11,
+          [
+            13
+          ]
+        ],
+        [
+          12,
+          [
+            14,
+            31,
+            42
+          ]
+        ]
+      ],
+      "reported": [
+        [
+          9,
+          [
+            11
+          ]
+        ],
+        [
+          10,
+          [
+            31,
+            42
+          ]
+        ],
+        [
+          11,
+          [
+            13
+          ]
+        ],
+        [
+          12,
+          [
+            14,
+            31,
+            42
+          ]
+        ]
+      ]
+    }
+  },
+  "stages": {
+    "first": [
+      "before",
+      "final"
+    ],
+    "writes": [
+      "before",
+      "final"
+    ],
+    "guards": [
+      "before",
+      "final"
+    ],
+    "thresholds": [
+      "before",
+      "final"
+    ],
+    "transfer": [
+      "before",
+      "initial",
+      "final"
+    ],
+    "variation": [
+      "before",
+      "second",
+      "final"
+    ],
+    "resample": [
+      "before",
+      "final"
+    ]
+  },
+  "engine": {
+    "before": "7dd803eb1965110a8ffcbf3bdf7a468281649aba7844e4c0d3f31cb1d2e5bec5",
+    "initial": "c8837e8de74bbdc9894bbc5f9a6d288d475db44da1e710091364ed6cf31dacd3",
+    "second": "43c109b13641f7dc371749c71b990ea8d1f70e48a2e2a8426e1e7cea72236cb1",
+    "final": "80f418c351c36aa7713a1aa82475798356adc1259d0a0224d4146d1e1151adfe"
+  },
+  "total": {
+    "programs": 106,
+    "sites": 568,
+    "executions": 996,
+    "before": 254,
+    "final": 0,
+    "multiple": 186,
+    "oldMissing": 188,
+    "oldExtra": 98,
+    "oldUnknown": 0,
+    "newMissing": 0,
+    "newExtra": 0,
+    "newUnknown": 0
+  },
+  "regression": {
+    "programs": 152,
+    "sites": 912
+  },
+  "recast": {
+    "commands": 30,
+    "syntax": 0,
+    "partial": 21,
+    "counts": {
+      "cpp_virtual_dispatch": 75,
+      "dependent_parenthesized_initialization": 111,
+      "cpp_allocation_semantics": 63,
+      "dependent_member_resolution": 80,
+      "dependent_name_resolution": 140,
+      "pseudo_destructor_lifetime": 41,
+      "cpp_baseclass_semantics": 33,
+      "base_or_delegating_constructor": 124
+    },
+    "witnesses": 10
+  }
+}

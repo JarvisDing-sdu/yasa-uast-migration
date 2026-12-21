@@ -1,0 +1,1747 @@
+diff --git a/src/engine/analyzer/c-family/c-family-analyzer.ts b/src/engine/analyzer/c-family/c-family-analyzer.ts
+index 088183a..afb58c1 100644
+--- a/src/engine/analyzer/c-family/c-family-analyzer.ts
++++ b/src/engine/analyzer/c-family/c-family-analyzer.ts
+@@ -164,6 +164,10 @@ class CFamilyAnalyzer extends CppAnalyzer {
+       const bound = this.directMethod(symbol, node.loc?.sourcefile, base ? this.thisFClos : receiver, local)
+       if (bound) return bound
+     }
++    // Reading a data member that points at an object must not rebind
++    // that object's this pointer to the container (box.ptr->increment()).
++    // Keep binding the actual method when it is looked up on the object.
++    if (member?.vtype === 'object' && node._meta?.clang?.kind === 'MemberExpr') return member
+     return super.bindMemberReceiver(member, receiver, node)
+   }
+ 
+@@ -425,6 +429,16 @@ class CFamilyAnalyzer extends CppAnalyzer {
+    */
+   override processVariableDeclaration(scope: any, node: any, state: any): any {
+     const symbol = node?._meta?.cFamilySymbol
++    // In-class constant initializers are evaluated in class scope, whereas
++    // a qualified reference uses the compiler's link-domain key, even after
++    // template substitution. Expose the same immutable value at both sites.
++    if (scope?.vtype === 'class' && symbol?.kind === 'variable' && symbol.global && !symbol.staticLocal &&
++        node._meta.storage?.includes('static') && node.id?.name === symbol.key &&
++        /^const (?:bool|int|long|long long|unsigned int)$/.test(node._meta.clang?.type) && node.init) {
++      const value = super.processVariableDeclaration(scope, node, state)
++      this.saveVarInCurrentScope(this.topScope, node.id, value, state)
++      return value
++    }
+     if (!symbol?.staticLocal) return super.processVariableDeclaration(scope, node, state)
+     const { name } = node.id
+     if (Object.prototype.hasOwnProperty.call(this.topScope.value, name)) return this.topScope.value[name]
+diff --git a/src/engine/analyzer/c-family/c/c-analyzer.ts b/src/engine/analyzer/c-family/c/c-analyzer.ts
+index ca88aaf..57ce140 100644
+--- a/src/engine/analyzer/c-family/c/c-analyzer.ts
++++ b/src/engine/analyzer/c-family/c/c-analyzer.ts
+@@ -20,9 +20,11 @@ import { stringContent, supportsIndexedAssignment, usesReceiverElements, type St
+ import { BinaryExprValue } from '../../common/value/binary-expr'
+ import { joinTargets, type CLocation, type CTarget } from './storage-location'
+ import { bytePointerSource, elementSteps, integerCastOperand, integerTypeOf } from './element-offset'
+-import { foldConstant, countedLoopTest, exactIterations, fitsLoopBudget, proveTailSteps, maxTailSteps, type TailSteps } from './c-const-eval'
++import { comparisonChoice, correlatedIntegers, impliedArm, indexCondition, integerChoices, type IndexCondition } from './integer-choice'
++import { convertInteger, foldConstant, countedLoopTest, exactIterations, fitsLoopBudget, proveTailSteps, maxTailSteps, type TailSteps } from './c-const-eval'
+ const { CTypeIndex } = require('./c-types')
+ const { CCallbackIndex } = require('./c-callbacks')
++const MemState = require('../../common/memState')
+ const { recordCallbackBranchEnd, snapshotCallback } = require('../../common/memStateBVT')
+ const Scope = require('../../common/scope')
+ const { lodashCloneWithTag } = require('../../../../util/clone-util')
+@@ -96,6 +98,24 @@ function isLocation(node: any): boolean {
+   return node?.type === 'Identifier' || node?.type === 'MemberAccess'
+ }
+ 
++// Avoid walking the entire reachable store for a read-only expression.
++// Unknown nodes, calls (including overloaded operators) and deep trees
++// default to the conservative fork and join. This does not evaluate the AST.
++function mayWrite(node: any, depth = 0): boolean {
++  if (depth === 5) return true
++  switch (node?.type) {
++    case 'Identifier': case 'Literal': case 'ThisExpression': return false
++    case 'CastExpression': return mayWrite(node.expression, depth + 1)
++    case 'UnaryExpression':
++      return !['!', '~', '+', '-'].includes(node.operator) || mayWrite(node.argument, depth + 1)
++    case 'BinaryExpression':
++      return mayWrite(node.left, depth + 1) || mayWrite(node.right, depth + 1)
++    case 'ConditionalExpression':
++      return mayWrite(node.test, depth + 1) || mayWrite(node.consequent, depth + 1) || mayWrite(node.alternative, depth + 1)
++    default: return true
++  }
++}
++
+ /**
+  * @param value - 函数值或函数值的并集
+  * @returns 其中的函数定义
+@@ -174,6 +194,10 @@ interface ControlFlow {
+   // has no concrete receiver, and a bounded loop is not a trip-count proof.
+   receiverWrites?: Set<string>
+   uncertainWrites?: Set<string>
++  // Equal decisions are shared only within the current function invocation.
++  indexInputs?: Map<string, object>
++  // An address passed into a conditional call still belongs to the caller's arm.
++  argumentArms?: Map<CLocation, any>
+   optionalWrites?: Set<string>
+   pointerStores?: Map<string, { value: any; escaped: boolean }>
+   arrayExtents?: Map<string, any>
+@@ -242,9 +266,15 @@ class CAnalyzer extends Analyzer {
+   // Capture the location when an lvalue is evaluated, never by replaying the
+   // argument in the callee. Two different cells can hold the very same value.
+   private evaluatedLocations?: Map<any, CTarget | undefined>
+-  // The key belongs to one evaluated reference binding. Two calls to the
+-  // same function can select different cells even with identical arguments.
+-  private readonly possibleWrites = new WeakMap<CLocation[], { merged: any; untouched: any; written: any }[]>()
++  // Replacing a cell invalidates the record by construction. Never identify
++  // independent reference bindings just because their contents look alike.
++  private readonly possibleWrites = new WeakMap<object, { targets: CLocation[]; index: number; untouched: any; written: any }>()
++  private indexConditions?: WeakMap<object, IndexCondition>
++  private indexBindings?: WeakMap<object, WeakMap<object, CLocation[]>>
++  // Two arrays can be updated through the same index on the same line.
++  // Registering their unions under a shared identity would replace one
++  // value while the other array still refers to it.
++  private referenceSequence = 0
+ 
+   protected withLocations<T>(targets: any[], evaluate: () => T): T {
+     if (config.makeAllCG || !targets.length) return evaluate()
+@@ -697,12 +727,55 @@ class CAnalyzer extends Analyzer {
+       return this.cursorCell(cursor, index.value, index, state)
+   }
+ 
++  // a[i] writes exactly one cell even when i is not yet known. Reuse the
++  // reference write model only for a complete, in-bounds set of targets.
++  // An independent choice between identical numbers is not the same index.
++  private indexTargets(scope: any, index: any, state: any): CTarget | undefined {
++    if (config.makeAllCG || index?.vtype !== 'union') return
++    const cursor = this.arrayCursors?.get(scope)
++    const meta = scope?.ast?.node?._meta
++    if (!cursor && (!meta?.isArray || scope.vtype !== 'object')) return
++    const length = cursor?.length ?? Number(/^[^()[\]]+\[([1-9]\d*)\]$/.exec(meta.clang?.type)?.[1])
++    if (!Number.isSafeInteger(length)) return
++    const indices = integerChoices(index)
++    if (!indices) return
++    const array = cursor ? this.readArrayAlias(cursor.array, state) : scope
++    const offsets = indices.map(n => (cursor?.offset ?? 0) + n)
++    if (offsets.some(n => !Number.isSafeInteger(n) || n < 0 || n >= length)) return
++    this.indexBindings ??= new WeakMap()
++    let stored = this.indexBindings.get(index)
++    const last = stored?.get(scope)
++    if (last?.length === offsets.length && last.every((c, i) => c.scope === array && c.node.value === offsets[i])) return last
++    const cells = offsets.map(n => ({
++      scope: array, member: true,
++      node: new PrimitiveValue(array.qid, '<index_' + n + '>', n, 'number', 'Literal', index.loc),
++    }))
++    if (cells.length === 1) return cells[0]
++    const condition = this.indexConditions?.get(index)
++    if (condition && indices.length === 2 && condition.yes === indices[0] && condition.no === indices[1])
++      this.indexConditions?.set(cells, condition)
++    if (!stored) {
++      stored = new WeakMap()
++      this.indexBindings.set(index, stored)
++    }
++    stored.set(scope, cells)
++    return cells
++  }
++
+   getMemberValue(scope: any, node: any, state: any, filter: any = null): any {
++    if (!filter && node?.vtype === 'union') {
++      const targets = this.indexTargets(scope, node, state)
++      if (targets) return Array.isArray(targets) ? this.readChoices(targets, state, node) : this.readLocation(targets, state)
++    }
+     const cell = this.cursorSubscript(scope, node, state)
+     return cell ? super.getMemberValue(cell.scope, cell.node, state, filter) : super.getMemberValue(scope, node, state, filter)
+   }
+ 
+   saveVarInScopeRec(scope: any, node: any, value: any, state: any): any {
++    if (value && node?.vtype === 'union') {
++      const targets = this.indexTargets(scope, node, state)
++      if (targets) return this.writeTarget(targets, value, state, node)
++    }
+     const cell = this.cursorSubscript(scope, node, state)
+     return cell ? super.saveVarInScopeRec(cell.scope, cell.node, value, state) : super.saveVarInScopeRec(scope, node, value, state)
+   }
+@@ -1049,6 +1122,11 @@ class CAnalyzer extends Analyzer {
+   }
+ 
+   override processUnaryExpression(scope: any, node: any, state: any): any {
++    if (!config.makeAllCG && node.operator === '!' && node._meta?.clang?.kind === 'UnaryOperator') {
++      const result = super.processUnaryExpression(scope, node, state)
++      const truth = this.conditionalChoice(node.argument, result.argument, state)
++      return truth === undefined ? result : this.logicalValue(scope, node, !truth)
++    }
+     // A built-in sign produces a value, never the storage of its operand.
+     // Fold only safe signed ints and exactly integral float/double literals.
+     // Preserve +/-0.0 as symbolic so we never discard a floating zero sign.
+@@ -1138,17 +1216,25 @@ class CAnalyzer extends Analyzer {
+     return deleting || node._meta.clangStatementExpression?.yieldsValue === false ? new UndefinedValue() : value
+   }
+ 
++  // Values in the same scope are looked up by symbolic id. Two conversions
++  // at different sites (or loop iterations) must not overwrite one another.
++  private convertedScalar(scope: any, node: any, kind: string, value: number | boolean): any {
++    return new PrimitiveValue(scope.qid, '<' + kind + '_' + value + '>', value,
++      typeof value === 'boolean' ? 'boolean' : 'number', 'Literal', node.loc)
++  }
++
+   override processCastExpression(scope: any, node: any, state: any): any {
+     const value = super.processCastExpression(scope, node, state)
++    if (!config.makeAllCG && node._meta?.clangBooleanToInteger && value?.vtype === 'primitive' &&
++        value.type === 'Literal' && typeof value.value === 'boolean' &&
++        !value.taint?.isTainted && !value.taint?.isTaintedRec && !this.isNumericTaint(value))
++      return this.convertedScalar(scope, node, 'bool_to_int', Number(value.value))
+     const conversion = node._meta?.clangIntegerCast
+-    const width = conversion?.bits
+-    if (!config.makeAllCG && (width === 8 || width === 16 || width === 32)) {
+-      const n = integerCastOperand(node.expression, value)
+-      if (n !== undefined) {
+-        const truncate = conversion.unsigned ? BigInt.asUintN : BigInt.asIntN
+-        const integer = Number(truncate(width, BigInt(n)))
++    if (!config.makeAllCG && conversion) {
++      const integer = convertInteger(integerCastOperand(node.expression, value), conversion)
++      if (integer !== undefined) {
+         if (value.type === 'Literal' && value.value === integer) return value
+-        return new PrimitiveValue(scope.qid, '<integer_cast>', integer, 'number', 'Literal', node.loc)
++        return this.convertedScalar(scope, node, 'integer_cast', integer)
+       }
+     }
+     if (!config.makeAllCG && value?.type === 'BinaryExpression' && bytePointerSource(node)) {
+@@ -1164,20 +1250,20 @@ class CAnalyzer extends Analyzer {
+     }
+     if (node._meta?.clangBooleanIndex) {
+       const key = booleanIndex(value)
+-      if (key !== undefined) return new PrimitiveValue(scope.qid, '<bool_index>', key, 'number', 'Literal', node.loc)
++      if (key !== undefined) return this.convertedScalar(scope, node, 'bool_index', key)
+     }
+     const bits = node._meta?.clangSignedIndexBits
+     if ((bits === 8 || bits === 16 || bits === 32) && value?.type === 'Literal' &&
+         Number.isSafeInteger(value.value)) {
+       const signed = Number(BigInt.asIntN(bits, BigInt(value.value)))
+       if (signed === value.value) return value
+-      const converted = new PrimitiveValue(scope.qid, '<signed_index>', signed, 'number', 'Literal', node.loc)
++      const converted = this.convertedScalar(scope, node, 'signed_index', signed)
+       if (value.taint?.isTainted) converted.taint?.copyFrom(value.taint)
+       return converted
+     }
+     if (node._meta?.clangIntegralToBoolean && value?.type === 'Literal' &&
+-        typeof value.value === 'number' && Number.isSafeInteger(value.value) && !value.taint?.isTaintedRec)
+-      return new PrimitiveValue(scope.qid, '<integral_to_bool>', value.value !== 0, 'boolean', 'Literal', node.loc)
++        Number.isSafeInteger(value.value) && !value.taint?.isTaintedRec && !value.taint?.isTainted && !this.isNumericTaint(value))
++      return this.convertedScalar(scope, node, 'integral_to_bool', value.value !== 0)
+     return value
+   }
+ 
+@@ -1410,17 +1496,42 @@ class CAnalyzer extends Analyzer {
+       this.processInstruction(loc.scope, loc.node, state)
+   }
+ 
++  private previousChoice(value: any, targets: CLocation[], index: number, readAlternatives?: any[], depth = 0): any {
++    const last = this.possibleWrites.get(value)
++    if (!last) return value
++    const selected = readAlternatives !== undefined
++    if (last.targets === targets && last.index === index) return selected ? last.written : last.untouched
++    const guard = this.indexConditions?.get(targets)
++    const prior = this.indexConditions?.get(last.targets)
++    if (!guard || !prior) return value
++    const before = last.targets[last.index], now = targets[index]
++    if (before.scope !== now.scope || before.node.value !== now.node.value) return value
++    // Cell 0 belongs to the true arm. Reads select that cell, while a
++    // write preserves its previous contents only on the opposite arm.
++    const oldArm = impliedArm(prior, guard, selected === (index === 0))
++    if (oldArm === (last.index === 0)) return last.written
++    // For a[i]=x; a[j]=y; read(a[i]), the j store can contribute y,
++    // but its untouched side still refers to the earlier i store. Carry
++    // the read condition through that side only. At the depth limit keep
++    // the complete remaining union rather than dropping any candidates.
++    if (readAlternatives && depth < 4 && this.possibleWrites.has(last.untouched) && integerChoices(value)) {
++      if (oldArm === undefined) readAlternatives.push(last.written)
++      return this.previousChoice(last.untouched, targets, index, readAlternatives, depth + 1)
++    }
++    return oldArm === undefined ? value : last.untouched
++  }
++
+   protected readChoices(cells: CLocation[], state: any, node: any): any {
+-    const history = this.possibleWrites.get(cells)
++    const alternatives: any[] = []
+     const current = cells.map((cell, index) => {
+       const value = this.readLocation(cell, state)
+-      const previous = history?.[index]
+       // Reading the same reference after r=v yields v in each selected
+       // branch. An intervening store replaces the merged object.
+-      return previous && value === previous.merged ? previous.written : value
++      return this.previousChoice(value, cells, index, alternatives)
+     })
++    current.push(...alternatives)
+     if (current.every(v => v === current[0])) return current[0]
+-    const union = new UnionValue(undefined, undefined, '<reference-read:' + node.loc?.start?.line + '>', node)
++    const union = new UnionValue(undefined, undefined, '<reference-read:' + ++this.referenceSequence + '>', node.ast?.node ?? node)
+     for (const value of current) union.appendValue(value)
+     return union
+   }
+@@ -1429,23 +1540,22 @@ class CAnalyzer extends Analyzer {
+     if (!Array.isArray(target)) return this.writePointee(target, value, state)
+     // An unknown predicate makes each distinct target a possible write.
+     // Snapshot the old contents before updating any of the destinations.
+-    const previous = this.possibleWrites.get(target)
+     const writes = target.map((cell, index) => {
+       const before = this.readLocation(cell, state)
+-      const last = previous?.[index]
+       // For r=v1 followed by r=v2 the untouched branch still has its
+       // original contents. Do not leave v1 at both possible locations.
+-      const untouched = last && last.merged === before ? last.untouched : before
+-      const merged = new UnionValue(undefined, undefined, '<reference-write:' + node.loc?.start?.line + ':' + index + '>', node)
++      const untouched = this.previousChoice(before, target, index)
++      const merged = new UnionValue(undefined, undefined, '<reference-write:' + ++this.referenceSequence + ':' + index + '>', node.ast?.node ?? node)
+       merged.appendValue(untouched)
+       merged.appendValue(value)
+-      return { merged, untouched, written: value }
++      this.possibleWrites.set(merged, { targets: target, index, untouched, written: value })
++      return merged
+     })
+-    target.forEach((cell, index) => this.writePointee(cell, writes[index].merged, state))
+-    this.possibleWrites.set(target, writes)
++    target.forEach((cell, index) => this.writePointee(cell, writes[index], state))
+   }
+ 
+   private writePointee(location: CLocation, value: any, state: any): void {
++    if (!state?.brs) state = this.flow?.argumentArms?.get(location) ?? state
+     if (location.member) {
+       if (state?.brs) state.br_index = 0
+       this.saveVarInScopeRec(location.scope, location.node, value, state)
+@@ -2144,6 +2254,11 @@ class CAnalyzer extends Analyzer {
+   }
+ 
+   protected override processIfBranches(scope: any, node: any, state: any, test: any): any {
++    if (node.test?.type === 'BinaryExpression' || node.test?.type === 'Identifier' || node.test?.operator === '!') {
++      const choice = this.conditionalChoice(node.test, test, state)
++      if (choice !== undefined)
++        test = new PrimitiveValue(scope.qid, '<comparison>', choice, 'boolean', 'Literal', node.test.loc)
++    }
+     if (!config.makeAllCG && this.languageId === 'c' && test?.type === 'BinaryExpression') {
+       const definition = state.callstack?.at(-1)?.ast?.fdef
+       this.flow.tail ??= proveTailSteps(definition, node, test.left)
+@@ -2290,14 +2405,71 @@ class CAnalyzer extends Analyzer {
+     return this.forwardLocation(node, arm, state, () => this.processInstruction(scope, arm, state))
+   }
+ 
+-  // An integral parameter can select between two different storage objects.
++  // A member access can also return a symbolic key. Require a resolved
++  // declaration and receiver before trusting a stored literal as a guard.
++  private resolvedScalar(expr: any): boolean {
++    const clang = expr?._meta?.clang
++    if (!clang || !['int', 'bool', '_Bool'].includes(clang.type)) return false
++    switch (expr.type) {
++      case 'Literal':
++        return clang.kind === 'IntegerLiteral' || clang.kind === 'CXXBoolLiteralExpr'
++      case 'UnaryExpression':
++        return expr.operator === '!' && clang.kind === 'UnaryOperator'
++      case 'BinaryExpression':
++        return (expr.operator === '&&' || expr.operator === '||') && clang.kind === 'BinaryOperator'
++      case 'MemberAccess': {
++        const id = this.graphLocation(expr)
++        return clang.kind === 'MemberExpr' && expr.object?.type === 'Identifier' &&
++          !expr.object._meta?.cFamilySymbol && !!id && !this.flow.uncertainWrites?.has(id) &&
++          !this.flow.uncertainWrites?.has(expr.object._meta?.clangDeclarationId)
++      }
++      case 'AssignmentExpression': {
++        const target = expr.left
++        if (clang.kind !== 'CompoundAssignOperator' || target?._meta?.clang?.type !== 'int') return false
++        // An indexed compound assignment already returned the value stored
++        // in the array. Do not resolve the index again (it can contain i++).
++        const array = target.type === 'MemberAccess' && target.computed &&
++          target._meta.clang.kind === 'ArraySubscriptExpr' && target.object?.type === 'Identifier' &&
++          !target.object._meta?.cFamilySymbol && /^int\[\d+\]$/.test(target.object._meta?.clang?.type)
++        const id = this.graphLocation(array ? target.object : target)
++        return !!id && !this.flow.uncertainWrites?.has(id)
++      }
++      case 'CallExpression': {
++        const symbol = expr.callee?._meta?.cFamilySymbol
++        return clang.kind === 'CallExpr' && symbol?.kind === 'function' && !symbol.library
++      }
++      default:
++        return false
++    }
++  }
++
+   // Only specialize an unambiguous, unlabelled read on this invocation.
+   // A sampled loop, an uncertain write or a whole-graph pass is not proof.
+   private conditionalChoice(expr: any, value: any, state: any): boolean | undefined {
+-    if (config.makeAllCG || state.einfo?.loop_stack?.length || !value ||
++    if (config.makeAllCG || state.einfo?.loop_stack?.length || this.flow.optionalWrites || !value ||
+         value.taint?.isTaintedRec || value.taint?.isTainted || this.isNumericTaint(value)) return
+     const read = expr?._meta?.clangIntegralToBoolean ? expr.expression : expr
+     const clang = read?._meta?.clang
++    if (value.vtype === 'primitive' && value.type === 'Literal') {
++      if (this.resolvedScalar(read)) {
++        if (typeof value.value === 'boolean') return value.value
++        if (Number.isSafeInteger(value.value) && Math.abs(value.value) <= 32767) return value.value !== 0
++        return
++      }
++      if (read?.type === 'CastExpression') {
++        // C++ can wrap the real conversion in a no-op cast of the same type.
++        const cast = read._meta?.clangIntegerCast ? read :
++          clang?.type === read.expression?._meta?.clang?.type ? read.expression : undefined
++        const layout = cast?._meta?.clangIntegerCast
++        if (!layout || /\bvolatile\b/.test(integerTypeOf(cast.expression))) return
++        const location = this.graphLocation(cast.expression)
++        if (location && this.flow.uncertainWrites?.has(location)) return
++        if (typeof value.value === 'boolean' && expr._meta?.clangIntegralToBoolean) return value.value
++        if (typeof value.value === 'number' && convertInteger(value.value, layout) === value.value) return value.value !== 0
++        return
++      }
++    }
++    if (read?.type === 'BinaryExpression') return comparisonChoice(read, value, this.flow.uncertainWrites, this.indexConditions)
+     if (read?.type !== 'Identifier' || clang?.kind !== 'DeclRefExpr' || !read._meta.clangDeclarationId ||
+         read._meta.cFamilySymbol || this.flow.uncertainWrites?.has(read._meta.clangDeclarationId) ||
+         !/^(?:const )?(?:bool|_Bool|(?:unsigned )?(?:short|int|long|long long))$/.test(clang.type)) return
+@@ -2312,28 +2484,86 @@ class CAnalyzer extends Analyzer {
+   }
+ 
+   protected override processConditionalBranches(scope: any, node: any, state: any, test: any): any {
++    let joinWrites = false
+     if (node._meta?.clang?.kind === 'ConditionalOperator') {
+       const choice = this.conditionalChoice(node.test, test, state)
+       if (choice !== undefined) return this.selectedArm(scope, node, state, choice)
++      joinWrites = !config.makeAllCG && (mayWrite(node.consequent) || mayWrite(node.alternative))
+       if (this.watchingLocation(node)) {
+         return this.withLocations([node.consequent, node.alternative], () => {
+-          const result = super.processConditionalBranches(scope, node, state, test)
++          const result = super.processConditionalBranches(scope, node, state, test, joinWrites)
+           this.rememberLocation(node, joinTargets(
+             this.evaluatedTarget(node.consequent, state), this.evaluatedTarget(node.alternative, state)))
+           return result
+         })
+       }
+     }
+-    return super.processConditionalBranches(scope, node, state, test)
++    const result = super.processConditionalBranches(scope, node, state, test, joinWrites)
++    if (!config.makeAllCG && !state.einfo?.loop_stack?.length && !this.flow.optionalWrites &&
++        node._meta?.clang?.kind === 'ConditionalOperator' && this.types.stableComparisons.has(node.test)) {
++      const id = node.test.left._meta.clangDeclarationId
++      const inputs = this.flow.indexInputs ??= new Map<string, object>()
++      const input = inputs.get(id) ?? {}
++      const condition = indexCondition(node, test, result, input)
++      if (condition && !this.flow.uncertainWrites?.has(id)) {
++        inputs.set(id, input)
++        this.indexConditions ??= new WeakMap()
++        this.indexConditions.set(result, condition)
++      }
++    }
++    return result
++  }
++
++  private jointArithmetic(scope: any, node: any, state: any, result: any): any {
++    if (!this.indexConditions || config.makeAllCG || state.einfo?.loop_stack?.length || this.flow.optionalWrites ||
++        node._meta?.clang?.type !== 'int' || !['+', '-', '*'].includes(node.operator)) return
++    const pairs = correlatedIntegers(node, result, this.indexConditions, this.flow.uncertainWrites)
++    if (!pairs) return
++    const outputs = new Set<number>()
++    for (const [a, b] of pairs) {
++      const n = this.smallArithmetic(node.operator, a, b)
++      if (n === undefined) return
++      outputs.add(n)
++    }
++    const literal = (n: number) => new PrimitiveValue(scope.qid, '<int_' + n + '>', n, 'number', 'Literal', node.loc)
++    if (outputs.size === 1) return literal(outputs.values().next().value!)
++    const union = new UnionValue(undefined, undefined, '<arithmetic:' + ++this.referenceSequence + '>', node)
++    for (const n of outputs) union.appendValue(literal(n))
++    return union
++  }
++
++  private logicalValue(scope: any, node: any, truth: boolean): any {
++    const bool = node._meta?.clang?.type === 'bool'
++    return new PrimitiveValue(scope.qid, '<logical_' + Number(truth) + '>', bool ? truth : Number(truth),
++      bool ? 'boolean' : 'number', 'Literal', node.loc)
++  }
++
++  // The left operand is sequenced before the right. An unknown guard
++  // leaves two possible stores, including the one where the RHS was skipped.
++  private processLogical(scope: any, node: any, state: any): any {
++    const and = node.operator === '&&'
++    const left = this.processInstruction(scope, node.left, state)
++    const take = this.conditionalChoice(node.left, left, state)
++    if (take === !and) return this.logicalValue(scope, node, !and)
++    let right
++    if (take === undefined && mayWrite(node.right)) {
++      const other = MemState.cloneScope(scope, state)
++      const branches = MemState.forkStates(state)
++      this.processLRScopeInternal(branches[0], branches[1], state, left)
++      branches[0].expressionArm = branches[1].expressionArm = true
++      right = this.processInstruction(and ? scope : other, node.right, branches[and ? 0 : 1])
++      MemState.unionValues([scope, other], branches, state.brs)
++    } else {
++      right = this.processInstruction(scope, node.right, state)
++    }
++    const result = CAnalyzer.binaryExpressionResult(this, scope, node, state, left, right)
++    const truth = this.conditionalChoice(node.right, right, state)
++    if ((take !== undefined || truth === !and) && truth !== undefined && !result.taint?.isTaintedRec &&
++        !result.taint?.isTainted && !this.isNumericTaint(left) && !this.isNumericTaint(right))
++      return this.logicalValue(scope, node, truth)
++    return this.propagateNumeric(result, [left, right])
+   }
+ 
+-  /**
+-   * `&&`/`||` 短路：左侧为常量且已决定结果时右侧不求值（`0 && (p = x)`）。
+-   * @param scope - 当前 scope
+-   * @param node - BinaryExpression
+-   * @param state - 状态
+-   * @returns 值
+-   */
+   override processBinaryExpression(scope: any, node: any, state: any): any {
+     // The built-in comma operator sequences both operands and discards
+     // only the first value. An overloaded C++ comma is a CallExpression.
+@@ -2344,9 +2574,10 @@ class CAnalyzer extends Analyzer {
+     if (node?.operator === '&&' || node?.operator === '||') {
+       const left = foldConstant(node.left)
+       if (left !== undefined && (node.operator === '&&') === (left === 0)) {
+-        const result = node.operator === '||' ? 1 : 0
+-        return new PrimitiveValue(scope.qid, `<literal_${result}>`, result, 'number', 'Literal', node.loc)
++        return this.logicalValue(scope, node, node.operator === '||')
+       }
++      if (!config.makeAllCG && node._meta?.clang?.kind === 'BinaryOperator')
++        return this.processLogical(scope, node, state)
+     }
+     const result = super.processBinaryExpression(scope, node, state)
+     // Clang's result type distinguishes pointer +/- integer from a pointer
+@@ -2362,7 +2593,7 @@ class CAnalyzer extends Analyzer {
+         if (ptr) return ptr
+       }
+     }
+-    return this.propagateNumeric(result, [result?.left, result?.right])
++    return this.jointArithmetic(scope, node, state, result) ?? this.propagateNumeric(result, [result?.left, result?.right])
+   }
+ 
+   override processTupleExpression(scope: any, node: any, state: any): any {
+@@ -2540,6 +2771,7 @@ class CAnalyzer extends Analyzer {
+     // A stored location such as (*anchor)->next can refer back to itself after
+     // anchor is reassigned. Keep the known value at that edge of the cycle.
+     if (!pointee || this.resolvingPointees.has(pointee)) return value
++    if (!state.brs) state = this.flow.argumentArms?.get(pointee) ?? state
+     this.resolvingPointees.add(pointee)
+     try {
+       return (pointee.member
+@@ -2585,11 +2817,20 @@ class CAnalyzer extends Analyzer {
+     }
+     // 被调函数的 return 只结束被调函数
+     const callerFlow = this.flow
+-    this.flow = liveFlow()
++    const calleeFlow = liveFlow()
++    if (!config.makeAllCG && (callerFlow.argumentArms || (state.expressionArm && state.brs))) {
++      for (const arg of callInfo?.callArgs?.args || []) {
++        const location = this.pointees.get(arg?.value)
++        if (!location) continue
++        const arm = callerFlow.argumentArms?.get(location) ?? state
++        if (arm.expressionArm && arm.brs) (calleeFlow.argumentArms ??= new Map()).set(location, arm)
++      }
++    }
+     const tail = callerFlow.tail
+     if (tail && tail.call === node && tail.definition === fclos?.ast?.fdef && tail.remaining > 0)
+-      this.flow.tail = { ...tail, remaining: tail.remaining - 1 }
++      calleeFlow.tail = { ...tail, remaining: tail.remaining - 1 }
+     let ret
++    this.flow = calleeFlow
+     try {
+       const target = node._meta?.clangLvalueCall && !config.makeAllCG &&
+         (this.watchingLocation(node) || this.indexedWrite?.call === node) &&
+diff --git a/src/engine/analyzer/c-family/c/c-const-eval.ts b/src/engine/analyzer/c-family/c/c-const-eval.ts
+index 2b26442..38a609e 100644
+--- a/src/engine/analyzer/c-family/c/c-const-eval.ts
++++ b/src/engine/analyzer/c-family/c/c-const-eval.ts
+@@ -4,6 +4,15 @@
+  * 用于折叠 `if (1 - 1)`、`0 && x`、`while (0)` 这类编译期可确定的条件。
+  */
+ 
++/** Apply the target width supplied by Clang. Constant folding and normal
++ * evaluation must agree before a condition can skip an operand. */
++export function convertInteger(n: number | undefined, layout?: { bits: number; unsigned: boolean }): number | undefined {
++  if (n === undefined || !Number.isSafeInteger(n) || typeof layout?.unsigned !== 'boolean') return
++  const { bits, unsigned } = layout
++  if (bits !== 8 && bits !== 16 && bits !== 32) return
++  return Number(unsigned ? BigInt.asUintN(bits, BigInt(n)) : BigInt.asIntN(bits, BigInt(n)))
++}
++
+ /**
+  * @param node - 表达式 AST
+  * @returns 常量值；无法在编译期确定时返回 undefined
+@@ -21,6 +30,7 @@ export function foldConstant(node: any): number | undefined {
+     }
+     case 'CastExpression': {
+       const value = foldConstant(node.expression)
++      if (node._meta?.clangIntegerCast) return convertInteger(value, node._meta.clangIntegerCast)
+       return node._meta?.clangIntegralToBoolean && value !== undefined ? Number(value !== 0) : value
+     }
+     case 'Sequence': {
+diff --git a/src/engine/analyzer/c-family/c/c-types.ts b/src/engine/analyzer/c-family/c/c-types.ts
+index 24fc7de..85657a4 100644
+--- a/src/engine/analyzer/c-family/c/c-types.ts
++++ b/src/engine/analyzer/c-family/c/c-types.ts
+@@ -18,6 +18,9 @@ const SKIP_KEYS = new Set(['loc', '_meta', 'parent', 'varType', 'returnType', 'a
+ export class CTypeIndex {
+   /** Does the source consequent contain a return or throw? Indexed before runtime annotations. */
+   readonly branchExits = new WeakMap<object, boolean>()
++  // A by-value parameter used exclusively as an operand of built-in
++  // comparisons cannot change between those tests in this invocation.
++  readonly stableComparisons = new WeakSet<object>()
+ 
+   /** struct/union 名 → 字段类型（同名定义取第一个） */
+   private structs = new Map<string, FieldTypes>()
+@@ -31,6 +34,7 @@ export class CTypeIndex {
+    */
+   annotate(unit: any): void {
+     let exits = 0
++    const compared = new Map<string, object[]>()
+     const scopes: Array<Map<string, any>> = [new Map()]
+     const define = (name: string | undefined, type: any) => {
+       if (name && type) scopes[scopes.length - 1].set(name, type)
+@@ -42,7 +46,7 @@ export class CTypeIndex {
+       }
+       return undefined
+     }
+-    const walk = (node: any): void => {
++    const walk = (node: any, parent?: any): void => {
+       if (!node || typeof node !== 'object') return
+       if (Array.isArray(node)) {
+         node.forEach(walk)
+@@ -73,7 +77,12 @@ export class CTypeIndex {
+           return
+         case 'FunctionDefinition':
+           scopes.push(new Map())
+-          for (const p of node.parameters || []) define(p?.id?.name, p?.varType)
++          for (const p of node.parameters || []) {
++            define(p?.id?.name, p?.varType)
++            const param = p?._meta?.clang
++            if (param?.kind === 'ParmVarDecl' && param.id && /^(?:const )?int$/.test(param.type))
++              compared.set(param.id, [])
++          }
+           walk(node.body)
+           scopes.pop()
+           return
+@@ -90,6 +99,14 @@ export class CTypeIndex {
+           define(node.id?.name, node.varType)
+           return
+         case 'Identifier': {
++          const id = node._meta?.clangDeclarationId
++          const tests = id && compared.get(id)
++          if (tests) {
++            if (parent?.type === 'BinaryExpression' && parent._meta?.clang?.kind === 'BinaryOperator' &&
++                ['<', '<=', '==', '!=', '>=', '>'].includes(parent.operator) && parent.left === node)
++              tests.push(parent)
++            else compared.delete(id) // includes address-taking, references and writes
++          }
+           const t = lookup(node.name)
+           if (t) {
+             node._meta = node._meta || {}
+@@ -103,11 +120,14 @@ export class CTypeIndex {
+           return
+         default:
+           for (const key in node) {
+-            if (!SKIP_KEYS.has(key) && Object.prototype.hasOwnProperty.call(node, key)) walk(node[key])
++            if (!SKIP_KEYS.has(key) && Object.prototype.hasOwnProperty.call(node, key)) walk(node[key], node)
+           }
+       }
+     }
+     walk(unit?.body)
++    for (const tests of compared.values()) {
++      if (tests.length > 1) for (const test of tests) this.stableComparisons.add(test)
++    }
+   }
+ 
+   /**
+diff --git a/src/engine/analyzer/common/analyzer.ts b/src/engine/analyzer/common/analyzer.ts
+index 443d47b..6ff9231 100644
+--- a/src/engine/analyzer/common/analyzer.ts
++++ b/src/engine/analyzer/common/analyzer.ts
+@@ -2142,13 +2142,19 @@ class Analyzer extends BaseAnalyzer {
+   processBinaryExpression(scope: ScopeType, node: BinaryExpression, state: State): BinaryExprValue {
+     const new_left = this.processInstruction(scope, node.left, state)
+     const new_right = this.processInstruction(scope, node.right, state)
++    return Analyzer.binaryExpressionResult(this, scope, node, state, new_left, new_right)
++  }
+ 
++  /** Share hooks and value construction with languages that evaluate operands conditionally. */
++  protected static binaryExpressionResult(
++    analyzer: Analyzer, scope: ScopeType, node: BinaryExpression, state: State, new_left: any, new_right: any
++  ): BinaryExprValue {
+     const has_tag = (new_left && new_left.taint?.isTaintedRec) || (new_right && new_right.taint?.isTaintedRec)
+ 
+     // checkerManager 需要 newNode 兼容对象
+     const newNode: any = { ...node, ast: node, left: new_left, right: new_right, isTainted: has_tag || null }
+-    if (this.checkerManager && this.checkerManager.checkAtBinaryOperation)
+-      this.checkerManager.checkAtBinaryOperation(this, scope, node, state, { newNode })
++    if (analyzer.checkerManager?.checkAtBinaryOperation)
++      analyzer.checkerManager.checkAtBinaryOperation(analyzer, scope, node, state, { newNode })
+ 
+     const result = new BinaryExprValue(scope.qid, node.operator, new_left, new_right, node, node.loc)
+     if (has_tag) {
+@@ -2357,7 +2363,8 @@ class Analyzer extends BaseAnalyzer {
+   }
+ 
+   /** As for if/switch, keep the evaluated test separate from the branch choice. */
+-  protected processConditionalBranches(scope: ScopeType, node: ConditionalExpression, state: State, test: any): SymbolValueType {
++  protected processConditionalBranches(scope: ScopeType, node: ConditionalExpression, state: State, test: any,
++                                       joinWrites = false): SymbolValueType {
+     // const rscope = scope;
+     const rscope = MemState.cloneScope(scope, state)
+     const substates = MemState.forkStates(state)
+@@ -2365,6 +2372,7 @@ class Analyzer extends BaseAnalyzer {
+     const rstate = substates[1]
+     this.processLRScopeInternal(lstate, rstate, state, test)
+ 
++    if (joinWrites) lstate.expressionArm = rstate.expressionArm = true
+     const res = new UnionValue(
+       undefined,
+       undefined,
+@@ -2377,6 +2385,8 @@ class Analyzer extends BaseAnalyzer {
+ 
+     res.appendValue(consequentVal)
+     res.appendValue(alternativeVal)
++    // A conditional expression may also change storage in either arm.
++    if (joinWrites) MemState.unionValues([scope, rscope], substates, state.brs)
+     return res
+   }
+ 
+diff --git a/src/engine/analyzer/common/memState.ts b/src/engine/analyzer/common/memState.ts
+index 5c5720e..bda5e54 100644
+--- a/src/engine/analyzer/common/memState.ts
++++ b/src/engine/analyzer/common/memState.ts
+@@ -179,7 +179,8 @@ function loadForkedValue(fvalue: any, state: any): any {
+ function writeValueMemState(fields: any, id: any, value: any, state: any, scope: any): void {
+   // BVT scheme
+   if (state && unionAlgo === UnionAlgorithmOpt.BVT)
+-    return StateBVT.writeValue(fields, id, value, state.brs, state.br_index, scope, state.cLocalCallbackBranch === true)
++    return StateBVT.writeValue(fields, id, value, state.brs, state.br_index, scope,
++      state.cLocalCallbackBranch === true, state.expressionArm === true)
+ 
+   // normal processing
+   fields[id] = value
+diff --git a/src/engine/analyzer/common/memStateBVT.ts b/src/engine/analyzer/common/memStateBVT.ts
+index 8bb72f9..7921237 100644
+--- a/src/engine/analyzer/common/memStateBVT.ts
++++ b/src/engine/analyzer/common/memStateBVT.ts
+@@ -13,10 +13,13 @@ const { EntityValue } = require('./value/entity-value')
+ 
+ // Only the C full-graph interpreter opts into callable-only lexical variable joins.
+ const localCallbackTrees = new WeakSet<object>()
++// Only C-family expression arms opt into exact sibling stores. Other joins
++// retain the normal overwritten-value history and callback semantics.
++const splitScalars = new WeakSet<object>()
+ const callbackEntryValue = new WeakMap<object, any>()
+ const continuingCallbackBranches = new WeakMap<object, boolean>()
+ 
+-interface CallbackJoin {
++interface BranchJoin {
+   prefix: string
+   arms: string[]
+   fallthrough: boolean
+@@ -51,8 +54,10 @@ function snapshotCallback(value: any, state: any): any {
+  * @param br_index
+  * @param scope
+  */
+-function writeValueBVT(fields: any, index: any, value: any, br: any, br_index: any, scope: any, cCallbackBranch = false): void {
++function writeValueBVT(fields: any, index: any, value: any, br: any, br_index: any, scope: any,
++                       cCallbackBranch = false, expressionArm = false): void {
+   const trackCallback = cCallbackBranch && scope.vtype === 'scope' && !!scope.parent && !scope.isCModule && isCallback(value)
++  const split = expressionArm && !trackCallback && value?.vtype === 'primitive' && /^[LR]+$/.test(br)
+   /**
+    *
+    * @param tree
+@@ -67,6 +72,10 @@ function writeValueBVT(fields: any, index: any, value: any, br: any, br_index: a
+       tree = new BVTValue('', `<BVT_create>`, {})
+       if (trackCallback) callbackEntryValue.set(tree, oldTree)
+       tree.raw_value = oldTree
++      if (split && oldTree?.vtype === 'primitive' && splitScalars.has(parentBvt)) {
++        tree.setChild(br[i] === 'L' ? 'R' : 'L', oldTree)
++        splitScalars.add(tree)
++      }
+       // 保留原始值的类型信息
+       if (oldTree?.rtype) tree.rtype = oldTree.rtype
+       parentBvt.setChild(pname, tree)
+@@ -77,7 +86,7 @@ function writeValueBVT(fields: any, index: any, value: any, br: any, br_index: a
+     } else {
+       const c = br[br.length - 1]
+       const oldVal = tree.getChild(c)
+-      if (oldVal) {
++      if (oldVal && !splitScalars.has(tree)) {
+         tree.setChild(`${c}_`, oldVal)
+       }
+       tree.setChild(c, value)
+@@ -92,7 +101,8 @@ function writeValueBVT(fields: any, index: any, value: any, br: any, br_index: a
+       old_value = new BVTValue(scope.qid, `<BVT_${index}>`, {})
+       old_value.raw_value = oldValue  // 直接设置 raw_value，不通过 setter
+     } else if (old_value.vtype !== 'BVT') {
+-      old_value = createBVT(scope.qid, br, old_value, value.ast?.node, index, trackCallback)
++      old_value = createBVT(scope.qid, br, old_value, value.ast?.node, index, trackCallback,
++        split && old_value.vtype === 'primitive')
+     }
+     if (trackCallback) localCallbackTrees.add(old_value)
+     fields[index] = old_value
+@@ -117,14 +127,15 @@ function writeValueBVT(fields: any, index: any, value: any, br: any, br_index: a
+  * @param old_value
+  * @param node
+  */
+-function createBVT(qidPrefix: string, br: any, old_value: any, node: any, fieldIndex?: string, trackCallback = false): any {
++function createBVT(qidPrefix: string, br: any, old_value: any, node: any, fieldIndex?: string,
++                   trackCallback = false, split = false): any {
+   if (!br || br.length === 0) {
+     return old_value
+   }
+ 
+   const currentChar = br[0]
+ 
+-  const nestedBVT = createBVT(qidPrefix, br.slice(1), old_value, node, undefined, trackCallback)
++  const nestedBVT = createBVT(qidPrefix, br.slice(1), old_value, node, undefined, trackCallback, split)
+   let sig = '<NodeLocUnknown>'
+   if (node?.loc?.sourcefile && typeof node?.loc?.sourcefile === 'string') {
+     sig = `${node.loc?.sourcefile.substring((node.loc?.sourcefile.lastIndexOf('/') || 0) + 1, node.loc?.sourcefile.lastIndexOf('.'))}_${node.loc?.start?.line}_${node.loc?.start?.column}_${node.loc?.end?.line}_${node.loc?.end?.column}`
+@@ -134,6 +145,11 @@ function createBVT(qidPrefix: string, br: any, old_value: any, node: any, fieldI
+   const bvt = new BVTValue(qidPrefix, `<BVT_${sig}${indexPart}_${br}>`, { [currentChar]: nestedBVT })
+   // 保留原始值的类型信息，供分支读取时传播
+   if (trackCallback) callbackEntryValue.set(bvt, old_value)
++  // A nested first write (e.g. LR) leaves both LL and R at their entry value.
++  if (split) {
++    bvt.setChild(currentChar === 'L' ? 'R' : 'L', old_value)
++    splitScalars.add(bvt)
++  }
+   if (old_value?.rtype) bvt.rtype = old_value.rtype
+   return bvt
+ }
+@@ -300,7 +316,7 @@ function unionValue(v1: any, v2: any): any {
+  * L_/R_ store overwritten values. For an untaken single arm the entry value survives.
+  * Mixed scalar/callback values continue to use the general value join.
+  */
+-function mergeLocalCallback(root: any, join: CallbackJoin): any {
++function mergeAtPrefix(root: any, join: BranchJoin, scalar = false): any {
+   let branch = root
+   let owner: any
+   for (const arm of join.prefix) {
+@@ -312,7 +328,9 @@ function mergeLocalCallback(root: any, join: CallbackJoin): any {
+   const incoming = callbackEntryValue.get(branch)
+   const values = join.arms.map(arm => branch.getChild(arm) ?? incoming)
+   if (join.fallthrough) values.push(incoming)
+-  if (!values.length || !values.every(isCallback)) return undefined
++  if (scalar) {
++    if (!splitScalars.has(branch) || values.some(v => !v)) return undefined
++  } else if (!values.length || !values.every(isCallback)) return undefined
+   const result = values.reduce(unionValue)
+   if (!owner) return result
+   owner.setChild(join.prefix.slice(-1), result)
+@@ -329,14 +347,18 @@ function mergeLocalCallback(root: any, join: CallbackJoin): any {
+  * @param visited
+  * @returns {*}
+  */
+-function mergeLeafValues(scope: any, brs: any, br_index: any, parent: any, visited: Set<any>, callbackJoin?: CallbackJoin): any {
++function mergeLeafValues(scope: any, brs: any, br_index: any, parent: any, visited: Set<any>, callbackJoin?: BranchJoin): any {
+   if (typeof scope !== 'object' || scope === null) return scope
+   if (scope.type) return scope // expressions
+ 
+   visited.add(scope)
+   if (scope.vtype === 'BVT') {
+     if (callbackJoin && localCallbackTrees.has(scope)) {
+-      const joined = mergeLocalCallback(scope, callbackJoin)
++      const joined = mergeAtPrefix(scope, callbackJoin)
++      if (joined) return joined
++    }
++    if (splitScalars.has(scope)) {
++      const joined = mergeAtPrefix(scope, { prefix: brs.slice(0, br_index), arms: ['L', 'R'], fallthrough: false }, true)
+       if (joined) return joined
+     }
+     const c = brs[br_index]
+diff --git a/src/engine/parser/c-family/clang-uast.ts b/src/engine/parser/c-family/clang-uast.ts
+index dc28256..0d46233 100644
+--- a/src/engine/parser/c-family/clang-uast.ts
++++ b/src/engine/parser/c-family/clang-uast.ts
+@@ -552,6 +552,7 @@ export class ClangUastConverter {
+     signature: string; fields: Array<{ name: string; type: string; value: DefaultValue }>
+   }>()
+   private readonly enumValues = new Map<string, string>()
++  private readonly enumTypes = new Set<string>()
+   private readonly unnamedParameters = new Map<string, string>()
+   private readonly labels = new Map<string, string>()
+   private readonly records = new Map<string, { ast: any; scopes: string[]; inTemplate?: boolean }>()
+@@ -1511,10 +1512,13 @@ export class ClangUastConverter {
+     const adjacent = /^([^()]*[*&])\((?![*&])/.exec(functionType)
+     const returnType = node.kind === 'CXXConstructorDecl' || node.kind === 'CXXDestructorDecl'
+       ? 'void' : trailingReturn >= 0 ? functionType.slice(trailingReturn + 4) : adjacent?.[1] ?? functionType.split(' (')[0]
+-    // Prove the location of a returned element from the selected definition.
++    // Clang nests instantiated functions next to their dependent pattern.
++    // Use both the linkage name and template arguments to exclude the pattern.
++    const concrete = cpp && node.kind === 'FunctionDecl' && !node.variadic &&
++      (!context.inTemplate || (node.mangledName && children.some(c => c.kind === 'TemplateArgument')))
+     // Require a single built-in subscript on two distinct by-value parameters.
+     // No substitution of a call, pointer conversion or side-effecting index.
+-    if (cpp && !context.inTemplate && node.kind === 'FunctionDecl' && node.id && !node.variadic &&
++    if (concrete && node.id &&
+         /[^&]&$/.test(returnType) && body.kind === 'CompoundStmt' && body.inner?.length === 1 &&
+         body.inner[0].kind === 'ReturnStmt') {
+       const result = arrayOperand(body.inner[0].inner?.[0])
+@@ -1626,7 +1630,7 @@ export class ClangUastConverter {
+       parameters.map(child => this.variable(child, context)),
+       this.type(returnType), functionBody, node.storageClass ? [node.storageClass] : [],
+     ), node)
+-    if (cpp && !context.inTemplate && node.kind === 'FunctionDecl' && node.id && !node.variadic &&
++    if (concrete && node.id &&
+         /[^&]&$/.test(returnType) && body.kind === 'CompoundStmt' && body.inner?.length &&
+         body.inner.at(-1)?.kind === 'ReturnStmt' && body.inner.at(-1)?.inner?.length === 1) {
+       const local = this.localPointee(body, parameters)
+@@ -1780,7 +1784,22 @@ export class ClangUastConverter {
+     }
+     // Older JSON producers omit override identities.
+     const key = method.name + '|' + method.type?.qualType
+-    return slots.has(key) ? key : undefined
++    if (slots.has(key)) return key
++    if (!method.inner?.some(child => child.kind === 'OverrideAttr')) return
++    // A compiler-checked override can spell f(const T) as f(T). Restrict the
++    // fallback to plain by-value parameters in a flat parameter list. Neither
++    // the pointee of const T* nor the trailing const on a method may change.
++    const signature = (s: string) => s.replace(/^([^()<>]*\()([^()<>]*)(\)[^()<>]*)$/,
++      (_, start: string, args: string, end: string) =>
++        start + args.split(', ').map(p => p.replace(/^const ([\w: ]+)$/, '$1')).join(', ') + end)
++    const wanted = signature(key)
++    let match: string | undefined
++    for (const candidate of slots.keys()) {
++      if (!candidate.startsWith(method.name + '|') || signature(candidate) !== wanted) continue
++      if (match) return
++      match = candidate
++    }
++    return match
+   }
+ 
+   private memberLayout(node: Ast, external = false): Array<string | undefined> {
+@@ -1917,7 +1936,9 @@ export class ClangUastConverter {
+         mangledName: candidate.mangledName, type: candidate.type } : undefined
+       const simpleMembers = (node.inner || []).filter(child => child.kind === 'FieldDecl').every(field => {
+         const type = canonicalType(field).replace(/(?:\[\d+\])+$/, '').trim()
+-        return isArithmetic(type) || /[*&]$/.test(type)
++        // cv-qualified pointers and named enums do not have member destructors.
++        return isArithmetic(type) || /[*&]$/.test(withoutTopConst(type)) ||
++          this.enumTypes.has(type.replace(/^const /, ''))
+       })
+       const children = node.inner || []
+       const data = children.filter(child => child.kind === 'FieldDecl')
+@@ -2310,6 +2331,8 @@ export class ClangUastConverter {
+   }
+ 
+   private enumeration(node: Ast, context: Context): any {
++    if (this.options.language === 'cpp' && node.name && !context.inFunction && !context.inTemplate)
++      this.enumTypes.add([...context.scopes, node.name].join('::'))
+     const declarations = this.enumEntries(node).map(({ child, value, expression }) => {
+       const numeric = Number(value)
+       let literal: any
+@@ -4168,6 +4191,12 @@ export class ClangUastConverter {
+           cast._meta.clangIntegralToBoolean = true
+           return cast
+         }
++        if (node.castKind === 'IntegralCast' && children.length === 1 && canonicalType(children[0]) === 'bool' &&
++            canonicalType(node) === 'int') {
++          const cast = this.attach(UAST.castExpression(this.expression(children[0], context), this.type('int')), node)
++          cast._meta.clangBooleanToInteger = true
++          return cast
++        }
+         // An intervening store in a narrower integer must not disappear
+         // between a byte count and the pointer arithmetic that consumes it.
+         if (node.castKind === 'IntegralCast' && children.length === 1 && needsIntegerCast(node, children[0])) {
+@@ -5014,7 +5043,10 @@ export class ClangUastConverter {
+         }
+       }
+       if (field && conversion) {
+-        call.arguments[0] = { ...UAST.castExpression(index, this.type(conversion)), loc: index.loc }
++        // The general bool promotion already supplied the cast. The index
++        // annotation belongs on that same node, not a second conversion.
++        call.arguments[0] = booleanIndex && index._meta?.clangBooleanToInteger
++          ? index : { ...UAST.castExpression(index, this.type(conversion)), loc: index.loc }
+         if (booleanIndex) {
+           call.arguments[0]._meta = { ...call.arguments[0]._meta, clangBooleanIndex: true }
+         } else if (signedBits) {
+diff --git a/test/c-family/analyzer/test-c-expression-semantics.ts b/test/c-family/analyzer/test-c-expression-semantics.ts
+index d5e3cd3..f957f24 100644
+--- a/test/c-family/analyzer/test-c-expression-semantics.ts
++++ b/test/c-family/analyzer/test-c-expression-semantics.ts
+@@ -7,6 +7,8 @@ import { after, before, describe, it } from 'mocha'
+ import { countedLoopTest, exactIterations, fitsLoopBudget, foldConstant, maxExactIterations, maxTailSteps, proveTailSteps } from '../../../src/engine/analyzer/c-family/c/c-const-eval'
+ import CFamilyAnalyzer = require('../../../src/engine/analyzer/c-family/c-family-analyzer')
+ import { joinTargets } from '../../../src/engine/analyzer/c-family/c/storage-location'
++import { CTypeIndex } from '../../../src/engine/analyzer/c-family/c/c-types'
++import { impliedArm, indexCondition, type IndexCondition } from '../../../src/engine/analyzer/c-family/c/integer-choice'
+ import { byteCount, elementSteps, integerCastOperand } from '../../../src/engine/analyzer/c-family/c/element-offset'
+ const Analyzer = require('../../../src/engine/analyzer/common/analyzer')
+ 
+@@ -246,6 +248,128 @@ describe('C expression and storage semantics', function () {
+     assert.deepEqual(calls, [n, chosen])
+   })
+ 
++  it('chooses a comparison only when all possible local integers agree', () => {
++    const analyzer = Object.create(CFamilyAnalyzer.prototype)
++    analyzer.flow = {}
++    const id = (name: string) => ({
++      type: 'Identifier', name, _meta: { clang: { kind: 'DeclRefExpr', type: 'int' }, clangDeclarationId: name },
++    })
++    const primitive = (value: number) => ({ type: 'Literal', vtype: 'primitive', value })
++    const choices = (...values: number[]) => ({ vtype: 'union', value: values.map(primitive) })
++    const choose = (operator: string, left: any, right: any, state = {}, a: any = id('x'), b: any = id('y')) =>
++      analyzer.conditionalChoice(
++        { type: 'BinaryExpression', operator, left: a, right: b, _meta: { clang: { kind: 'BinaryOperator', type: 'bool' } } },
++        { type: 'BinaryExpression', operator, left, right }, state)
++    assert.equal(choose('<', choices(-1, 2), choices(3, 4)), true)
++    assert.equal(choose('>=', primitive(2), choices(3, 4)), false)
++    assert.equal(choose('==', choices(1, 3), choices(2, 4)), false)
++    assert.equal(choose('!=', choices(2, 2), primitive(2)), false)
++    assert.equal(choose('>', choices(-1, 3), primitive(2)), undefined)
++    // Equal sets do not mean the two variables always take equal values.
++    assert.equal(choose('==', choices(1, 2), choices(1, 2)), undefined)
++    assert.equal(choose('<=', choices(0, 1), primitive(1)), true)
++    assert.equal(choose('<', primitive(1), primitive(2), { einfo: { loop_stack: [{}] } }), undefined)
++    const x = id('x')
++    for (const expr of [
++      { ...x, _meta: { ...x._meta, cFamilySymbol: { global: true } } },
++      { ...x, type: 'CallExpression' }, { ...x, _meta: { ...x._meta, clangDeclarationId: undefined } },
++      ...['volatile int', 'double', 'int *', 'T'].map(type => ({ ...x, _meta: { ...x._meta, clang: { ...x._meta.clang, type } } })),
++    ]) assert.equal(choose('<', primitive(1), primitive(2), {}, expr), undefined)
++    for (const v of [
++      { ...primitive(0), vtype: 'symbol' }, { ...primitive(1), cNumericTaint: true },
++      { ...primitive(0), taint: { isTaintedRec: true } }, { ...primitive(0), taint: { isTainted: true } },
++      primitive(1.5), primitive(65536), choices(), { ...choices(1), isTuple: true },
++      choices(...Array(17).fill(0)), { vtype: 'union', value: [primitive(0), undefined] },
++      { vtype: 'union', value: [primitive(0), { ...primitive(1), cNumericTaint: true }] },
++    ]) assert.equal(choose('<', v, primitive(2)), undefined)
++    analyzer.flow.uncertainWrites = new Set(['y'])
++    assert.equal(choose('<', primitive(1), primitive(2)), undefined)
++  })
++
++  it('uses evaluated nested integer selections without guessing through effects or conversions', () => {
++    const analyzer = Object.create(CFamilyAnalyzer.prototype)
++    analyzer.flow = {}
++    const local = (name: string, type = 'int') => ({
++      type: 'Identifier', name, _meta: { clang: { kind: 'DeclRefExpr', type }, clangDeclarationId: name },
++    })
++    const primitive = (value: number) => ({ type: 'Literal', vtype: 'primitive', value })
++    const comparison = (left: any, right: any) => ({
++      type: 'BinaryExpression', operator: '<', left, right, _meta: { clang: { kind: 'BinaryOperator', type: 'int' } },
++    })
++    const x = local('x'), y = local('y'), z = local('z', 'const int')
++    const selection = (left: any, right: any) => ({
++      type: 'ConditionalExpression', test: comparison(left, right), consequent: left, alternative: right,
++      _meta: { clang: { kind: 'ConditionalOperator', type: 'int' } },
++    })
++    const choose = (expr: any, value: any) =>
++      analyzer.conditionalChoice(comparison(expr, z), comparison(value, primitive(7)), {})
++    const inner = selection(x, y)
++    assert.equal(choose(inner, primitive(4)), true)
++    assert.equal(choose(selection(inner, z), primitive(7)), false)
++    let deep = inner
++    for (let i = 0; i < 6; i++) deep = selection(deep, z)
++    assert.equal(choose(deep, primitive(4)), undefined)
++    assert.equal(choose(inner, { vtype: 'union', value: [primitive(2), primitive(6)] }), true)
++    assert.equal(choose(inner, { vtype: 'union', value: [primitive(4), primitive(8)] }), undefined)
++    assert.equal(choose(inner, { ...primitive(4), cNumericTaint: true }), undefined)
++    for (const alternative of [
++      local('y', 'volatile int'), local('y', 'unsigned int'), { ...y, type: 'CallExpression' },
++      { ...y, type: 'UpdateExpression' }, { ...y, _meta: { ...y._meta, cFamilySymbol: {} } },
++    ]) assert.equal(choose({ ...inner, alternative }, primitive(4)), undefined)
++    assert.equal(choose({ ...inner, test: { ...inner.test, operator: '+' } }, primitive(4)), undefined)
++    assert.equal(choose({ ...inner, test: { ...inner.test, type: 'CallExpression' } }, primitive(4)), undefined)
++    analyzer.flow.uncertainWrites = new Set(['y'])
++    assert.equal(choose(inner, primitive(4)), undefined)
++  })
++
++  it('proves implications only between stable comparisons of the same input', () => {
++    const parameter = {}
++    const literal = (value: number) => ({ type: 'Literal', value, vtype: 'primitive',
++      _meta: { clang: { kind: 'IntegerLiteral', type: 'int' } } })
++    const earlier = literal(1), later = literal(3)
++    const order = { vtype: 'union', value: [earlier, later] }
++    const create = (operator: string, bound: number, input: object, result: any = order) => {
++      const test = { type: 'BinaryExpression', operator, left: { vtype: 'uninitialized' }, right: literal(bound) }
++      return indexCondition({ test, consequent: earlier, alternative: later }, test, result, input)
++    }
++    const ops = ['<', '<=', '>', '>=', '==', '!=']
++    const guards: IndexCondition[] = []
++    for (const op of ops) for (const n of [0, 1, 2, 5]) guards.push(create(op, n, parameter)!)
++    // Enumerate a whole domain on both sides of all test boundaries. No
++    // general implication follows where the previous result can be either.
++    for (const prior of guards) for (const current of guards) for (const select of [false, true]) {
++      const possible = new Set<boolean>()
++      for (let i = -20; i <= 20; ++i)
++        if (current.compare(i, current.bound) === select) possible.add(prior.compare(i, prior.bound))
++      assert.equal(impliedArm(prior, current, select), possible.size === 1 ? [...possible][0] : undefined)
++    }
++    assert.equal(impliedArm(guards[0], { ...guards[0], input: {} }, true), undefined)
++    assert.equal(create('==', 2, parameter, { ...order, value: [later, earlier] }), undefined)
++    assert.equal(create('==', 2, parameter, { ...order, value: [later] }), undefined)
++    assert.equal(create('==', 2, parameter, { ...order, cNumericTaint: true }), undefined)
++  })
++
++  it('rejects a mutable, escaping or volatile parameter as a shared guard', () => {
++    const id = () => ({ type: 'Identifier', name: 'k', _meta: { clangDeclarationId: 'p' } })
++    const test = () => ({ type: 'BinaryExpression', operator: '>', left: id(),
++      _meta: { clang: { kind: 'BinaryOperator' } }, right: { type: 'Literal', value: 1 } })
++    const stable = (type: string, extra?: any) => {
++      const index = new CTypeIndex()
++      const a = test(), b = test()
++      index.annotate({ body: [{ type: 'FunctionDefinition', parameters: [
++        { id: id(), _meta: { clang: { kind: 'ParmVarDecl', type, id: 'p' } } },
++      ], body: [a, extra, b] }] })
++      assert.equal(index.stableComparisons.has(a), index.stableComparisons.has(b))
++      return index.stableComparisons.has(a)
++    }
++    assert.equal(stable('int'), true)
++    assert.equal(stable('const int'), true)
++    for (const t of ['int &', 'volatile int', 'double', 'int *']) assert.equal(stable(t), false)
++    for (const use of [{ type: 'AssignmentExpression', left: id() }, { type: 'ReferenceExpression', argument: id() },
++      { type: 'UnaryExpression', operator: '++', argument: id() }, { type: 'CallExpression', arguments: [id()] }])
++      assert.equal(stable('int', use), false)
++  })
++
+   it('bounds evaluated index arithmetic and preserves labelled, wrapping and target-specific results', () => {
+     const analyzer = Object.create(CFamilyAnalyzer.prototype)
+     analyzer.processInstruction = () => { throw new Error('an index was replayed') }
+@@ -388,6 +512,35 @@ describe('C expression and storage semantics', function () {
+     assert.equal(joinTargets(Array.from({ length: 16 }, (_, i) => at(i)), at(16)), undefined)
+   })
+ 
++  it('tracks a saved finite index by identity and resolves all candidate array offsets', () => {
++    const analyzer = Object.create(CFamilyAnalyzer.prototype)
++    analyzer.arrayStorage = new WeakMap()
++    analyzer.arrayCursors = new WeakMap()
++    const array = () => ({ qid: 'arr', vtype: 'object',
++      ast: { node: { _meta: { isArray: true, clang: { type: 'int[5]' } } } } })
++    const arr = array(), ptr = {}
++    analyzer.arrayCursors.set(ptr, { array: arr, offset: 2, length: 5, type: 'int*' })
++    const union = (...ns: number[]) => ({ vtype: 'union', value: ns.map(value => ({
++      type: 'Literal', vtype: 'primitive', value,
++    })) })
++    const saved = union(0, 2)
++    const slots = (scope: any, key: any) => analyzer.indexTargets(scope, key, {})
++    const cells = slots(arr, saved)
++    assert.deepEqual(cells.map((c: any) => c.node.value), [0, 2])
++    assert.equal(slots(arr, saved), cells)
++    assert.notEqual(slots(arr, union(0, 2)), cells)
++    assert.notEqual(slots(array(), saved), cells)
++    assert.deepEqual(slots(ptr, saved).map((c: any) => c.node.value), [2, 4])
++    assert.deepEqual(slots(ptr, union(-2, 0)).map((c: any) => c.node.value), [0, 2])
++    assert.equal(slots(arr, union(1, 1)).node.value, 1)
++    assert.equal(slots(arr, union(-1, 1)), undefined)
++    assert.equal(slots(ptr, union(0, 3)), undefined)
++    assert.equal(slots({}, saved), undefined)
++    assert.equal(slots(arr, { ...saved, isTuple: true }), undefined)
++    saved.value[0].value = 1
++    assert.notEqual(slots(arr, saved), cells)
++  })
++
+   it('keeps a weak store at either cell, but a precise read through that same saved reference', () => {
+     const registry = require('../../../src/util/global-registry')
+     const SymbolTable = require('../../../src/engine/analyzer/common/symbol-table-manager')
+@@ -397,6 +550,7 @@ describe('C expression and storage semantics', function () {
+       const { PrimitiveValue } = require('../../../src/engine/analyzer/common').valueUtil.ValueUtil
+       const analyzer = Object.create(CFamilyAnalyzer.prototype)
+       analyzer.possibleWrites = new WeakMap()
++      analyzer.referenceSequence = 0
+       const id = (name: string) => ({ type: 'Identifier', name })
+       const literal = (n: number) => new PrimitiveValue('frame', 'v' + n, n, 'number', 'Literal')
+       const store = new Map([['x', literal(14)], ['y', literal(16)]])
+@@ -423,6 +577,48 @@ describe('C expression and storage semantics', function () {
+     }
+   })
+ 
++  it('reads the first selected element after a second possibly overlapping store', () => {
++    const registry = require('../../../src/util/global-registry')
++    const SymbolTable = require('../../../src/engine/analyzer/common/symbol-table-manager')
++    const previous = registry.getGlobalSymbolTable()
++    registry.setGlobalSymbolTable(new SymbolTable())
++    try {
++      const { PrimitiveValue } = require('../../../src/engine/analyzer/common').valueUtil.ValueUtil
++      const analyzer = Object.create(CFamilyAnalyzer.prototype)
++      analyzer.referenceSequence = 0
++      analyzer.possibleWrites = new WeakMap()
++      analyzer.indexConditions = new WeakMap()
++      const literal = (n: number) => new PrimitiveValue('frame', 'v' + n, n, 'number', 'Literal')
++      const store = [literal(17), literal(19), literal(23)]
++      analyzer.readLocation = (cell: any) => cell.scope[cell.node.value]
++      analyzer.writePointee = (cell: any, v: any) => { cell.scope[cell.node.value] = v }
++      const input = {}
++      const guard = (bound: number, yes: number, no: number) => {
++        const cells = [yes, no].map(n => ({ scope: store, member: true, node: literal(n) }))
++        analyzer.indexConditions.set(cells, { input, bound, yes, no, compare: (a: number, b: number) => a < b })
++        return cells
++      }
++      const i = guard(5, 0, 1)
++      const j = guard(2, 0, 1)
++      const node = { type: 'Identifier', name: 'index' }
++      const read = (cells: any[]) => {
++        const v = analyzer.readChoices(cells, {}, node)
++        return v.vtype === 'union' ? [...new Set(v.value.map((p: any) => p.value))].sort() : [v.value]
++      }
++      analyzer.writeTarget(i, literal(41), {}, node)
++      analyzer.writeTarget(j, literal(53), {}, node)
++      // Same slot for n < 2 and n >= 5, different slots for 2 <= n < 5.
++      assert.deepEqual(read(i), [41, 53])
++      assert.deepEqual(read(j), [53])
++      assert.deepEqual(read(guard(5, 0, 2)), [23, 41, 53])
++      store[0] = literal(67)
++      assert.deepEqual(read(i), [53, 67])
++      assert.deepEqual(read(j), [53, 67])
++    } finally {
++      registry.setGlobalSymbolTable(previous)
++    }
++  })
++
+   it('never invokes an unresolved reference-returning call twice to store a result', () => {
+     const analyzer = Object.create(CFamilyAnalyzer.prototype)
+     const call = { type: 'CallExpression', _meta: { clangLvalueCall: true } }
+diff --git a/test/c-family/parser/test-clang-uast.ts b/test/c-family/parser/test-clang-uast.ts
+index 216e14a..02a98f6 100644
+--- a/test/c-family/parser/test-clang-uast.ts
++++ b/test/c-family/parser/test-clang-uast.ts
+@@ -1910,6 +1910,21 @@ describe('experimental Clang AST to UAST', function () {
+     }
+   })
+ 
++  it('schedules cleanup for const pointers and known enum fields without guessing opaque layouts', () => {
++    const code = `
++      enum class Mode { Run };
++      struct Counter { int *const p; const Mode m; ~Counter() { ++*p; } };
++      struct Nested { Counter item; ~Nested() { } };
++      void run(int* p) { Counter a{p,Mode::Run}; Nested b{{p,Mode::Run}}; }`
++    for (const mode of ['auto', 'off'] as const) {
++      const tree = dumpLanguage('enum-cleanup-' + mode, code, 'cpp', 'c++17', [], true, mode)
++      const body = walk(tree, 'FunctionDefinition').find(f => f.id?.name === 'run').body
++      const cleanup = walk(body, 'CallExpression').filter(call => call._meta.clangAutomaticDestructor)
++      assert.deepStrictEqual(cleanup.map(c => c.callee.object.name), ['a'])
++      assert.strictEqual(cleanup[0].callee._meta.clangDestructorOwner, 'Counter')
++    }
++  })
++
+   it('distinguishes a hidden exception copy input from ordinary initializers and catch references', () => {
+     const tree = dumpCpp('catch-copy', `
+       struct Copy {
+@@ -3412,6 +3427,30 @@ describe('experimental Clang AST to UAST', function () {
+     assert.strictEqual(ast._meta.clangBackend.unsupported.cpp_baseclass_semantics, undefined)
+   })
+ 
++  it('matches top-level const on by-value overrides while preserving pointee and method qualifiers', () => {
++    const code = `
++      enum class Label { Run };
++      struct Base {
++        bool enabled;
++        explicit Base(bool b): enabled(b) {}
++        virtual void tick(const Label) {}
++        virtual void tick(const Label*) {}
++        virtual void read() const {}
++      };
++      struct Step : Base { Step():Base(false){} void tick(Label) override {} };
++      struct Pointer : Base { Pointer():Base(false){} void tick(Label*) {} };
++      struct Method : Base { Method():Base(false){} void read() {} };`
++    for (const mode of ['auto', 'off'] as const) {
++      const tree = dumpLanguage('override-by-value-' + mode, code, 'cpp', 'c++17', [], true, mode)
++      const cls = (name: string) => walk(tree, 'ClassDefinition').find(c => c.id?.name === name)
++      assert.strictEqual(cls('Step')._meta.clangInheritance, 'single_nonvirtual')
++      const constructors = walk(cls('Step'), 'MemberAccess').filter(m => m._meta.clangBaseConstructor)
++      assert.deepStrictEqual(constructors.map(m => m._meta.clangBaseConstructor), ['Base'])
++      for (const name of ['Pointer', 'Method'])
++        assert.strictEqual(cls(name)._meta.clangInheritanceGap, 'hidden_member')
++    }
++  })
++
+   it('distinguishes virtual overrides from name hiding and preserves unresolved constructor diagnostics', () => {
+     const source = path.join(directory, 'override-and-construct.cpp')
+     fs.writeFileSync(source, `struct Base {virtual int f(int) const=0;};
+@@ -3568,6 +3607,43 @@ describe('experimental Clang AST to UAST', function () {
+     }
+   })
+ 
++  it('keeps the integer promotion of a C++ boolean separate from its truth conversion', () => {
++    const code = `int result(int x, bool y) { int a = !x, b = y, c = x; return a+b+c; }`
++    for (const mode of ['auto', 'off'] as const) {
++      const tree = dumpLanguage('bool-value-' + mode, code, 'cpp', 'c++17', [], true, mode)
++      const body = walk(tree, 'FunctionDefinition').find(f => f.id?.name === 'result').body
++      const variables = walk(body, 'VariableDeclaration')
++      assert.deepStrictEqual(variables.filter(v => v.init?._meta.clangBooleanToInteger).map(v => v.id.name), ['a', 'b'])
++      assert.strictEqual(variables[0].init.expression.argument._meta.clangIntegralToBoolean, true)
++      assert.strictEqual(variables[0].init.expression.operator, '!')
++      assert.strictEqual(variables[1].init.expression.name, 'y')
++      assert.strictEqual(variables[2].init.name, 'x')
++    }
++  })
++
++  it('proves reference origins on concrete function template instances only', () => {
++    const code = `
++      template<class T> T& element(T& v) { return v; }
++      template<class T> T copy(T& v) { return v; }
++      template<class T> T& other(T&) { static T unrelated{}; return unrelated; }
++      void use(int& n) {
++        int& ref = element(n);
++        int value = copy(n);
++        int& independent = other(n);
++      }`
++    for (const mode of ['auto', 'off'] as const) {
++      const tree = dumpLanguage('template-origin-' + mode, code, 'cpp', 'c++17', [], true, mode)
++      const defs = walk(tree, 'FunctionDefinition')
++      const concrete = defs.find(f => f.id?.name === 'element' && f.parameters[0]._meta.clangWritableReference)
++      assert.ok(concrete)
++      assert.deepStrictEqual(defs.filter(f => f._meta.clangReferenceResult).map(f => f._meta.clang.id),
++        [concrete._meta.clang.id])
++      const calls = walk(defs.find(f => f.id?.name === 'use').body, 'CallExpression')
++      assert.deepStrictEqual(calls.map(n => n._meta.clangReferenceResult), ['parameter', undefined, undefined])
++      assert.strictEqual(calls[0].callee._meta.clangDeclarationId, concrete._meta.clang.id)
++    }
++  })
++
+   it('distinguishes direct, selected and displaced returned elements without substituting a fixed index', () => {
+     const code = `
+       char *&slot(int, char **);
+diff --git a/src/engine/analyzer/c-family/c/integer-choice.ts b/src/engine/analyzer/c-family/c/integer-choice.ts
+new file mode 100644
+index 0000000..bba7048
+--- /dev/null
++++ b/src/engine/analyzer/c-family/c/integer-choice.ts
+@@ -0,0 +1,165 @@
++import { integerTypeOf } from './element-offset'
++
++// A union here means alternatives, not a tuple. Never discard an unknown
++// alternative, use a symbolic property's key, or take a prefix of a large set.
++function unlabelled(v: any): boolean {
++  return !!v && !v.cNumericTaint && !v.taint?.isTainted && !v.taint?.isTaintedRec
++}
++
++export function integerChoices(value: any): number[] | undefined {
++  if (!unlabelled(value)) return
++  const values = value.vtype === 'union' && !value.isTuple ? value.value : [value]
++  if (!Array.isArray(values) || !values.length || values.length > 16) return
++  const result: number[] = []
++  for (const part of values) {
++    if (part?.vtype !== 'primitive' || part.type !== 'Literal' || !unlabelled(part) ||
++        !Number.isSafeInteger(part.value) || Math.abs(part.value) > 32767) return
++    if (!result.includes(part.value)) result.push(part.value)
++  }
++  return result
++}
++
++function localInteger(expr: any, uncertain?: Set<string>): boolean {
++  const meta = expr?._meta
++  return expr?.type === 'Identifier' && meta?.clang?.kind === 'DeclRefExpr' &&
++    !!meta.clangDeclarationId && !meta.cFamilySymbol && !uncertain?.has(meta.clangDeclarationId)
++}
++
++// The common analyzer already evaluated the selection. Reuse that value
++// only for small pure trees with the same signed int type throughout.
++// Never execute a condition or either arm again. Bound the walk even for
++// macros which repeatedly substitute the expression into several places.
++function pureSelection(expr: any, uncertain?: Set<string>): boolean {
++  let remaining = 32
++  function valid(node: any): boolean {
++    const clang = node?._meta?.clang
++    if (--remaining < 0 || !/^(?:const )?int$/.test(clang?.type) ||
++        !/^(?:const )?int$/.test(integerTypeOf(node))) return false
++    if (localInteger(node, uncertain)) return true
++    if (node.type === 'Literal') return clang.kind === 'IntegerLiteral' && Number.isSafeInteger(node.value)
++    const test = node.test
++    return node.type === 'ConditionalExpression' && clang.kind === 'ConditionalOperator' &&
++      test?.type === 'BinaryExpression' && test._meta?.clang?.kind === 'BinaryOperator' &&
++      ['int', 'bool'].includes(test._meta.clang.type) && relations.has(test.operator) &&
++      valid(test.left) && valid(test.right) && valid(node.consequent) && valid(node.alternative)
++  }
++  return valid(expr)
++}
++
++function operand(expr: any, value: any, uncertain?: Set<string>): number[] | undefined {
++  const type = integerTypeOf(expr)
++  if (!/^(?:const )?(?:unsigned )?(?:short|int|long|long long)$/.test(type)) return
++  if (expr.type === 'Literal') {
++    if (expr._meta?.clang?.kind !== 'IntegerLiteral' || expr.value !== value?.value || value?.vtype !== 'primitive') return
++  } else if (expr.type === 'ConditionalExpression') {
++    if (!pureSelection(expr, uncertain)) return
++  } else if (expr.type === 'AssignmentExpression') {
++    // A compound expression returns the stored value. The caller already
++    // performed the write. Do not read or update the destination again.
++    if (type !== 'int' || expr._meta?.clang?.kind !== 'CompoundAssignOperator' ||
++        !localInteger(expr.left, uncertain) || integerTypeOf(expr.left) !== 'int' ||
++        value?.vtype !== 'primitive') return
++  } else if (!localInteger(expr, uncertain)) return
++  const numbers = integerChoices(value)
++  if (numbers && (!type.includes('unsigned') || numbers.every(n => n >= 0))) return numbers
++}
++
++type Relation = (a: number, b: number) => boolean
++const relations: ReadonlyMap<string, Relation> = new Map([
++  ['<', (a, b) => a < b], ['<=', (a, b) => a <= b],
++  ['>', (a, b) => a > b], ['>=', (a, b) => a >= b],
++  ['==', (a, b) => a === b], ['!=', (a, b) => a !== b],
++])
++
++/** Restrict a branch only if every possible pair agrees. In the absence
++ * of a shared immutable input the full Cartesian product is conservative. */
++export function comparisonChoice(expr: any, result: any, uncertain?: Set<string>,
++                                 guards?: WeakMap<object, IndexCondition>): boolean | undefined {
++  if (expr?.type !== 'BinaryExpression' || expr._meta?.clang?.kind !== 'BinaryOperator' ||
++      !['int', 'bool'].includes(expr._meta.clang.type) || result?.type !== 'BinaryExpression' ||
++      result.operator !== expr.operator || !unlabelled(result)) return
++  const compare = relations.get(expr.operator)
++  if (!compare) return
++  const left = operand(expr.left, result.left, uncertain)
++  const right = operand(expr.right, result.right, uncertain)
++  if (!left || !right) return
++  // Conversions between signed and unsigned types can change a negative
++  // value. A nonnegative small integer is representable in either type.
++  if ((integerTypeOf(expr.left).includes('unsigned') && right.some(n => n < 0)) ||
++      (integerTypeOf(expr.right).includes('unsigned') && left.some(n => n < 0))) return
++  const pairs = correlatedIntegers(expr, result, guards, uncertain)
++  if (pairs) {
++    const first = compare(...pairs[0])
++    return pairs.every(pair => compare(...pair) === first) ? first : undefined
++  }
++  const first = compare(left[0], right[0])
++  for (const a of left) for (const b of right) if (compare(a, b) !== first) return
++  return first
++}
++
++export interface IndexCondition {
++  input: object
++  compare: Relation
++  bound: number
++  yes: number
++  no: number
++}
++
++// The caller has already proved that the parameter is used only in
++// comparisons. Record arm order only when both alternatives survived.
++export function indexCondition(node: any, test: any, result: any, input: object): IndexCondition | undefined {
++  const { operator, right } = node.test
++  const compare = relations.get(operator)
++  const literal = (n: any) => n?.type === 'Literal' && n._meta?.clang?.kind === 'IntegerLiteral' &&
++    n._meta.clang.type === 'int' && Number.isSafeInteger(n.value) && n.value >= 0 && n.value <= 32767
++  if (!compare || test?.type !== 'BinaryExpression' || test.operator !== operator ||
++      !unlabelled(test) || !unlabelled(test.left) || !unlabelled(test.right) ||
++      !literal(right) || !literal(node.consequent) || !literal(node.alternative)) return
++  const values = integerChoices(result)
++  if (values?.length !== 2 || values[0] !== node.consequent.value || values[1] !== node.alternative.value) return
++  return { input, compare, bound: right.value, yes: values[0], no: values[1] }
++}
++
++/** On the selected side of the new test, which side of the old test
++ * must hold? A pair of integer comparisons can change truth only at
++ * their two thresholds. Test each endpoint and both adjacent intervals. */
++export function impliedArm(old: IndexCondition, current: IndexCondition, takeTrue: boolean): boolean | undefined {
++  if (old.input !== current.input) return
++  let arm: boolean | undefined
++  for (const bound of [old.bound, current.bound]) {
++    for (const n of [bound - 1, bound, bound + 1]) {
++      if (current.compare(n, current.bound) !== takeTrue) continue
++      const previous = old.compare(n, old.bound)
++      if (arm !== undefined && previous !== arm) return
++      arm = previous
++    }
++  }
++  return arm
++}
++
++/** Preserve joint outcomes of two selections on one stable parameter.
++ * Per-variable unions alone cannot distinguish (10,1)/(20,2) from
++ * (10,2)/(20,1). Refuse stale, symbolic or relabelled alternatives. */
++export function correlatedIntegers(expr: any, result: any, guards?: WeakMap<object, IndexCondition>,
++                                   uncertain?: Set<string>): [number, number][] | undefined {
++  if (!guards || expr?._meta?.clang?.kind !== 'BinaryOperator' || result?.type !== 'BinaryExpression' ||
++      expr.operator !== result.operator || !unlabelled(result)) return
++  const selection = (read: any, value: any) => {
++    const guard = guards.get(value)
++    if (!guard || !localInteger(read, uncertain) || !/^(?:const )?int$/.test(integerTypeOf(read))) return
++    const choices = integerChoices(value)
++    if (choices?.length === 2 && choices[0] === guard.yes && choices[1] === guard.no) return guard
++  }
++  const left = selection(expr.left, result.left)
++  if (!left) return
++  const right = selection(expr.right, result.right)
++  if (!right || left.input !== right.input) return
++  const pairs: [number, number][] = []
++  for (const arm of [true, false]) {
++    const x = arm ? left.yes : left.no
++    const y = impliedArm(right, left, arm)
++    if (y !== false) pairs.push([x, right.yes])
++    if (y !== true) pairs.push([x, right.no])
++  }
++  return pairs
++}
+diff --git a/test/c-family/analyzer/test-c-logical-semantics.ts b/test/c-family/analyzer/test-c-logical-semantics.ts
+new file mode 100644
+index 0000000..326b2d0
+--- /dev/null
++++ b/test/c-family/analyzer/test-c-logical-semantics.ts
+@@ -0,0 +1,283 @@
++import * as assert from 'node:assert/strict'
++import { afterEach, beforeEach, describe, it } from 'mocha'
++import CFamilyAnalyzer = require('../../../src/engine/analyzer/c-family/c-family-analyzer')
++import { comparisonChoice, correlatedIntegers, indexCondition } from '../../../src/engine/analyzer/c-family/c/integer-choice'
++import { foldConstant } from '../../../src/engine/analyzer/c-family/c/c-const-eval'
++import { PrimitiveValue } from '../../../src/engine/analyzer/common/value/primitive'
++import { Scoped } from '../../../src/engine/analyzer/common/value/scoped'
++
++const MemState = require('../../../src/engine/analyzer/common/memState')
++const SymbolTable = require('../../../src/engine/analyzer/common/symbol-table-manager')
++const registry = require('../../../src/util/global-registry')
++
++const local = (id: string, type = 'int') => ({
++  type: 'Identifier', name: id, _meta: { clang: { type, kind: 'DeclRefExpr' }, clangDeclarationId: id },
++})
++const literal = (n: number) => new PrimitiveValue('scope', String(n), n, 'number', 'Literal', undefined)
++const binary = (operator: string, type: string, left: any, right: any) => ({
++  type: 'BinaryExpression', operator, left, right, _meta: { clang: { kind: 'BinaryOperator', type } },
++})
++
++describe('C and C++ built-in logical operators', () => {
++  for (const type of ['int', 'bool']) {
++    for (const operator of ['&&', '||']) {
++      it(`evaluates only required operands in order for ${type} ${operator}`, () => {
++        for (const input of [0, -2]) {
++          for (const rhs of [0, 7]) {
++            const analyzer = Object.create(CFamilyAnalyzer.prototype)
++            analyzer.flow = {}
++            const visits: string[] = []
++            const left = local('l')
++            const right = local('r')
++            const op = binary(operator, type, left, right)
++            const takeRight = (operator === '&&') === Boolean(input)
++            let notified = 0
++            analyzer.processInstruction = (_: any, node: any) => {
++              visits.push(node.name)
++              assert.ok(node === left || node === right)
++              return literal(node === left ? input : rhs)
++            }
++            analyzer.checkerManager = {
++              checkAtBinaryOperation(_: any, _scope: any, expr: any, _state: any, data: any) {
++                assert.equal(expr, op)
++                assert.equal(data.newNode.left.value, input)
++                assert.equal(data.newNode.right.value, rhs)
++                notified++
++              },
++            }
++            const result = analyzer.processBinaryExpression({ qid: 'scope' }, op, {})
++            assert.deepEqual(visits, takeRight ? ['l', 'r'] : ['l'])
++            assert.equal(notified, Number(takeRight))
++            const value = Boolean(takeRight ? rhs : input)
++            assert.equal(result.value, type === 'int' ? Number(value) : value)
++          }
++        }
++      })
++    }
++  }
++})
++
++const integer = (n: number) => ({
++  type: 'Literal', value: n, _meta: { clang: { type: 'int', kind: 'IntegerLiteral' } },
++})
++
++const relations: Record<string, (a: number, b: number) => boolean> = {
++  '<': (a, b) => a < b, '<=': (a, b) => a <= b, '==': (a, b) => a === b,
++  '>': (a, b) => a > b, '>=': (a, b) => a >= b, '!=': (a, b) => a !== b,
++}
++
++function choice(input: object, operator: string, bound: number, yes: number, no: number) {
++  const test = binary(operator, 'int', local('arg'), integer(bound))
++  const value = { vtype: 'union', value: [literal(yes), literal(no)] }
++  const condition = indexCondition({ test, consequent: integer(yes), alternative: integer(no) },
++    { ...test, left: { vtype: 'symbol' }, right: literal(bound) }, value, input)
++  assert.ok(condition)
++  return { value, condition }
++}
++
++describe('joint values of two integer selections', () => {
++  it('matches direct enumeration for all 36 ordered operator pairs at five nearby boundaries', () => {
++    const input = {}
++    for (const [op1, cmp1] of Object.entries(relations)) {
++      for (const [op2, cmp2] of Object.entries(relations)) {
++        for (const bound of [0, 1, 2, 3, 4]) {
++          const first = choice(input, op1, 2, 10, 20)
++          const second = choice(input, op2, bound, 1, 2)
++          const guards = new WeakMap([[first.value, first.condition], [second.value, second.condition]])
++          const expr = binary('+', 'int', local('x'), local('y'))
++          const result = { ...expr, left: first.value, right: second.value }
++          const pairs = correlatedIntegers(expr, result, guards)
++          // Independent exhaustive domain for these thresholds, including the
++          // interval strictly below the smallest and above the largest one.
++          const expected = new Set<number>()
++          for (let n = -2; n <= 6; n++) expected.add((cmp1(n, 2) ? 10 : 20) + (cmp2(n, bound) ? 1 : 2))
++          assert.ok(pairs)
++          assert.deepEqual(pairs.map(([x, y]) => x + y).sort(), [...expected].sort(), op1 + '/' + op2 + '/' + bound)
++        }
++      }
++    }
++  })
++
++  it('only eliminates impossible pairs while both variables keep the original choices', () => {
++    const input = {}
++    const a = choice(input, '<', 3, 10, 20)
++    const b = choice(input, '>=', 3, 20, 10)
++    const op = binary('==', 'bool', local('x'), local('y'))
++    const saved = { ...op, left: a.value, right: b.value }
++    const guards = new WeakMap([[a.value, a.condition], [b.value, b.condition]])
++    assert.equal(comparisonChoice(op, saved, undefined, guards), true)
++    assert.equal(comparisonChoice(op, saved), undefined)
++    assert.equal(comparisonChoice(op, saved, new Set(['y']), guards), undefined)
++    assert.equal(correlatedIntegers(op, { ...saved, operator: '!=' }, guards), undefined)
++    assert.equal(correlatedIntegers(op, { ...saved, cNumericTaint: true }, guards), undefined)
++    for (const left of [local('x', 'volatile int'), local('x', 'unsigned int'), { ...local('x'), _meta: {} }])
++      assert.equal(correlatedIntegers({ ...op, left }, saved, guards), undefined)
++    guards.set(b.value, { ...b.condition, input: {} })
++    assert.equal(comparisonChoice(op, saved, undefined, guards), undefined)
++    guards.set(b.value, b.condition)
++    b.value.value.reverse()
++    assert.equal(correlatedIntegers(op, saved, guards), undefined)
++    b.value.value.reverse()
++    Object.assign(b.value.value[0], { cNumericTaint: true })
++    assert.equal(correlatedIntegers(op, saved, guards), undefined)
++  })
++})
++
++describe('C and C++ conditional expression stores', () => {
++  let previous: any
++  beforeEach(() => {
++    previous = registry.getGlobalSymbolTable()
++    registry.setGlobalSymbolTable(new SymbolTable())
++  })
++  afterEach(() => registry.setGlobalSymbolTable(previous))
++
++  function fork(state: any): any[] {
++    const pair = MemState.forkStates(state)
++    for (const arm of pair) arm.expressionArm = true
++    return pair
++  }
++
++  for (const side of [0, 1]) {
++    it(`starts both arms from the original value, even after a second store on arm ${side}`, () => {
++      const scope = new Scoped('', { sid: 'test', qid: 'test', parent: null })
++      scope.value.n = literal(7)
++      const pair = fork({ brs: '', br_index: 0, pcond: [] })
++      MemState.writeValue(scope.value, 'n', literal(9), pair[side], scope)
++      MemState.writeValue(scope.value, 'n', literal(11), pair[side], scope)
++      assert.equal(MemState.loadForkedValue(scope.value.n, pair[side]).value, 11)
++      assert.equal(MemState.loadForkedValue(scope.value.n, pair[1 - side]).value, 7)
++      MemState.unionValues([scope, scope], pair, '')
++      assert.deepEqual(scope.value.n.value.map((v: any) => v.value).sort((a: number, b: number) => a - b), [7, 11])
++    })
++
++    it(`joins only the inner expression and preserves the enclosing sibling on arm ${side}`, () => {
++      const scope = new Scoped('', { sid: 'test', qid: 'test', parent: null })
++      scope.value.n = literal(7)
++      const pair = fork({ brs: '', br_index: 0, pcond: [] })
++      const inner = fork(pair[side])
++      MemState.writeValue(scope.value, 'n', literal(10), inner[0], scope)
++      assert.equal(MemState.loadForkedValue(scope.value.n, inner[1]).value, 7)
++      MemState.writeValue(scope.value, 'n', literal(6), inner[1], scope)
++      MemState.unionValues([scope, scope], inner, pair[side].brs)
++      assert.equal(MemState.loadForkedValue(scope.value.n, pair[1 - side]).value, 7)
++      MemState.writeValue(scope.value, 'n', literal(11), pair[1 - side], scope)
++      MemState.unionValues([scope, scope], pair, '')
++      assert.deepEqual(scope.value.n.value.map((v: any) => v.value).sort((a: number, b: number) => a - b), [6, 10, 11])
++    })
++  }
++})
++
++describe('scalar conversions and receiver identity', () => {
++  const scope = { qid: 'same-scope' }
++
++  it('applies the target width before folding a guard or skipping an operand', () => {
++    for (const bits of [8, 16, 32]) {
++      const cast = (n: number, unsigned = true) => ({
++        type: 'CastExpression', expression: integer(n), _meta: { clangIntegerCast: { bits, unsigned } },
++      })
++      const modulus = 2 ** bits
++      assert.equal(foldConstant(cast(modulus)), 0)
++      assert.equal(foldConstant(cast(modulus + 1)), 1)
++      assert.equal(foldConstant(cast(-1)), modulus - 1)
++      assert.equal(foldConstant(cast(modulus - 1, false)), -1)
++      assert.equal(foldConstant(binary('&&', 'int', cast(modulus), { type: 'CallExpression' })), 0)
++      assert.equal(foldConstant(binary('||', 'int', cast(modulus), { type: 'CallExpression' })), undefined)
++      assert.equal(foldConstant(cast(Number.MAX_SAFE_INTEGER + 1)), undefined)
++      assert.equal(foldConstant({ ...cast(9), expression: { type: 'CallExpression' } }), undefined)
++    }
++    assert.equal(foldConstant({ type: 'CastExpression', expression: integer(256),
++      _meta: { clangIntegerCast: { bits: 7, unsigned: true } } }), undefined)
++  })
++
++  it('does not alias different conversions within one scope or evaluate their operands twice', () => {
++    const analyzer = Object.create(CFamilyAnalyzer.prototype)
++    let visits = 0
++    let current: any
++    analyzer.processInstruction = (_: any, node: any) => {
++      assert.equal(node.name, 'x')
++      visits++
++      return current
++    }
++    const cast = (meta: any, value: any, type = 'int') => {
++      current = value
++      return analyzer.processCastExpression(scope, {
++        type: 'CastExpression', expression: local('x', type), _meta: meta,
++      }, {})
++    }
++    const byte = { clangIntegerCast: { bits: 8, unsigned: true } }
++    const values = [257, 259, 257].map(n => cast(byte, literal(n)))
++    assert.deepEqual(values.map(v => v.value), [1, 3, 1])
++    assert.notEqual(values[0].qid, values[1].qid)
++    const flags = [42, 0].map(n => cast({ clangIntegralToBoolean: true }, literal(n)))
++    assert.deepEqual(flags.map(v => v.value), [true, false])
++    assert.notEqual(flags[0].qid, flags[1].qid)
++    const numbers = flags.map(v => cast({ clangBooleanToInteger: true }, v, 'bool'))
++    assert.deepEqual(numbers.map(v => v.value), [1, 0])
++    assert.notEqual(numbers[0].qid, numbers[1].qid)
++    assert.equal(visits, 7)
++    const labelled = Object.assign(literal(257), { cNumericTaint: true })
++    assert.equal(cast(byte, labelled), labelled)
++    assert.equal(cast(byte, labelled, 'volatile int'), labelled)
++    const volatile = literal(258)
++    assert.equal(cast(byte, volatile, 'volatile int'), volatile)
++    const flag = Object.assign(flags[0], { cNumericTaint: true })
++    assert.equal(cast({ clangBooleanToInteger: true }, flag, 'bool'), flag)
++  })
++
++  it('preserves the target of a nested object access but still binds an actual method', () => {
++    const analyzer = Object.create(CFamilyAnalyzer.prototype)
++    const outer = { vtype: 'object' }
++    const inner = { vtype: 'object', _this: {} }
++    const initial = inner._this
++    const node = { object: local('box'), _meta: { clang: { kind: 'MemberExpr' } } }
++    assert.equal(analyzer.bindMemberReceiver(inner, outer, node), inner)
++    assert.equal(inner._this, initial)
++    const method = { vtype: 'fclos', _this: undefined }
++    assert.equal(analyzer.bindMemberReceiver(method, inner, node), method)
++    assert.equal(method._this, inner)
++  })
++
++  it('uses the result of an indexed compound guard without evaluating the index again', () => {
++    const analyzer = Object.create(CFamilyAnalyzer.prototype)
++    analyzer.flow = {}
++    analyzer.processInstruction = () => assert.fail('a saved guard must not read or increment the index again')
++    const assignment = (object: any) => ({
++      type: 'AssignmentExpression', operator: '+=',
++      left: { type: 'MemberAccess', computed: true, object,
++        property: { type: 'UnaryExpression', operator: '++', argument: local('i'), isSuffix: true },
++        _meta: { clang: { kind: 'ArraySubscriptExpr', type: 'int' } } },
++      _meta: { clang: { kind: 'CompoundAssignOperator', type: 'int' } },
++    })
++    const array = assignment(local('a', 'int[3]'))
++    assert.equal(analyzer.conditionalChoice(array, literal(6), {}), true)
++    assert.equal(analyzer.conditionalChoice(array, literal(0), {}), false)
++    assert.equal(analyzer.conditionalChoice(assignment(local('p', 'int *')), literal(7), {}), undefined)
++    assert.equal(analyzer.conditionalChoice(assignment(local('b', 'volatile int[3]')), literal(7), {}), undefined)
++    analyzer.flow.uncertainWrites = new Set(['a'])
++    assert.equal(analyzer.conditionalChoice(array, literal(7), {}), undefined)
++  })
++
++  it('does not make a definite choice from a missing owner, uncertain write, library call or labelled value', () => {
++    const analyzer = Object.create(CFamilyAnalyzer.prototype)
++    analyzer.flow = { uncertainWrites: new Set(['stale', 'box.flag']) }
++    const read = (expr: any, value: any = literal(1), state: any = {}) => analyzer.conditionalChoice(expr, value, state)
++    const member = {
++      type: 'MemberAccess', object: local('box', 'Item'), property: local('flag'),
++      _meta: { clang: { kind: 'MemberExpr', type: 'int' } },
++    }
++    assert.equal(read(local('i')), true)
++    assert.equal(read(local('stale')), undefined)
++    assert.equal(read(local('i', 'volatile int')), undefined)
++    assert.equal(read(local('i'), Object.assign(literal(1), { cNumericTaint: true })), undefined)
++    assert.equal(read(local('i'), literal(1), { einfo: { loop_stack: [{}] } }), undefined)
++    assert.equal(read(member), undefined)
++    assert.equal(read({ ...member, object: local('other', 'Item') }), true)
++    assert.equal(read({ ...member, object: { type: 'Identifier', name: 'unknown' } }), undefined)
++    const call = {
++      type: 'CallExpression', callee: { _meta: { cFamilySymbol: { kind: 'function', library: true } } },
++      _meta: { clang: { kind: 'CallExpr', type: 'int' } },
++    }
++    assert.equal(read(call), undefined)
++    assert.equal(read({ ...call, callee: {} }), undefined)
++  })
++})

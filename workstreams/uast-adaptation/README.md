@@ -2,7 +2,15 @@
 
 我们希望让一个 Agent 根据语言特性选择解析器、编写转换器，再用真实项目的验证结果改进 UAST 映射。这里汇集了方法、示例和实验记录。
 
-**最新案例**　[数组写对了，为什么读不出来？](validation-20261221/README.md) Leptonica 的宏先写后读同一元素。R12 算对了写入，读回却是未知。R13 只调整分析器对只读指针的处理。打开[交互对照页](validation-20261221/readings.html)，可切换 152 个程序，逐行对照原生执行和各版本的读数。
+**六库修复复测**　[为什么树导出来了，变量还是旧值？](validation-20261222-repairs/README.md) 1,078 个编译单元全部导出，Assimp 先前缺失的 489 处头文件函数体均已找到。五库 64 处配对读数由 31 处吻合升至 64 处，整库仍有 445 个单元带转换诊断。[逐行看写回结果](validation-20261222-repairs/readings.html)　·　[复核命令](validation-20261222-repairs/replay/README.md)
+
+**修复前的六库基线**　[UAST 导出了哪些结构，调用方读到了什么？](validation-20261221-new-projects/README.md) 当时主文件的五类操作几乎全部对齐，Assimp 的 38 个项目头文件仍有缺失，HDF5 的部分写入还会读到旧值。[旧版离线对照](validation-20261221-new-projects/readings.html)
+
+**组合语义回归**　[语法树没变，为什么读数从 1 变成了 183？](validation-20261221-semantics/README.md) 从 C 的短路求值、同名字段，到 C++ 作用域退出时的两次析构。打开[223 个程序的逐行对照页](validation-20261221-semantics/readings.html)，点“两次析构”切换中间版，或点“只改字段名”看配对复核。
+
+**数组读写**　[两次写入之后，哪个旧值还可能出现？](validation-20261221-branches/README.md) 用 106 个 C/C++ 小程序检验条件与写入位置。打开[逐行对照页](validation-20261221-branches/readings.html)，切换输入，比较实测值、旧版和修复后的候选值。
+
+**只读指针**　[数组写对了，为什么读不出来？](validation-20261221/README.md) Leptonica 的宏先写后读同一元素。R12 算对了写入，读回却是未知。R13 只调整分析器对只读指针的处理。打开[交互对照页](validation-20261221/readings.html)，可切换 152 个程序，逐行对照原生执行和各版本的读数。
 
 **上轮案例**　[调用图里已有这次调用，数组为什么没变？](validation-20261220-references/opensubdiv/README.md) 从 OpenSubdiv 的真实头文件追到构造函数和成员模板，再用换位、共享数组和省略调用检验修复。[十个头文件驱动的交互对照页](validation-20261220-references/opensubdiv/readings.html)和 [137 个小程序的逐行读数](validation-20261220-references/examples.html)均可下载后离线打开。
 
