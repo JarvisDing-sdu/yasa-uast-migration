@@ -1,0 +1,579 @@
+{
+  "release": {
+    "version": "c-family-values-1.0",
+    "scope": "return_value_dependence",
+    "dataset_sha256": "27dd7f0bbf66384de4e2fd37aa93c90d8e6b28b83600f0aeeffb9fbeb1c26800",
+    "base_sha256": "f76bfb1b95818fabfa9372b0132243264cc50ec013758672b60886aec4fbab2c",
+    "protocol_sha256": "057b4fec70ca901fa042ea427d80f5514f6f51f5431cd82206ed68327713a596",
+    "overall": {
+      "items": 200,
+      "scenes": 800,
+      "judgments": 1600,
+      "symbols": 1598,
+      "splits": {
+        "core": 564,
+        "review": 236
+      },
+      "axes": {
+        "accuracy": 372,
+        "completeness": 428
+      },
+      "levels": {
+        "2": 376,
+        "3": 378,
+        "1": 46
+      }
+    },
+    "languages": {
+      "c": {
+        "items": 100,
+        "scenes": 400,
+        "judgments": 800,
+        "symbols": 798,
+        "splits": {
+          "core": 296,
+          "review": 104
+        },
+        "axes": {
+          "accuracy": 176,
+          "completeness": 224
+        },
+        "levels": {
+          "2": 194,
+          "3": 175,
+          "1": 31
+        }
+      },
+      "cpp": {
+        "items": 100,
+        "scenes": 400,
+        "judgments": 800,
+        "symbols": 800,
+        "splits": {
+          "core": 268,
+          "review": 132
+        },
+        "axes": {
+          "accuracy": 196,
+          "completeness": 204
+        },
+        "levels": {
+          "1": 15,
+          "2": 182,
+          "3": 203
+        }
+      }
+    },
+    "cohorts": {
+      "c11-base": {
+        "items": 72,
+        "scenes": 288,
+        "judgments": 576,
+        "symbols": 574,
+        "splits": {
+          "core": 228,
+          "review": 60
+        },
+        "axes": {
+          "accuracy": 120,
+          "completeness": 168
+        },
+        "levels": {
+          "2": 148,
+          "3": 110,
+          "1": 30
+        }
+      },
+      "cpp20": {
+        "items": 100,
+        "scenes": 400,
+        "judgments": 800,
+        "symbols": 800,
+        "splits": {
+          "core": 268,
+          "review": 132
+        },
+        "axes": {
+          "accuracy": 196,
+          "completeness": 204
+        },
+        "levels": {
+          "1": 15,
+          "2": 182,
+          "3": 203
+        }
+      },
+      "c11-extension": {
+        "items": 28,
+        "scenes": 112,
+        "judgments": 224,
+        "symbols": 224,
+        "splits": {
+          "core": 68,
+          "review": 44
+        },
+        "axes": {
+          "completeness": 56,
+          "accuracy": 56
+        },
+        "levels": {
+          "2": 46,
+          "3": 65,
+          "1": 1
+        }
+      }
+    }
+  },
+  "platform": "Linux x86_64",
+  "python": "3.14.4",
+  "grid": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      1
+    ]
+  ],
+  "orders": [
+    "forward",
+    "reverse",
+    "rotate"
+  ],
+  "runs": [
+    {
+      "executables": [
+        "clang",
+        "clang++"
+      ],
+      "compilers": [
+        "Ubuntu clang version 21.1.8 (6ubuntu1)",
+        "Ubuntu clang version 21.1.8 (6ubuntu1)"
+      ],
+      "optimization": "-O0",
+      "extra": [],
+      "builds": [
+        {
+          "cohort": "c11-base",
+          "flags": [
+            "-DUSE_FIRST=0"
+          ],
+          "units": 74,
+          "symbols": 574,
+          "evaluations": 13776
+        },
+        {
+          "cohort": "c11-base",
+          "flags": [
+            "-DUSE_FIRST=1"
+          ],
+          "units": 74,
+          "symbols": 574,
+          "evaluations": 13776
+        },
+        {
+          "cohort": "cpp20",
+          "flags": [],
+          "units": 102,
+          "symbols": 800,
+          "evaluations": 19200
+        },
+        {
+          "cohort": "c11-extension",
+          "flags": [],
+          "units": 29,
+          "symbols": 224,
+          "evaluations": 5376
+        }
+      ],
+      "judgments": 1600,
+      "values_sha256": "c7bbb4c0d15669fdf15a2f9b95b2012905451201d5cb30847abc2ed75a53475c",
+      "elapsed_s": 5.277
+    },
+    {
+      "executables": [
+        "clang",
+        "clang++"
+      ],
+      "compilers": [
+        "Ubuntu clang version 21.1.8 (6ubuntu1)",
+        "Ubuntu clang version 21.1.8 (6ubuntu1)"
+      ],
+      "optimization": "-O2",
+      "extra": [],
+      "builds": [
+        {
+          "cohort": "c11-base",
+          "flags": [
+            "-DUSE_FIRST=0"
+          ],
+          "units": 74,
+          "symbols": 574,
+          "evaluations": 13776
+        },
+        {
+          "cohort": "c11-base",
+          "flags": [
+            "-DUSE_FIRST=1"
+          ],
+          "units": 74,
+          "symbols": 574,
+          "evaluations": 13776
+        },
+        {
+          "cohort": "cpp20",
+          "flags": [],
+          "units": 102,
+          "symbols": 800,
+          "evaluations": 19200
+        },
+        {
+          "cohort": "c11-extension",
+          "flags": [],
+          "units": 29,
+          "symbols": 224,
+          "evaluations": 5376
+        }
+      ],
+      "judgments": 1600,
+      "values_sha256": "c7bbb4c0d15669fdf15a2f9b95b2012905451201d5cb30847abc2ed75a53475c",
+      "elapsed_s": 6.597
+    },
+    {
+      "executables": [
+        "gcc",
+        "g++"
+      ],
+      "compilers": [
+        "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+      ],
+      "optimization": "-O0",
+      "extra": [],
+      "builds": [
+        {
+          "cohort": "c11-base",
+          "flags": [
+            "-DUSE_FIRST=0"
+          ],
+          "units": 74,
+          "symbols": 574,
+          "evaluations": 13776
+        },
+        {
+          "cohort": "c11-base",
+          "flags": [
+            "-DUSE_FIRST=1"
+          ],
+          "units": 74,
+          "symbols": 574,
+          "evaluations": 13776
+        },
+        {
+          "cohort": "cpp20",
+          "flags": [],
+          "units": 102,
+          "symbols": 800,
+          "evaluations": 19200
+        },
+        {
+          "cohort": "c11-extension",
+          "flags": [],
+          "units": 29,
+          "symbols": 224,
+          "evaluations": 5376
+        }
+      ],
+      "judgments": 1600,
+      "values_sha256": "c7bbb4c0d15669fdf15a2f9b95b2012905451201d5cb30847abc2ed75a53475c",
+      "elapsed_s": 5.349
+    },
+    {
+      "executables": [
+        "gcc",
+        "g++"
+      ],
+      "compilers": [
+        "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+      ],
+      "optimization": "-O2",
+      "extra": [],
+      "builds": [
+        {
+          "cohort": "c11-base",
+          "flags": [
+            "-DUSE_FIRST=0"
+          ],
+          "units": 74,
+          "symbols": 574,
+          "evaluations": 13776
+        },
+        {
+          "cohort": "c11-base",
+          "flags": [
+            "-DUSE_FIRST=1"
+          ],
+          "units": 74,
+          "symbols": 574,
+          "evaluations": 13776
+        },
+        {
+          "cohort": "cpp20",
+          "flags": [],
+          "units": 102,
+          "symbols": 800,
+          "evaluations": 19200
+        },
+        {
+          "cohort": "c11-extension",
+          "flags": [],
+          "units": 29,
+          "symbols": 224,
+          "evaluations": 5376
+        }
+      ],
+      "judgments": 1600,
+      "values_sha256": "c7bbb4c0d15669fdf15a2f9b95b2012905451201d5cb30847abc2ed75a53475c",
+      "elapsed_s": 6.4
+    }
+  ],
+  "observations_sha256": "090d569b7eb7b51cdf07034be0f3deec01800e5d1bf16b345e150cd2e16f355a",
+  "controls": {
+    "all_T": {
+      "overall": {
+        "TP": 800,
+        "FP": 800,
+        "FN": 0,
+        "TN": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "F1": 0.6666666666666666,
+        "specificity": 0.0,
+        "accuracy": 0.5,
+        "pairs_passed": 0,
+        "pairs": 800,
+        "pair_rate": 0.0
+      },
+      "languages": {
+        "c": {
+          "pairs_passed": 0,
+          "pairs": 400,
+          "FP": 400,
+          "FN": 0
+        },
+        "cpp": {
+          "pairs_passed": 0,
+          "pairs": 400,
+          "FP": 400,
+          "FN": 0
+        }
+      }
+    },
+    "all_F": {
+      "overall": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 800,
+        "TN": 800,
+        "precision": null,
+        "recall": 0.0,
+        "F1": 0.0,
+        "specificity": 1.0,
+        "accuracy": 0.5,
+        "pairs_passed": 0,
+        "pairs": 800,
+        "pair_rate": 0.0
+      },
+      "languages": {
+        "c": {
+          "pairs_passed": 0,
+          "pairs": 400,
+          "FP": 0,
+          "FN": 400
+        },
+        "cpp": {
+          "pairs_passed": 0,
+          "pairs": 400,
+          "FP": 0,
+          "FN": 400
+        }
+      }
+    },
+    "first_in_each_pair": {
+      "overall": {
+        "TP": 383,
+        "FP": 417,
+        "FN": 417,
+        "TN": 383,
+        "precision": 0.47875,
+        "recall": 0.47875,
+        "F1": 0.47875,
+        "specificity": 0.47875,
+        "accuracy": 0.47875,
+        "pairs_passed": 383,
+        "pairs": 800,
+        "pair_rate": 0.47875
+      },
+      "languages": {
+        "c": {
+          "pairs_passed": 188,
+          "pairs": 400,
+          "FP": 212,
+          "FN": 212
+        },
+        "cpp": {
+          "pairs_passed": 195,
+          "pairs": 400,
+          "FP": 205,
+          "FN": 205
+        }
+      }
+    },
+    "only_k0": {
+      "overall": {
+        "TP": 765,
+        "FP": 0,
+        "FN": 35,
+        "TN": 800,
+        "precision": 1.0,
+        "recall": 0.95625,
+        "F1": 0.9776357827476039,
+        "specificity": 1.0,
+        "accuracy": 0.978125,
+        "pairs_passed": 765,
+        "pairs": 800,
+        "pair_rate": 0.95625
+      },
+      "languages": {
+        "c": {
+          "pairs_passed": 377,
+          "pairs": 400,
+          "FP": 0,
+          "FN": 23
+        },
+        "cpp": {
+          "pairs_passed": 388,
+          "pairs": 400,
+          "FP": 0,
+          "FN": 12
+        }
+      }
+    },
+    "mix_k": {
+      "overall": {
+        "TP": 800,
+        "FP": 711,
+        "FN": 0,
+        "TN": 89,
+        "precision": 0.5294506949040371,
+        "recall": 1.0,
+        "F1": 0.6923409779316313,
+        "specificity": 0.11125,
+        "accuracy": 0.555625,
+        "pairs_passed": 89,
+        "pairs": 800,
+        "pair_rate": 0.11125
+      },
+      "languages": {
+        "c": {
+          "pairs_passed": 57,
+          "pairs": 400,
+          "FP": 343,
+          "FN": 0
+        },
+        "cpp": {
+          "pairs_passed": 32,
+          "pairs": 400,
+          "FP": 368,
+          "FN": 0
+        }
+      }
+    },
+    "answers_replayed": {
+      "overall": {
+        "TP": 800,
+        "FP": 0,
+        "FN": 0,
+        "TN": 800,
+        "precision": 1.0,
+        "recall": 1.0,
+        "F1": 1.0,
+        "specificity": 1.0,
+        "accuracy": 1.0,
+        "pairs_passed": 800,
+        "pairs": 800,
+        "pair_rate": 1.0
+      },
+      "languages": {
+        "c": {
+          "pairs_passed": 400,
+          "pairs": 400,
+          "FP": 0,
+          "FN": 0
+        },
+        "cpp": {
+          "pairs_passed": 400,
+          "pairs": 400,
+          "FP": 0,
+          "FN": 0
+        }
+      }
+    },
+    "answers_inverted": {
+      "overall": {
+        "TP": 0,
+        "FP": 800,
+        "FN": 800,
+        "TN": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "F1": 0.0,
+        "specificity": 0.0,
+        "accuracy": 0.0,
+        "pairs_passed": 0,
+        "pairs": 800,
+        "pair_rate": 0.0
+      },
+      "languages": {
+        "c": {
+          "pairs_passed": 0,
+          "pairs": 400,
+          "FP": 400,
+          "FN": 400
+        },
+        "cpp": {
+          "pairs_passed": 0,
+          "pairs": 400,
+          "FP": 400,
+          "FN": 400
+        }
+      }
+    }
+  }
+}

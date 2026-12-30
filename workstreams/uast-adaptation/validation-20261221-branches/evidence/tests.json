@@ -1,0 +1,51 @@
+{
+  "base": "4741f7861e447722b99a188d450dcc8902b0e078",
+  "signatures": {
+    "before": "7dd803eb1965110a8ffcbf3bdf7a468281649aba7844e4c0d3f31cb1d2e5bec5",
+    "initial": "c8837e8de74bbdc9894bbc5f9a6d288d475db44da1e710091364ed6cf31dacd3",
+    "second": "43c109b13641f7dc371749c71b990ea8d1f70e48a2e2a8426e1e7cea72236cb1",
+    "final": "80f418c351c36aa7713a1aa82475798356adc1259d0a0224d4146d1e1151adfe"
+  },
+  "extractor": "1fded703b130469c459db0073dbff393c9abe6304b67b6938c81b058963995c9",
+  "patch": "b6e269642846b9466d6a60da5b17d861c34eaec4c5351456fb6333624bb1f049",
+  "files": [
+    "test/c-family/analyzer/test-clang-engine.ts",
+    "test/c-family/analyzer/test-c-expression-semantics.ts",
+    "test/engine/branch-value-join.test.ts",
+    "test/c-family/analyzer/test-branch-coverage.ts",
+    "test/callargs/test-callargs.ts",
+    "test/callargs/test-anonymous-callback-nodehash.ts",
+    "test/callargs/test-callback-model.ts"
+  ],
+  "tests": {
+    "analyzer-final": "\n\n  ․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․\n  ․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․\n  ․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․\n  ․․․․․․․․․․․․․․․․․[YASA] qid mutation after construction: \"1\" → \"new-identity\" (vtype=primitive) | at PrimitiveValue.set qid (/home/jarvis/文档/projects/yasa-uast-migration/engine/src/engine/analyzer/common/value/unit.ts:196:25) <- at Context.<anonymous> (/home/jarvis/文档/projects/yasa-uast-migration/engine/test/engine/branch-value-join.test.ts:394:11)\n․[YASA] qid mutation after construction: \"255\" → \"renamed-in-scalar-table\" (vtype=primitive) | at PrimitiveValue.set qid (/home/jarvis/文档/projects/yasa-uast-migration/engine/src/engine/analyzer/common/value/unit.ts:196:25) <- at Context.<anonymous> (/home/jarvis/文档/projects/yasa-uast-migration/engine/test/engine/branch-value-join.test.ts:448:10)\n․․․․․․․․․․․․[YASA] qid mutation after construction: \"7\" → \"renamed-before-observation\" (vtype=primitive) | at PrimitiveValue.set qid (/home/jarvis/文档/projects/yasa-uast-migration/engine/src/engine/analyzer/common/value/unit.ts:196:25) <- at Context.<anonymous> (/home/jarvis/文档/projects/yasa-uast-migration/engine/test/engine/branch-value-join.test.ts:646:11)\n․[YASA] qid mutation after construction: \"1\" → \"changed\" (vtype=primitive) | at PrimitiveValue.set qid (/home/jarvis/文档/projects/yasa-uast-migration/engine/src/engine/analyzer/common/value/unit.ts:196:25) <- at Context.<anonymous> (/home/jarvis/文档/projects/yasa-uast-migration/engine/test/engine/branch-value-join.test.ts:656:11)\n․․․․․․․․․․․․․․․․․․․․․․․․․\n  ․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․\n  ․․․․․․․․․․\n\n  290 passing (6m)\n\n",
+    "types-final": "\n> @ant-yasa/yasa-engine@0.0.0 typecheck\n> tsc --noEmit && tsc -p tsconfig.change-impact.json\n\n",
+    "overlap-green": "\n\n  ․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․\n\n  33 passing (762ms)\n\n",
+    "overlap-red": "\n\n  !\n\n  0 passing (945ms)\n  1 failing\n\n  1) C expression and storage semantics\n       reads the first selected element after a second possibly overlapping store:\n\n      AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   17,\n    41,\n    53\n  ]\n\n      + expected - actual\n\n       [\n      -  17\n         41\n         53\n       ]\n      \n      at Context.<anonymous> (test/c-family/analyzer/test-c-expression-semantics.ts:611:14)\n      at process.processImmediate (node:internal/timers:484:21)\n\n\n\n",
+    "compare-red": "\n\n  !\n\n  0 passing (530ms)\n  1 failing\n\n  1) C expression and storage semantics\n       chooses a comparison only when all possible local integers agree:\n     AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- true\n\n      at Context.<anonymous> (test/c-family/analyzer/test-c-expression-semantics.ts:261:12)\n      at process.processImmediate (node:internal/timers:484:21)\n\n\n\n",
+    "nested-red": "\n\n  !\n\n  0 passing (1s)\n  1 failing\n\n  1) C expression and storage semantics\n       uses evaluated nested integer selections without guessing through effects or conversions:\n     AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- true\n\n      at Context.<anonymous> (test/c-family/analyzer/test-c-expression-semantics.ts:307:12)\n      at process.processImmediate (node:internal/timers:484:21)\n\n\n\n",
+    "write-red": "\n\n  !\n\n  0 passing (494ms)\n  1 failing\n\n  1) C expression and storage semantics\n       tracks a saved finite index by identity and resolves all candidate array offsets:\n     TypeError: analyzer.indexTargets is not a function\n      at slots (test/c-family/analyzer/test-c-expression-semantics.ts:441:54)\n      at Context.<anonymous> (test/c-family/analyzer/test-c-expression-semantics.ts:442:19)\n      at process.processImmediate (node:internal/timers:484:21)\n\n\n\n"
+  },
+  "fileHashes": {
+    "test/c-family/analyzer/test-clang-engine.ts": "9ad1b59f43e1891b91a3e93f8ae170ca1e29ca259ceba444bf655edbd4a9c262",
+    "test/c-family/analyzer/test-c-expression-semantics.ts": "ae90a0086753d549fdb541c8beff1d3e1b13df0f6e476d9310bc4e25b1326e56",
+    "test/engine/branch-value-join.test.ts": "534ffe2d04315ab18d8c7c9f7052b6ffecc226c977d41317a828374c48b880f9",
+    "test/c-family/analyzer/test-branch-coverage.ts": "e3bcfc6d18b03347112ede8fcdae4b8437df796dac22d803a9526483c1fc3a16",
+    "test/callargs/test-callargs.ts": "b01a9d48cf5dd22f1039f703d31d0afdb0f4e0e360a12a557a78002e5b088ead",
+    "test/callargs/test-anonymous-callback-nodehash.ts": "1a538a3a1d769b74edda8db6a3c810b6d4e97cce8bc245bd9d9aff182225f218",
+    "test/callargs/test-callback-model.ts": "2f9a77ad03ba412d441556f368f600a3ca1bea710dc5b23ac861be9ece738a56"
+  },
+  "observedChecks": 476,
+  "nativeCommands": [
+    "clang -O0",
+    "clang -O2",
+    "gcc -O2",
+    "clang++ -O0",
+    "clang++ -O2",
+    "g++ -O2"
+  ],
+  "interruptionNotes": [
+    "Per-user temporary storage limit interrupted early trials. Replayed affected groups in a fresh directory.",
+    "Two intermediate reruns and a Mocha run terminated (143). Only fully checked groups count. The final Mocha run exited 0."
+  ]
+}

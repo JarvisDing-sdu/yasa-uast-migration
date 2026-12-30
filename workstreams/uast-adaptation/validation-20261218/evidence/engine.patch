@@ -1,0 +1,252 @@
+diff --git a/src/engine/analyzer/c-family/c/c-analyzer.ts b/src/engine/analyzer/c-family/c/c-analyzer.ts
+index e48b443..02766dd 100644
+--- a/src/engine/analyzer/c-family/c/c-analyzer.ts
++++ b/src/engine/analyzer/c-family/c/c-analyzer.ts
+@@ -16,7 +16,7 @@ const { executeViaEntryPointExecutor } =
+ const { handleException } = require('../../common/exception-handler')
+ const { applyCLibraryModel } = require('./builtins/c-builtins')
+ const StateUtil = require('../../../util/state-util')
+-import { stringContent, supportsIndexedAssignment } from '../../../parser/c-family/indexed-reference'
++import { stringContent, supportsIndexedAssignment, usesReceiverElements } from '../../../parser/c-family/indexed-reference'
+ import { foldConstant, countedLoopTest, proveTailSteps, maxTailSteps, type TailSteps } from './c-const-eval'
+ const { CTypeIndex } = require('./c-types')
+ const { CCallbackIndex } = require('./c-callbacks')
+@@ -294,18 +294,27 @@ class CAnalyzer extends Analyzer {
+     return args
+   }
+ 
++  // Keep explicit array initializers and subsequent reads/writes in one store.
++  // Only unwrap an actual array value, never an arbitrary constructor argument.
++  private indexedElements(owner: any): any {
++    const type = owner?.ast?.node?._meta?.clang?.type
++    const array = owner?.arguments?.[0]
++    return type && /^std::(?:__\w+::)?unique_ptr<.+\[\](?:, .+)?>$/.test(type) &&
++      array?.ast?.node?._meta?.isArray ? array : owner
++  }
++
+   saveVarInScope(scope: any, node: any, value: any, state: any, oldValue: any = null): any {
+     const write = this.indexedWrite
+     if (write && write.call === node && write.receiver && write.index) {
+-      if (node._meta.clangStdSubscript === 'array')
+-        return this.saveVarInScopeRec(write.receiver, write.index, value, state)
++      if (usesReceiverElements(node))
++        return this.saveVarInScopeRec(this.indexedElements(write.receiver), write.index, value, state)
+       const field = { type: 'Identifier', name: node._meta.clangIndexedReference, loc: node.loc }
+       let storage = this.getMemberValueNoCreate(write.receiver, field, state)
+       if (!storage || ['undefine', 'uninitialized', 'symbol'].includes(storage.vtype)) {
+         storage = new ObjectValue(write.receiver.qid, { sid: field.name, parent: write.receiver })
+         this.saveVarInCurrentScope(write.receiver, field, storage, state)
+       }
+-      return this.saveVarInScopeRec(storage, write.index, value, state)
++      return this.saveVarInScopeRec(this.indexedElements(storage), write.index, value, state)
+     }
+     return super.saveVarInScope(scope, node, value, state, oldValue)
+   }
+@@ -753,7 +762,7 @@ class CAnalyzer extends Analyzer {
+         write.receiver = receiver
+         write.index = index
+       }
+-      const storage = node._meta.clangStdSubscript === 'array' ? receiver :
++      const storage = usesReceiverElements(node) ? this.indexedElements(receiver) :
+         this.getMemberValueNoCreate(receiver, { type: 'Identifier', name: node._meta.clangIndexedReference }, state)
+       // A summarized string supplies the default character until that index is explicitly written.
+       if (node._meta.clangStdSubscript === 'basic_string' && Object.prototype.hasOwnProperty.call(receiver.value || {}, stringContent.name) &&
+@@ -1831,6 +1840,19 @@ class CAnalyzer extends Analyzer {
+    * @returns 调用返回值
+    */
+   override executeCall(node: any, fclos: any, state: any, scope: any, callInfo: any): any {
++    // Aggregate initialization may leave operator[] without a runtime closure.
++    // For a proven nonvirtual field[index] accessor, read the same slot used
++    // by saveVarInScope. Never evaluate the receiver or index twice.
++    const field = node._meta?.clangIndexedReference
++    if (field && node.callee?._meta?.clangDirectMethod && fclos?.vtype === 'symbol' && !config.makeAllCG) {
++      const receiver = callInfo.callArgs?.receiver
++      const index = callInfo.callArgs?.args?.[0]?.value
++      if (receiver?.vtype === 'object' && index?.type === 'Literal' && Number.isSafeInteger(index.value)) {
++        const storage = this.getMemberValueNoCreate(receiver, { type: 'Identifier', name: field }, state)
++        if (storage?.vtype === 'object' || storage?.vtype === 'array')
++          return this.getMemberValue(this.indexedElements(storage), index, state)
++      }
++    }
+     // 被调函数的 return 只结束被调函数
+     const callerFlow = this.flow
+     this.flow = liveFlow()
+diff --git a/src/engine/parser/c-family/clang-uast.ts b/src/engine/parser/c-family/clang-uast.ts
+index dbffbca..a5b375d 100644
+--- a/src/engine/parser/c-family/clang-uast.ts
++++ b/src/engine/parser/c-family/clang-uast.ts
+@@ -230,6 +230,9 @@ export class ClangUastConverter {
+   private readonly subscriptOwnerFields = new Map<string, Set<string>>()
+   private readonly subscriptFields = new Map<string, string>()
+   private readonly forwardedArrayFields = new Map<string, { field: string; subscript: string }>()
++  // Array deleters may replace T* with a user-defined pointer whose subscript
++  // has arbitrary semantics. Only trust a proven raw-pointer field by decl ID.
++  private readonly rawArrayOwners = new Set<string>()
+   private readonly systemSubscripts = new Set<string>()
+   private readonly stringMethods = new Map<string, string>()
+   private readonly subscriptCalls: any[] = []
+@@ -611,6 +614,14 @@ export class ClangUastConverter {
+     return { ...body, inner: top }
+   }
+ 
++  private ownedArrayElement(receiver: Ast, element: string): boolean {
++    if (!ordinaryScalar(element)) return false
++    const type = canonicalType(receiver).replace(/^const /, '')
++    const match = /^std::(?:__\w+::)?unique_ptr<(.+?)\[\](, .+)?>$/.exec(type)
++    if (!match || match[1].trim() !== element) return false
++    return !match[2] || (receiver.kind === 'MemberExpr' && this.rawArrayOwners.has(receiver.referencedMemberDecl))
++  }
++
+   /** Recognize a direct reference to this->field[index], including a pointer view of void storage. */
+   private indexAccessor(node: Ast, body: Ast): void {
+     if (!node.id) return
+@@ -650,7 +661,8 @@ export class ClangUastConverter {
+       const array = fixedStdArray(canonicalType(field))
+       const callee = this.calleeReference(subscript.inner?.[0])
+       const type = canonicalType(subscript)
+-      if (!array || (type !== array.element && type !== 'const ' + array.element) || !callee.id || callee.kind !== 'CXXMethodDecl') return
++      if (!callee.id || callee.kind !== 'CXXMethodDecl') return
++      if (array ? type !== array.element && type !== 'const ' + array.element : !this.ownedArrayElement(field, type)) return
+       const forwarded = { field: field.name, subscript: callee.id }
+       this.forwardedArrayFields.set(node.id, forwarded)
+       if (node.previousDecl) this.forwardedArrayFields.set(node.previousDecl, forwarded)
+@@ -935,6 +947,20 @@ export class ClangUastConverter {
+       .filter(child => child.kind === 'FieldDecl' && (child.name || !child.isBitfield)).map(child => child.name)]
+     const scopes = [...context.scopes, name]
+     const qualifiedName = scopes.join('::')
++    // For a complete nested deleter with no bases or pointer alias, the
++    // standard's unique_ptr<T[], D>::pointer falls back to T*. Unknown
++    // external or dependent deleters remain unresolved.
++    for (const field of node.inner || []) {
++      if (field.kind !== 'FieldDecl' || !field.id) continue
++      const owner = /^std::(?:__\w+::)?unique_ptr<.+?\[\], (.+)>$/.exec(canonicalType(field))
++      if (!owner) continue
++      const deleter = node.inner?.find(d => d.kind === 'CXXRecordDecl' && d.completeDefinition &&
++        d.name && qualifiedName + '::' + d.name === owner[1])
++      if (deleter && !deleter.bases?.length && deleter.inner &&
++          !deleter.inner.some(d => d.name === 'pointer' || d.kind?.startsWith('Using'))) {
++        this.rawArrayOwners.add(field.id)
++      }
++    }
+     this.recordFields.set(recordFieldKey(qualifiedName), fields)
+     this.recordFields.set(recordFieldKey(name), fields)
+     const result: any = this.attach(UAST.classDefinition(this.identifier(name, node, node.id), [], []), node)
+@@ -3159,6 +3185,8 @@ export class ClangUastConverter {
+           const fixed = fixedStdArray(receiver)
+           if (fixed && node.valueCategory === 'lvalue' && [fixed.element, 'const ' + fixed.element].includes(canonicalType(node)))
+             call._meta.clangContainerCandidate = 'array'
++          if (node.valueCategory === 'lvalue' && this.ownedArrayElement(children[1], canonicalType(node)))
++            call._meta.clangContainerCandidate = 'unique_ptr'
+           const container = /^std::(?:__\w+::)?(vector|basic_string)<([^<>,]+)>$/.exec(receiver)
+           const alias = !container && /^std::(?:__\w+::)?(string|wstring|u8string|u16string|u32string)$/.exec(receiver)
+           const element = container?.[2].trim() || (alias ? standardStringAliases[alias[1]] : undefined)
+diff --git a/src/engine/parser/c-family/indexed-reference.ts b/src/engine/parser/c-family/indexed-reference.ts
+index 02e83d2..76e0374 100644
+--- a/src/engine/parser/c-family/indexed-reference.ts
++++ b/src/engine/parser/c-family/indexed-reference.ts
+@@ -2,6 +2,12 @@
+ export const stringContent = { type: 'Identifier', name: '<std::basic_string.content>' } as const
+ export const stringElements = { type: 'Identifier', name: '<std::basic_string.elements>' } as const
+ 
++/** A forwarded subscript and a direct read must address the same receiver slot. */
++export function usesReceiverElements(node: any): boolean {
++  const kind = node._meta?.clangStdSubscript
++  return kind === 'array' || kind === 'unique_ptr'
++}
++
+ /** Operators whose read/modify/write is implemented by the shared assignment evaluator. */
+ export function supportsIndexedAssignment(operator: string): boolean {
+   return ['=', '+=', '-=', '*=', '/=', '%=', '&=', '|=', '^=', '<<=', '>>='].includes(operator)
+diff --git a/test/c-family/analyzer/test-clang-engine.ts b/test/c-family/analyzer/test-clang-engine.ts
+index 727b2fe..f3c52be 100644
+--- a/test/c-family/analyzer/test-clang-engine.ts
++++ b/test/c-family/analyzer/test-clang-engine.ts
+@@ -478,6 +478,35 @@ int main(void){${body}}`, false)
+     assert.deepStrictEqual(actual.sort((a: number, b: number) => a - b), expected, name)
+   }
+ 
++  it('shares indexed storage between an owning array and its forwarding accessor', () => {
++    checkValueFlow('owned-index', `
++      #include <memory>
++      struct Storage {
++        std::unique_ptr<char*[]> data;
++        char*& operator[](int i) const { return data[i]; }
++      };
++      int main() {
++        Storage a{std::unique_ptr<char*[]>(new char*[2]{})};
++        Storage b{std::unique_ptr<char*[]>(new char*[2]{})};
++        char *initial = mark_value();
++        Storage initialized{std::unique_ptr<char*[]>(new char*[2]{nullptr, initial})};
++        observe_value(initialized[0]); // clear
++        observe_value(initialized.data[1]); // marked
++        observe_value(initialized[1]); // marked
++        int i = 0;
++        a[i++] = mark_value();
++        observe_value(a.data[0]); // marked
++        observe_value(a[0]); // marked
++        observe_value(a[1]); // clear
++        observe_value(a.data[1]); // clear
++        observe_value(b[0]); // clear
++        a.data[i] = mark_value();
++        observe_value(a[1]); // marked
++        a.data[0] = nullptr;
++        observe_value(a[0]); // clear
++      }`)
++  })
++
+   it('writes through a templated subscript once and isolates const reads of adjacent slots', () => {
+     checkValueFlow('template-slot', `
+       template<class T> struct View {
+diff --git a/test/c-family/parser/test-clang-uast.ts b/test/c-family/parser/test-clang-uast.ts
+index 02ca893..9df22ef 100644
+--- a/test/c-family/parser/test-clang-uast.ts
++++ b/test/c-family/parser/test-clang-uast.ts
+@@ -1424,6 +1424,48 @@ describe('experimental Clang AST to UAST', function () {
+     assert.strictEqual(ast._meta.clangBackend.unsupported.cpp_delete_semantics, 5)
+   })
+ 
++  it('binds array ownership and forwarding operators only with a proven unshifted raw index', () => {
++    const ast = dumpCpp('owned-subscript', `#include <memory>
++      template<class T> struct Buffer {
++        struct Cleanup { void operator()(T* p) const { delete[] p; } };
++        std::unique_ptr<T[], Cleanup> data;
++        T& operator[](int i) const { return data[i]; }
++      };
++      struct Offset {
++        std::unique_ptr<int[]> data;
++        int& operator[](int i) { return data[i + 1]; }
++      };
++      struct Indirect {
++        struct Handle {
++          int *p;
++          Handle(std::nullptr_t = nullptr) : p(nullptr) {}
++          bool operator!=(Handle b) const {return p != b.p;}
++          bool operator==(Handle b) const {return p == b.p;}
++          explicit operator bool() const {return p != nullptr;}
++          int& operator[](std::size_t i) const {return p[i+1];}
++        };
++        struct Cleanup { using pointer = Handle; void operator()(Handle) const; };
++        std::unique_ptr<int[], Cleanup> data;
++        int& operator[](int i) { return data[i]; }
++      };
++      int index(); int input();
++      int use(Buffer<int>& b, Offset& o, Indirect& proxy, std::unique_ptr<int[]>& a) {
++        b[index()] += input(); o[1] = 2; proxy[2] = 3; a[0] = 4;
++        return b[1] + a[1];
++      }`)
++    const use = walk(ast, 'FunctionDefinition').find(fn => fn.id?.name === 'use')
++    const writes = walk(use, 'AssignmentExpression')
++    assert.deepStrictEqual(writes.map(a => a.left._meta.clangIndexedReference),
++      ['data', undefined, undefined, '<std::unique_ptr.elements>'])
++    assert.strictEqual(writes[3].left._meta.clangStdSubscript, 'unique_ptr')
++    const calls = walk(use, 'CallExpression')
++    for (const name of ['index', 'input']) assert.strictEqual(calls.filter(c => c.callee.name === name).length, 1)
++    const sum = walk(use, 'ReturnStatement')[0].argument
++    assert.strictEqual(sum.left._meta.clangIndexedReference, 'data')
++    assert.strictEqual(sum.right._meta.clangIndexedReference, '<std::unique_ptr.elements>')
++    assert.strictEqual(ast._meta.clangBackend.unsupported.assignment_location_semantics, 2)
++  })
++
+   it('binds a scalar std::array and a forwarding subscript to the same initialized elements', () => {
+     const ast = dumpCpp('fixed-array-subscript', `#include <array>
+       template<class T,unsigned N> struct Box {std::array<T,N> data; T& operator[](int i){return data[i];}};

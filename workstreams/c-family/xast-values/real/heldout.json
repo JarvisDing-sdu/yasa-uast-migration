@@ -1,0 +1,66 @@
+{
+  "openjpeg": {
+    "project": "OpenJPEG",
+    "language": "C",
+    "repo": "uclouvain/openjpeg",
+    "ref": "v2.5.3",
+    "sha256": "368fe0468228e767433c9ebdea82ad9d801a3ad1e4234421f352c8b06e7aa707",
+    "target": "openjp2",
+    "configure": [
+      "BUILD_CODEC=OFF",
+      "BUILD_STATIC_LIBS=ON"
+    ]
+  },
+  "zstd": {
+    "project": "Zstandard",
+    "language": "C",
+    "repo": "facebook/zstd",
+    "ref": "v1.5.7",
+    "sha256": "37d7284556b20954e56e1ca85b80226768902e2edabd3b649e9e72c0c9012ee3",
+    "target": "libzstd_static",
+    "configure": [
+      "ZSTD_BUILD_SHARED=OFF",
+      "ZSTD_BUILD_STATIC=ON",
+      "ZSTD_BUILD_PROGRAMS=OFF",
+      "ZSTD_BUILD_TESTS=OFF"
+    ],
+    "cmake_root": "build/cmake"
+  },
+  "onetbb": {
+    "project": "oneTBB",
+    "language": "C++",
+    "repo": "uxlfoundation/oneTBB",
+    "ref": "v2022.2.0",
+    "sha256": "f0f78001c8c8edb4bddc3d4c5ee7428d56ae313254158ad1eec49eced57f6a5b",
+    "target": "tbb",
+    "configure": [
+      "TBB_TEST=OFF",
+      "TBB_STRICT=OFF",
+      "TBB_EXAMPLES=OFF",
+      "TBBMALLOC_BUILD=OFF"
+    ]
+  },
+  "rocksdb": {
+    "project": "RocksDB",
+    "language": "C++",
+    "repo": "facebook/rocksdb",
+    "ref": "v9.10.0",
+    "sha256": "fdccab16133c9d927a183c2648bcea8d956fb41eb1df2aacaa73eb0b95e43724",
+    "target": "rocksdb",
+    "configure": [
+      "PORTABLE=ON",
+      "WITH_TESTS=OFF",
+      "WITH_TOOLS=OFF",
+      "WITH_CORE_TOOLS=OFF",
+      "WITH_BENCHMARK_TOOLS=OFF",
+      "WITH_GFLAGS=OFF",
+      "WITH_TRACE_TOOLS=OFF",
+      "WITH_EXAMPLES=OFF",
+      "ROCKSDB_BUILD_SHARED=OFF",
+      "FAIL_ON_WARNINGS=OFF",
+      "USE_RTTI=ON",
+      "CMAKE_CXX_FLAGS_RELEASE=-O1 -DNDEBUG",
+      "CMAKE_CXX_FLAGS=-include cstdint"
+    ]
+  }
+}

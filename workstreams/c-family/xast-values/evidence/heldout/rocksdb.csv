@@ -1,0 +1,1424 @@
+file,entry,language,error,status,root,exit,frontend,syntax,diagnostics
+cache/cache.cc,cbc44346de50009ce54b2c588a7210c50aa948768ca519f4a76444d684f29dc1,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":8,""base_or_delegating_constructor"":33,""cpp_allocation_semantics"":15,""cpp_baseclass_semantics"":37,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":284,""dependent_construction"":23,""dependent_member_resolution"":132,""dependent_name_resolution"":115,""dependent_parenthesized_initialization"":29,""initializer_list_object_semantics"":4,""lambda_capture_semantics"":13,""member_pointer_resolution"":1,""pseudo_destructor_lifetime"":4}"
+cache/cache_entry_roles.cc,cd438b3aa8f53465adcce44d1b803e77e0ee78a7d9d3ca54e890fa3045cc2a9e,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":3,""base_or_delegating_constructor"":9,""cpp_baseclass_semantics"":4,""cpp_virtual_dispatch"":8,""dependent_construction"":9,""dependent_member_resolution"":10,""dependent_name_resolution"":7}"
+cache/cache_key.cc,8093520b0a5f0d67790b74978925bd841ded6b863eabbf4b8e5ab57860ea072f,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":28,""cpp_allocation_semantics"":2,""cpp_baseclass_semantics"":22,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":169,""dependent_construction"":15,""dependent_member_resolution"":11,""dependent_name_resolution"":16,""dependent_parenthesized_initialization"":3}"
+cache/cache_helpers.cc,8c6eb16f9f5c61f391cd01b042527225e432bb30f0e33fd62bbf25955fb47763,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":26,""cpp_allocation_semantics"":2,""cpp_baseclass_semantics"":21,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":169,""dependent_construction"":12,""dependent_member_resolution"":11,""dependent_name_resolution"":18,""dependent_parenthesized_initialization"":4}"
+cache/cache_reservation_manager.cc,acca79287b00eab11ce824c8e141ebe99f280570fa320a834df1721959e1ea14,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":43,""cpp_allocation_semantics"":11,""cpp_baseclass_semantics"":39,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":173,""dependent_construction"":14,""dependent_member_resolution"":61,""dependent_name_resolution"":39,""dependent_parenthesized_initialization"":7,""dependent_using_resolution"":15,""pseudo_destructor_lifetime"":1}"
+cache/charged_cache.cc,d0d931d23d183acc192e91cd04a0718aab22ffb5d31028d926edb1650b6d81c2,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":30,""cpp_allocation_semantics"":3,""cpp_baseclass_semantics"":33,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":171,""dependent_construction"":14,""dependent_member_resolution"":54,""dependent_name_resolution"":37,""dependent_parenthesized_initialization"":5,""dependent_using_resolution"":15,""pseudo_destructor_lifetime"":1}"
+cache/clock_cache.cc,f8f831504b8e1207d73884d879e7b6cd71e3b4ff52857e3d9d9cc344c48e53bc,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+cache/compressed_secondary_cache.cc,60131befc0d132300c2cbcfe9990a1454080c72319511c4d45af75348833b617,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+cache/lru_cache.cc,3bb138c7c3d47e44e73caf05acb1d31e2b7869ae3c8dbfe78ae671ef7edc30f4,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+cache/secondary_cache.cc,ecff180e02348746b1578b40214679b8704ca6265f7c8e7a498d3e5b892f0e0f,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":27,""cpp_allocation_semantics"":2,""cpp_baseclass_semantics"":24,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":182,""dependent_construction"":11,""dependent_member_resolution"":11,""dependent_name_resolution"":14,""dependent_parenthesized_initialization"":3}"
+cache/secondary_cache_adapter.cc,a04954d4713b79cbe553d3eea63924a8372129e3a7358ca6f6c6798a905e3533,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+cache/sharded_cache.cc,b9b4f8bbb8a409c939bc14ee350e4f8fe321028b06ff278891796e12e827621f,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":28,""cpp_allocation_semantics"":4,""cpp_baseclass_semantics"":23,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":171,""dependent_construction"":15,""dependent_member_resolution"":37,""dependent_name_resolution"":28,""dependent_parenthesized_initialization"":9,""lambda_capture_semantics"":1,""member_pointer_resolution"":1,""pseudo_destructor_lifetime"":1}"
+cache/tiered_secondary_cache.cc,a793c18b822ec1c26ca5628d8450710711523c6f91b98df0e00d9084827ec6e3,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/arena_wrapped_db_iter.cc,f9b364a825dd914e003d0f4844bc0ec03c9edd5187af29e97d2cc6b30a9525cd,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/attribute_group_iterator_impl.cc,66acf649b065cf26e9129389f1e5644fedadc4c182b0f5def3045fbd7a71b2d4,cpp,,partial_conversion,True,0,native,0,"{""BinaryOperator"":3,""PackExpansionExpr"":8,""base_or_delegating_constructor"":29,""cpp_allocation_semantics"":12,""cpp_baseclass_semantics"":24,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":165,""dependent_construction"":26,""dependent_member_resolution"":126,""dependent_name_resolution"":56,""dependent_parenthesized_initialization"":28,""initializer_list_object_semantics"":1,""lambda_capture_semantics"":7,""pseudo_destructor_lifetime"":3,""range_iterator_semantics"":5,""structured_binding_reference_semantics"":5}"
+db/blob/blob_contents.cc,4a635b3d361fd46a640807c5f2d18c87b35c5fc8f91dc5ad60dd104679f225ec,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":26,""cpp_allocation_semantics"":3,""cpp_baseclass_semantics"":21,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":169,""dependent_construction"":12,""dependent_member_resolution"":11,""dependent_name_resolution"":18,""dependent_parenthesized_initialization"":4}"
+db/blob/blob_fetcher.cc,6fa8fa58014fa3e2c4379535476b592d88eaeeae2f2d6ab88b2ee1a3af6267d3,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/blob/blob_file_addition.cc,64b12ac5ec0a7fb4fbe8d423dc06af2b1bdff2264d370c6409e73ea0b7232292,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":8,""base_or_delegating_constructor"":10,""cpp_allocation_semantics"":9,""cpp_baseclass_semantics"":8,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":80,""dependent_construction"":21,""dependent_member_resolution"":36,""dependent_name_resolution"":26,""dependent_parenthesized_initialization"":11,""pseudo_destructor_lifetime"":4}"
+db/blob/blob_file_builder.cc,f03b39e575c60ce40218abbf6dc6448c16d35282a34294519a65aa780658d361,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/blob/blob_file_cache.cc,3c2a4d9df483b34a4c9bbb03796b76117d6b022b183d53e6d1c41d5166a95cb1,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/blob/blob_file_garbage.cc,51bbd75916e6fadaa5d96e639a1e0a0076a3b330005f60dca2553cfb3953462e,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":8,""base_or_delegating_constructor"":10,""cpp_allocation_semantics"":9,""cpp_baseclass_semantics"":8,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":80,""dependent_construction"":21,""dependent_member_resolution"":36,""dependent_name_resolution"":26,""dependent_parenthesized_initialization"":11,""pseudo_destructor_lifetime"":4}"
+db/blob/blob_file_meta.cc,354de1d00af7ecb7b85253f33d07cad061e20ee47efbac409da4a3464064c30a,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":24,""cpp_allocation_semantics"":5,""cpp_baseclass_semantics"":19,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":158,""dependent_construction"":12,""dependent_member_resolution"":11,""dependent_name_resolution"":14,""dependent_parenthesized_initialization"":3}"
+db/blob/blob_file_reader.cc,d53bf859c587541c5a31c65407a704e9c194f59858ddc64a4aea84a6200e57dd,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/blob/blob_garbage_meter.cc,c6e9f22d8868c065859cb6ac264c87f69b6d6e8a96e84c5d2082206313227da4,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/blob/blob_log_format.cc,cbad8f71da62b1771a566275a10f9b1de4689a561c84fe43916de23dea24e205,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":24,""cpp_allocation_semantics"":2,""cpp_baseclass_semantics"":19,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":158,""dependent_construction"":11,""dependent_member_resolution"":11,""dependent_name_resolution"":14,""dependent_parenthesized_initialization"":3}"
+db/blob/blob_log_sequential_reader.cc,2536bf7b23d70472fd03b4e7f08d5e1ad2d812d80998c4a8b146269b12d1b8ff,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/blob/blob_log_writer.cc,4d8e922f733c53172baa2e5df43a5afc52566d689958826ed423064305746993,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/blob/blob_source.cc,6cc7ade017d62d8caaaabb234855aee83e13617f45e6f9df933a10e2e0389e8c,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/blob/prefetch_buffer_collection.cc,126dc8d3f8626424654731658fd2166382901532dc402cd587ff45207b3c7544,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/builder.cc,bc25706fe8599df1e7aa38cc867d134e3c54efbc3324cd74efaf0a3d4d686b05,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/c.cc,43aca3a748fb7766e3155315a96f24563f003b810ecef2617086b60d69a38a55,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":36,""cpp_allocation_semantics"":136,""cpp_baseclass_semantics"":53,""cpp_delete_semantics"":58,""cpp_virtual_dispatch"":347,""dependent_construction"":11,""dependent_member_resolution"":11,""dependent_name_resolution"":20,""dependent_parenthesized_initialization"":7,""initializer_list_object_semantics"":2,""lambda_capture_semantics"":2}"
+db/coalescing_iterator.cc,1fbe97555ab7e144c9bdd92f784dcbe9e8bd008f67f8a5ae749655df0a6218dd,cpp,,partial_conversion,True,0,native,0,"{""BinaryOperator"":3,""PackExpansionExpr"":8,""base_or_delegating_constructor"":27,""cpp_allocation_semantics"":13,""cpp_baseclass_semantics"":22,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":165,""dependent_construction"":26,""dependent_member_resolution"":127,""dependent_name_resolution"":59,""dependent_parenthesized_initialization"":28,""initializer_list_object_semantics"":1,""lambda_capture_semantics"":7,""pseudo_destructor_lifetime"":3,""range_iterator_semantics"":5,""structured_binding_reference_semantics"":5}"
+db/column_family.cc,67fb3baef5b97a2a7ac6e57301561aa9a276b15825f089cf74080c41b0bdb1d2,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/compaction/compaction.cc,b05a816891de5a35100af617962fe9b9b8dea9b6e8f9063da4b2f1c0bed26a03,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/compaction/compaction_iterator.cc,8a1f31cba2f555f20594807289c07edb5189cf36a5ef519776a83e0e704c8570,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/compaction/compaction_picker.cc,a25125c34c24b2a2e8ccb56b7bf6e0fd9b5b852efdbf291d3b009c60b2b1f8c6,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/compaction/compaction_job.cc,507e6a985fed17e67342c8de7f9b53b0b3c79667c21f0a038cf9e54415a1e156,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/compaction/compaction_picker_fifo.cc,afe6598bc018e452a99a1c05663ddd4fe9d039298d44ceacb28711dbb6c7d14e,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/compaction/compaction_picker_level.cc,edcff241634402db34ccd44dcac7c3d8ec3f8f9f127a1b5898a275d77e014056,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/compaction/compaction_picker_universal.cc,4f5d22ffd5c3d5ee630bd04db04d21e2bf0405383dacceb1dba7d80cee01cb4c,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/compaction/compaction_service_job.cc,0737456364f3ef483932f183055a388b3ba0630504cf1d63cc954f06556c8eca,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/compaction/compaction_state.cc,28a53ded532e6a1b68327a05053d42aff9c746218df7fa0141a5536f290ee97d,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/compaction/compaction_outputs.cc,9dc40b78f767dc3832e4d0b08ec361ef6ce7d810bc93f7562a3be335aa3149ee,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/compaction/sst_partitioner.cc,1924cd313e409cb8e2d7c0beaa691f3ca26f4768dccde925bb3c8f37d9d935b3,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":30,""cpp_allocation_semantics"":10,""cpp_baseclass_semantics"":27,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":259,""dependent_construction"":12,""dependent_member_resolution"":82,""dependent_name_resolution"":92,""dependent_parenthesized_initialization"":16,""initializer_list_object_semantics"":3,""lambda_capture_semantics"":12}"
+db/compaction/subcompaction_state.cc,9fe2ec92e227f85d3eb74b2671a05f3f3994936fb49c05e31922683b7c391471,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/convenience.cc,9be97185b9671612db3d3f5ac4c924545bd7faf29647f833a28d421735c276ea,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/db_filesnapshot.cc,ce41b5ff4717b2cf2befae793a1cabf7a3845d5ad3e4fd95125ee5c8211ca950,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/db_impl/compacted_db_impl.cc,8d7d9aef42bd4c3caee4503f5c1a536bf2ce47d97f04863c7cbc68aecaca2e4e,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/db_impl/db_impl.cc,51c70a757c801d0ecbf922b10f69294f8d0b29c6833f8d2dc874a277c1ea9153,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/db_impl/db_impl_write.cc,278b7c86d4b5ed8db0575d26b291336b5ab9d13e1a47486f73eea21f24e7a45b,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/db_impl/db_impl_compaction_flush.cc,783bb1e2198ea38ce42534734f9814acc882517f0513894a398b25cf56cc1f03,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/db_impl/db_impl_files.cc,3706d16f1f6602f11c4b0e9e1f19080cc03071b5d896fabf2037dd4ee61db999,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/db_impl/db_impl_follower.cc,563f07275b547cab6cedd918f609a13ff81e05dec53608dcc8cf147a0f88aa4c,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/db_impl/db_impl_open.cc,d2d70a72a649f75b05ccde12d7b9149894b4ce7569d2561dece6d781288e3d45,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/db_impl/db_impl_debug.cc,a903609398c1cfb731a9113bc24b5d7658ebd4b743b6b7040fa3e4dc40a52310,cpp,,no_syntax_errors,True,0,native,0,{}
+db/db_impl/db_impl_experimental.cc,38427c8c7a8d627a8989bdc86356939eef9eb7c61f7b89cd800ad216d0d8152d,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/db_impl/db_impl_readonly.cc,3618e16afafb8d4412d0c977d32f2782e8ade0aeca7c711add4b19132d30f3a3,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/db_impl/db_impl_secondary.cc,1a1e21e5871ef0384fa7c7bc95a34847ce6f68da979a3fd2d5e86cff0405fc7e,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/db_info_dumper.cc,ce9280ba048b923734d998fb815d09ed5f0a300cf41fa84e6ddd3a3297de4540,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":29,""cpp_allocation_semantics"":2,""cpp_baseclass_semantics"":25,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":248,""dependent_construction"":11,""dependent_member_resolution"":11,""dependent_name_resolution"":20,""dependent_parenthesized_initialization"":7,""initializer_list_object_semantics"":1}"
+db/db_iter.cc,ddcf69533fbf14d5b6f6a40b01fb6ef929432a60e8795c40b8254131561ea5e1,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/dbformat.cc,a712a095985dae9aa9bff931452eb00480c0bd3cd32b251ff7fcd3bfd0c3f765,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/error_handler.cc,18830fb6f1a8c859114bf05ff0ddeebd0212968fff6558c257f70f91bfec1bfd,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/event_helpers.cc,edbcba7ea9ecdc105ad336f5b1070e6ab110c07fe2468806d2746d0d26c36c15,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/experimental.cc,bd89bdfe92ba694bbb84b23c5d1b1a126f80c202aea6f20bc51948cc41569ebd,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/external_sst_file_ingestion_job.cc,cb46e21237ec762b381387c40963f6a1e2acf32db06e9420830e716dbc3f8e66,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/file_indexer.cc,4a7ab2ac4a8ec2a7cd995324192bb2c5796259ca088bd48965bdef81babbfcde,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/flush_job.cc,a1cd9e77dee0e6d1a2be7080773fd5b14bc85d441eb29624f0f6939617f3b42f,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/flush_scheduler.cc,b3c13b08f52385eff3033ec6a13cb7550f33331b351c8e6dcb1fbf1f35b9347a,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/forward_iterator.cc,4ceea26a9012640f6a5233dea0d307b2353d7a588151bd6fdf60edf11bf333b5,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/import_column_family_job.cc,6d143e1a2c736b7456bbcd287b342a2d0c87ac41a9f013fb87b9ba247701d998,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/internal_stats.cc,8399ebc552e121fff81a2286b06ce80f0468292cc3d6a3ed7a2e71265f53db35,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/logs_with_prep_tracker.cc,246a98489d21979ab39f667e85668aa82e85c073895c8a5de718dfad0f5839d8,cpp,,partial_conversion,True,0,native,0,"{""assignment_location_semantics"":1}"
+db/log_reader.cc,e982c697c1401f59b3d98db850ad1793c0a6d03088e5eb1bfea3aae7dbc3cd37,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/log_writer.cc,246ad6183975fb8892139049cc31cb241a09ebe38f79492400cb330e9f40ed74,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/malloc_stats.cc,944b81775e033fd6c642d05cb1823d2068d7f5532b29b622f93050784fe52617,cpp,,no_syntax_errors,True,0,native,0,{}
+db/manifest_ops.cc,fd9c4003dd0292401d59e16167c99d70149a5455e5bc10a0d118d824f7a1b05e,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":29,""cpp_allocation_semantics"":2,""cpp_baseclass_semantics"":25,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":248,""dependent_construction"":11,""dependent_member_resolution"":11,""dependent_name_resolution"":20,""dependent_parenthesized_initialization"":7,""initializer_list_object_semantics"":1}"
+db/memtable.cc,938b310db250903ad6c4ab7e745a5428ba033fd6b9c1aaa905da05dc5f4b4654,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/memtable_list.cc,bf9031bd49beddfbb84803f11db600ef5adf3cac1682b9a696645de1349b78a7,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/merge_helper.cc,6d995d4a54dcc004270fe9d66508cd3ba6b2f05d8d76eb5a615d360a5f1d5a41,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/merge_operator.cc,1b0bf836abd10c272a76015fa48a13ad8dc47883f973e0ca5e0300682bb4495b,cpp,,partial_conversion,True,0,native,0,"{""UsingPackDecl"":1,""base_or_delegating_constructor"":5,""cpp_baseclass_semantics"":6,""cpp_virtual_dispatch"":11,""dependent_member_resolution"":6,""dependent_name_resolution"":15,""dependent_parenthesized_initialization"":4,""dependent_using_resolution"":1,""generic_lambda_instantiation"":1,""initializer_list_object_semantics"":1}"
+db/output_validator.cc,6138abaa129a0449f06f9daafc485338c9b7ad02c5e0fde77cd8badc8bcaa31e,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/periodic_task_scheduler.cc,a291421ea2d929de94f9d6c8b0cce7629c4cba2a8370d8ec77d09d8ebe09a6aa,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/range_del_aggregator.cc,09d2e32ca179ffd5f2ee013e434df901cabaf1819912827bec1cbd2e695c0d4e,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/range_tombstone_fragmenter.cc,55e0ef8065873c52fee0fe6c64fe6b96fc66196928eaa01ba270627fb29ffe0e,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/repair.cc,ad3b59cd1fdafe42258df633b8b8fb8a262e18e3dd550a94c82b7293b3511754,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/seqno_to_time_mapping.cc,0cbb9e894d829ab627b057ced50b70f1b9b21b77134415824f21c45611901335,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/snapshot_impl.cc,30d0641460ab7326825940aad2592abd7684768744c6c5b5f793216b8ce7863d,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":29,""cpp_allocation_semantics"":2,""cpp_baseclass_semantics"":26,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":256,""dependent_construction"":11,""dependent_member_resolution"":11,""dependent_name_resolution"":20,""dependent_parenthesized_initialization"":7,""initializer_list_object_semantics"":2}"
+db/table_cache.cc,891fbfa0d180fb8d463f2072eb1685672e0df915fe64fb8fc5c8f8a7f1e7aea2,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/table_properties_collector.cc,8e885f4e015167d6564ddd59887e623b23a52804d3fad4147388ff0f241c7c2b,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/transaction_log_impl.cc,0ed654f46636fa24ab276a1260c4a99034957230b03601c77ca4a8065c207e79,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/trim_history_scheduler.cc,2abddf10b330f8cbd2eaf176418607b7bef7de7015ae4460a1c7530586dab49f,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/version_builder.cc,bfb077f8c524dc9edfa14da71cf2ab6cbed44f67295bcb315406da81a3bea4b2,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/version_edit.cc,3676fdefb785ef3e60dcfcab4346fe0f13848622c3c071c80b969b5ade83a966,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/version_edit_handler.cc,9a336e76092c04e7ea9fa6a76e0815014d1ad5f69fe594bdad1dbc77f100ab8c,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/version_set.cc,1ffa4f358b0b65f6390e48e83fe9447ccdedf30593ca82d07265504b1ae3097f,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/wal_edit.cc,86e12660397505fc81951ea4a4a7f01899489d8a730296f465ed7fb38240d8c3,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":8,""base_or_delegating_constructor"":10,""cpp_allocation_semantics"":9,""cpp_baseclass_semantics"":8,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":80,""dependent_construction"":21,""dependent_member_resolution"":36,""dependent_name_resolution"":24,""dependent_parenthesized_initialization"":11,""pseudo_destructor_lifetime"":4}"
+db/wal_manager.cc,046d73de8e03511f9582c2ee63b4fe3ea12435e02e938644126004b88075d128,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/wide/wide_column_serialization.cc,4824a4aee08309ae6738878ebbaace48f139a515a19bdc021da9e5ef3bbb7b52,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":2,""base_or_delegating_constructor"":5,""cpp_allocation_semantics"":8,""cpp_baseclass_semantics"":1,""dependent_construction"":10,""dependent_member_resolution"":25,""dependent_name_resolution"":19,""dependent_parenthesized_initialization"":11,""initializer_list_object_semantics"":1,""pseudo_destructor_lifetime"":4}"
+db/wide/wide_columns.cc,809896bb99f80cad0a491e9c8598af7dd03802b99d4144121b46d35fdbff2470,cpp,,partial_conversion,True,0,native,0,"{""base_or_delegating_constructor"":5,""cpp_baseclass_semantics"":1,""dependent_name_resolution"":6,""dependent_parenthesized_initialization"":4,""initializer_list_object_semantics"":1}"
+db/wide/wide_columns_helper.cc,6eb74a8034388bc7392273d645f2c8228d10da6438f660e0f51ae9467b4965d0,cpp,,partial_conversion,True,0,native,0,"{""base_or_delegating_constructor"":5,""cpp_baseclass_semantics"":1,""dependent_member_resolution"":1,""dependent_name_resolution"":9,""dependent_parenthesized_initialization"":4,""initializer_list_object_semantics"":1}"
+db/write_batch.cc,28175f1214a6279f3c97213801adf1baf25389dc7af5e7d9fdead0900a1ea603,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/write_batch_base.cc,f772ec08083019680ce999e067f728920374eec2d4314d2464fb0bee5345dcb3,cpp,,partial_conversion,True,0,native,0,"{""base_or_delegating_constructor"":7,""cpp_baseclass_semantics"":3,""cpp_virtual_dispatch"":5,""dependent_name_resolution"":6,""dependent_parenthesized_initialization"":4,""initializer_list_object_semantics"":1}"
+db/write_controller.cc,d109f6323d7b5ef176e860c4c082fffa739310cc335d56e9dd5f215c401e38d4,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":3,""base_or_delegating_constructor"":5,""cpp_allocation_semantics"":4,""cpp_baseclass_semantics"":8,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":95,""dependent_construction"":2,""dependent_member_resolution"":6,""dependent_name_resolution"":12,""dependent_parenthesized_initialization"":3}"
+db/write_stall_stats.cc,4fe8a7d1fdeff3b4a0efb3a731026554ea1cdd1bff62fcdea2ac634e023c976a,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+db/write_thread.cc,eb5e74f7e3c9f912ad764474cb09a872bf8cfeb0a542c3838ef4bff1c56e28c5,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+env/composite_env.cc,3299748b87b7f98899004b471a6bf5d3094ad3e9135c6a38a2f3fbdfedcbcc42,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":38,""cpp_allocation_semantics"":10,""cpp_baseclass_semantics"":32,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":319,""dependent_construction"":12,""dependent_member_resolution"":35,""dependent_name_resolution"":47,""dependent_parenthesized_initialization"":11,""initializer_list_object_semantics"":5,""lambda_capture_semantics"":11}"
+env/env.cc,7abc480c4888e3c440015f4e370e6170cba06bf07f654a3856ebca968c7e9787,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+env/env_chroot.cc,5f71f78a008ba200b71fc8accd3c1eb3d4fbc94260a668c04ed0984ca4901721,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":34,""cpp_allocation_semantics"":3,""cpp_baseclass_semantics"":34,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":319,""dependent_construction"":12,""dependent_member_resolution"":35,""dependent_name_resolution"":47,""dependent_parenthesized_initialization"":11,""initializer_list_object_semantics"":3,""lambda_capture_semantics"":11}"
+env/env_encryption.cc,5b693f435c68e5e80200d9f930e4f5e152d3436d61f9b1d3fd19138ce11719ee,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+env/file_system.cc,d6124afe5822e0a5f841a59fe4c0f83db1b69b7516973edf5344b951001f948a,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+env/file_system_tracer.cc,0a133f7c3bb4cdd67c659948e668c7b592b0b4fe13bcb1b1b787940f06b5bfd9,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+env/fs_on_demand.cc,d9c5113872aa78fe24cd822d9db2bb162de9af07e17dcf521aeb313b1694da22,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":30,""cpp_allocation_semantics"":3,""cpp_baseclass_semantics"":26,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":249,""dependent_construction"":11,""dependent_member_resolution"":11,""dependent_name_resolution"":20,""dependent_parenthesized_initialization"":7,""initializer_list_object_semantics"":2}"
+env/fs_remap.cc,b337f88c6f6b35befa3939c1c17d9adbc6ff55d0d997b97e253e4b13e5a86615,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":29,""cpp_allocation_semantics"":2,""cpp_baseclass_semantics"":25,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":221,""dependent_construction"":11,""dependent_member_resolution"":11,""dependent_name_resolution"":14,""dependent_parenthesized_initialization"":3}"
+env/mock_env.cc,48f6c6ee512543d6321b73a3e439545064c3e92198100ccb0b983dea11839fee,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+env/unique_id_gen.cc,afa5698f3b6798744c7384a78ad742bb187cc5e9913cf5f7e9a11c3030d8731f,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":3,""base_or_delegating_constructor"":5,""cpp_allocation_semantics"":1,""cpp_baseclass_semantics"":7,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":79,""dependent_construction"":3,""dependent_member_resolution"":6,""dependent_name_resolution"":13,""dependent_parenthesized_initialization"":3}"
+file/delete_scheduler.cc,ae32092c6fc26b18439c807bfe488d8672899c3a61c0f26323666856299d12ed,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+file/file_prefetch_buffer.cc,b54714ed52dc24f0966f5f561b1a6c9f9ba638498ab7041431170803bfe754dc,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+file/file_util.cc,8c06dfc2bbceae5d41edda08373eb69af3a955020d8fc45cc12aec7749fb3a54,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+file/filename.cc,dfb3490bfce545382eb7f31236d8222556b3fb4f93dd9fd7ed399c7cf1838a06,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+file/line_file_reader.cc,f924888f0f94a57092ea760dbc0638e1a04ca77b1613fb81c5e1911b32cdf907,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+file/random_access_file_reader.cc,cc1a03ff209a602c796cf1cd6c76f88ef20a8de004548dfd0aea1c32dc1440df,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+file/read_write_util.cc,db481f29392fb9ee1db5b6ca8c8dc9a247479fb041bd4058336720948e588496,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+file/readahead_raf.cc,1b1d4fa9676f4a7926e0ace710f5b8dd0bab2569e769c1a4cb20026c19fbfaa3,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+file/sequence_file_reader.cc,d0f2877238ca09bdf9bcb6f310ecdf0308649f11b589edf4becb5c00f6f5acff,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+file/sst_file_manager_impl.cc,402e9999eea1ea19d3aed9e83a5826895a22b78da3f3306a56ca48398b853536,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+file/writable_file_writer.cc,37120755d7fda8a584b076f9b4222b9bfb75a218577d8f4ad9b15d140c95b0a3,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+logging/auto_roll_logger.cc,37c88b01865042870cfcab7018740d2c178f293f343b6118506624ee9c297b7b,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":29,""cpp_allocation_semantics"":4,""cpp_baseclass_semantics"":27,""cpp_delete_semantics"":2,""cpp_virtual_dispatch"":252,""dependent_construction"":12,""dependent_member_resolution"":12,""dependent_name_resolution"":23,""dependent_parenthesized_initialization"":8,""initializer_list_object_semantics"":1}"
+logging/event_logger.cc,376af3737bdb167b78f3d4aa3ef6f4143961ea8207e18d1530a68c10debb6f75,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":8,""base_or_delegating_constructor"":10,""cpp_allocation_semantics"":9,""cpp_baseclass_semantics"":8,""cpp_delete_semantics"":2,""cpp_virtual_dispatch"":80,""dependent_construction"":21,""dependent_member_resolution"":36,""dependent_name_resolution"":24,""dependent_parenthesized_initialization"":11,""pseudo_destructor_lifetime"":4}"
+logging/log_buffer.cc,e5b5ce5921cacbaa1587d2d1685a5a58a2e82fa199fa29d79a3beea51e6d7650,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":8,""base_or_delegating_constructor"":10,""cpp_allocation_semantics"":10,""cpp_baseclass_semantics"":8,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":80,""dependent_construction"":21,""dependent_member_resolution"":35,""dependent_name_resolution"":24,""dependent_parenthesized_initialization"":11,""pseudo_destructor_lifetime"":5}"
+memory/arena.cc,959c141044b0801d52076401362c3973d443af6f7ed72ecb29dbfd25d286dd6d,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":10,""cpp_allocation_semantics"":1,""cpp_baseclass_semantics"":8,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":80,""dependent_construction"":11,""dependent_member_resolution"":11,""dependent_name_resolution"":14,""dependent_parenthesized_initialization"":4,""pseudo_destructor_lifetime"":1}"
+memory/concurrent_arena.cc,70f73a91a3cff821990804ff0189b66106829183248a7479773519378f0a6979,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+memory/jemalloc_nodump_allocator.cc,0afd9366b33dc4164705d41db38c3b7bbcbfb70b938bdc90a8ac11fc5e1cd610,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+memory/memkind_kmem_allocator.cc,c2ce6aa4783c341a40977dfe37e86b48947932ade0cd8378c600316b809bcfa0,cpp,,partial_conversion,True,0,native,0,"{""base_or_delegating_constructor"":7,""cpp_baseclass_semantics"":8,""cpp_virtual_dispatch"":7,""dependent_member_resolution"":5,""dependent_name_resolution"":5}"
+memory/memory_allocator.cc,c59231dba62e16f108ca10cff6f3f03ff886d8e12b15efda610757f06ce7955d,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":8,""base_or_delegating_constructor"":32,""cpp_allocation_semantics"":19,""cpp_baseclass_semantics"":33,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":259,""dependent_construction"":22,""dependent_member_resolution"":106,""dependent_name_resolution"":102,""dependent_parenthesized_initialization"":23,""initializer_list_object_semantics"":3,""lambda_capture_semantics"":13,""pseudo_destructor_lifetime"":3}"
+memtable/alloc_tracker.cc,5731c29b3e16df7bb41ec5a654f95afa9adb98cc70053336c720fbe4e54732c1,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":10,""cpp_allocation_semantics"":1,""cpp_baseclass_semantics"":8,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":80,""dependent_construction"":11,""dependent_member_resolution"":11,""dependent_name_resolution"":14,""dependent_parenthesized_initialization"":4,""pseudo_destructor_lifetime"":1}"
+memtable/hash_linklist_rep.cc,eea74f2e93d16b3c93e333c0d815cacdd6a8af2cd5010ec21fc1999bac110cd2,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+memtable/hash_skiplist_rep.cc,3b7b5257a37dbc5a72f81b3f4fa5c9c8888318e4ce00c5cff58f38e47bc798f0,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+memtable/skiplistrep.cc,ca378bf2b891fd2533478714d69416d0d3946f14a670dea7909dec59e12320b2,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+memtable/vectorrep.cc,cff27f8cbbe5b6e483daa41225b7289fcb3718a758b0c5e5ce3760490d90d709,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+memtable/wbwi_memtable.cc,3282c622e5cae5f78c7e53a13fdfbbd76719b2d2ecdc663b87237690d9d0e3d2,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+memtable/write_buffer_manager.cc,1b64e5c82086355fb1c49ff041797575e6bc4f906ff66361db90fe485eb017ce,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+monitoring/histogram.cc,7558c5d5d6b7d4ec07a832c3f65081c0e05f9f69aca8f9be8455949022a51612,cpp,,partial_conversion,True,0,native,0,"{""assignment_location_semantics"":2,""base_or_delegating_constructor"":6,""cpp_baseclass_semantics"":4,""cpp_virtual_dispatch"":16,""dependent_member_resolution"":5,""dependent_name_resolution"":8,""initializer_list_object_semantics"":1}"
+monitoring/histogram_windowing.cc,0df3a277492e52fdfc64dd40b343b5b05bafb59947b0fdcf582b2d7288692f8c,cpp,,partial_conversion,True,0,native,0,"{""base_or_delegating_constructor"":8,""cpp_allocation_semantics"":2,""cpp_baseclass_semantics"":7,""cpp_virtual_dispatch"":19,""dependent_member_resolution"":5,""dependent_name_resolution"":8}"
+monitoring/in_memory_stats_history.cc,a842e33188d0b35b2473e5fdd76942f095d9cdd9c21095da4f1c09f27a0089aa,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+monitoring/instrumented_mutex.cc,052cbe58b2ba8b3111b9a60dd2a21018fadce56e8f1a910913edb6f31a92476b,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+monitoring/iostats_context.cc,74f1fba34d00bb0f1822bbdd6663ad8d1704632b4a2370b0902dcf42a019f7b3,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+monitoring/perf_context.cc,459ca776757114e370c8687fe1bd3c46d693a03dfc68faebaba35cc774de189c,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+monitoring/perf_level.cc,5a63b6070727008a64d2f7bf7788a5d8dca3ad4e832e19c78191908bcfd66613,cpp,,no_syntax_errors,True,0,native,0,{}
+monitoring/persistent_stats_history.cc,53969c1c908434a3113c9dc3b7a7f5cfefe3432f8b8e35cb6188918058364f05,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+monitoring/statistics.cc,40680e06c226f0fe15e74f0a4a7c43f60b218b1c4433c961942ee2d82252db3d,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+monitoring/thread_status_impl.cc,ee73a76c8f9323f72bd933b63f0890e17a985e1cb1e179a9f1c57ac41fc41309,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":3,""base_or_delegating_constructor"":5,""cpp_allocation_semantics"":1,""cpp_baseclass_semantics"":5,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":76,""dependent_construction"":2,""dependent_member_resolution"":6,""dependent_name_resolution"":12,""dependent_parenthesized_initialization"":3}"
+monitoring/thread_status_updater.cc,655a2c74ecec64f785c7951f2b498e26d242c2bb95dcd3c0a2e16d2d1c737441,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":3,""base_or_delegating_constructor"":5,""cpp_allocation_semantics"":3,""cpp_baseclass_semantics"":7,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":80,""dependent_construction"":3,""dependent_member_resolution"":7,""dependent_name_resolution"":15,""dependent_parenthesized_initialization"":4}"
+monitoring/thread_status_util.cc,03f6a4cd713ffcc48d791ba15b9f33b056158b260b48b61891b7027885bdd048,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":29,""cpp_allocation_semantics"":2,""cpp_baseclass_semantics"":26,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":257,""dependent_construction"":11,""dependent_member_resolution"":11,""dependent_name_resolution"":20,""dependent_parenthesized_initialization"":7,""initializer_list_object_semantics"":2}"
+monitoring/thread_status_util_debug.cc,6f082dea183a838180d7910ba0ed4113e5cce9bc8ded2106c49388af9a36e519,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":29,""cpp_allocation_semantics"":2,""cpp_baseclass_semantics"":26,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":257,""dependent_construction"":11,""dependent_member_resolution"":11,""dependent_name_resolution"":20,""dependent_parenthesized_initialization"":7,""initializer_list_object_semantics"":2}"
+options/cf_options.cc,538b92b56874260ecbb9c76faa8c746f4cda41587066e363028a323ee909b931,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+options/configurable.cc,3557730511cfac10eed2f1ec41592df51b27522275649e74a0c02934b5bed172,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":29,""cpp_allocation_semantics"":6,""cpp_baseclass_semantics"":27,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":259,""dependent_construction"":12,""dependent_member_resolution"":71,""dependent_name_resolution"":88,""dependent_parenthesized_initialization"":16,""initializer_list_object_semantics"":2,""lambda_capture_semantics"":11}"
+options/customizable.cc,4eb64dbc1faa56b2443d271f72b330e6c7625d408840c988881198b957c17a4e,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":29,""cpp_allocation_semantics"":2,""cpp_baseclass_semantics"":27,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":258,""dependent_construction"":12,""dependent_member_resolution"":35,""dependent_name_resolution"":47,""dependent_parenthesized_initialization"":11,""initializer_list_object_semantics"":2,""lambda_capture_semantics"":11}"
+options/db_options.cc,7465aa343dd660d79f6ee13d9d50d029853a655308758183f01517ee287f1637,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":37,""cpp_allocation_semantics"":4,""cpp_baseclass_semantics"":34,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":350,""dependent_construction"":12,""dependent_member_resolution"":35,""dependent_name_resolution"":47,""dependent_parenthesized_initialization"":11,""initializer_list_object_semantics"":7,""lambda_capture_semantics"":11}"
+options/offpeak_time_info.cc,8ff16aec79eb7bbf3069e2ac53babcd69d521fd26ebb8d46eb5ff65df7a5a335,cpp,,partial_conversion,True,0,native,0,"{""base_or_delegating_constructor"":6,""cpp_baseclass_semantics"":4,""cpp_virtual_dispatch"":9,""dependent_member_resolution"":5,""dependent_name_resolution"":5}"
+options/options.cc,2435ee636f3e1465348a806d2124f5ddf3b68a2f0f2865bcbc9984f8bb4c8ecc,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+options/options_helper.cc,d7e61f1c2af9c5fb1c07ed8d6a20ac864c21abe2cad2cbb614be755fac25a76e,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+options/options_parser.cc,ee6153feb2e3a54f53c190aa0b269e051a9945dab9b3d2e4e4a5422d68562298,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+port/mmap.cc,60198d525d4808c88d5c2805f4586e1ba20dcb28de28c318f3e2385d5e84c942,cpp,,partial_conversion,True,0,native,0,"{""base_or_delegating_constructor"":5,""cpp_allocation_semantics"":1,""cpp_baseclass_semantics"":2,""dependent_construction"":1,""dependent_name_resolution"":1,""dependent_parenthesized_initialization"":1}"
+port/stack_trace.cc,941430a24354abba42d1ba976e6abefcf2659136ce6449be9150605b34b10996,cpp,,no_syntax_errors,True,0,native,0,{}
+table/adaptive/adaptive_table_factory.cc,58f0c9877657687a3bc7f9fab3ea6ea5413931a321b0a1033465598b73922f89,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/block_based/binary_search_index_reader.cc,093ba95263568d5715d5da15423c0424127e7d05187426419e5d8d8bd1c4b711,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/block_based/block.cc,67eb0d3a3121e4fea57c3c55e5fe760670ce12d2e2d999eb474efed40bc1bb66,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/block_based/block_based_table_builder.cc,c5b4d6157bab35314f4eeec09fab03a61a9418e42d1dfbf1f4451987d9668fdc,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/block_based/block_based_table_factory.cc,8d9a22bce17fcb70b4d68bdb20abf106cd22fb772837aaee2b0f95741434dded,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/block_based/block_based_table_iterator.cc,44a85772409c9fdf2998242dcd4ccb916afac7f16862ae74ce1e0ea3da6e3a7b,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/block_based/block_based_table_reader.cc,b91fef55bba73d6e209a7ba8682d2d42c92a0bc408fb03bc488edbd647c9dd02,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/block_based/block_builder.cc,33b604dc8fd0fd364dc5f4d311b89b84f957921d9dd10a3390eb4e89a07137f9,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/block_based/block_cache.cc,f9c11ebf45734588238b7600a1f20e34dad90a6091aa763ac995e1547da998bb,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/block_based/block_prefetcher.cc,7bb8aea3e533ca690d2d59043a6f9677448f476622a9f934ed2c934846995837,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/block_based/block_prefix_index.cc,f77ff8ec0e34270274811d8c28e6c6cc0879b291f4865af493fdffdf9f292072,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/block_based/data_block_hash_index.cc,f30ce6dc1c23b97f330d18b2e2321b0aa18cb2687e6458805c53700d1d9513ac,cpp,,partial_conversion,True,0,native,0,"{""base_or_delegating_constructor"":4,""cpp_baseclass_semantics"":1,""dependent_construction"":1,""dependent_name_resolution"":1}"
+table/block_based/data_block_footer.cc,05801bebff8c7d8bf631650704d46bafce2b1b18b6fdc5bf5f9eb62b1f06de71,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":24,""cpp_allocation_semantics"":2,""cpp_baseclass_semantics"":20,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":160,""dependent_construction"":11,""dependent_member_resolution"":11,""dependent_name_resolution"":14,""dependent_parenthesized_initialization"":3}"
+table/block_based/filter_block_reader_common.cc,f046d8a3bba3883ba96dc1d14462ef92286b3610d83a61ad3bc709a365f0b3b7,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/block_based/filter_policy.cc,43158b139bec0374fe8ae75e92eee59f75a8e58a44298ec443bdd7c320acb4de,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/block_based/flush_block_policy.cc,78a7b1444226757fef3e757c4ec87b98945b9e8d8ff0362787ee05633c007783,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/block_based/full_filter_block.cc,259c8fd406ff2df59f385d687d70642b65483cabbd8ec3752b09ff8b8957e172,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/block_based/hash_index_reader.cc,bd612ab0c0432b8442b2748c8b503bdba7e9ab91eb43d9d1b5a33fabd6afb8ea,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/block_based/index_builder.cc,fa7ff6a7ef9b6b1c209b3df2ebd95ac8b0830a903a66b5d778a85d50dca0e136,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/block_based/index_reader_common.cc,9af6255f2bcb08af2dc40fb942b848af3bfccc6d08d4d8a785997579de4c5483,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/block_based/parsed_full_filter_block.cc,15597538259d3eaa4ee1c1629276e5d1f9dabc4bacdd736d046cb5fa57e16245,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/block_based/partitioned_filter_block.cc,d8602a697ad42235a75089173cb13fcca793493f5b9540ec628aa7e0234e20d6,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/block_based/partitioned_index_iterator.cc,1557a2f5bc19b2af7e91d3fc01256ce5fa4224cea5c4dc5958ce1c61674c2e32,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/block_based/partitioned_index_reader.cc,092f6bc3ac64fe5dc126ed07505aba11230852e7a865069ae92627d891aea512,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/block_based/reader_common.cc,d5be61ea50b0f3790be7eaba1c9ae7b126dab053762c7ca67c5f9ded69839956,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/block_based/uncompression_dict_reader.cc,5a5d57de6df37960beac2d2cb49d77ac047ad4cbfdedc55bd9a892ac0e736fba,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/block_fetcher.cc,31f3cf7f855e31c577f678cb3a03359dcf35afea8de70b6f28a283808e3ceef9,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/cuckoo/cuckoo_table_builder.cc,1167fcbab39537b96f2c6d0e97d15912eb5908d0ee6a8258de2f2695d5c84f99,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/cuckoo/cuckoo_table_factory.cc,6631b4f00a2ac7370ec7cf09313e30c16337bc6d4e8118f2e93192bc36c3ffb4,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/cuckoo/cuckoo_table_reader.cc,66a2d043a6270a878e96b9e3aa195b86dd915def392e303349743697fcd98b73,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/format.cc,d9b6bb7db0fab10fb5e4d21538dbfe23e469a8e7890d3308a1d8ec6af1ba663e,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/get_context.cc,280c53fabd656b38f0c4e93448a4c2837b3154fa36b2359dfca52e00035edef4,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/iterator.cc,9ae09a5121c48f41ef4f985157927554d1dd7e5a194749b5a9d850da8feeda04,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/merging_iterator.cc,95acb7631d378a852ae70bca06ac193c2850d4d5279fe48c47ae1faf0fcc727e,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/compaction_merging_iterator.cc,422cccc36db41436e1d87120823d0998fc19e69acb86c16f43311d2786647495,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/meta_blocks.cc,5d996a221495a420767b42c93b11b4b2434b20f8ef35bf302c8b8eeb482347bb,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/persistent_cache_helper.cc,b66a4a501c76adf83a09433260645cdfba3ff4361422d13781047807e4671305,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/plain/plain_table_bloom.cc,4bd14864c9e5099eb267e6df994ca14d32cae11972e34e0069d00b57ff1f5382,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/plain/plain_table_builder.cc,2ebe5cad05b4b7e5c7c5158142e5c9c3dfe9eda29ad65f100123e919ec32f564,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/plain/plain_table_factory.cc,90995468a607f83238aa000933de5e14b717eec6796efac16d98853543982b5e,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/plain/plain_table_index.cc,7543818565c3c35a8b98ca78baaf5eef0276c9839a273c8029cdc24c6333c580,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/plain/plain_table_key_coding.cc,bdba3e02c263711e85f65f0dc012c70bf5d2d02ee0c6c735a1659ab8513751e9,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/plain/plain_table_reader.cc,255c83b93fe705d783b10e4702afe450ac6f8d16999da2cbfa445aadd8de19e8,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/sst_file_dumper.cc,9d4f4fd23e1011e3130647b9a7bc2b5150f0f29bb8bfe5f6cdd91d6921701c04,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/sst_file_reader.cc,930368eebea325afda9bda5ecbc83d1b7c015d1c826d072dde1c4fbf8ad9f0c4,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/sst_file_writer.cc,8cfa8ab9cc5af8372c44fe69338d0792795eb15e1e76b7b13cde56b4cf42f727,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/table_factory.cc,40d473499af3a5ed02dcdcc8f8537b7097fd1230aefec86dafed5e1ff96ebb09,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":34,""cpp_allocation_semantics"":12,""cpp_baseclass_semantics"":44,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":274,""dependent_construction"":14,""dependent_member_resolution"":101,""dependent_name_resolution"":99,""dependent_parenthesized_initialization"":14,""dependent_using_resolution"":15,""initializer_list_object_semantics"":2,""lambda_capture_semantics"":1,""pseudo_destructor_lifetime"":1}"
+table/table_properties.cc,b9cb62c463516bf5277415a450b8ce9fb9687f78676ba19da23fd7c0d83d9608,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/two_level_iterator.cc,380524d644fdfaa3cb919b382bbc55ddbe443d2e65da5010d5dec8faf2fea5c9,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+table/unique_id.cc,d9381cd34ed4736cb76969d72924e3fce8848f2d65b5619ded6eed03ac7dc6c5,cpp,,partial_conversion,True,0,native,0,"{""base_or_delegating_constructor"":5,""cpp_baseclass_semantics"":3,""cpp_virtual_dispatch"":13,""dependent_construction"":1,""dependent_member_resolution"":5,""dependent_name_resolution"":9}"
+test_util/sync_point.cc,1f8bfb4ba4cacccdc17b1a90b39fc01c2b563679d09ec304f4294d8f8631e76c,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+test_util/sync_point_impl.cc,18e3338ea5e6045c6faf5e26e686050d7f9c586df7aedb2802cf66f18d9c172e,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+test_util/testutil.cc,94fdfbb303241a5cea511ff8f5b525ff2ab7d755da69a54fa4e8dc74fca7ea1a,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+test_util/transaction_test_util.cc,e2fcaaab0360ae5a2f6298f77bd16111a488281313386506fc92567b70c76ebf,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+tools/block_cache_analyzer/block_cache_trace_analyzer.cc,38731c115b10dea65d4337aaea8c346714cb2a7f858a9638ca78dbdc4e3b9a2c,cpp,,no_syntax_errors,True,0,native,0,{}
+tools/dump/db_dump_tool.cc,528780d32bebe57804c6606e2c86859887e6fdac2efd2032d6ad3a525fc7e042,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":29,""cpp_allocation_semantics"":4,""cpp_baseclass_semantics"":26,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":256,""dependent_construction"":11,""dependent_member_resolution"":11,""dependent_name_resolution"":20,""dependent_parenthesized_initialization"":7,""initializer_list_object_semantics"":2}"
+tools/io_tracer_parser_tool.cc,ab09f067682505ef435b98fcbc5ec2e4f85ff706b529e1aa41afce17bd234b80,cpp,,no_syntax_errors,True,0,native,0,{}
+tools/ldb_cmd.cc,0358899cf076039dd58839181e2434cb75f17635f0ce667b7a76e40e540738e2,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+tools/ldb_tool.cc,c5821974a785e8aa7060cfad72be81a831e14bf7665b903e3a8746c1a827a45a,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":30,""cpp_allocation_semantics"":2,""cpp_baseclass_semantics"":30,""cpp_delete_semantics"":3,""cpp_virtual_dispatch"":264,""dependent_construction"":11,""dependent_member_resolution"":11,""dependent_name_resolution"":20,""dependent_parenthesized_initialization"":7,""initializer_list_object_semantics"":2}"
+tools/sst_dump_tool.cc,9fbf185f6737f4edf520d0de29f886027e45cd63e428e9758dcfa9795cfff049,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+tools/trace_analyzer_tool.cc,c362f91ace3b5bb741e27bb210f0652e295c92978064a75e9bcf544065735722,cpp,,no_syntax_errors,True,0,native,0,{}
+trace_replay/block_cache_tracer.cc,d6803ccaa882ea578936a0a4f095c427cfe1afecda47bd3d2be77e2edab1c46e,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+trace_replay/io_tracer.cc,be01851e749f1f4eabfb864f0313edb0e63777a472b80128945670abc69ce0ac,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+trace_replay/trace_record_handler.cc,4ff119b51790c91738045f874d231f622a232ee8a46c29474addf619e123f4d3,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":29,""cpp_allocation_semantics"":7,""cpp_baseclass_semantics"":26,""cpp_delete_semantics"":2,""cpp_virtual_dispatch"":258,""dependent_construction"":11,""dependent_member_resolution"":11,""dependent_name_resolution"":20,""dependent_parenthesized_initialization"":7,""initializer_list_object_semantics"":2}"
+trace_replay/trace_record_result.cc,9b43110f6a00d98701c154c653f6fc17961c5bdd229904d02b7b2947fce3ad6c,cpp,,partial_conversion,True,0,native,0,"{""base_or_delegating_constructor"":5,""cpp_baseclass_semantics"":1,""cpp_virtual_dispatch"":1}"
+trace_replay/trace_record.cc,fbd05cad3a6f84ccfb08aebdb8c0804b055bc86a2270f7695b350d96bfeb86e9,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":29,""cpp_allocation_semantics"":3,""cpp_baseclass_semantics"":26,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":257,""dependent_construction"":11,""dependent_member_resolution"":11,""dependent_name_resolution"":20,""dependent_parenthesized_initialization"":7,""initializer_list_object_semantics"":2}"
+trace_replay/trace_replay.cc,be17be64c0e31611abaab6ce865f19a013def8cb2eec316461b0a904689c9e0f,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+util/async_file_reader.cc,d20cd1e624958f77b42fe93c8b1305819c929d1c764dd71446b9ae818d141a3d,cpp,,no_syntax_errors,True,0,native,0,{}
+util/cleanable.cc,de1767bdc9cc6bf84481e5e50028fa2f47e275d08d7bca5f07b3023413f15a5b,cpp,,partial_conversion,True,0,native,0,"{""cpp_allocation_semantics"":2,""cpp_delete_semantics"":2}"
+util/coding.cc,717ca893e2a5cec9e77dba24a58f1c046f5945ab131f14d995e98e2e83bc3fe6,cpp,,partial_conversion,True,0,native,0,"{""base_or_delegating_constructor"":5,""cpp_baseclass_semantics"":3,""cpp_virtual_dispatch"":10,""dependent_member_resolution"":5,""dependent_name_resolution"":5}"
+util/compaction_job_stats_impl.cc,daf65943bd27901c50caa1f9d88f1173c79c37d3b38cbb1123b8157610266fb3,cpp,,no_syntax_errors,True,0,native,0,{}
+util/comparator.cc,e6d4db3b5b627018c40833c6cff1c843bfdd22cc512365d01bfbe41990e07875,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+util/compression.cc,45a663243eae88ccbc5aaba587cc4eeb3669de1c22815817a4021864db00440c,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":24,""cpp_allocation_semantics"":4,""cpp_baseclass_semantics"":20,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":162,""dependent_construction"":11,""dependent_member_resolution"":11,""dependent_name_resolution"":14,""dependent_parenthesized_initialization"":3}"
+util/compression_context_cache.cc,fc5848d48f71e5403a48eaa22ef3b861619590930c41fa1deeaaee526cc5bdb6,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+util/concurrent_task_limiter_impl.cc,36eb6f4d6f51b744b209b3b5813afb84dfa332e20319d898aee844a44a61747f,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":3,""base_or_delegating_constructor"":5,""cpp_allocation_semantics"":3,""cpp_baseclass_semantics"":5,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":77,""dependent_construction"":2,""dependent_member_resolution"":6,""dependent_name_resolution"":12,""dependent_parenthesized_initialization"":3}"
+util/crc32c.cc,fe1d05cbf1aad4fb4c4ffc37d65f799ca283b944f7384d940bff4358fadab613,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":1,""base_or_delegating_constructor"":4,""cpp_baseclass_semantics"":66,""dependent_construction"":4,""dependent_name_resolution"":4}"
+util/data_structure.cc,29137ea6b6701e983e714a43be0773afc8d5408eba552e8a934a141864d3057e,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":3,""dependent_construction"":12,""dependent_member_resolution"":5,""dependent_name_resolution"":1}"
+util/dynamic_bloom.cc,01d063b27df843fb52206d5c102b2cd89fe3d0b795608b0ce549006a717166df,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+util/hash.cc,3cbc27ed3e9c0d0ed2d996090d1ee42baaa9d4cb112af63182d56c85160b764a,cpp,,partial_conversion,True,0,native,0,"{""base_or_delegating_constructor"":4,""cpp_baseclass_semantics"":2,""dependent_construction"":4,""dependent_name_resolution"":4}"
+util/murmurhash.cc,21c478e158179c6c7937df160a8146613238edc40521ef2f04fbcb5305962444,cpp,,partial_conversion,True,0,native,0,"{""base_or_delegating_constructor"":4,""cpp_baseclass_semantics"":1}"
+util/random.cc,a68d54ca120f8f993a1d0c3264fb8b87cf456374ccb74625c73a2fda373336b7,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+util/rate_limiter.cc,8d6a5ba6f740bfc57c522299f869cea7fab2d3885c77b3e2c4a2f60777de5e38,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+util/ribbon_config.cc,447d9d03d0beb67d75c91c6d5da1ec04047fc907cbbe13dcb3784e97e23d1d1e,cpp,,partial_conversion,True,0,native,0,"{""cpp_baseclass_semantics"":2,""dependent_name_resolution"":14}"
+util/slice.cc,4dc391c839c43dc479be5deb46b6365d2080dbb7d7ab55b10515614c85f9fa97,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":34,""cpp_allocation_semantics"":13,""cpp_baseclass_semantics"":31,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":263,""dependent_construction"":12,""dependent_member_resolution"":71,""dependent_name_resolution"":88,""dependent_parenthesized_initialization"":16,""initializer_list_object_semantics"":2,""lambda_capture_semantics"":11}"
+util/file_checksum_helper.cc,34a9b4fd102b13d732d4bd3017a2690d35d333816ab1a411ae51d326c1268f2c,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":29,""cpp_allocation_semantics"":12,""cpp_baseclass_semantics"":28,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":259,""dependent_construction"":14,""dependent_member_resolution"":58,""dependent_name_resolution"":66,""dependent_parenthesized_initialization"":12,""initializer_list_object_semantics"":2,""lambda_capture_semantics"":1}"
+util/status.cc,9ea8e2733f14afe829955cc4e19310fd9c46e339b2404da7623ae80bbea5b2e7,cpp,,partial_conversion,True,0,native,0,"{""base_or_delegating_constructor"":5,""cpp_baseclass_semantics"":1}"
+util/stderr_logger.cc,cf9195256d2311d4656a16c27a74746c142392e29b3de4fab3ec6eea78ea8a45,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":3,""base_or_delegating_constructor"":5,""cpp_allocation_semantics"":1,""cpp_baseclass_semantics"":5,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":76,""dependent_construction"":2,""dependent_member_resolution"":6,""dependent_name_resolution"":12,""dependent_parenthesized_initialization"":3}"
+util/string_util.cc,8de4b859d5bf215ea93081c402681276fff0e97de156bc692ca1933fd180ced1,cpp,,partial_conversion,True,0,native,0,"{""base_or_delegating_constructor"":4,""cpp_baseclass_semantics"":1}"
+util/thread_local.cc,6717184cc4eb62b99e0f0fc2ba58f38f18d5c32b8306fa35eff295a89b361001,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":2,""assignment_location_semantics"":2,""base_or_delegating_constructor"":4,""cpp_allocation_semantics"":12,""cpp_baseclass_semantics"":1,""cpp_delete_semantics"":2,""dependent_construction"":11,""dependent_member_resolution"":25,""dependent_name_resolution"":10,""dependent_parenthesized_initialization"":8,""pseudo_destructor_lifetime"":5}"
+util/threadpool_imp.cc,048ecd3672a8885cac4c6e8724743370470fb70afbb0bd5019476d92503efa12,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":29,""cpp_allocation_semantics"":5,""cpp_baseclass_semantics"":26,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":260,""dependent_construction"":11,""dependent_member_resolution"":11,""dependent_name_resolution"":20,""dependent_parenthesized_initialization"":7,""initializer_list_object_semantics"":2}"
+util/udt_util.cc,5154b00943907ae1e566be8b0b47d6a259a3602fbfa6b41e4d89af85ecb428ff,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+util/write_batch_util.cc,67a7b4384de2bd102a20afc1a43d6348abe23c857499ac88f3fafbbb7b884690,cpp,,partial_conversion,True,0,native,0,"{""base_or_delegating_constructor"":7,""cpp_baseclass_semantics"":3,""cpp_virtual_dispatch"":25,""dependent_name_resolution"":6,""dependent_parenthesized_initialization"":4,""initializer_list_object_semantics"":1}"
+util/xxhash.cc,8783dbecbc28b852d79b90f9ef922b631012a9e612e522c6b63d3045d214c539,cpp,,no_syntax_errors,True,0,native,0,{}
+utilities/agg_merge/agg_merge.cc,2e22ce163414681b6104f54f34b37f43adfe1999218a668dedb81fea6b535a94,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":30,""cpp_allocation_semantics"":3,""cpp_baseclass_semantics"":30,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":265,""dependent_construction"":12,""dependent_member_resolution"":35,""dependent_name_resolution"":47,""dependent_parenthesized_initialization"":11,""initializer_list_object_semantics"":2,""lambda_capture_semantics"":11}"
+utilities/backup/backup_engine.cc,c663457fe10bde7f3720734c61aaedfabb99e0e6f2c5f3c1e8123c3cfe698a98,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/blob_db/blob_compaction_filter.cc,89813cb566bb76c4efb54a0addbaff752742c89bee4d2e26546c0774ad9ce82b,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/blob_db/blob_db.cc,614a9f608d00cd5d1b1035baae6d5eae12a65bae833476c0b7ec9ea745851a1f,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/blob_db/blob_db_impl.cc,d9e4c21ba605ee4a71319877e1e5d29e89602ab2c6879392c7828d3d0ae1f391,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/blob_db/blob_db_impl_filesnapshot.cc,2958b1ac341218bd9dcaf180d782af6f3d507ef2e22e39d19543ebd617ad2757,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/blob_db/blob_dump_tool.cc,0141988e3168e4de595620ed7100fd6fe034967e0224d52341988f6acd79264a,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/blob_db/blob_file.cc,631354c7882b2640fe1ae54ce034d15b19015b0fdb1feb376c287c1b0009dee0,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/cache_dump_load.cc,3c003b655c8d91a1ac799accbb6968ccbd5a5abbde1e6b2a983e3be204af7669,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/cache_dump_load_impl.cc,d17f3a3dad67ca71dc440c6fc26f913910e4a2e47d8251c1500b79182c6ea113,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/cassandra/cassandra_compaction_filter.cc,30074e46d8ed1a3d2b6f5d0cc5b41b6ea104c6f6720d09d406cb2745273c4601,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":31,""cpp_allocation_semantics"":16,""cpp_baseclass_semantics"":37,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":275,""dependent_construction"":12,""dependent_member_resolution"":71,""dependent_name_resolution"":84,""dependent_parenthesized_initialization"":16,""initializer_list_object_semantics"":3,""lambda_capture_semantics"":11}"
+utilities/cassandra/format.cc,8aa991cdacf9a2e941cea7db9a460573c4504d80e8d823c7c56adaea41c99698,cpp,,partial_conversion,True,0,native,0,"{""base_or_delegating_constructor"":8,""cpp_baseclass_semantics"":7,""cpp_virtual_dispatch"":12,""dependent_member_resolution"":5,""dependent_name_resolution"":11,""dependent_parenthesized_initialization"":4,""initializer_list_object_semantics"":1}"
+utilities/cassandra/merge_operator.cc,95c2e1b5c51eda49e6c37cf608ee116b60f15b508283abeb133857972b29cb62,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":30,""cpp_allocation_semantics"":2,""cpp_baseclass_semantics"":33,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":263,""dependent_construction"":12,""dependent_member_resolution"":35,""dependent_name_resolution"":47,""dependent_parenthesized_initialization"":11,""initializer_list_object_semantics"":3,""lambda_capture_semantics"":11}"
+utilities/checkpoint/checkpoint_impl.cc,c612c358dadec79abac664628cbe632c0ffbad6dad00a96d67971ab497a62740,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/compaction_filters.cc,260f10e07ceae9a3d6a59fc042f55a19bb3e9c2621099c8fb49cf98a00bd6c55,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":30,""cpp_allocation_semantics"":9,""cpp_baseclass_semantics"":31,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":270,""dependent_construction"":12,""dependent_member_resolution"":82,""dependent_name_resolution"":92,""dependent_parenthesized_initialization"":16,""initializer_list_object_semantics"":2,""lambda_capture_semantics"":12}"
+utilities/compaction_filters/remove_emptyvalue_compactionfilter.cc,d6b3c67e8162a1cb7e24403e263412b2155a7f7a238db86d8a9b070cfd88b106,cpp,,partial_conversion,True,0,native,0,"{""base_or_delegating_constructor"":5,""cpp_baseclass_semantics"":6,""cpp_virtual_dispatch"":24,""dependent_member_resolution"":5,""dependent_name_resolution"":11,""dependent_parenthesized_initialization"":4,""initializer_list_object_semantics"":1}"
+utilities/counted_fs.cc,01eb95d7d733c2f22b5e3bbf80abecf1c25c8a409657f9b5fda07432e638548e,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":34,""cpp_allocation_semantics"":9,""cpp_baseclass_semantics"":32,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":319,""dependent_construction"":12,""dependent_member_resolution"":35,""dependent_name_resolution"":47,""dependent_parenthesized_initialization"":11,""initializer_list_object_semantics"":2,""lambda_capture_semantics"":11}"
+utilities/debug.cc,77190ec4c013995f20612a63ec1bf6197a9bd6f6364158ce922e6edbb3f2b40c,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/env_mirror.cc,43deb32fd3820fc96719cf9b26a79bf5930abd2fdcd0fe0c12ded16e72682a06,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":3,""base_or_delegating_constructor"":6,""cpp_allocation_semantics"":6,""cpp_baseclass_semantics"":6,""cpp_delete_semantics"":8,""cpp_virtual_dispatch"":76,""dependent_construction"":2,""dependent_member_resolution"":6,""dependent_name_resolution"":12,""dependent_parenthesized_initialization"":3}"
+utilities/env_timed.cc,44aa99f1a1659ed85896e146a1c47204cfbe79899362ec20a055a51166b7a6a8,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/fault_injection_env.cc,71c9e34d719facc83802daced28ed5bca57d0af80d9b0813ac37d9cfaafea1e3,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/fault_injection_fs.cc,ecea22926a45fdf2bd5032a87657afb1a541653cf6d20ece1e3e3a8c8c77eb0b,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/fault_injection_secondary_cache.cc,4381dbd6f6b5b3c806197a71dce2762104a807ae9aac4f5d36fec4229d1c0fbf,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/leveldb_options/leveldb_options.cc,0f0566e191fca45338a1457b24b7fc2675fd6ef45e4541cdaeb13420667397e1,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":26,""cpp_allocation_semantics"":2,""cpp_baseclass_semantics"":23,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":171,""dependent_construction"":11,""dependent_member_resolution"":11,""dependent_name_resolution"":14,""dependent_parenthesized_initialization"":3}"
+utilities/memory/memory_util.cc,80d38442d5fc5b21edc9210971a12cd2c33f5145e007f17563f5b1b0f4a18684,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/merge_operators.cc,1c37f02a4a6f903e6496742cc4963f685b2af8b2deb4ca9486d9073bd358fff5,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":29,""cpp_allocation_semantics"":16,""cpp_baseclass_semantics"":37,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":264,""dependent_construction"":11,""dependent_member_resolution"":58,""dependent_name_resolution"":65,""dependent_parenthesized_initialization"":12,""initializer_list_object_semantics"":2,""lambda_capture_semantics"":1}"
+utilities/merge_operators/bytesxor.cc,a7943966d0b77268028d33877e904a3fe2e72f0a48be46f0d6699954a3ebc768,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":3,""base_or_delegating_constructor"":5,""cpp_allocation_semantics"":1,""cpp_baseclass_semantics"":8,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":81,""dependent_construction"":2,""dependent_member_resolution"":6,""dependent_name_resolution"":18,""dependent_parenthesized_initialization"":7,""initializer_list_object_semantics"":1}"
+utilities/merge_operators/max.cc,3b2f6b1eccbc5ac0fc9f0f09b42430c42ecf3304baee8ca55c54c06da01b8494,cpp,,partial_conversion,True,0,native,0,"{""base_or_delegating_constructor"":5,""cpp_baseclass_semantics"":5,""cpp_virtual_dispatch"":11,""dependent_member_resolution"":5,""dependent_name_resolution"":11,""dependent_parenthesized_initialization"":4,""initializer_list_object_semantics"":1}"
+utilities/merge_operators/put.cc,0901a285967b0d00005abb159d3a8caa2c74bd3e86d05e0c144981f6c39047ca,cpp,,partial_conversion,True,0,native,0,"{""base_or_delegating_constructor"":5,""cpp_baseclass_semantics"":6,""cpp_virtual_dispatch"":11,""dependent_member_resolution"":5,""dependent_name_resolution"":11,""dependent_parenthesized_initialization"":4,""initializer_list_object_semantics"":1}"
+utilities/merge_operators/sortlist.cc,a37625746f3b254b9af6bef87a2c4dab9f5a2ce95b815a25c6638fc8744eb1b0,cpp,,partial_conversion,True,0,native,0,"{""base_or_delegating_constructor"":5,""cpp_baseclass_semantics"":5,""cpp_virtual_dispatch"":11,""dependent_member_resolution"":5,""dependent_name_resolution"":11,""dependent_parenthesized_initialization"":4,""initializer_list_object_semantics"":1}"
+utilities/merge_operators/string_append/stringappend.cc,7235bc31d43c5dd61fea934b53fc86106a9fcde8559785eb3a76fc959a60280e,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":31,""cpp_allocation_semantics"":2,""cpp_baseclass_semantics"":30,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":263,""dependent_construction"":12,""dependent_member_resolution"":35,""dependent_name_resolution"":47,""dependent_parenthesized_initialization"":11,""initializer_list_object_semantics"":3,""lambda_capture_semantics"":11}"
+utilities/merge_operators/string_append/stringappend2.cc,35b5483ff86ea4deec058cebea1d111a591394934270bc510be71a9d111b7e9a,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":31,""cpp_allocation_semantics"":2,""cpp_baseclass_semantics"":30,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":263,""dependent_construction"":12,""dependent_member_resolution"":35,""dependent_name_resolution"":47,""dependent_parenthesized_initialization"":11,""initializer_list_object_semantics"":3,""lambda_capture_semantics"":11}"
+utilities/merge_operators/uint64add.cc,7da4722185f08ef49d0f4235e4a44e39ee723ad298d0b4efe101892a60a08ee6,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":3,""base_or_delegating_constructor"":5,""cpp_allocation_semantics"":1,""cpp_baseclass_semantics"":8,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":81,""dependent_construction"":2,""dependent_member_resolution"":6,""dependent_name_resolution"":18,""dependent_parenthesized_initialization"":7,""initializer_list_object_semantics"":1}"
+utilities/object_registry.cc,462f3726a857d1e32a2bc72362e908170095cf62b38368b8f683fb0d0758edbc,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":3,""base_or_delegating_constructor"":5,""cpp_allocation_semantics"":7,""cpp_baseclass_semantics"":5,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":77,""dependent_construction"":2,""dependent_member_resolution"":42,""dependent_name_resolution"":49,""dependent_parenthesized_initialization"":8}"
+utilities/option_change_migration/option_change_migration.cc,f76b4da59fa80254d0e057f2ec72b76ba1b12f4310a951b3a5eac92e183e6b23,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":29,""cpp_allocation_semantics"":2,""cpp_baseclass_semantics"":26,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":256,""dependent_construction"":11,""dependent_member_resolution"":11,""dependent_name_resolution"":20,""dependent_parenthesized_initialization"":7,""initializer_list_object_semantics"":2}"
+utilities/options/options_util.cc,113009ad26fcf1ccae9f20683a37de4974f527e5d1aab5ab9148bb1adedd3ac0,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":37,""cpp_allocation_semantics"":3,""cpp_baseclass_semantics"":45,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":334,""dependent_construction"":14,""dependent_member_resolution"":54,""dependent_name_resolution"":54,""dependent_parenthesized_initialization"":9,""dependent_using_resolution"":15,""initializer_list_object_semantics"":2,""pseudo_destructor_lifetime"":1}"
+utilities/persistent_cache/block_cache_tier.cc,b496167b15e913d74ee0a3e6d626f3950f95bb7f6dd3ca1b0aee20454df59d97,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/persistent_cache/block_cache_tier_file.cc,8cbd7f1c9016575ad69a94c9eda84c860e8f470384a1149b1808317ffa95631e,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/persistent_cache/block_cache_tier_metadata.cc,27a1108535a29d2b912b2c6dfe20f5bf575ae4d15accd0e7ca7654a1500d24ef,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/persistent_cache/persistent_cache_tier.cc,5e51ce6158b3f9b7c1a14b6b32cc5b817eda9ac7b5e3fbd248008f7e5e730615,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":3,""base_or_delegating_constructor"":6,""cpp_allocation_semantics"":1,""cpp_baseclass_semantics"":11,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":94,""dependent_construction"":2,""dependent_member_resolution"":6,""dependent_name_resolution"":12,""dependent_parenthesized_initialization"":3}"
+utilities/persistent_cache/volatile_tier_impl.cc,1443498cb1f5e24cae176c0d9c4f712fd5641e1f9ab9d84cabcda1ccca4d0a53,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/simulator_cache/cache_simulator.cc,77b94e1c5d148a0af9a78992a1b2c73f2b5b4454aca2b0fa9794ccb7fe396123,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/simulator_cache/sim_cache.cc,74f318ac0b446a3789b3375c8bcf52649f7208010e5c1a0395609be526900e7f,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/table_properties_collectors/compact_for_tiering_collector.cc,2a7c5f980a3854219cf8ed076b42b0a33f8a23865e3b6e66771cb048c2925624,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/table_properties_collectors/compact_on_deletion_collector.cc,3dc1c2b5850181bc4cf6bbe0073bc85c985e544abe5ed2da5ab5b72d9035d616,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":30,""cpp_allocation_semantics"":12,""cpp_baseclass_semantics"":27,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":259,""dependent_construction"":12,""dependent_member_resolution"":82,""dependent_name_resolution"":92,""dependent_parenthesized_initialization"":16,""initializer_list_object_semantics"":3,""lambda_capture_semantics"":12}"
+utilities/trace/file_trace_reader_writer.cc,fb76201df966bccfe7df4e019de5c9dbf3754cfed8d38f8a688840fed9f34096,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/trace/replayer_impl.cc,0a87bad30e76b1ef6706f6b70116394ba65889dbca3bb7c7823e08080440d366,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":29,""cpp_allocation_semantics"":3,""cpp_baseclass_semantics"":26,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":264,""dependent_construction"":11,""dependent_member_resolution"":11,""dependent_name_resolution"":20,""dependent_parenthesized_initialization"":7,""initializer_list_object_semantics"":2}"
+utilities/transactions/lock/lock_manager.cc,c770c05fecf577e1b5bca94898c129736e4689bf5a27a9eb85803f6a56d3a908,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/transactions/lock/point/point_lock_tracker.cc,4071afefcecea80689f6d475feed92118210b871eea1e8b46dc5f858c82b371a,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":30,""cpp_allocation_semantics"":6,""cpp_baseclass_semantics"":27,""cpp_delete_semantics"":2,""cpp_virtual_dispatch"":286,""dependent_construction"":11,""dependent_member_resolution"":11,""dependent_name_resolution"":20,""dependent_parenthesized_initialization"":7,""initializer_list_object_semantics"":2}"
+utilities/transactions/lock/point/point_lock_manager.cc,a4216314955353010f0900d0cebaa9b79ed1d8acc3e668e261959a60fd0e9e85,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/transactions/lock/range/range_tree/range_tree_lock_manager.cc,7f3be5272c83142ec474bfe8adc45274a195fbb4d66f9be0c6ac5b9187c843db,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/transactions/lock/range/range_tree/range_tree_lock_tracker.cc,8ca58ec6f0fd618ac819b9d002a20b40e2ac276b52e5344d09e951dc71921167,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/transactions/optimistic_transaction_db_impl.cc,ac41e9d9ebc362477d24070109e8f824f2dc7d0fd82f1540f8673183081f568c,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/transactions/optimistic_transaction.cc,d543d714a454b9bb30a9cdf8e8e4c467a491f133779a8372f722c1af1cb7b9cf,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/transactions/pessimistic_transaction.cc,a15a9d5ba0a7e37e6bdff4e05b6542946f6c7bd7c82b931ca2bbc4ca9e3468ce,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/transactions/pessimistic_transaction_db.cc,a36746eb783adcb083d0acff0f6bc8eac596566412694d894b0f1f2925002a09,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/transactions/snapshot_checker.cc,f42abdeceaaea21393239335be553b2664a87c89849c5e763cc219fcb507a907,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/transactions/transaction_base.cc,755f0387247edd35c76deb22f61588894af150622393d31108c69974b14cc036,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/transactions/transaction_db_mutex_impl.cc,f015b37c20528b7053d391a2f9e1c5c4feffd73a6183c9f9e35309a92539eb78,cpp,,partial_conversion,True,0,native,0,"{""base_or_delegating_constructor"":5,""cpp_allocation_semantics"":2,""cpp_baseclass_semantics"":1,""cpp_virtual_dispatch"":3}"
+utilities/transactions/transaction_util.cc,7fdd311f78b3ad31a4bc03abcbe140a1def7c6d9420cf2481007d6c9d8872f2a,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/transactions/write_prepared_txn.cc,9366ca96722d9000446c55e544a12fa1f60cd029cb6ce1e866426519e40ec447,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/transactions/write_prepared_txn_db.cc,8a2cd6d810d16f701461a217ae2374d79140d33082327d10b1d91c0112c2c056,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/transactions/write_unprepared_txn.cc,a23445a59659ad22a26861d0d0fd8c505936f67d6e0c71ffdef44a824d1eaab6,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/transactions/write_unprepared_txn_db.cc,0beefe9647d0b6a82d21220eb507e362469a4a7c229c6bbe9e95781fa7f7897a,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/types_util.cc,50ceaec2d0138b67c48eb04066e7309ebcf2b6712a2d60074c6c406f27c71a72,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/ttl/db_ttl_impl.cc,0db6d3fddd7f457185616ea26b495fc91000c89c9f6a0bbd5c5eb3e1dbf86cae,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/wal_filter.cc,c5669cc97e9608552d2543bb92d5c835aace7a2a73c6a0f64b2fc91922df0915,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":29,""cpp_allocation_semantics"":6,""cpp_baseclass_semantics"":28,""cpp_delete_semantics"":1,""cpp_virtual_dispatch"":263,""dependent_construction"":11,""dependent_member_resolution"":58,""dependent_name_resolution"":65,""dependent_parenthesized_initialization"":12,""initializer_list_object_semantics"":2,""lambda_capture_semantics"":1}"
+utilities/write_batch_with_index/write_batch_with_index.cc,1fba9e8f5102c953f8284b57248ee1f62b5fa804b3a1bca051fec4b0f39f408b,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/write_batch_with_index/write_batch_with_index_internal.cc,dd9fdd36a858acb1ecbb9eff6ce897d105b8b9ea8536db391806b9a8b744f8b6,cpp,"Native contract exceeds the bounded JSON input budget
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+utilities/transactions/lock/range/range_tree/lib/locktree/concurrent_tree.cc,08a50d686c3d0e31b730c6eec504300619c8cb31f2aa5da23dfadd2246b0ceaa,cpp,,partial_conversion,True,0,native,0,"{""cpp_baseclass_semantics"":1,""dependent_member_resolution"":537,""dependent_name_resolution"":38}"
+utilities/transactions/lock/range/range_tree/lib/locktree/keyrange.cc,e2110b133dd80f2b82ed81c51bfea5e3dd6f7553b21d5eb4d5d0f571879fdcc7,cpp,,no_syntax_errors,True,0,native,0,{}
+utilities/transactions/lock/range/range_tree/lib/locktree/lock_request.cc,aee15b0be452c6ac5b974fcb46f19bf55674798a27b6667ff8611963b273b35b,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":30,""cpp_allocation_semantics"":3,""cpp_baseclass_semantics"":28,""cpp_delete_semantics"":2,""cpp_virtual_dispatch"":285,""dependent_construction"":11,""dependent_member_resolution"":543,""dependent_name_resolution"":58,""dependent_parenthesized_initialization"":7,""initializer_list_object_semantics"":2}"
+utilities/transactions/lock/range/range_tree/lib/locktree/locktree.cc,55059ac7c1de6920ac4cf14ba6f204b9dc9721761ba971fefce0546b7a8faa3a,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":30,""cpp_allocation_semantics"":4,""cpp_baseclass_semantics"":28,""cpp_delete_semantics"":3,""cpp_virtual_dispatch"":285,""dependent_construction"":11,""dependent_member_resolution"":548,""dependent_name_resolution"":58,""dependent_parenthesized_initialization"":7,""initializer_list_object_semantics"":2}"
+utilities/transactions/lock/range/range_tree/lib/locktree/manager.cc,f1eb1b6df3b9f2c3fe55009d130dd7a94b5088fee3e8413b4e4064353b34d21d,cpp,,partial_conversion,True,0,native,0,"{""PackExpansionExpr"":6,""base_or_delegating_constructor"":30,""cpp_allocation_semantics"":4,""cpp_baseclass_semantics"":28,""cpp_delete_semantics"":2,""cpp_virtual_dispatch"":285,""dependent_construction"":11,""dependent_member_resolution"":543,""dependent_name_resolution"":58,""dependent_parenthesized_initialization"":7,""initializer_list_object_semantics"":2}"
+utilities/transactions/lock/range/range_tree/lib/locktree/range_buffer.cc,4cb2437e301a858d1e299e9320252c6d04d7d7280008404bf461440d65ef001f,cpp,,no_syntax_errors,True,0,native,0,{}
+utilities/transactions/lock/range/range_tree/lib/locktree/treenode.cc,4377ec8322ff615c0ee67d53bb38f05fb10540374f97f724921e984e88ff0831,cpp,,partial_conversion,True,0,native,0,"{""cpp_allocation_semantics"":1,""cpp_baseclass_semantics"":1,""cpp_delete_semantics"":2,""dependent_member_resolution"":536,""dependent_name_resolution"":38}"
+utilities/transactions/lock/range/range_tree/lib/locktree/txnid_set.cc,0ed39f3d9c8c621149eb54dd9b8b249815d240cee8c4143fa538af5ee29e71b1,cpp,,partial_conversion,True,0,native,0,"{""cpp_baseclass_semantics"":1,""dependent_member_resolution"":532,""dependent_name_resolution"":38}"
+utilities/transactions/lock/range/range_tree/lib/locktree/wfg.cc,864d5ec36a31cb8f98bebd8b430ba348ed5f3a2854026222f636635d9ce8daf3,cpp,,partial_conversion,True,0,native,0,"{""cpp_baseclass_semantics"":1,""dependent_member_resolution"":532,""dependent_name_resolution"":38}"
+utilities/transactions/lock/range/range_tree/lib/standalone_port.cc,d6f91ae577cb00818c74bfecbf1c31ee4b8481fa1ca782d8b5da909d1c27aaf6,cpp,,partial_conversion,True,0,native,0,"{""dependent_name_resolution"":2}"
+utilities/transactions/lock/range/range_tree/lib/util/dbt.cc,e80e2c93b30a0d00ed82093298d11c530302dc28d3e4584740eba436ccbe13bd,cpp,,no_syntax_errors,True,0,native,0,{}
+utilities/transactions/lock/range/range_tree/lib/util/memarena.cc,f1b35a3e9a39227e05b011d9e5ce11333fd2e10b4c7ba07d0a9dc23a9dab2ab1,cpp,,no_syntax_errors,True,0,native,0,{}
+port/port_posix.cc,1011c0cee8e74f760d615c74835942d167a51d7b6b3677eed845b2f72a0f389a,cpp,,no_syntax_errors,True,0,native,0,{}
+env/env_posix.cc,37088f7bace909ac50470c989a5bdcefeae367b90e000ac6498737ad0220df6a,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+env/fs_posix.cc,2573341ff27eac5907ae290ffd320076ef392d4494ef106d41d3e160cf118962,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+env/io_posix.cc,f5ada4dcd3b7703a4f61daa725869b00fba942539652f8c4cd0237aef0ef8620,cpp,"Native AST integer cannot be represented exactly
+warning: argument unused during compilation: '-fsyntax-only'
+
+warning: argument unused during compilation: '-fsyntax-only'
+
+",failed,False,2,,,{}
+@build/build_version.cc,b0e3c7d2e3746d9cb89eb2189d29da255ff7de0702a8ff026e29466e44d29520,cpp,,partial_conversion,True,0,native,0,"{""base_or_delegating_constructor"":5,""cpp_allocation_semantics"":5,""cpp_baseclass_semantics"":1,""cpp_virtual_dispatch"":1,""dependent_member_resolution"":36,""dependent_name_resolution"":37,""dependent_parenthesized_initialization"":5}"

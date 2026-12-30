@@ -1,0 +1,1622 @@
+{
+  "scope": "numeric API outputs; wrappers use four builds against the same libraries",
+  "grid": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      1
+    ]
+  ],
+  "orders": [
+    "forward",
+    "reverse",
+    "rotate"
+  ],
+  "plan_sha256": "e7e7448d35ed5b473416f85d95d0cca9a9cf94bac5ae1d5eae2b87c7dd8c21fa",
+  "expected_sha256": "3d4c7c1d36c8ee49f92deb738b99cbb73c725ba69d4f3ff9dae005f7d926a304",
+  "driver_sha256": "e8f80654c4255b8566200adf7166ef12e8b5bca25efb2c0dbbb6a53d339f5677",
+  "library_compiler": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+  "compilers": {
+    "clang": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+    "clang++": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+    "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "g++": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+  },
+  "projects": {
+    "zlib": {
+      "file": "real/api/zlib.c",
+      "sha256": "de3ecf1b46fd413d173fd903ab1b6ad6f91cd9f95b3d9e9a82d348b4d37859b6",
+      "labels": [
+        "T",
+        "F",
+        "F",
+        "T"
+      ],
+      "vectors": [
+        [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          8,
+          9,
+          10,
+          11,
+          9,
+          10,
+          11,
+          12
+        ]
+      ],
+      "runs": [
+        {
+          "compiler": "clang",
+          "opt": "-O0",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "b0d05b8ce03f1ca5710ba02d623e431f61d80a1be6734c5d338aa2d5659972f0"
+        },
+        {
+          "compiler": "clang",
+          "opt": "-O2",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "b0d05b8ce03f1ca5710ba02d623e431f61d80a1be6734c5d338aa2d5659972f0"
+        },
+        {
+          "compiler": "gcc",
+          "opt": "-O0",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "b0d05b8ce03f1ca5710ba02d623e431f61d80a1be6734c5d338aa2d5659972f0"
+        },
+        {
+          "compiler": "gcc",
+          "opt": "-O2",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "b0d05b8ce03f1ca5710ba02d623e431f61d80a1be6734c5d338aa2d5659972f0"
+        }
+      ]
+    },
+    "libpng": {
+      "file": "real/api/libpng.c",
+      "sha256": "e7768c0b6578adb6e3c3701717db02e9eba1465caf0285bac0e64c4dd29db694",
+      "labels": [
+        "F",
+        "T",
+        "T",
+        "F"
+      ],
+      "vectors": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "runs": [
+        {
+          "compiler": "clang",
+          "opt": "-O0",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "df17052ab5002f75b3fb84dd34fc41eafcf83e78b67264612cf8abb063596ebd"
+        },
+        {
+          "compiler": "clang",
+          "opt": "-O2",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "df17052ab5002f75b3fb84dd34fc41eafcf83e78b67264612cf8abb063596ebd"
+        },
+        {
+          "compiler": "gcc",
+          "opt": "-O0",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "df17052ab5002f75b3fb84dd34fc41eafcf83e78b67264612cf8abb063596ebd"
+        },
+        {
+          "compiler": "gcc",
+          "opt": "-O2",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "df17052ab5002f75b3fb84dd34fc41eafcf83e78b67264612cf8abb063596ebd"
+        }
+      ]
+    },
+    "box2d": {
+      "file": "real/api/box2d.c",
+      "sha256": "b3c14e4c72648302262818b3d2f3a85e1b7492ca8006897d035515291b32b989",
+      "labels": [
+        "T",
+        "F",
+        "T",
+        "F"
+      ],
+      "vectors": [
+        [
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          4,
+          8,
+          12,
+          16,
+          8,
+          16,
+          24,
+          32
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "runs": [
+        {
+          "compiler": "clang",
+          "opt": "-O0",
+          "outputs": [
+            "T",
+            "F",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "8cef76e7520129cb6b5076aca806d2fb6834a0ed7cf66e78d0305706653103fd"
+        },
+        {
+          "compiler": "clang",
+          "opt": "-O2",
+          "outputs": [
+            "T",
+            "F",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "8cef76e7520129cb6b5076aca806d2fb6834a0ed7cf66e78d0305706653103fd"
+        },
+        {
+          "compiler": "gcc",
+          "opt": "-O0",
+          "outputs": [
+            "T",
+            "F",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "8cef76e7520129cb6b5076aca806d2fb6834a0ed7cf66e78d0305706653103fd"
+        },
+        {
+          "compiler": "gcc",
+          "opt": "-O2",
+          "outputs": [
+            "T",
+            "F",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "8cef76e7520129cb6b5076aca806d2fb6834a0ed7cf66e78d0305706653103fd"
+        }
+      ]
+    },
+    "libuv": {
+      "file": "real/api/libuv.c",
+      "sha256": "0a116bc591fed1240ec73a1def2589e384d654a3b71c1873d3a4c709a0144083",
+      "labels": [
+        "F",
+        "T",
+        "F",
+        "T"
+      ],
+      "vectors": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "runs": [
+        {
+          "compiler": "clang",
+          "opt": "-O0",
+          "outputs": [
+            "F",
+            "T",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "a2972b56bb39ea966a0b9f2336bafca2eb099c0126ba5c0fc0c13b0b92b46de5"
+        },
+        {
+          "compiler": "clang",
+          "opt": "-O2",
+          "outputs": [
+            "F",
+            "T",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "a2972b56bb39ea966a0b9f2336bafca2eb099c0126ba5c0fc0c13b0b92b46de5"
+        },
+        {
+          "compiler": "gcc",
+          "opt": "-O0",
+          "outputs": [
+            "F",
+            "T",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "a2972b56bb39ea966a0b9f2336bafca2eb099c0126ba5c0fc0c13b0b92b46de5"
+        },
+        {
+          "compiler": "gcc",
+          "opt": "-O2",
+          "outputs": [
+            "F",
+            "T",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "a2972b56bb39ea966a0b9f2336bafca2eb099c0126ba5c0fc0c13b0b92b46de5"
+        }
+      ]
+    },
+    "libjpeg": {
+      "file": "real/api/libjpeg.c",
+      "sha256": "1e1d6980e64e2d2fe64ab483b0facc582bfcbf23c07e923e1955b3ba4e0df61b",
+      "labels": [
+        "T",
+        "F",
+        "F",
+        "T"
+      ],
+      "vectors": [
+        [
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          20,
+          20,
+          20,
+          20,
+          22,
+          22,
+          22,
+          22
+        ],
+        [
+          2,
+          4,
+          6,
+          8,
+          2,
+          4,
+          6,
+          8
+        ]
+      ],
+      "runs": [
+        {
+          "compiler": "clang",
+          "opt": "-O0",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "a4c70a8e474b9f37b500474342e4412194a4ca64d25745ead1764b5cb5b658d4"
+        },
+        {
+          "compiler": "clang",
+          "opt": "-O2",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "a4c70a8e474b9f37b500474342e4412194a4ca64d25745ead1764b5cb5b658d4"
+        },
+        {
+          "compiler": "gcc",
+          "opt": "-O0",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "a4c70a8e474b9f37b500474342e4412194a4ca64d25745ead1764b5cb5b658d4"
+        },
+        {
+          "compiler": "gcc",
+          "opt": "-O2",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "a4c70a8e474b9f37b500474342e4412194a4ca64d25745ead1764b5cb5b658d4"
+        }
+      ]
+    },
+    "webp": {
+      "file": "real/api/webp.c",
+      "sha256": "58f45d8373f8fe97e5969fe94deb823121833f57bb7f36ca04538a036ed82fcb",
+      "labels": [
+        "F",
+        "T",
+        "T",
+        "F"
+      ],
+      "vectors": [
+        [
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          4,
+          5,
+          6,
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "runs": [
+        {
+          "compiler": "clang",
+          "opt": "-O0",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "5b5615a86b3ac71e061374d833df0004dc771fb80de88e76a39974d0d95ac63e"
+        },
+        {
+          "compiler": "clang",
+          "opt": "-O2",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "5b5615a86b3ac71e061374d833df0004dc771fb80de88e76a39974d0d95ac63e"
+        },
+        {
+          "compiler": "gcc",
+          "opt": "-O0",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "5b5615a86b3ac71e061374d833df0004dc771fb80de88e76a39974d0d95ac63e"
+        },
+        {
+          "compiler": "gcc",
+          "opt": "-O2",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "5b5615a86b3ac71e061374d833df0004dc771fb80de88e76a39974d0d95ac63e"
+        }
+      ]
+    },
+    "freetype": {
+      "file": "real/api/freetype.c",
+      "sha256": "dc9408f77772c6335836cf6af1f51835bd190cd9c36567a1c56105dbfc75ddf3",
+      "labels": [
+        "T",
+        "F",
+        "F",
+        "T"
+      ],
+      "vectors": [
+        [
+          0,
+          2,
+          4,
+          6,
+          1,
+          3,
+          5,
+          7
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          0,
+          3,
+          6,
+          9,
+          0,
+          3,
+          6,
+          9
+        ]
+      ],
+      "runs": [
+        {
+          "compiler": "clang",
+          "opt": "-O0",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "ff02bf41e3a1cd2df6bdfb3fb51708c79e35802123c6f2c1b0c2471afc9566e7"
+        },
+        {
+          "compiler": "clang",
+          "opt": "-O2",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "ff02bf41e3a1cd2df6bdfb3fb51708c79e35802123c6f2c1b0c2471afc9566e7"
+        },
+        {
+          "compiler": "gcc",
+          "opt": "-O0",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "ff02bf41e3a1cd2df6bdfb3fb51708c79e35802123c6f2c1b0c2471afc9566e7"
+        },
+        {
+          "compiler": "gcc",
+          "opt": "-O2",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "ff02bf41e3a1cd2df6bdfb3fb51708c79e35802123c6f2c1b0c2471afc9566e7"
+        }
+      ]
+    },
+    "sdl": {
+      "file": "real/api/sdl.c",
+      "sha256": "bde9ae16616a0f271b82774a90a573febb42bcf5a6d5ee5852a82ab56846ec52",
+      "labels": [
+        "F",
+        "T",
+        "T",
+        "F"
+      ],
+      "vectors": [
+        [
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          3,
+          4,
+          5,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "runs": [
+        {
+          "compiler": "clang",
+          "opt": "-O0",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "9a500d6abb5dfcb09eaca98fe4f16f1442b5c0e9de5525e53688266340d90689"
+        },
+        {
+          "compiler": "clang",
+          "opt": "-O2",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "9a500d6abb5dfcb09eaca98fe4f16f1442b5c0e9de5525e53688266340d90689"
+        },
+        {
+          "compiler": "gcc",
+          "opt": "-O0",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "9a500d6abb5dfcb09eaca98fe4f16f1442b5c0e9de5525e53688266340d90689"
+        },
+        {
+          "compiler": "gcc",
+          "opt": "-O2",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "9a500d6abb5dfcb09eaca98fe4f16f1442b5c0e9de5525e53688266340d90689"
+        }
+      ]
+    },
+    "fmt": {
+      "file": "real/api/fmt.cpp",
+      "sha256": "7a6a79e7997d192e54002e2733a9ec4f0188787a0e9a62e582995226514fdaae",
+      "labels": [
+        "T",
+        "F",
+        "F",
+        "T"
+      ],
+      "vectors": [
+        [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "runs": [
+        {
+          "compiler": "clang++",
+          "opt": "-O0",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "7c3ea4d4fcc794082ab8a0c36607f9bc3da15eeaeb6c58d9629b98eefd3d4266"
+        },
+        {
+          "compiler": "clang++",
+          "opt": "-O2",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "7c3ea4d4fcc794082ab8a0c36607f9bc3da15eeaeb6c58d9629b98eefd3d4266"
+        },
+        {
+          "compiler": "g++",
+          "opt": "-O0",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "7c3ea4d4fcc794082ab8a0c36607f9bc3da15eeaeb6c58d9629b98eefd3d4266"
+        },
+        {
+          "compiler": "g++",
+          "opt": "-O2",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "7c3ea4d4fcc794082ab8a0c36607f9bc3da15eeaeb6c58d9629b98eefd3d4266"
+        }
+      ]
+    },
+    "yaml": {
+      "file": "real/api/yaml.cpp",
+      "sha256": "8d0a7a3dc05f2476b047198d4d1cca0dd79b6ea7bd73e79decae40ee0c5de163",
+      "labels": [
+        "F",
+        "T",
+        "T",
+        "F"
+      ],
+      "vectors": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "runs": [
+        {
+          "compiler": "clang++",
+          "opt": "-O0",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "b8edf488dada392e97f64731c7a261c956943a06db01da98777d7723bde21cd3"
+        },
+        {
+          "compiler": "clang++",
+          "opt": "-O2",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "b8edf488dada392e97f64731c7a261c956943a06db01da98777d7723bde21cd3"
+        },
+        {
+          "compiler": "g++",
+          "opt": "-O0",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "b8edf488dada392e97f64731c7a261c956943a06db01da98777d7723bde21cd3"
+        },
+        {
+          "compiler": "g++",
+          "opt": "-O2",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "b8edf488dada392e97f64731c7a261c956943a06db01da98777d7723bde21cd3"
+        }
+      ]
+    },
+    "jsoncpp": {
+      "file": "real/api/jsoncpp.cpp",
+      "sha256": "cbd268b5156c45de6a8d39b330d2e367967b7066cc7504279a29462368b49d53",
+      "labels": [
+        "T",
+        "F",
+        "F",
+        "T"
+      ],
+      "vectors": [
+        [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "runs": [
+        {
+          "compiler": "clang++",
+          "opt": "-O0",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "48eab9a90b181b72b773a01b12fd0fa85ac76ed0f767e17bb9905659710ccc55"
+        },
+        {
+          "compiler": "clang++",
+          "opt": "-O2",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "48eab9a90b181b72b773a01b12fd0fa85ac76ed0f767e17bb9905659710ccc55"
+        },
+        {
+          "compiler": "g++",
+          "opt": "-O0",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "48eab9a90b181b72b773a01b12fd0fa85ac76ed0f767e17bb9905659710ccc55"
+        },
+        {
+          "compiler": "g++",
+          "opt": "-O2",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "48eab9a90b181b72b773a01b12fd0fa85ac76ed0f767e17bb9905659710ccc55"
+        }
+      ]
+    },
+    "leveldb": {
+      "file": "real/api/leveldb.cpp",
+      "sha256": "5b77a0b181304cc8ac2df8ced42b0fe58b395225cb90151de2cf2eb3f51cfdb1",
+      "labels": [
+        "F",
+        "T",
+        "T",
+        "F"
+      ],
+      "vectors": [
+        [
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "runs": [
+        {
+          "compiler": "clang++",
+          "opt": "-O0",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "7dacb4b174a40b293fcd338af4f690878c683c536405edf399bb885a65aae220"
+        },
+        {
+          "compiler": "clang++",
+          "opt": "-O2",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "7dacb4b174a40b293fcd338af4f690878c683c536405edf399bb885a65aae220"
+        },
+        {
+          "compiler": "g++",
+          "opt": "-O0",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "7dacb4b174a40b293fcd338af4f690878c683c536405edf399bb885a65aae220"
+        },
+        {
+          "compiler": "g++",
+          "opt": "-O2",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "7dacb4b174a40b293fcd338af4f690878c683c536405edf399bb885a65aae220"
+        }
+      ]
+    },
+    "catch2": {
+      "file": "real/api/catch2.cpp",
+      "sha256": "0def1ce07298dd97579ac6543f58dae845e849f211bf9df4134b348975f671c7",
+      "labels": [
+        "T",
+        "F",
+        "F",
+        "T"
+      ],
+      "vectors": [
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "runs": [
+        {
+          "compiler": "clang++",
+          "opt": "-O0",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "896f6fac4c264b04f96934137c09addb199083862fb8d4453856b24b4408f30a"
+        },
+        {
+          "compiler": "clang++",
+          "opt": "-O2",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "896f6fac4c264b04f96934137c09addb199083862fb8d4453856b24b4408f30a"
+        },
+        {
+          "compiler": "g++",
+          "opt": "-O0",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "896f6fac4c264b04f96934137c09addb199083862fb8d4453856b24b4408f30a"
+        },
+        {
+          "compiler": "g++",
+          "opt": "-O2",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "896f6fac4c264b04f96934137c09addb199083862fb8d4453856b24b4408f30a"
+        }
+      ]
+    },
+    "spdlog": {
+      "file": "real/api/spdlog.cpp",
+      "sha256": "2e18cead402f1ecb6a18ce0e1db3b09ca574a576ed89b00ec962d5559179ab3c",
+      "labels": [
+        "F",
+        "T",
+        "T",
+        "F"
+      ],
+      "vectors": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "runs": [
+        {
+          "compiler": "clang++",
+          "opt": "-O0",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "a5f5626221a7306babb6d60e41f4a164bd550d5a1becc2acf751c12f3b333058"
+        },
+        {
+          "compiler": "clang++",
+          "opt": "-O2",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "a5f5626221a7306babb6d60e41f4a164bd550d5a1becc2acf751c12f3b333058"
+        },
+        {
+          "compiler": "g++",
+          "opt": "-O0",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "a5f5626221a7306babb6d60e41f4a164bd550d5a1becc2acf751c12f3b333058"
+        },
+        {
+          "compiler": "g++",
+          "opt": "-O2",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "a5f5626221a7306babb6d60e41f4a164bd550d5a1becc2acf751c12f3b333058"
+        }
+      ]
+    },
+    "abseil": {
+      "file": "real/api/abseil.cpp",
+      "sha256": "087266c682288cbfaf7c9b2d31441f86fea6643ff1d5b102d398e779c58f4a65",
+      "labels": [
+        "T",
+        "F",
+        "F",
+        "T"
+      ],
+      "vectors": [
+        [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          10,
+          11,
+          12,
+          13
+        ]
+      ],
+      "runs": [
+        {
+          "compiler": "clang++",
+          "opt": "-O0",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "b716fcd3a0f2918ba34009467e2d5c60bb76cf545c76c92f58a31445de63e703"
+        },
+        {
+          "compiler": "clang++",
+          "opt": "-O2",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "b716fcd3a0f2918ba34009467e2d5c60bb76cf545c76c92f58a31445de63e703"
+        },
+        {
+          "compiler": "g++",
+          "opt": "-O0",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "b716fcd3a0f2918ba34009467e2d5c60bb76cf545c76c92f58a31445de63e703"
+        },
+        {
+          "compiler": "g++",
+          "opt": "-O2",
+          "outputs": [
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "vectors_sha256": "b716fcd3a0f2918ba34009467e2d5c60bb76cf545c76c92f58a31445de63e703"
+        }
+      ]
+    },
+    "ncnn": {
+      "file": "real/api/ncnn.cpp",
+      "sha256": "0e26bf6905514f3b46684bdbca52e5bc81ef86dda1f1860f683d110d93983db9",
+      "labels": [
+        "F",
+        "T",
+        "T",
+        "F"
+      ],
+      "vectors": [
+        [
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "runs": [
+        {
+          "compiler": "clang++",
+          "opt": "-O0",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "91fbe100c92e6012285ce3e8ff02049941e07e5bf58917eb532946f0a5cce47a"
+        },
+        {
+          "compiler": "clang++",
+          "opt": "-O2",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "91fbe100c92e6012285ce3e8ff02049941e07e5bf58917eb532946f0a5cce47a"
+        },
+        {
+          "compiler": "g++",
+          "opt": "-O0",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "91fbe100c92e6012285ce3e8ff02049941e07e5bf58917eb532946f0a5cce47a"
+        },
+        {
+          "compiler": "g++",
+          "opt": "-O2",
+          "outputs": [
+            "F",
+            "T",
+            "T",
+            "F"
+          ],
+          "vectors_sha256": "91fbe100c92e6012285ce3e8ff02049941e07e5bf58917eb532946f0a5cce47a"
+        }
+      ]
+    }
+  }
+}

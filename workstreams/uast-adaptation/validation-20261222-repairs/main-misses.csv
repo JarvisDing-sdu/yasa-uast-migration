@@ -1,0 +1,4 @@
+project,file,kind,line,detail
+openal,src/alc/panning.cpp,call,821,size
+openal,src/alc/panning.cpp,call,822,size
+openal,src/alc/panning.cpp,call,823,size

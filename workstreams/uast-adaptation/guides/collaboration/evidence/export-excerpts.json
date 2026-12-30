@@ -1,0 +1,78 @@
+{
+  "engine": "6c03d9159b159cfa20050565148270b98f6a458f",
+  "date": "2026-12-17",
+  "results": [
+    {
+      "compiler": "Clang 21",
+      "file": "sample.c",
+      "frontend": "cli-fallback",
+      "status": "no_syntax_errors",
+      "diagnostics": 0,
+      "conversionDiagnostics": {},
+      "excerpt": {
+        "root": "CompileUnit",
+        "call": "CallExpression",
+        "callee": "copy_text",
+        "arg0": {
+          "type": "Identifier",
+          "name": "name"
+        },
+        "originalLine": 4
+      }
+    },
+    {
+      "compiler": "Clang 21",
+      "file": "sample.cpp",
+      "frontend": "cli-fallback",
+      "status": "no_syntax_errors",
+      "diagnostics": 0,
+      "conversionDiagnostics": {},
+      "excerpt": {
+        "root": "CompileUnit",
+        "call": "CallExpression",
+        "callee": "weight",
+        "arg0": {
+          "type": "Literal",
+          "value": 2
+        },
+        "originalLine": 2
+      }
+    },
+    {
+      "compiler": "Clang 23.1.8",
+      "file": "sample.c",
+      "frontend": "native",
+      "status": "no_syntax_errors",
+      "diagnostics": 0,
+      "conversionDiagnostics": {},
+      "excerpt": {
+        "root": "CompileUnit",
+        "call": "CallExpression",
+        "callee": "copy_text",
+        "arg0": {
+          "type": "Identifier",
+          "name": "name"
+        },
+        "originalLine": 4
+      }
+    },
+    {
+      "compiler": "Clang 23.1.8",
+      "file": "sample.cpp",
+      "frontend": "native",
+      "status": "no_syntax_errors",
+      "diagnostics": 0,
+      "conversionDiagnostics": {},
+      "excerpt": {
+        "root": "CompileUnit",
+        "call": "CallExpression",
+        "callee": "weight",
+        "arg0": {
+          "type": "Literal",
+          "value": 2
+        },
+        "originalLine": 2
+      }
+    }
+  ]
+}

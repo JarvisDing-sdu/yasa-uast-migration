@@ -1,0 +1,82 @@
+{
+  "all": {
+    "cliMatches": 704,
+    "compilerRuns": 570,
+    "multiValuedSites": 142,
+    "nativeMatches": 704,
+    "originalSites": 156,
+    "programs": 48,
+    "readings": 704,
+    "variants": 190
+  },
+  "c": {
+    "cliMatches": 352,
+    "compilerRuns": 285,
+    "multiValuedSites": 71,
+    "nativeMatches": 352,
+    "originalSites": 78,
+    "programs": 24,
+    "readings": 352,
+    "variants": 95
+  },
+  "combinations": {
+    "cliMatches": 240,
+    "compilerRuns": 144,
+    "multiValuedSites": 40,
+    "nativeMatches": 240,
+    "originalSites": 40,
+    "programs": 8,
+    "readings": 240,
+    "variants": 48
+  },
+  "cpp": {
+    "cliMatches": 352,
+    "compilerRuns": 285,
+    "multiValuedSites": 71,
+    "nativeMatches": 352,
+    "originalSites": 78,
+    "programs": 24,
+    "readings": 352,
+    "variants": 95
+  },
+  "gates": {
+    "cliMatches": 72,
+    "compilerRuns": 66,
+    "multiValuedSites": 16,
+    "nativeMatches": 72,
+    "originalSites": 24,
+    "programs": 8,
+    "readings": 72,
+    "variants": 22
+  },
+  "nested": {
+    "cliMatches": 76,
+    "compilerRuns": 108,
+    "multiValuedSites": 28,
+    "nativeMatches": 76,
+    "originalSites": 30,
+    "programs": 14,
+    "readings": 76,
+    "variants": 36
+  },
+  "pairs": {
+    "cliMatches": 288,
+    "compilerRuns": 216,
+    "multiValuedSites": 44,
+    "nativeMatches": 288,
+    "originalSites": 48,
+    "programs": 12,
+    "readings": 288,
+    "variants": 72
+  },
+  "sequencing": {
+    "cliMatches": 28,
+    "compilerRuns": 36,
+    "multiValuedSites": 14,
+    "nativeMatches": 28,
+    "originalSites": 14,
+    "programs": 6,
+    "readings": 28,
+    "variants": 12
+  }
+}

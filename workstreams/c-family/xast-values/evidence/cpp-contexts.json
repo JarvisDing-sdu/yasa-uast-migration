@@ -1,0 +1,356 @@
+{
+  "scope": "C++20 context variations; no score",
+  "spec_sha256": "7ddc4aeffa3aaccc566c13c6af387a9e4fbfc3be71141623ef792cdc3ce70a86",
+  "cases": {
+    "project_outline_simple": {
+      "group": "explicit_instantiation",
+      "header": "#pragma once\ntemplate<int N> struct Bucket {\n    int value;\n    int read() const;\n};\n",
+      "mode": "project",
+      "code": "#include <bucket.hpp>\ntemplate<int N> int Bucket<N>::read() const { return value+N; }\ntemplate struct Bucket<3>;\nint observe(int x,int k) {\n    return Bucket<3>{x}.read()+k;\n}\n",
+      "expected": [
+        3,
+        4,
+        5,
+        6,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "project_outline_extern": {
+      "group": "explicit_instantiation",
+      "header": "#pragma once\ntemplate<int N> struct Bucket {\n    int value;\n    int read() const;\n};\nextern template struct Bucket<3>;\n",
+      "mode": "project",
+      "code": "#include <bucket.hpp>\ntemplate<int N> int Bucket<N>::read() const { return value+N; }\ntemplate struct Bucket<3>;\nint observe(int x,int k) {\n    return Bucket<3>{x}.read()+k;\n}\n",
+      "expected": [
+        3,
+        4,
+        5,
+        6,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "project_inline_simple": {
+      "group": "explicit_instantiation",
+      "header": "#pragma once\ntemplate<int N> struct Bucket {\n    int value;\n    int read() const { return value+N; }\n};\n",
+      "mode": "project",
+      "code": "#include <bucket.hpp>\ntemplate struct Bucket<3>;\nint observe(int x,int k) {\n    return Bucket<3>{x}.read()+k;\n}\n",
+      "expected": [
+        3,
+        4,
+        5,
+        6,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "project_inline_extern": {
+      "group": "explicit_instantiation",
+      "header": "#pragma once\ntemplate<int N> struct Bucket {\n    int value;\n    int read() const { return value+N; }\n};\nextern template struct Bucket<3>;\n",
+      "mode": "project",
+      "code": "#include <bucket.hpp>\ntemplate struct Bucket<3>;\nint observe(int x,int k) {\n    return Bucket<3>{x}.read()+k;\n}\n",
+      "expected": [
+        3,
+        4,
+        5,
+        6,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "system_outline_simple": {
+      "group": "explicit_instantiation",
+      "header": "#pragma once\ntemplate<int N> struct Bucket {\n    int value;\n    int read() const;\n};\n",
+      "mode": "system",
+      "code": "#include <bucket.hpp>\ntemplate<int N> int Bucket<N>::read() const { return value+N; }\ntemplate struct Bucket<3>;\nint observe(int x,int k) {\n    return Bucket<3>{x}.read()+k;\n}\n",
+      "expected": [
+        3,
+        4,
+        5,
+        6,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "system_outline_extern": {
+      "group": "explicit_instantiation",
+      "header": "#pragma once\ntemplate<int N> struct Bucket {\n    int value;\n    int read() const;\n};\nextern template struct Bucket<3>;\n",
+      "mode": "system",
+      "code": "#include <bucket.hpp>\ntemplate<int N> int Bucket<N>::read() const { return value+N; }\ntemplate struct Bucket<3>;\nint observe(int x,int k) {\n    return Bucket<3>{x}.read()+k;\n}\n",
+      "expected": [
+        3,
+        4,
+        5,
+        6,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "system_inline_simple": {
+      "group": "explicit_instantiation",
+      "header": "#pragma once\ntemplate<int N> struct Bucket {\n    int value;\n    int read() const { return value+N; }\n};\n",
+      "mode": "system",
+      "code": "#include <bucket.hpp>\ntemplate struct Bucket<3>;\nint observe(int x,int k) {\n    return Bucket<3>{x}.read()+k;\n}\n",
+      "expected": [
+        3,
+        4,
+        5,
+        6,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "system_inline_extern": {
+      "group": "explicit_instantiation",
+      "header": "#pragma once\ntemplate<int N> struct Bucket {\n    int value;\n    int read() const { return value+N; }\n};\nextern template struct Bucket<3>;\n",
+      "mode": "system",
+      "code": "#include <bucket.hpp>\ntemplate struct Bucket<3>;\nint observe(int x,int k) {\n    return Bucket<3>{x}.read()+k;\n}\n",
+      "expected": [
+        3,
+        4,
+        5,
+        6,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "lifetime_braces_trivial": {
+      "group": "aggregate_default",
+      "header": "",
+      "mode": null,
+      "code": "struct Token { int n;  };\nstruct Row { int value; Token marker{9}; };\nint observe(int x,int k) {\n    Row row{x};\n    return row.value+row.marker.n+k;\n}\n",
+      "expected": [
+        9,
+        10,
+        11,
+        12,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "lifetime_braces_destructor": {
+      "group": "aggregate_default",
+      "header": "",
+      "mode": null,
+      "code": "struct Token { int n; ~Token() {} };\nstruct Row { int value; Token marker{9}; };\nint observe(int x,int k) {\n    Row row{x};\n    return row.value+row.marker.n+k;\n}\n",
+      "expected": [
+        9,
+        10,
+        11,
+        12,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "lifetime_factory_trivial": {
+      "group": "aggregate_default",
+      "header": "",
+      "mode": null,
+      "code": "struct Token { int n;  };\nToken create() { return Token{9}; }\nstruct Row { int value; Token marker=create(); };\nint observe(int x,int k) {\n    Row row{x};\n    return row.value+row.marker.n+k;\n}\n",
+      "expected": [
+        9,
+        10,
+        11,
+        12,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "lifetime_factory_destructor": {
+      "group": "aggregate_default",
+      "header": "",
+      "mode": null,
+      "code": "struct Token { int n; ~Token() {} };\nToken create() { return Token{9}; }\nstruct Row { int value; Token marker=create(); };\nint observe(int x,int k) {\n    Row row{x};\n    return row.value+row.marker.n+k;\n}\n",
+      "expected": [
+        9,
+        10,
+        11,
+        12,
+        10,
+        11,
+        12,
+        13
+      ]
+    }
+  },
+  "backends": {
+    "required": {
+      "environment": {
+        "engine": {
+          "head": "508b006fd86f678e5a718eaba2a63be7af21650a",
+          "dirty": true,
+          "source_sha256": "928c807a7924e69f60740478ba6af9b12c09cc9674bda86ccdb9cf11ee0ac9a6"
+        },
+        "uast": {
+          "head": "7c70b427eecc6b4b9165f0244f5e1e618e73739a",
+          "dirty": true,
+          "source_sha256": "383f938c452d3e88baae0cf58f43f47562f3151be99fdbbd6a6b61326167dcb0"
+        },
+        "compiler": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+        "node": "v22.22.1",
+        "native": "required",
+        "extractor_sha256": "e40f31434ac20d9cbfec752fb3ffe942a6734a3b343a492c660ce77907c41c9a"
+      },
+      "summary": {
+        "failures": {},
+        "units": 12,
+        "files": 12,
+        "roots": 12,
+        "states": {
+          "no_syntax_errors": 6,
+          "partial_conversion": 6
+        },
+        "frontends": {
+          "native": 12
+        },
+        "syntax": 0,
+        "missing_syntax_counts": 0,
+        "partial_units": 6,
+        "conversion_reports": 6,
+        "reasons": {
+          "explicit_instantiation_body": 4,
+          "aggregate_default_lifetime": 2
+        },
+        "affected_units": {
+          "explicit_instantiation_body": 4,
+          "aggregate_default_lifetime": 2
+        }
+      },
+      "conversions": {
+        "project_outline_simple": {},
+        "project_outline_extern": {
+          "explicit_instantiation_body": 1
+        },
+        "project_inline_simple": {},
+        "project_inline_extern": {
+          "explicit_instantiation_body": 1
+        },
+        "system_outline_simple": {},
+        "system_outline_extern": {
+          "explicit_instantiation_body": 1
+        },
+        "system_inline_simple": {},
+        "system_inline_extern": {
+          "explicit_instantiation_body": 1
+        },
+        "lifetime_braces_trivial": {},
+        "lifetime_braces_destructor": {
+          "aggregate_default_lifetime": 1
+        },
+        "lifetime_factory_trivial": {},
+        "lifetime_factory_destructor": {
+          "aggregate_default_lifetime": 1
+        }
+      }
+    },
+    "off": {
+      "environment": {
+        "engine": {
+          "head": "508b006fd86f678e5a718eaba2a63be7af21650a",
+          "dirty": true,
+          "source_sha256": "928c807a7924e69f60740478ba6af9b12c09cc9674bda86ccdb9cf11ee0ac9a6"
+        },
+        "uast": {
+          "head": "7c70b427eecc6b4b9165f0244f5e1e618e73739a",
+          "dirty": true,
+          "source_sha256": "383f938c452d3e88baae0cf58f43f47562f3151be99fdbbd6a6b61326167dcb0"
+        },
+        "compiler": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+        "node": "v22.22.1",
+        "native": "off",
+        "extractor_sha256": null
+      },
+      "summary": {
+        "failures": {},
+        "units": 12,
+        "files": 12,
+        "roots": 12,
+        "states": {
+          "no_syntax_errors": 6,
+          "partial_conversion": 6
+        },
+        "frontends": {
+          "cli": 12
+        },
+        "syntax": 0,
+        "missing_syntax_counts": 0,
+        "partial_units": 6,
+        "conversion_reports": 6,
+        "reasons": {
+          "explicit_instantiation_body": 4,
+          "aggregate_default_lifetime": 2
+        },
+        "affected_units": {
+          "explicit_instantiation_body": 4,
+          "aggregate_default_lifetime": 2
+        }
+      },
+      "conversions": {
+        "project_outline_simple": {},
+        "project_outline_extern": {
+          "explicit_instantiation_body": 1
+        },
+        "project_inline_simple": {},
+        "project_inline_extern": {
+          "explicit_instantiation_body": 1
+        },
+        "system_outline_simple": {},
+        "system_outline_extern": {
+          "explicit_instantiation_body": 1
+        },
+        "system_inline_simple": {},
+        "system_inline_extern": {
+          "explicit_instantiation_body": 1
+        },
+        "lifetime_braces_trivial": {},
+        "lifetime_braces_destructor": {
+          "aggregate_default_lifetime": 1
+        },
+        "lifetime_factory_trivial": {},
+        "lifetime_factory_destructor": {
+          "aggregate_default_lifetime": 1
+        }
+      }
+    }
+  },
+  "runtime": {
+    "clang++ -O0": {
+      "compiler": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+      "vectors_sha256": "583959d23bc41f9e5c18e5569a74de8e866af40f861c0c8ec6da3624c3fe11e6"
+    },
+    "clang++ -O2": {
+      "compiler": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+      "vectors_sha256": "583959d23bc41f9e5c18e5569a74de8e866af40f861c0c8ec6da3624c3fe11e6"
+    },
+    "g++ -O0": {
+      "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "vectors_sha256": "583959d23bc41f9e5c18e5569a74de8e866af40f861c0c8ec6da3624c3fe11e6"
+    },
+    "g++ -O2": {
+      "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "vectors_sha256": "583959d23bc41f9e5c18e5569a74de8e866af40f861c0c8ec6da3624c3fe11e6"
+    }
+  }
+}

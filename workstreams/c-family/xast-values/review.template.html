@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>C 与 C++ 语言评测 · 离线复核</title>
+<style>
+:root{--bg:#f4f6f6;--paper:#fff;--ink:#162c3b;--sub:#536875;--line:#dce3e5;--green:#006e5a;--mint:#e5f4ef;--blue:#295d92;--ice:#e9f1fa;--amber:#8a510b;--cream:#fcf2db;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:14px/1.62 "Inter",system-ui,"Noto Sans CJK SC","Microsoft Yahei",sans-serif;background:var(--bg);font-variant-numeric:tabular-nums}
+h1,h2,h3,p,pre{margin:0}h1,h2,h3,strong,b{font-weight:650}h1{font-size:23px;line-height:1.45;letter-spacing:-.4px}h2{font-size:19px}h3{font-size:15px}a{color:var(--green)}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid var(--line);background:white;border-radius:7px;min-height:34px}
+button{padding:4px 11px;cursor:pointer;font-weight:550;transition:.13s}
+select{max-width:100%;padding:5px 8px;cursor:pointer}input,textarea{padding:7px 10px;min-width:0}
+button:hover,.project:hover{background:#eef5f3;color:#005545}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #14816e;outline-offset:2px}
+[hidden]{display:none!important}
+code,kbd,pre,.mono{font-family:var(--mono);font-variant-ligatures:none}
+p code,li code,.file{font-size:13px;overflow-wrap:anywhere;font-family:var(--mono)}
+.bar{background:white;border-bottom:1px solid var(--line)}
+.outer{width:min(1540px,100%);margin:auto;padding:0 clamp(14px,3.2vw,56px)}
+.top{display:flex;height:67px;align-items:stretch;gap:46px}
+.brand,.row,nav,.seg,.tagrow{display:flex;align-items:center}
+.row,.tagrow{gap:8px;flex-wrap:wrap}.between{justify-content:space-between}
+.brand{font-size:17px;font-weight:720;gap:11px;white-space:nowrap}
+.mark{display:grid;place-items:center;border-radius:9px;background:#123d39;color:#c5f6df;font:700 19px var(--mono);height:35px;width:37px;letter-spacing:-1px}
+nav{height:100%;gap:21px}
+nav button{padding:0 3px;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--sub);height:100%;padding-top:3px;white-space:nowrap}
+nav button[aria-pressed=true]{border-color:var(--green);color:var(--green)}
+nav button:hover{background:transparent}
+.meta{display:flex;gap:18px;align-items:center;color:var(--sub);font-size:13px;margin-left:auto;white-space:nowrap}
+.meta b{font-size:17px;color:var(--ink);padding-right:3px}
+small,.small{color:var(--sub);font-size:12px;line-height:1.65}.muted{color:var(--sub)}
+main{padding-block:22px 38px!important}
+.layout{display:grid;grid-template-columns:282px minmax(0,1fr);gap:18px;align-items:start}
+.side,.card,.paper{border:1px solid var(--line);border-radius:12px;background:white;min-width:0}
+.side{display:flex;flex-direction:column;height:calc(100vh - 110px);min-height:520px;position:sticky;top:20px;overflow:hidden}
+.filters{padding:16px;display:grid;gap:10px}
+.filters>*{width:100%}
+.seg{padding:3px;border-radius:8px;background:#edf1f2;gap:2px}
+.seg button{flex:1;padding:4px 10px;color:#4f6472;background:transparent;border:0;font-size:13px;min-height:29px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:white;color:#005946;box-shadow:0 1px 3px #05274021}
+.fx{display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:0}.fx select,.filters select{min-width:0;font-size:13px;width:100%}
+.ghost{border:0;background:transparent;padding:2px;color:var(--green);font-size:12px;min-height:26px}
+.counter{padding:1px 16px 8px;border-bottom:1px solid var(--line)}
+.list{overflow:auto;scrollbar-width:thin;flex:1;padding:5px}
+.list button{min-height:58px;display:block;width:100%;border:0;text-align:left;padding:9px 10px 9px 12px;border-radius:6px;background:white;line-height:1.48;font-weight:480}
+.list button+button{margin-top:2px}.list button:hover{background:var(--bg)}
+.list button span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list button span:last-child{font-size:12px;color:var(--sub);margin-top:4px}
+.list button[aria-current=true]{background:var(--mint);color:#075747;box-shadow:inset 3px 0 0 var(--green);font-weight:680}
+.list button[aria-current=true] span:last-child{color:var(--green)}
+.sidefoot{padding:8px 14px;border-top:1px solid var(--line)}
+.page{min-width:0}
+.paper{padding:22px 24px}
+.tag{display:inline-block;border-radius:5px;padding:2px 8px;line-height:1.65;font-size:12px;color:#496170;background:#eff3f5;font-weight:570}
+.green,.tag.c{color:var(--green);background:var(--mint)}.blue,.tag.cpp{color:var(--blue);background:var(--ice)}.amber{color:var(--amber);background:var(--cream)}
+.mt{margin-top:15px}.gap{margin-top:8px}.space{margin-top:22px}.qheader{margin:13px 0 17px}
+.ask{margin-top:6px;color:var(--sub)}
+.controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.controls button{font-size:13px}
+.primary,.primary:hover{background:var(--green);border-color:var(--green);color:white}
+.primary:hover{background:#005644}
+.examplegrid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.example{overflow:hidden;display:flex;flex-direction:column}
+.example h3,.excontent,.subhead{padding:12px 15px}
+.example h3{font-size:14px}
+.badge{padding:2px 10px;border-radius:5px;display:inline-block;font-size:13px}
+.codemodule{background:#142733;color:#ecf3f6;overflow:auto;tab-size:4;font:13px/1.74 var(--mono);padding:13px 0;max-height:460px}
+.line{display:block;padding:0 15px;width:max-content;min-width:100%;white-space:pre}
+.line.diff{background:#275249;box-shadow:inset 3px 0 #6ad5ab}
+.tokK{color:#a1c6ff}.tokN{color:#ffce97}.tokC{color:#abbdc5}.tokS{color:#a8edc7}
+.num{display:inline-block;text-align:right;width:2em;margin-right:1.35em;color:#93abb8;user-select:none}
+.tablebox{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:right;line-height:1.45}
+td,th{padding:9px 11px;border-bottom:1px solid #e5ebed;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{color:var(--sub);font-size:12px;font-weight:600;background:#f1f5f6}
+td:first-child,th:first-child{text-align:left}
+.grid{font-family:var(--mono);border-radius:6px;overflow:hidden;background:#fafbfc;text-align:center;table-layout:fixed}
+.grid th,.grid td{text-align:center;padding:7px 4px}
+.grid .hit{background:#cff1e3;color:#005542;font-weight:bold;box-shadow:inset 0 -2px 0 var(--green)}
+.excontent{flex:1;display:flex;flex-direction:column;gap:10px}
+.proof{font-size:13px}
+.diag{font-size:12px;color:var(--sub);padding:10px 15px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.diag code{font-size:12px}
+summary{cursor:pointer;font-weight:580}
+.block{padding:13px 16px;border:1px solid var(--line);background:#fafcfc;border-radius:9px;margin-top:12px}
+.block[open]{background:white}
+.block .codemodule,.api .codemodule{margin-top:10px;border-radius:7px}
+.break{overflow-wrap:anywhere}
+.text{color:var(--sub);font-size:13px}
+.source{margin-top:15px;font-size:12px;color:var(--sub);overflow-wrap:anywhere}
+textarea{display:block;width:100%;resize:vertical;margin:9px 0}
+.foot{font-size:12px;margin-top:16px;color:var(--sub)}
+.empty{padding:45px;text-align:center}
+.hero{display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:15px}
+.hero p{margin-top:5px;color:var(--sub)}
+.projstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.stat{border-radius:9px;background:#eff6f4;padding:12px 18px;color:#47695e}
+.stat b{font-size:24px;display:block;letter-spacing:-.6px;line-height:1.4;color:#08483b}
+.projbody{display:grid;grid-template-columns: minmax(470px,1.4fr) minmax(350px,1fr);gap:20px;align-items:start}
+.project td{padding:7px 9px}
+.project{cursor:pointer}
+.project.active td{background:#e5f4ef;color:var(--green)}
+.project button{border:0;padding:0;background:transparent;min-height:20px;font-size:13px;font-weight:620;color:inherit}
+.projbody>*,.ruleswrap>*{min-width:0}.api .small{overflow-wrap:anywhere}.api{padding:18px;background:#fafcfc}
+.api h2{font-size:18px}
+.api .line{padding:0 10px}
+.formula{padding:7px 0}.formula+.formula{border-top:1px solid var(--line)}
+.formula .mono{font-size:13px}
+.ruleswrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.ruleswrap p{margin:9px 0;color:var(--sub)}
+.ruleswrap h2,.ruleswrap h3{margin-bottom:10px}
+.note{padding:10px 13px;background:#edf6f3;color:#135343;border-left:3px solid var(--green);font-size:13px;margin:12px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+kbd{font-size:11px;padding:2px 5px;background:#e6ecec;border-radius:3px}
+.err{color:#873b1d}
+@media(max-width:1190px){
+.layout{grid-template-columns:247px minmax(0,1fr);gap:12px}.outer{padding:0 18px}.paper{padding:18px}.top{gap:26px}.meta{gap:12px}.meta .hide{display:none}
+.projbody{grid-template-columns:minmax(0,1fr)}.api{padding:14px}.project td,.project th{padding:8px 6px}
+}
+@media(max-width:970px){
+.meta{display:none}.layout{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;min-height:0}
+.filters{grid-template-columns:1fr 1fr;gap:8px;padding:13px}.list{display:none;max-height:252px;flex:0 1 auto}
+.list.open{display:block}.sidefoot{display:none}.counter{border:0}.ruleswrap{grid-template-columns:minmax(0,1fr)}.paper{padding:16px}
+}
+@media(min-width:971px){#expandList{display:none}}
+@media(max-width:720px){
+.outer{padding:0 11px}.top{height:auto;gap:0;flex-direction:column}.brand{padding-top:12px;font-size:16px}.mark{height:30px;width:32px;font-size:16px}
+nav{height:46px;gap:20px}nav button{font-size:14px}.filters{grid-template-columns:minmax(0,1fr);padding:11px;gap:6px}
+main{padding-block:12px 22px!important}.examplegrid{grid-template-columns:minmax(0,1fr)}.paper{padding:13px}
+h1{font-size:20px}.qheader{margin:12px 0}.projstats{grid-template-columns:1fr 1fr;gap:7px}.stat{padding:10px}.stat b{font-size:21px}.hero h1{font-size:20px}
+.codemodule{font-size:12px}.block{padding:11px}.fx{gap:7px}.controls button{padding:4px 9px}
+}
+@media print{body{background:white}.bar,.side,.controls,button,#annotation,.foot{display:none!important}.paper,.card{border:0}.layout,.projbody{display:block}.codemodule{white-space:pre-wrap;background:white;color:black}.line{white-space:pre-wrap;overflow-wrap:anywhere;width:auto}.line span{color:black}.example{break-inside:avoid}.outer{padding:0}.examplegrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="bar">
+<div class="outer top">
+<div class="brand"><span class="mark" aria-hidden="true">&lt;/&gt;</span>C 与 C++ 语言评测</div>
+<nav aria-label="复核页面">
+<button data-tab="questions" aria-pressed="true">逐题复核</button>
+<button data-tab="projects" aria-pressed="false">真实项目</button>
+<button data-tab="rules" aria-pressed="false">规则与校验</button>
+</nav>
+<div class="meta"><span class="hide"><b id="nitems"></b> 评价项</span><span><b id="npairs"></b> 组场景</span><span><b id="nquestions"></b> 道题</span></div>
+</div>
+</header>
+<main class="outer">
+<section id="questions" class="layout">
+<aside class="side" aria-label="题库筛选">
+<div class="filters">
+<div class="seg" id="lang" aria-label="语言"><button data-lang="all" aria-pressed="true">全部</button><button data-lang="c" aria-pressed="false">C</button><button data-lang="cpp" aria-pressed="false">C++</button></div>
+<input type="search" id="search" aria-label="搜索题目" placeholder="搜索主题、编号、代码或诊断">
+<select id="group" aria-label="语法主题"></select>
+<div class="fx"><select id="split" aria-label="题集"><option value="">全部题集</option><option value="core">基础集</option><option value="review">复核集</option></select>
+<select id="level" aria-label="难度"><option value="">全部难度</option><option value="1">一级</option><option value="2">二级</option><option value="3">三级</option></select></div>
+<div class="fx"><select id="diagnosis" aria-label="诊断"><option value="">全部场景</option><option value="priority">优先复核</option><option value="binding">需查绑定</option><option value="diff">有新增</option><option value="same">计数不变</option><option value="none">无诊断</option></select>
+<select id="marks" aria-label="标记"><option value="">全部标记</option><option value="open">未复核</option><option value="ok">已核对</option><option value="issue">有疑问</option></select></div>
+</div>
+<div class="row between counter"><span class="small" id="count" aria-live="polite"></span><button id="expandList" class="ghost" aria-expanded="false">展开列表</button><button class="ghost" id="clear">清除筛选</button></div>
+<div id="list" class="list"></div>
+<div class="sidefoot row between"><span id="markCount" class="small"></span><button id="download" class="ghost">导出记录</button></div>
+</aside>
+<section class="page">
+<div id="focus" class="paper"></div>
+<div class="foot">本地离线复核 · 只判定给定输入域内的返回值依赖。关闭前导出标记，下次从“规则与校验”导入。<span id="edition"></span></div>
+</section>
+</section>
+<section id="projects" hidden></section>
+<section id="rules" hidden></section>
+</main>
+<noscript>此页需要启用 JavaScript。也可直接阅读 evidence/catalog.csv 和 evidence/observations.csv。</noscript>
+<script type="application/json" id="data">%%DATA%%</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s));
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString("en-US");
+const short=v=>v==='c'?'C':'C++';
+const count=o=>Object.values(o).reduce((n,x)=>n+x,0);
+const label=s=>s==='core'?'基础集':'复核集';
+const badge=(txt,style='')=>`<span class="tag ${style}">${esc(txt)}</span>`;
+const options=names=>names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+let tab='questions',lang='all',rows=data.rows,active=rows[0],answers=true,project='ncnn',version='baseline',marks=new Map();
+const release=data.release.overall;
+$('nitems').textContent=release.items;
+$('npairs').textContent=release.scenes;
+$('nquestions').textContent=fmt(release.judgments);
+$('edition').textContent=data.release.version;
+const diagType=q=>q.examples.some(e=>count(e.diff))?'diff':q.examples.some(e=>count(e.diag))?'same':'none';
+const diagMatches=q=>{
+ const key=$('diagnosis').value;
+ if(key==='priority')return diagType(q)==='diff'||!!q.hint;
+ if(key==='binding')return !!q.hint;
+ return !key||key===diagType(q);
+};
+function hintText(h){
+ if(!h) return "";
+ if(h.field==="clangDeclarationId")return "同一编译单元中，"+h.names.join("、")+" 名称相同，引用的声明编号不同。可对照声明本身与类型实参。";
+ if(h.field==="clangQualifiedMethod")return "一侧使用了显式限定的成员调用。对照方法所在的类与实际对象类型。";
+ if(h.field==="typeArguments")return "对照类型实参。左侧为 "+h.left.flat().join("、")+"，右侧为 "+h.right.flat().join("、")+"。";
+ if(h.field==="clangOffsetOf")return "对照两个成员偏移表达式 "+h.left[0]+" 和 "+h.right[0]+"。";
+ return "";
+}
+const index=new Map(rows.map(q=>[q.id,[q.id,q.scene,q.hint?.field||"",data.pages[q.page].path,...data.pages[q.page].title,data.pages[q.page].intro,...q.examples.map(e=>e.code+" "+Object.keys(e.diag).join(' '))].join(' ').toLowerCase()]));
+const keywords=/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\/[^\n]*|\/\*.*?\*\/|\b(?:int|return|auto|double|float|long|extern|bool|if|switch|case|default|break|do|while|for|constexpr|consteval|alignas|signed|unsigned|sizeof|int32_t|struct|class|private|public|void|static|typedef|enum|const|co_await|co_yield|co_return|operator|using|namespace|typename|template|try|catch|throw|union|new|delete|inline|virtual|else|continue|goto|true|false|std|noexcept|requires|thread_local|override|char|nullptr|volatile|_Atomic|_Generic|_Alignas)\b|\b\d+\b)/g;
+function syntax(s){
+ return s.split(keywords).map((t,i)=>{
+  if(i%2===0)return esc(t);
+  const cl=t.startsWith('/')?'tokC':/^\d/.test(t)?'tokN':/^["']/.test(t)?'tokS':'tokK';
+  return `<span class="${cl}">${esc(t)}</span>`;
+ }).join('');
+}
+function difference(a,b){
+ const x=a.split('\n'),y=b.split('\n');
+ const m=x.length,n=y.length;
+ const g=Array.from({length:m+1},()=>new Array(n+1).fill(0));
+ const norm=s=>s.trim().replace(/^(int \w+)_[ab]\(/,'$1(');
+ for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)g[i][j]=norm(x[i])===norm(y[j])?1+g[i+1][j+1]:Math.max(g[i+1][j],g[i][j+1]);
+ const changed=[new Set(x.keys()),new Set(y.keys())];
+ let i=0,j=0;
+ while(i<m&&j<n){
+  if(norm(x[i])===norm(y[j])){changed[0].delete(i++);changed[1].delete(j++);}
+  else if(g[i+1][j]>=g[i][j+1])i++;else j++;
+ }
+ return changed;
+}
+function code(source,diff=new Set(),lineNumbers=false){
+ return `<pre class="codemodule" tabindex="0"><code>${source.trimEnd().split("\n").map((s,i)=>`<span class="line${diff.has(i)?' diff':''}">${lineNumbers?`<span class="num">${i+1}</span>`:''}${syntax(s)||' '}</span>`).join("")}</code></pre>`;
+}
+function witness(v){
+ for(let k=0;k<=1;++k)for(let i=1;i<=3;++i)if(v[k*4]!==v[k*4+i])return [k,i];
+ return null;
+}
+function values(v,title){
+ const w=witness(v);
+ return `<table class="grid"><caption class="sr">${esc(title)}的返回值</caption><thead><tr><th>输入</th>${[0,1,2,3].map(x=>`<th>x=${x}</th>`).join('')}</tr></thead><tbody>${[0,1].map(k=>`<tr><td>k=${k}</td>${v.slice(k*4,k*4+4).map((n,x)=>`<td class="${w&&k===w[0]&&(x===0||x===w[1])?'hit':''}">${n}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+function diag({diag,control,diff}){
+ let keys=[...new Set([...Object.keys(diag),...Object.keys(control)])];
+ if(!keys.length)return '<div class="diag">UAST 导出未报告转换诊断</div>';
+ const text=count(diff)?'新增 '+count(diff)+' 条转换诊断':'转换诊断与对照计数相同';
+ return `<details class="diag"><summary>${text}</summary><p>简单返回 → 题目原函数</p>${keys.map(k=>`<div><code>${esc(k)}</code>　${control[k]||0} → ${diag[k]||0}</div>`).join('')}<p>差值只用于定位，不能据此判断对错。</p></details>`;
+}
+function example(e,i,diff){
+ const title="函数 "+(i===0?"A":"B"),v=e.values,w=witness(v);
+ const proof=w?`当 k=${w[0]}，x 从 0 改为 ${w[1]}，返回值从 ${v[w[0]*4]} 变为 ${v[w[0]*4+w[1]]}。`:`固定 k 后，每行都返回常数。${v[0]===v[4]?'两行都为 '+v[0]+'。':'两行分别为 '+v[0]+' 和 '+v[4]+'。'}`;
+ return `<article class="example card">
+ <h3 class="row between"><span>${title}</span>${answers?badge(e.truth?'T · 随 x 变化':'F · 与 x 无关',e.truth?'green':'blue'):badge('待判断')}</h3>
+ ${code(e.code,diff)}
+ ${answers?`<div class="excontent">${values(v,title)}<p class="proof">${proof}</p></div>${diag(e)}`:''}
+ </article>`;
+}
+function setGroup(){
+ const groups=[...new Set(data.rows.filter(q=>lang==='all'||lang===q.lang).map(q=>data.pages[q.page].title[1]))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
+ $('group').innerHTML='<option value="">所有语法主题</option>'+options(groups);
+}
+function setLang(l){
+ lang=l;all('[data-lang]').forEach(n=>n.setAttribute('aria-pressed',n.dataset.lang===lang));
+ setGroup();filter();
+}
+function filter(){
+ const search=$('search').value.trim().toLowerCase();
+ rows=data.rows.filter(q=>
+  (lang==='all'||q.lang===lang)&&
+  (!$('group').value||$('group').value===data.pages[q.page].title[1])&&
+  (!$('split').value||$('split').value===q.split)&&
+  (!$('level').value||$('level').value===q.level)&&
+  diagMatches(q)&&
+  (!$('marks').value||$('marks').value===(marks.get(q.id)?.state||'open'))&&
+  (!search||index.get(q.id).includes(search)));
+ if(!rows.includes(active))active=rows[0]||null;
+ list();focusQuestion();
+}
+function list(){
+ const list=$('list');
+ $('count').textContent=rows.length+' / '+data.rows.length+' 组';
+ $('markCount').textContent='已标记 '+[...marks.values()].filter(m=>m.state!=='open').length+' 组';
+ list.innerHTML=rows.map((q,i)=>{
+  const note=marks.get(q.id)?.state;
+  const prefix=note==='ok'?'✓ ':note==='issue'?'? ':'';
+  return `<button data-index="${i}" title="${esc(q.scene)}" aria-current="${q===active}"><span>${prefix}${esc(q.scene)}</span><span>${short(q.lang)}　/　${esc(data.pages[q.page].title[2])}</span></button>`;
+ }).join("");
+ const pos=list.querySelector('[aria-current=true]');
+ if(pos&&pos.offsetParent){
+   const y=pos.getBoundingClientRect(),z=list.getBoundingClientRect();
+   if(y.bottom>z.bottom||y.top<z.top)list.scrollTop+=y.top-z.top-list.clientHeight/3;
+ }
+}
+function pick(i,bring=false){
+ if(i<0||i>=rows.length)return;
+ active=rows[i];list();focusQuestion();
+ if(bring&&matchMedia('(max-width:970px)').matches){
+  $('list').classList.remove('open');$('expandList').textContent='展开列表';$('expandList').setAttribute('aria-expanded','false');
+  $('focus').scrollIntoView({block:'start'});
+ }
+}
+function showSupport(file){
+ const page=data.pages[active.page];
+ const intro=(active.id.includes('@')?'#define USE_FIRST '+active.id.split('@')[1]+'\n':'')+page.intro;
+ const content=file?data.shared[page.cohort][file]:intro;
+ $('supportCode').innerHTML=content?code(content,new Set(),true):'<p class="text gap">本题没有额外声明。</p>';
+}
+function focusQuestion(){
+ const root=$('focus');
+ if(!active){root.innerHTML='<div class="empty"><h2>没有匹配的场景</h2><p class="muted">调整左侧条件或清除筛选。</p></div>';return;}
+ const q=active,page=data.pages[q.page],pos=rows.indexOf(q);
+ const diff=difference(q.examples[0].code,q.examples[1].code);
+ const ann=marks.get(q.id)||{state:'open',note:''};
+ root.innerHTML=`
+ <div class="row between"><div class="tagrow">${badge(short(q.lang),q.lang)}${badge(page.title[1])}${badge('L'+q.level)}${badge(label(q.split))}</div>
+ <div class="controls"><span class="small">${pos+1} / ${rows.length}</span>
+ <button id="prev" ${pos?'':'disabled'}>← 上一组</button>
+ <button id="next" ${pos===rows.length-1?'disabled':''}>下一组 →</button>
+ <button id="reveal" class="primary" aria-pressed="${answers}">${answers?'隐藏答案':'显示答案'}</button>
+ </div></div>
+ <div class="qheader"><h1>${esc(q.scene)}</h1><p class="ask">固定 <code>k</code> 为 0 或 1，让 <code>x</code> 从 0 变到 3。哪个函数的返回值会在同一行内变化？</p></div>
+ <div class="examplegrid">${q.examples.map((e,i)=>example(e,i,diff[i])).join('')}</div>
+ <div class="row between gap"><span class="small">绿色底纹标出差异行。${answers?'表中高亮的是一组能说明变化的输入。':''}</span><button class="ghost" id="shuffle">随机换一组 ↗</button></div>
+ <details class="block"><summary>查看头文件、辅助声明与编译条件</summary>
+ <p class="text gap">本题使用 ${q.lang==='c'?'C11':'C++20'}。在这两套编译器上通过的额外标准有 ${page.standards.map(s=>s.toUpperCase()).join('、')||'无'}。</p>
+ <select id="file" aria-label="辅助文件" class="gap"><option value="">本题的前置代码</option>${options(Object.keys(data.shared[page.cohort]))}</select><div id="supportCode"></div></details>
+ ${answers&&q.hint?`<div class="note mt"><b>需查绑定与元数据</b>　${esc(hintText(q.hint))} <code>${esc(q.hint.field)}</code> 只提供复核线索。</div>`:''}
+ <details class="block" id="annotation"><summary>人工复核记录 · ${({open:'未复核',ok:'已核对',issue:'有疑问'})[ann.state]}</summary>
+ <p class="text gap">可记录场景、预期值或编译条件方面的疑问。标记不改变题库与评分。</p>
+ <textarea id="memo" maxlength="1500" rows="3" placeholder="写下要核对的细节" aria-label="复核备注">${esc(ann.note)}</textarea>
+ <div class="row"><select id="verdict" aria-label="复核状态"><option value="open">未复核</option><option value="ok">已核对</option><option value="issue">有疑问</option></select><button class="primary" id="mark">记录本组</button><button id="dump">导出所有标记</button></div>
+ <p class="small gap">只记录已点击“记录本组”的内容。页面关闭或刷新后清空。</p></details>
+ <div class="source"><div>${esc(page.title.join(' / '))}　·　<code>${esc(q.id)}</code></div><div class="file">${esc(page.path)}</div></div>`;
+ $('prev').onclick=()=>pick(pos-1,true);$('next').onclick=()=>pick(pos+1,true);
+ $('shuffle').onclick=()=>pick((pos+1+Math.floor(Math.random()*Math.max(1,rows.length-1)))%rows.length,true);
+ $('reveal').onclick=()=>{answers=!answers;focusQuestion();};
+ $('verdict').value=ann.state;
+ $('mark').onclick=()=>{
+  const entry={state:$('verdict').value,note:$('memo').value.trim()};
+  if(!entry.note&&entry.state==='open')marks.delete(q.id);else marks.set(q.id,entry);
+  filter();
+ };
+ $('dump').onclick=exportMarks;
+ $('file').onchange=()=>showSupport($('file').value);showSupport('');
+}
+function exportMarks(){
+ const note=JSON.stringify({dataset_sha256:data.release.dataset_sha256,version:data.release.version,review:Object.fromEntries(marks)},null,2);
+ const url=URL.createObjectURL(new Blob([note],{type:'application/json'}));
+ const link=document.createElement('a');link.href=url;link.download='review-notes.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),500);
+}
+function stat(title,value){return `<div class="stat"><span>${esc(title)}</span><b>${esc(value)}</b></div>`;}
+function projectInfo(){
+ const p=data.projects.find(p=>p.key===project);
+ const use=new Set(p.scans.map(([_,n])=>n-1));
+ const detail=p.scenes.map((s,i)=>`<div class="formula"><h3>${esc(s)}</h3>${p.formulas.slice(2*i,2*i+2).map((f,j)=>{
+ const n=i*2+j;
+ return `<div class="gap row between"><code>out[${n}]　${esc(f)}</code>${badge(p.truth[n],p.truth[n]==="T"?"green":"blue")}</div><div class="gap">${values(p.outputs[n],s)}</div>`;
+ }).join("")}</div>`).join("");
+ $('api').innerHTML=`<div class="row between"><h2>${esc(p.name)} · 接口样例</h2>${badge(p.language,p.language==='C'?'c':'cpp')}</div>
+ <p class="small">${esc(p.version.length===40?p.version.slice(0,12):p.version)}　·　${esc(p.target)}　·　${p.scans.length} 个调用位置</p>
+ <p class="small">${p.stage==="initial"?"首批目标":"冻结后追加"} · ${p.units} 个编译单元</p>
+ ${p.key==="rocksdb"?`<p class="note">151 个单元因整数表示限制停止，65 个超过中间数据预算。每种各取 2 个，默认模式均回退导出，仍有转换诊断。</p>`:""}
+ <details class="gap"><summary>查看实际调用代码</summary>${code(p.code,use,true)}
+ <p class="small break">${esc(p.file)} · 高亮位置已核对调用名、源文件和行号。</p></details>
+ <div class="mt">${detail}</div>
+ <p class="small">等式和不等式按条件是否成立取 1 或 0。四个结果来自同一次接口调用样例，单独复核，不计入题库主分。</p>`;
+}
+function showProjects(){
+ const sum=key=>data.projects.reduce((s,p)=>s+p[key],0);
+ const base=version==='baseline',units=sum('units'),roots=sum(version+'_roots');
+ const table=data.projects.map(p=>{
+ const n=p[version+'_roots'],part=p[version+'_partial'];
+ return `<tr class="project ${project===p.key?'active':''}" data-key="${p.key}"><td><button aria-pressed="${project===p.key}">${esc(p.name)}</button></td><td>${p.language}</td><td>${p.files}</td><td>${p.units}</td><td class="${n!==p.units?'err':''}">${n}</td><td>${n?part:'—'}</td><td>${p.units-n}</td></tr>`;
+ }).join('');
+ $('projects').innerHTML=`<div class="paper">
+ <div class="hero"><div><h1>真实项目的编译与 UAST 导出</h1><p>前 16 个目标用于初测，后 4 个在题库冻结后追加。选择项目查看真实库代码样例。</p></div>
+ <div class="seg" aria-label="导出环境"><button data-mode="baseline" aria-pressed="${base}">工作区原版</button><button data-mode="candidate" aria-pressed="${!base}">临时验证版</button></div></div>
+ <div class="projstats">${stat('项目 / 源文件',data.projects.length+' / '+fmt(sum("files")))}${stat('已导出 / 编译单元',fmt(roots)+' / '+fmt(units))}${stat('其中有转换诊断',fmt(sum(version+'_partial')))}${stat('未导出',fmt(units-roots))}</div>
+ <div class="note">${base?'Box2D、SDL、oneTBB 的编译参数被拒绝，Abseil 有 1 个单元预处理后没有项目声明。RocksDB 另有 216 个单元未能导出。':'验证版保留原有编译参数，补充可识别的选项和空声明列表的处理。RocksDB 仍有 216 个单元未导出。工作区 Engine 保持原样。'}</div>
+ <p class="small mt">两个环境都强制使用原生提取器。此页没有把自动回退成功的抽样结果计入整库。</p>
+ <div class="projbody">
+ <div><div class="tablebox"><table><thead><tr><th>项目</th><th>语言</th><th>文件</th><th>单元</th><th>导出</th><th>有诊断</th><th>失败</th></tr></thead><tbody>${table}</tbody></table></div>
+ <p class="small mt">相同文件按不同参数构建会产生多个编译单元。Zstandard 的 1 个汇编文件参与构建，单列在 C/C++ 统计外。“有诊断”统计已导出但存在转换缺口的单元。横线表示没有可供判断的输出。</p>
+ <p class="small gap">接口样例链接已构建的库。两种编译器分别以两档优化运行调用方。同一套库保留不变。这里没有评测调用图或污点检测。</p></div>
+ <article class="api card" id="api"></article></div></div>`;
+ all('[data-mode]').forEach(b=>b.onclick=()=>{version=b.dataset.mode;showProjects();});
+ all('[data-key]').forEach(tr=>tr.onclick=()=>{
+  project=tr.dataset.key;
+  all('[data-key]').forEach(t=>{t.classList.toggle('active',t===tr);t.querySelector('button').setAttribute('aria-pressed',t===tr);});
+  projectInfo();if(matchMedia('(max-width:1190px)').matches)$('api').scrollIntoView({block:'start'});
+ });
+ projectInfo();
+}
+function showRules(){
+ const names={all_T:'全部填 T',all_F:'全部填 F',first_in_each_pair:'只判第一题 T',only_k0:'只看 k=0',mix_k:'混合两个 k'};
+ const controls=Object.entries(data.controls).map(([k,r])=>`<tr><td>${names[k]}</td><td>${r.pairs_passed} / ${r.pairs}</td><td>${r.FP}</td><td>${r.FN}</td></tr>`).join("");
+ const ablation=Object.entries(data.context).map(([k,r])=>`<tr><td>${short(k)}</td><td>${r.judgments}</td><td>${r.partial}</td><td>${r.unchanged_partial}</td><td>${r.increased}</td></tr>`).join('');
+ const diagnostics=data.coverage.map(r=>`<tr><td><code>${esc(r.reason)}</code></td><td>${r.language}</td><td>${r.target_count}</td><td>${r.candidate_units}</td><td>${r.observed_in==='suite'?'题库':r.observed_in==='context_probe'?'附加对照':r.observed_in==='followup_probe'?'追加实验':'未复现'}</td></tr>`).join("");
+ $('rules').innerHTML=`<div class="paper"><div class="hero"><div><h1>判定标准与证据边界</h1><p>自建的 C11 / C++20 语言评测，沿用 xAST 的成对场景组织方式。未接入官方计分插件。</p></div>${badge(data.release.version,'green')}</div>
+ <div class="projstats">${stat('C 场景',data.release.languages.c.scenes)}${stat('C++ 场景',data.release.languages.cpp.scenes)}${stat('基础集',release.splits.core)}${stat('复核集',release.splits.review)}</div>
+ <div class="ruleswrap">
+ <article><h2>如何给一道题判定 T 或 F</h2>
+ <p>固定 <code>k</code> 为 0，依次让 <code>x</code> 取 0、1、2、3。再固定 <code>k</code> 为 1，重复这四次。只比较同一行内的返回值。</p>
+ <p>${badge('T','green')} 至少有一行中，两个 x 对应的返回值不同。</p>
+ <p>${badge('F','blue')} 两行内部各自恒定。两行之间可以不同。</p>
+ <div class="note">一组里面有一题 T、一题 F。两道都回答正确，这组才算通过。判定仅限这 8 种输入。每份提交必须包含约定范围内的全部题目。</div>
+ <p>例如 <code>return k</code> 的两行分别为 0 和 1，判定为 F。只看所有值是否相同会误判它。表达式可以在计算中抵消，也可能仅靠分支改变结果。这里的 T 和 F 不表示漏洞告警。</p>
+ <h3 class="space">评分器的已知对照</h3>
+ <div class="tablebox"><table><thead><tr><th>对照策略</th><th>成对通过</th><th>误判为 T</th><th>漏判 T</th></tr></thead><tbody>${controls}</tbody></table></div>
+ <p class="small">这些是故意设计的答卷，用来校验评分器。没有代替 YASA 或其他工具答题。</p>
+ <h3 class="space">在其他语言标准下复核</h3>
+ <p>不改源码，使用本机 Clang 和 GCC 严格编译，两套都能编译且返回值相同的评价项如下。每种语言各 100 项。</p>
+ <div class="row">${Object.entries(data.portability).map(([s,n])=>badge(s.toUpperCase()+'　'+n+'/100')).join('')}</div></article>
+ <article><h2>怎样理解转换诊断</h2>
+ <p>同一份声明、头文件和编译设置下，把原函数体换成简单返回，重新导出 UAST。对比前后每种诊断的计数，区分来自共同声明的影响和函数体带来的增量。</p>
+ <div class="tablebox"><table><thead><tr><th>语言</th><th>题目</th><th>有诊断</th><th>计数未变</th><th>有新增</th></tr></thead><tbody>${ablation}</tbody></table></div>
+ <p class="small">只统计独立试题。一个题文件可以产生多条诊断。相同计数并不证明诊断落在同一个节点，也不能用来推断答案是否正确。</p>
+ <h3 class="space">真实项目里出现的转换诊断</h3>
+ <p>对照 20 个目标成功导出的单元，按名称查找相同诊断。“追加实验”在看到独立项目的结果后才设计。相同名称不足以确定根因相同。</p>
+ <details class="block"><summary>按语言查看 ${data.coverage.length} 条记录</summary><div class="tablebox mt"><table><thead><tr><th>转换诊断</th><th>语言</th><th>项目</th><th>单元</th><th>复现位置</th></tr></thead><tbody>${diagnostics}</tbody></table></div></details>
+ <h3 class="space">看结构相同的两题</h3>
+ <p>800 组里，322 组仅看节点结构就有差异。加入名称、运算符和字面量后又区分出 447 组，再加入部分类型字段可多区分 9 组。余下 22 组还可查找绑定、限定调用、类型实参和成员偏移等线索。字段差异不等于程序结果正确。</p>
+ <h3 class="space">分组与独立性</h3>
+ <p>左侧“优先复核”合并了 104 组有新增诊断的题和 22 组需查绑定的题。两者重合 3 组，共 123 组。同一评价项的四组题归入同一个题集。复核集已随评审资料公开，可以做回归测试。对外独立测评还需另外保留未参与开发的新样本。</p>
+ <h3 class="space">如何记录意见</h3><p>回到“逐题复核”，在题目下方标记“已核对”或“有疑问”。关闭前导出本次记录，文件只包含题库摘要、编号、标记与备注。</p>
+ <div class="row gap"><button id="exportNotes">导出复核记录</button><button class="ghost" id="loadNotes">导入上次记录</button></div>
+ <input id="noteFile" type="file" accept=".json,application/json" hidden>
+ <p class="small gap" id="noteStatus" role="status" aria-live="polite">仅在本机读取。已有备注与导入记录冲突时，保留本页的备注。</p></article>
+ </div><div class="foot break">题库 SHA-256　<code>${data.release.dataset_sha256}</code></div></div>`;
+ $('exportNotes').onclick=exportMarks;
+ $('loadNotes').onclick=()=>$('noteFile').click();
+ $('noteFile').onchange=async ev=>{
+  const file=ev.target.files[0],status=$('noteStatus');if(!file)return;
+  try{
+   if(file.size>10000000)throw Error("记录文件大小不符合本页格式。");
+   let d;
+   try{d=JSON.parse(await file.text());}catch{throw Error("无法读取，请选择从本页导出的 JSON 文件。");}
+   if(!d||d.version!==data.release.version||d.dataset_sha256!==data.release.dataset_sha256)throw Error("记录与本题库版本不符，已取消导入。");
+   if(!d.review||typeof d.review!=="object"||Array.isArray(d.review))throw Error("找不到有效的复核记录。");
+   const input=Object.entries(d.review);
+   for(const [key,m] of input){
+    if(!index.has(key)||!m||!["open","ok","issue"].includes(m.state)||typeof m.note!=="string"||m.note.length>1500)
+     throw Error("发现未知题号或无效标记，未导入任何记录。");
+   }
+   let made=0,conflicts=0;
+   for(const [key,m] of input){
+    const old=marks.get(key);
+    if(!old){marks.set(key,{state:m.state,note:m.note});made++;}
+    else if(old.state!==m.state||old.note!==m.note)conflicts++;
+   }
+   filter(); status.textContent="新增 "+made+" 组，保留 "+conflicts+" 组有冲突的原记录。可在逐题复核页按标记筛选。";
+  }catch(e){status.textContent=e.message;}
+  finally{ev.target.value="";}
+ };
+}
+function go(to){
+ tab=to;for(const id of ['questions','projects','rules'])$(id).hidden=id!==tab;
+ all('[data-tab]').forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===tab));
+ if(tab==='projects')showProjects();if(tab==='rules')showRules();
+ window.scrollTo(0,0);
+}
+all('[data-tab]').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+all('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+$('search').oninput=filter;
+['group','level','split','diagnosis','marks'].forEach(k=>$(k).onchange=filter);
+$('list').onclick=e=>{const b=e.target.closest('button[data-index]');if(b)pick(Number(b.dataset.index),true);};
+$('expandList').onclick=()=>{const on=$('list').classList.toggle('open');$('expandList').setAttribute("aria-expanded",on);$('expandList').textContent=on?'收起列表':'展开列表';};
+$('clear').onclick=()=>{['search','group','level','split','diagnosis','marks'].forEach(k=>$(k).value='');setLang('all');};
+$('download').onclick=exportMarks;
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||tab!=='questions'||!active||e.target.closest('input,textarea,select,pre,details'))return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();pick(rows.indexOf(active)+(e.key==='ArrowLeft'?-1:1),true);}
+});
+function handleLink(){
+ const args=new URLSearchParams(location.hash.slice(1));
+ const id=args.get("question"),proj=args.get("project");
+ if(proj&&data.projects.some(p=>p.key===proj)){project=proj;version=args.get('version')==='candidate'?'candidate':'baseline';go('projects');return;}
+ if(args.has('rules')){go('rules');return;}
+ const q=data.rows.find(r=>r.id===id);
+ if(q){go('questions');active=q;$('clear').click();}
+}
+setGroup();filter();handleLink();window.addEventListener("hashchange",handleLink);
+</script>
+</body>
+</html>

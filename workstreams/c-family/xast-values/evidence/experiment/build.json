@@ -1,0 +1,21 @@
+{
+  "headers": {
+    "libclang-23-dev": {
+      "Version": "1:23.1.8~++20261215074335+8bd1f7f0e771-1~exp1~20261215074453.106",
+      "Filename": "pool/main/l/llvm-toolchain-23/libclang-23-dev_23.1.8~++20261215074335+8bd1f7f0e771-1~exp1~20261215074453.106_amd64.deb",
+      "Size": "32582876",
+      "SHA256": "b9259e170a6b84ae85387b113d6d9689fd90586f96afb93819141e882a1ef0a7"
+    },
+    "llvm-23-dev": {
+      "Version": "1:23.1.8~++20261215074335+8bd1f7f0e771-1~exp1~20261215074453.106",
+      "Filename": "pool/main/l/llvm-toolchain-23/llvm-23-dev_23.1.8~++20261215074335+8bd1f7f0e771-1~exp1~20261215074453.106_amd64.deb",
+      "Size": "56542744",
+      "SHA256": "821924a7a493dd705094ba092a2b253b7f631787b835659dce668c82ad3d3d60"
+    }
+  },
+  "patch_sha256": "53de9abaf20e16b35f054ec910d3691ad449928f3b280c4ae48c29c7e6ceaac1",
+  "compiler": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+  "target": "x86_64-pc-linux-gnu",
+  "base_url": "https://apt.llvm.org/resolute/",
+  "comparison": "Per-unit CSV identical to baseline is deduplicated by SHA-256."
+}

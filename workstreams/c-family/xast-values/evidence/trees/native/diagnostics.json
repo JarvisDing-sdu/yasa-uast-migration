@@ -1,0 +1,834 @@
+[
+  {
+    "file": "xast-values/cases/c/accuracy/execution/switchlabels.c",
+    "language": "c",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "nested_switch_label_control_flow": 3
+    }
+  },
+  {
+    "file": "xast-values/cases/c/completeness/execution/atomic.c",
+    "language": "c",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "atomic_memory_semantics": 6
+    }
+  },
+  {
+    "file": "xast-values/cases/c/completeness/layout/offset.c",
+    "language": "c",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "offsetof_index_evaluation": 14
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/binding/address.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "member_pointer_resolution": 3
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/binding/decomposition.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "structured_binding_reference_semantics": 6
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/binding/deduction.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "dependent_member_resolution": 2
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/binding/shared.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "assignment_location_semantics": 4
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/binding/storage.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "assignment_location_semantics": 4
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/binding/views.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "assignment_location_semantics": 4
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/binding/wrappers.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "assignment_location_semantics": 2
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/closures/capture.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "lambda_capture_semantics": 2
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/closures/state.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "lambda_capture_semantics": 6
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/containers/associative.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "initializer_list_object_semantics": 8,
+      "assignment_location_semantics": 2
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/containers/linked.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "initializer_list_object_semantics": 8
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/containers/nodes.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "initializer_list_object_semantics": 14,
+      "assignment_location_semantics": 2
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/containers/proxies.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "initializer_list_object_semantics": 2
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/containers/vector.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "initializer_list_object_semantics": 6
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/dispatch/inheritance.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "cpp_virtual_dispatch": 1,
+      "cpp_baseclass_semantics": 4,
+      "base_or_delegating_constructor": 1,
+      "typeid_rtti_semantics": 4
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/dispatch/listinit.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "initializer_list_object_semantics": 3,
+      "cpp_allocation_semantics": 2,
+      "cpp_delete_semantics": 2,
+      "CXXDefaultInitExpr": 1
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/dispatch/switchinit.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "switch_pre_label_statement": 1,
+      "nested_switch_label_control_flow": 1
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/dispatch/virtuals.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "cpp_virtual_dispatch": 3
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/idioms/bitfields.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "structured_binding_reference_semantics": 2
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/idioms/resource.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "cpp_baseclass_semantics": 1,
+      "base_or_delegating_constructor": 1,
+      "cpp_virtual_dispatch": 1
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/idioms/static.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "assignment_location_semantics": 4
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/lifetime/defaults.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "CXXDefaultInitExpr": 8
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/models/image.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "assignment_location_semantics": 12
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/operators/glvalues.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "BinaryOperator": 4,
+      "assignment_location_semantics": 2
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/accuracy/templates/dependentWrite.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "dependent_member_resolution": 2,
+      "dependent_construction": 1,
+      "CXXParenListInitExpr": 1,
+      "member_pointer_resolution": 2,
+      "assignment_location_semantics": 1
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/binding/tupleprotocol.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1,
+      "structured_binding_reference_semantics": 8
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/closures/compose.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "dependent_parenthesized_initialization": 2,
+      "lambda_capture_semantics": 3,
+      "cpp_baseclass_semantics": 3,
+      "dependent_using_resolution": 1,
+      "UsingPackDecl": 2,
+      "generic_lambda_instantiation": 2
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/closures/objects.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "lambda_capture_semantics": 1,
+      "generic_lambda_instantiation": 4
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/containers/iteration.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "initializer_list_object_semantics": 2,
+      "structured_binding_reference_semantics": 2,
+      "range_iterator_semantics": 2
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/containers/iterators.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "initializer_list_object_semantics": 2
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/dispatch/qualifiers.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "member_pointer_resolution": 2
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/idioms/capturePack.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "CXXFoldExpr": 3,
+      "lambda_capture_semantics": 8,
+      "dependent_name_resolution": 2,
+      "dependent_construction": 1,
+      "PackExpansionExpr": 1,
+      "generic_lambda_instantiation": 2,
+      "dependent_parenthesized_initialization": 1
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/idioms/crtp.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "dependent_member_resolution": 3,
+      "cpp_baseclass_semantics": 5,
+      "variable_template_pattern": 1,
+      "VarTemplateSpecializationDecl": 2
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/idioms/recursion.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "dependent_name_resolution": 1
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/lifetime/allocation.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "cpp_allocation_semantics": 8,
+      "cpp_delete_semantics": 2
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/lifetime/move.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "dependent_name_resolution": 2
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/lifetime/pseudo.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "dependent_parenthesized_initialization": 2,
+      "cpp_allocation_semantics": 10,
+      "pseudo_destructor_lifetime": 8
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/linkage/customize.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "initializer_list_object_semantics": 2
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/numeric/bitcast.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "bit_cast_representation": 5
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/numeric/ordering.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "initializer_list_object_semantics": 2
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/operators/conversion.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "three_way_comparison_category": 2
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/operators/rewritten.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "three_way_comparison_category": 1
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/state/erased.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "typeid_rtti_semantics": 1,
+      "assignment_location_semantics": 2
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/templates/constants.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "dependent_name_resolution": 1,
+      "member_pointer_resolution": 3
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/templates/constexpr.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "noexcept_value_unresolved": 1
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/templates/constraints.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "ConceptDecl": 1,
+      "dependent_member_resolution": 2,
+      "template_parameter_constraint": 3,
+      "RequiresExpr": 1,
+      "dependent_construction": 1
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/templates/deduction.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "dependent_name_resolution": 1,
+      "dependent_member_resolution": 3
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/templates/dependent.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "dependent_member_resolution": 4,
+      "cpp_baseclass_semantics": 3,
+      "dependent_using_resolution": 1
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/templates/instances.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "dependent_member_resolution": 1
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/templates/lookup.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "dependent_name_resolution": 2,
+      "cpp_baseclass_semantics": 1
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/templates/packs.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "CXXFoldExpr": 2,
+      "dependent_name_resolution": 3,
+      "PackExpansionExpr": 2
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/templates/specialization.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "dependent_name_resolution": 1
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/templates/substitution.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "dependent_member_resolution": 2,
+      "dependent_name_resolution": 1
+    }
+  },
+  {
+    "file": "xast-values/cases/cpp/completeness/templates/target.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "dependent_assignment_target": 1,
+      "assignment_location_semantics": 2
+    }
+  },
+  {
+    "file": "xast-values/cases/shared/bridge.cpp",
+    "language": "cpp",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "cpp_virtual_dispatch": 1
+    }
+  },
+  {
+    "file": "yasa-c-extension/benchmark/value-flow/cases/completeness/objects/atomic.c",
+    "language": "c",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "atomic_memory_semantics": 10
+    }
+  },
+  {
+    "file": "yasa-c-extension/benchmark/value-flow/cases/completeness/types/floating.c",
+    "language": "c",
+    "error": null,
+    "status": "partial_conversion",
+    "root": true,
+    "exit": 0,
+    "frontend": "native",
+    "syntax": 0,
+    "diagnostics": {
+      "ImaginaryLiteral": 2
+    }
+  }
+]

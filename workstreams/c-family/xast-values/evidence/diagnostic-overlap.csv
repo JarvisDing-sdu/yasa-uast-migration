@@ -1,0 +1,32 @@
+language,reason,projects,target_count,baseline_reports,candidate_reports,candidate_units,suite_reports,context_probe_reports,followup_probe_reports,observed_in,example,probe
+C,nested_switch_label_control_flow,sdl,1,0,345,5,3,0,0,suite,xast-values/cases/c/accuracy/execution/switchlabels.c,
+C,offsetof_index_evaluation,freetype,1,22,22,1,14,0,0,suite,xast-values/cases/c/completeness/layout/offset.c,
+C++,dependent_name_resolution,fmt yaml jsoncpp leveldb catch2 spdlog abseil ncnn onetbb rocksdb,10,37798,39601,356,16,0,0,suite,xast-values/cases/cpp/completeness/binding/tupleprotocol.cpp,
+C++,dependent_member_resolution,fmt yaml leveldb catch2 spdlog abseil ncnn onetbb rocksdb,9,30361,32818,364,19,0,0,suite,xast-values/cases/cpp/accuracy/binding/deduction.cpp,
+C++,cpp_virtual_dispatch,yaml jsoncpp leveldb catch2 spdlog abseil ncnn onetbb rocksdb,9,15530,15793,164,6,0,0,suite,xast-values/cases/cpp/accuracy/dispatch/inheritance.cpp,
+C++,cpp_baseclass_semantics,fmt yaml jsoncpp leveldb catch2 spdlog abseil ncnn onetbb rocksdb,10,10408,11596,339,18,0,0,suite,xast-values/cases/cpp/accuracy/dispatch/inheritance.cpp,
+C++,dependent_construction,fmt yaml jsoncpp catch2 spdlog abseil onetbb rocksdb,8,6921,7123,330,3,0,0,suite,xast-values/cases/cpp/accuracy/templates/dependentWrite.cpp,
+C++,dependent_parenthesized_initialization,fmt yaml jsoncpp leveldb catch2 spdlog abseil onetbb rocksdb,9,5855,6495,338,5,0,0,suite,xast-values/cases/cpp/completeness/closures/compose.cpp,
+C++,base_or_delegating_constructor,fmt yaml jsoncpp leveldb catch2 spdlog abseil ncnn onetbb rocksdb,10,5685,6202,319,2,0,0,suite,xast-values/cases/cpp/accuracy/dispatch/inheritance.cpp,
+C++,PackExpansionExpr,fmt jsoncpp leveldb catch2 spdlog abseil onetbb rocksdb,8,2375,2629,314,3,0,0,suite,xast-values/cases/cpp/completeness/idioms/capturePack.cpp,
+C++,cpp_allocation_semantics,yaml jsoncpp leveldb catch2 spdlog abseil ncnn onetbb rocksdb,9,1750,1945,282,20,0,0,suite,xast-values/cases/cpp/accuracy/dispatch/listinit.cpp,
+C++,cpp_delete_semantics,jsoncpp leveldb catch2 abseil ncnn onetbb rocksdb,7,617,625,209,4,0,0,suite,xast-values/cases/cpp/accuracy/dispatch/listinit.cpp,
+C++,lambda_capture_semantics,fmt catch2 spdlog abseil onetbb rocksdb,6,494,601,80,20,0,0,suite,xast-values/cases/cpp/accuracy/closures/capture.cpp,
+C++,dependent_assignment_target,fmt spdlog abseil,3,490,490,38,1,0,0,suite,xast-values/cases/cpp/completeness/templates/target.cpp,
+C++,bit_cast_representation,abseil,1,385,385,56,5,0,0,suite,xast-values/cases/cpp/completeness/numeric/bitcast.cpp,
+C++,BinaryOperator,abseil onetbb rocksdb,3,341,342,27,4,0,2,suite,xast-values/cases/cpp/accuracy/operators/glvalues.cpp,conditional_simple
+C++,pseudo_destructor_lifetime,jsoncpp catch2 abseil onetbb rocksdb,5,118,220,73,8,0,0,suite,xast-values/cases/cpp/completeness/lifetime/pseudo.cpp,
+C++,dependent_using_resolution,fmt catch2 spdlog abseil onetbb rocksdb,6,197,217,46,2,0,0,suite,xast-values/cases/cpp/completeness/closures/compose.cpp,
+C++,initializer_list_object_semantics,jsoncpp catch2 spdlog abseil onetbb rocksdb,6,208,209,93,49,0,0,suite,xast-values/cases/cpp/accuracy/containers/associative.cpp,
+C++,assignment_location_semantics,yaml jsoncpp leveldb catch2 spdlog abseil onetbb rocksdb,8,99,138,54,41,0,2,suite,xast-values/cases/cpp/accuracy/binding/shared.cpp,return_reference_simple
+C++,switch_pre_label_statement,abseil,1,111,111,2,1,0,0,suite,xast-values/cases/cpp/accuracy/dispatch/switchinit.cpp,
+C++,member_pointer_resolution,catch2 abseil onetbb rocksdb,4,36,93,47,10,0,0,suite,xast-values/cases/cpp/accuracy/binding/address.cpp,
+C++,CompoundAssignOperator,onetbb,1,0,31,15,0,0,2,followup_probe,,conditional_compound
+C++,structured_binding_reference_semantics,rocksdb,1,10,10,2,18,0,0,suite,xast-values/cases/cpp/accuracy/binding/decomposition.cpp,
+C++,range_iterator_semantics,rocksdb,1,10,10,2,2,0,0,suite,xast-values/cases/cpp/completeness/containers/iteration.cpp,
+C++,typeid_rtti_semantics,abseil,1,8,8,4,5,0,0,suite,xast-values/cases/cpp/accuracy/dispatch/inheritance.cpp,
+C++,generic_lambda_instantiation,abseil rocksdb,2,7,7,4,8,0,0,suite,xast-values/cases/cpp/completeness/closures/compose.cpp,
+C++,aggregate_default_lifetime,abseil,1,6,6,2,0,2,0,context_probe,,lifetime_braces_destructor
+C++,explicit_instantiation_body,abseil,1,6,6,2,0,4,0,context_probe,,project_outline_extern
+C++,noexcept_value_unresolved,abseil,1,3,3,3,1,0,0,suite,xast-values/cases/cpp/completeness/templates/constexpr.cpp,
+C++,UsingPackDecl,rocksdb,1,1,1,1,2,0,0,suite,xast-values/cases/cpp/completeness/closures/compose.cpp,

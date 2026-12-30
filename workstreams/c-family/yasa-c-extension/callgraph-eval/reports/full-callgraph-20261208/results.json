@@ -1,0 +1,139 @@
+{
+  "libuv": {
+    "status": "complete",
+    "graphNodes": 2001,
+    "graphEdges": 2778,
+    "addedEdges": 10,
+    "lostOrChangedEdges": 0,
+    "lostOrChangedNodes": 0,
+    "officialSeconds": 15.759,
+    "codegraphRunsSeconds": [
+      0.765,
+      0.765,
+      0.765
+    ],
+    "ratio": 20.6,
+    "projectedTP": 951,
+    "projectedReference": 951,
+    "mapMillisecondsBefore": 460,
+    "mapMillisecondsAfter": 195,
+    "timings": {
+      "preprocessMs": 6566,
+      "uastConversionMs": 2908,
+      "callgraphBuildMs": 2291,
+      "workerWallMs": 5458,
+      "totalMs": 15264,
+      "precompileUnitTotals": {
+        "dependencySnapshotMs": 1439,
+        "clangPreprocessMs": 1885,
+        "astDumpMs": 5229,
+        "declarationReadMs": 1654,
+        "totalMs": 13013,
+        "fusedUnits": 35,
+        "fusedConversionMs": 1053
+      },
+      "uastConversionUnitTotals": {
+        "inputPreparationMs": 84,
+        "clangUastMs": 685,
+        "bindSymbolsMs": 199,
+        "processAstMs": 691,
+        "mapLocationsMs": 195,
+        "writeUastMs": 1030,
+        "totalMs": 2885
+      }
+    },
+    "command": [
+      "node",
+      "--import",
+      "tsx",
+      "src/main.ts",
+      "--language",
+      "c-cpp",
+      "--sourcePath",
+      "<benchmark-root>/libuv",
+      "--compileCommands",
+      "<benchmark-root>/eval/libuv/db.json",
+      "--buildProfile",
+      "<benchmark-root>/eval/libuv/profile.json",
+      "--astBackend",
+      "clang",
+      "--workerCount",
+      "2",
+      "--callgraphOnly",
+      "--dumpAllCG",
+      "--report",
+      "<benchmark-root>/report-libuv"
+    ],
+    "compilerUnits": 35,
+    "sourceCommit": "e1095c7a4373ce00cd8874d8e820de5afb25776e"
+  },
+  "abseil": {
+    "status": "partial",
+    "graphNodes": 4648,
+    "graphEdges": 5749,
+    "addedEdges": 0,
+    "lostOrChangedEdges": 0,
+    "lostOrChangedNodes": 0,
+    "officialSeconds": 46.524,
+    "codegraphRunsSeconds": [
+      0.765,
+      0.765,
+      0.765
+    ],
+    "ratio": 60.8156862745098,
+    "projectedTP": 27,
+    "projectedReference": 27,
+    "mapMillisecondsBefore": 276,
+    "mapMillisecondsAfter": 131,
+    "timings": {
+      "preprocessMs": 32790,
+      "uastConversionMs": 2075,
+      "callgraphBuildMs": 8392,
+      "workerWallMs": 10348,
+      "totalMs": 45886,
+      "precompileUnitTotals": {
+        "dependencySnapshotMs": 784,
+        "clangPreprocessMs": 976,
+        "astDumpMs": 37857,
+        "declarationReadMs": 13159,
+        "totalMs": 62088,
+        "fusedUnits": 8,
+        "fusedConversionMs": 5558,
+        "batchedUnits": 6
+      },
+      "uastConversionUnitTotals": {
+        "inputPreparationMs": 246,
+        "clangUastMs": 366,
+        "bindSymbolsMs": 238,
+        "processAstMs": 451,
+        "mapLocationsMs": 131,
+        "writeUastMs": 599,
+        "totalMs": 2042
+      }
+    },
+    "command": [
+      "node",
+      "--import",
+      "tsx",
+      "src/main.ts",
+      "--language",
+      "c-cpp",
+      "--sourcePath",
+      "<benchmark-root>/abseil",
+      "--compileCommands",
+      "<benchmark-root>/eval/abseil/db.json",
+      "--buildProfile",
+      "<benchmark-root>/eval/abseil/profile.json",
+      "--astBackend",
+      "clang",
+      "--workerCount",
+      "2",
+      "--callgraphOnly",
+      "--dumpAllCG",
+      "--report",
+      "<benchmark-root>/report-abseil"
+    ],
+    "compilerUnits": 14,
+    "sourceCommit": "d7aaad83b488fd62bd51c81ecf16cd938532cc0a"
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "base": "4741f7861e447722b99a188d450dcc8902b0e078",
+  "superproject": "6c9f90171e29027c02660729185a38c2fff158ec",
+  "uast": "6f10528fa45e98312279163ffefbcd25cb128758",
+  "before": "80f418c351c36aa7713a1aa82475798356adc1259d0a0224d4146d1e1151adfe",
+  "checkpoint": "91506996931d04aad4a52a3f6448ca1bd41f323d2c729671ef3527cd15daa4cd",
+  "engine": "7fd1e3446fecebb4a3e2659b69c7d7dea5daa7a0b93ecc3479dc14bb7ed9982c",
+  "extractor": "1fded703b130469c459db0073dbff393c9abe6304b67b6938c81b058963995c9",
+  "beforePatch": "b6e269642846b9466d6a60da5b17d861c34eaec4c5351456fb6333624bb1f049",
+  "checkpointPatch": "38d5a48dec611c7d851c667bafd5ef5c91f9162127e23befd1afa6de7da73430",
+  "patch": "514bf768f163801d1d4e72817ee7ad52e28568eac239af6a6178ac11d71e749f",
+  "files": {
+    "test/c-family/analyzer/test-clang-engine.ts": "9ad1b59f43e1891b91a3e93f8ae170ca1e29ca259ceba444bf655edbd4a9c262",
+    "test/c-family/analyzer/test-c-expression-semantics.ts": "ae90a0086753d549fdb541c8beff1d3e1b13df0f6e476d9310bc4e25b1326e56",
+    "test/engine/branch-value-join.test.ts": "534ffe2d04315ab18d8c7c9f7052b6ffecc226c977d41317a828374c48b880f9",
+    "test/c-family/analyzer/test-branch-coverage.ts": "e3bcfc6d18b03347112ede8fcdae4b8437df796dac22d803a9526483c1fc3a16",
+    "test/callargs/test-callargs.ts": "b01a9d48cf5dd22f1039f703d31d0afdb0f4e0e360a12a557a78002e5b088ead",
+    "test/callargs/test-anonymous-callback-nodehash.ts": "1a538a3a1d769b74edda8db6a3c810b6d4e97cce8bc245bd9d9aff182225f218",
+    "test/callargs/test-callback-model.ts": "2f9a77ad03ba412d441556f368f600a3ca1bea710dc5b23ac861be9ece738a56",
+    "test/c-family/analyzer/test-c-logical-semantics.ts": "18c4dd1bf1d2dd80c1fa4005cb29c8fa13b687c9a61c0053d2b3a931ba1d2765",
+    "test/c-family/parser/test-clang-uast.ts": "d1f1b967464f36930a1015ae7a76a65f0534926c97292e1a4b4c8f8e8aa403fb",
+    "test/c-family/parser/test-clang-string.ts": "22af6969c92802b0713af0880051e2145d28c9c47f6b367e8d4ce10c77480cf8",
+    "test/c-family/parser/test-compiler-declarations.ts": "3caf352e83e8f2e59fad97cd3a3c7cb8fac95d8ca2e4e54602acec8ba80b30a5",
+    "test/c-family/parser/test-compiler-constants.ts": "eb36416019bb39f8c3f3e4f443ac582b1b1f2c67d42a49b39d03f7a1f8ff7825",
+    "test/c-family/parser/test-clang-symbol-index.ts": "5ebfd6ca7b14e856e137dffe624e3c0f83cac1af3e7c49e3c880fed5caad846e",
+    "test/c-family/parser/test-clang-dump-stream.ts": "c7819fe70c85f9a81d6d24f3a586377a34a728660447af0fc8d87cd8d69af724",
+    "test/c-family/parser/test-curl-conditional-expression.ts": "2a88699b1aad6522412a668c72c25b72f7184d70df2a2bcc729c0d3572b13d64",
+    "test/c-family/analyzer/test-c-callgraph.ts": "a0bb9e39c45de4d59b45bdc675c89d92acefc9e85f90055767dda68d83924d30"
+  },
+  "passed": 581,
+  "groups": [
+    {
+      "command": [
+        "node_modules/.bin/mocha",
+        "--require",
+        "tsx/cjs",
+        "--timeout",
+        "300000",
+        "--reporter",
+        "dot",
+        "test/c-family/analyzer/test-clang-engine.ts",
+        "test/c-family/analyzer/test-c-expression-semantics.ts",
+        "test/engine/branch-value-join.test.ts",
+        "test/c-family/analyzer/test-branch-coverage.ts",
+        "test/callargs/test-callargs.ts",
+        "test/callargs/test-anonymous-callback-nodehash.ts",
+        "test/callargs/test-callback-model.ts",
+        "test/c-family/analyzer/test-c-logical-semantics.ts"
+      ],
+      "passed": 309,
+      "summary": "309 passing (8m)",
+      "files": [
+        "test/c-family/analyzer/test-clang-engine.ts",
+        "test/c-family/analyzer/test-c-expression-semantics.ts",
+        "test/engine/branch-value-join.test.ts",
+        "test/c-family/analyzer/test-branch-coverage.ts",
+        "test/callargs/test-callargs.ts",
+        "test/callargs/test-anonymous-callback-nodehash.ts",
+        "test/callargs/test-callback-model.ts",
+        "test/c-family/analyzer/test-c-logical-semantics.ts"
+      ]
+    },
+    {
+      "command": [
+        "node_modules/.bin/mocha",
+        "--require",
+        "tsx/cjs",
+        "--timeout",
+        "300000",
+        "--reporter",
+        "dot",
+        "test/c-family/parser/test-clang-uast.ts",
+        "test/c-family/parser/test-clang-string.ts",
+        "test/c-family/parser/test-compiler-declarations.ts",
+        "test/c-family/parser/test-compiler-constants.ts",
+        "test/c-family/parser/test-clang-symbol-index.ts",
+        "test/c-family/parser/test-clang-dump-stream.ts",
+        "test/c-family/parser/test-curl-conditional-expression.ts",
+        "test/c-family/analyzer/test-c-callgraph.ts"
+      ],
+      "passed": 272,
+      "summary": "272 passing (4m)",
+      "files": [
+        "test/c-family/parser/test-clang-uast.ts",
+        "test/c-family/parser/test-clang-string.ts",
+        "test/c-family/parser/test-compiler-declarations.ts",
+        "test/c-family/parser/test-compiler-constants.ts",
+        "test/c-family/parser/test-clang-symbol-index.ts",
+        "test/c-family/parser/test-clang-dump-stream.ts",
+        "test/c-family/parser/test-curl-conditional-expression.ts",
+        "test/c-family/analyzer/test-c-callgraph.ts"
+      ]
+    }
+  ],
+  "typecheck": {
+    "command": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "exitCode": 0
+  },
+  "releaseTests": {
+    "logic": 19,
+    "clangToUast": 4
+  },
+  "failingChecksDuringDevelopment": {
+    "short-red": [
+      "evaluates only required operands in order for int &&:",
+      "evaluates only required operands in order for int ||:",
+      "evaluates only required operands in order for bool &&:",
+      "evaluates only required operands in order for bool ||:"
+    ],
+    "dtor-red": [
+      "schedules cleanup for const pointers and known enum fields without guessing opaque layouts:"
+    ],
+    "over-red": [
+      "matches top-level const on by-value overrides while preserving pointee and method qualifiers:"
+    ],
+    "tmpl-red": [
+      "proves reference origins on concrete function template instances only:"
+    ],
+    "scalar-red": [
+      "does not make a definite choice from a missing owner, uncertain write, library call or labelled value:"
+    ],
+    "nested-red": [
+      "joins only the inner expression and preserves the enclosing sibling on arm ${side}:",
+      "joins only the inner expression and preserves the enclosing sibling on arm ${side}:"
+    ],
+    "widths-red-unit": [
+      "applies the target width before folding a guard or skipping an operand:",
+      "does not make a definite choice from a missing owner, uncertain write, library call or labelled value:"
+    ],
+    "name-red": [
+      "keeps the address of the lexical variable when later fields have the same spelling:"
+    ],
+    "combined-red": [
+      "uses the value before the store and evaluates both operands and the hook once:"
+    ]
+  },
+  "notes": [
+    "Only the final 16 named files are counted. Development checks are not distinct samples.",
+    "The sandbox blocked subprocess stdin in compiler-declarations. The complete frontend batch was rerun locally.",
+    "After temporary storage errors, incomplete groups were discarded and run again in clean output directories.",
+    "Observed and control worker manifests, UASTs, graphs and SARIF were checked in pairs for the new programs.",
+    "Only the final Engine was run for the spelling pairs. Intermediate observations are separate from regressions."
+  ]
+}

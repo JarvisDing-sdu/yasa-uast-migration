@@ -1,0 +1,6 @@
+--- a/src/engine/parser/c-family/compiler-export-options.ts
++++ b/src/engine/parser/c-family/compiler-export-options.ts
+@@ -14,2 +14,3 @@
+         /^-fdiagnostics-color(?:=(?:always|auto|never))?$/.test(arg) ||
++        arg === '-fstack-clash-protection' || arg === '-fcf-protection=full' ||
+         /^-f(?:no-)?stack-protector(?:-all|-strong|-explicit)?$/.test(arg) ||

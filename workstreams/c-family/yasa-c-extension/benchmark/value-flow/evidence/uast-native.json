@@ -1,0 +1,57 @@
+{
+  "files": 74,
+  "compile_units": 75,
+  "status": {
+    "no_syntax_errors": 73,
+    "partial_conversion": 2
+  },
+  "frontends": {
+    "native": 75
+  },
+  "syntax_diagnostics": 0,
+  "definition_checks": 580,
+  "unique_functions": 574,
+  "structural_issues": [],
+  "conversions": {
+    "atomic_memory_semantics": 10,
+    "ImaginaryLiteral": 2
+  },
+  "partial": [
+    {
+      "file": "completeness/objects/atomic.c",
+      "diagnostics": {
+        "atomic_memory_semantics": 10
+      }
+    },
+    {
+      "file": "completeness/types/floating.c",
+      "diagnostics": {
+        "ImaginaryLiteral": 2
+      }
+    }
+  ],
+  "macro_return_pairs": [
+    [
+      "k",
+      "x"
+    ],
+    [
+      "x",
+      "k"
+    ]
+  ],
+  "scope": "UAST structure only",
+  "dataset_sha256": "f76bfb1b95818fabfa9372b0132243264cc50ec013758672b60886aec4fbab2c",
+  "view": "grouped",
+  "compiler": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+  "node": "v22.22.1",
+  "engine": {
+    "head": "508b006fd86f678e5a718eaba2a63be7af21650a",
+    "dirty": true
+  },
+  "uast": {
+    "head": "7c70b427eecc6b4b9165f0244f5e1e618e73739a",
+    "dirty": true
+  },
+  "local_extractor_sha256": "e40f31434ac20d9cbfec752fb3ffe942a6734a3b343a492c660ce77907c41c9a"
+}

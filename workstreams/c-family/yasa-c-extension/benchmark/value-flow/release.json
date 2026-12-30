@@ -1,0 +1,11 @@
+{
+  "version": "c11-values-2.0",
+  "dataset_sha256": "f76bfb1b95818fabfa9372b0132243264cc50ec013758672b60886aec4fbab2c",
+  "protocol_sha256": "f52651109676ba1d98318faea2ff974aa091057cb1e36edc66fb2cde8deb7447",
+  "items": 72,
+  "function_count": 574,
+  "scenes": 288,
+  "judgments": 576,
+  "core": 228,
+  "review": 60
+}

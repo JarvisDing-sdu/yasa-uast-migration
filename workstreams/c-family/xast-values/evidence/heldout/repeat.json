@@ -1,0 +1,34 @@
+{
+  "plan_sha256": "61d4207242f0182dd166feae794998fa3106e20ce15041910fb05f7002648608",
+  "reference_sha256": "37874c56467707a1ae846f1eb2262c54fc9d31587b625d0a399bcccd82a7e707",
+  "projects": {
+    "openjpeg": {
+      "matched": 22,
+      "overlap_in_entry_ids": 0,
+      "database_sha256": "941a4454ed2caa839418ee49ba7dfeb76837fc2013706552054fd4d2943a114d",
+      "repeat_csv_sha256": "106456f10e4b584bfd69a89180a998dcfd2ded0d85697adae962b78c648fe197",
+      "normalized_sha256": "a62e2a4c8290c58aa0002debd334986f83c6eeedbc7ed2c1690391b1122dad37"
+    },
+    "zstd": {
+      "matched": 37,
+      "overlap_in_entry_ids": 0,
+      "database_sha256": "312f6d64b5e1c03b2a800be29f3c1cca4c870453d15586222c2f78b97deb2893",
+      "repeat_csv_sha256": "0ea428b565788ee5a766e178ca0bcf255b6af9185d36034d9b019686379cfa4b",
+      "normalized_sha256": "95c10d42ed0eac7fd267797a40e4af310a2b4f872ec35d46c42ec33ee860aa60"
+    },
+    "onetbb": {
+      "matched": 32,
+      "overlap_in_entry_ids": 0,
+      "database_sha256": "d96696c3c709536380ab7330038ed175c9705d17455ea8aa190a15a7e76b8b09",
+      "repeat_csv_sha256": "c0051ba40968a7c0eeacf938fcea490bbb4f5f52f913e2c7f68cfd7be2ce204f",
+      "normalized_sha256": "fc28894403e5eb5418fa991b296d2850dff05300df3824cf04994fb939a6dcc2"
+    },
+    "rocksdb": {
+      "matched": 343,
+      "overlap_in_entry_ids": 0,
+      "database_sha256": "bdb8a6992decc1c912f6e08e6d0df0f96070109c37b1831c37d8734106175f32",
+      "repeat_csv_sha256": "23658ed6d28314cbc75d484af3e6d9283852c5cb024d880e6d52d6cca080d76b",
+      "normalized_sha256": "58475cbe5b418a06d9f5bbfc32fcb57dd06cd625050d6261c09dc07c17d5b41f"
+    }
+  }
+}

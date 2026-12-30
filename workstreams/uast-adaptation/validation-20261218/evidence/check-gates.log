@@ -1,0 +1,7 @@
+no_syntax_errors 0 0 ('--strict',) exit 0
+partial_conversion 0 0 ('--strict',) exit 3
+partial_conversion 0 0 () exit 0
+syntax_errors 1 1 ('--strict',) exit 1
+syntax_errors 0 0 () exit 1
+no_syntax_errors 0 1 ('--strict',) exit 1
+no_syntax_errors 0 0 ('--strict', '--manifest-only') exit 2

@@ -1,0 +1,659 @@
+diff --git a/src/engine/analyzer/c-family/c/c-analyzer.ts b/src/engine/analyzer/c-family/c/c-analyzer.ts
+index ca88aaf..49e4abc 100644
+--- a/src/engine/analyzer/c-family/c/c-analyzer.ts
++++ b/src/engine/analyzer/c-family/c/c-analyzer.ts
+@@ -20,6 +20,7 @@ import { stringContent, supportsIndexedAssignment, usesReceiverElements, type St
+ import { BinaryExprValue } from '../../common/value/binary-expr'
+ import { joinTargets, type CLocation, type CTarget } from './storage-location'
+ import { bytePointerSource, elementSteps, integerCastOperand, integerTypeOf } from './element-offset'
++import { comparisonChoice, impliedArm, indexCondition, integerChoices, type IndexCondition } from './integer-choice'
+ import { foldConstant, countedLoopTest, exactIterations, fitsLoopBudget, proveTailSteps, maxTailSteps, type TailSteps } from './c-const-eval'
+ const { CTypeIndex } = require('./c-types')
+ const { CCallbackIndex } = require('./c-callbacks')
+@@ -174,6 +175,8 @@ interface ControlFlow {
+   // has no concrete receiver, and a bounded loop is not a trip-count proof.
+   receiverWrites?: Set<string>
+   uncertainWrites?: Set<string>
++  // Equal decisions are shared only within the current function invocation.
++  indexInputs?: Map<string, object>
+   optionalWrites?: Set<string>
+   pointerStores?: Map<string, { value: any; escaped: boolean }>
+   arrayExtents?: Map<string, any>
+@@ -242,9 +245,15 @@ class CAnalyzer extends Analyzer {
+   // Capture the location when an lvalue is evaluated, never by replaying the
+   // argument in the callee. Two different cells can hold the very same value.
+   private evaluatedLocations?: Map<any, CTarget | undefined>
+-  // The key belongs to one evaluated reference binding. Two calls to the
+-  // same function can select different cells even with identical arguments.
+-  private readonly possibleWrites = new WeakMap<CLocation[], { merged: any; untouched: any; written: any }[]>()
++  // Replacing a cell invalidates the record by construction. Never identify
++  // independent reference bindings just because their contents look alike.
++  private readonly possibleWrites = new WeakMap<object, { targets: CLocation[]; index: number; untouched: any; written: any }>()
++  private indexConditions?: WeakMap<object, IndexCondition>
++  private indexBindings?: WeakMap<object, WeakMap<object, CLocation[]>>
++  // Two arrays can be updated through the same index on the same line.
++  // Registering their unions under a shared identity would replace one
++  // value while the other array still refers to it.
++  private referenceSequence = 0
+ 
+   protected withLocations<T>(targets: any[], evaluate: () => T): T {
+     if (config.makeAllCG || !targets.length) return evaluate()
+@@ -697,12 +706,55 @@ class CAnalyzer extends Analyzer {
+       return this.cursorCell(cursor, index.value, index, state)
+   }
+ 
++  // a[i] writes exactly one cell even when i is not yet known. Reuse the
++  // reference write model only for a complete, in-bounds set of targets.
++  // An independent choice between identical numbers is not the same index.
++  private indexTargets(scope: any, index: any, state: any): CTarget | undefined {
++    if (config.makeAllCG || index?.vtype !== 'union') return
++    const cursor = this.arrayCursors?.get(scope)
++    const meta = scope?.ast?.node?._meta
++    if (!cursor && (!meta?.isArray || scope.vtype !== 'object')) return
++    const length = cursor?.length ?? Number(/^[^()[\]]+\[([1-9]\d*)\]$/.exec(meta.clang?.type)?.[1])
++    if (!Number.isSafeInteger(length)) return
++    const indices = integerChoices(index)
++    if (!indices) return
++    const array = cursor ? this.readArrayAlias(cursor.array, state) : scope
++    const offsets = indices.map(n => (cursor?.offset ?? 0) + n)
++    if (offsets.some(n => !Number.isSafeInteger(n) || n < 0 || n >= length)) return
++    this.indexBindings ??= new WeakMap()
++    let stored = this.indexBindings.get(index)
++    const last = stored?.get(scope)
++    if (last?.length === offsets.length && last.every((c, i) => c.scope === array && c.node.value === offsets[i])) return last
++    const cells = offsets.map(n => ({
++      scope: array, member: true,
++      node: new PrimitiveValue(array.qid, '<index_' + n + '>', n, 'number', 'Literal', index.loc),
++    }))
++    if (cells.length === 1) return cells[0]
++    const condition = this.indexConditions?.get(index)
++    if (condition && indices.length === 2 && condition.yes === indices[0] && condition.no === indices[1])
++      this.indexConditions?.set(cells, condition)
++    if (!stored) {
++      stored = new WeakMap()
++      this.indexBindings.set(index, stored)
++    }
++    stored.set(scope, cells)
++    return cells
++  }
++
+   getMemberValue(scope: any, node: any, state: any, filter: any = null): any {
++    if (!filter && node?.vtype === 'union') {
++      const targets = this.indexTargets(scope, node, state)
++      if (targets) return Array.isArray(targets) ? this.readChoices(targets, state, node) : this.readLocation(targets, state)
++    }
+     const cell = this.cursorSubscript(scope, node, state)
+     return cell ? super.getMemberValue(cell.scope, cell.node, state, filter) : super.getMemberValue(scope, node, state, filter)
+   }
+ 
+   saveVarInScopeRec(scope: any, node: any, value: any, state: any): any {
++    if (value && node?.vtype === 'union') {
++      const targets = this.indexTargets(scope, node, state)
++      if (targets) return this.writeTarget(targets, value, state, node)
++    }
+     const cell = this.cursorSubscript(scope, node, state)
+     return cell ? super.saveVarInScopeRec(cell.scope, cell.node, value, state) : super.saveVarInScopeRec(scope, node, value, state)
+   }
+@@ -1410,17 +1462,42 @@ class CAnalyzer extends Analyzer {
+       this.processInstruction(loc.scope, loc.node, state)
+   }
+ 
++  private previousChoice(value: any, targets: CLocation[], index: number, readAlternatives?: any[], depth = 0): any {
++    const last = this.possibleWrites.get(value)
++    if (!last) return value
++    const selected = readAlternatives !== undefined
++    if (last.targets === targets && last.index === index) return selected ? last.written : last.untouched
++    const guard = this.indexConditions?.get(targets)
++    const prior = this.indexConditions?.get(last.targets)
++    if (!guard || !prior) return value
++    const before = last.targets[last.index], now = targets[index]
++    if (before.scope !== now.scope || before.node.value !== now.node.value) return value
++    // Cell 0 belongs to the true arm. Reads select that cell, while a
++    // write preserves its previous contents only on the opposite arm.
++    const oldArm = impliedArm(prior, guard, selected === (index === 0))
++    if (oldArm === (last.index === 0)) return last.written
++    // For a[i]=x; a[j]=y; read(a[i]), the j store can contribute y,
++    // but its untouched side still refers to the earlier i store. Carry
++    // the read condition through that side only. At the depth limit keep
++    // the complete remaining union rather than dropping any candidates.
++    if (readAlternatives && depth < 4 && this.possibleWrites.has(last.untouched) && integerChoices(value)) {
++      if (oldArm === undefined) readAlternatives.push(last.written)
++      return this.previousChoice(last.untouched, targets, index, readAlternatives, depth + 1)
++    }
++    return oldArm === undefined ? value : last.untouched
++  }
++
+   protected readChoices(cells: CLocation[], state: any, node: any): any {
+-    const history = this.possibleWrites.get(cells)
++    const alternatives: any[] = []
+     const current = cells.map((cell, index) => {
+       const value = this.readLocation(cell, state)
+-      const previous = history?.[index]
+       // Reading the same reference after r=v yields v in each selected
+       // branch. An intervening store replaces the merged object.
+-      return previous && value === previous.merged ? previous.written : value
++      return this.previousChoice(value, cells, index, alternatives)
+     })
++    current.push(...alternatives)
+     if (current.every(v => v === current[0])) return current[0]
+-    const union = new UnionValue(undefined, undefined, '<reference-read:' + node.loc?.start?.line + '>', node)
++    const union = new UnionValue(undefined, undefined, '<reference-read:' + ++this.referenceSequence + '>', node.ast?.node ?? node)
+     for (const value of current) union.appendValue(value)
+     return union
+   }
+@@ -1429,20 +1506,18 @@ class CAnalyzer extends Analyzer {
+     if (!Array.isArray(target)) return this.writePointee(target, value, state)
+     // An unknown predicate makes each distinct target a possible write.
+     // Snapshot the old contents before updating any of the destinations.
+-    const previous = this.possibleWrites.get(target)
+     const writes = target.map((cell, index) => {
+       const before = this.readLocation(cell, state)
+-      const last = previous?.[index]
+       // For r=v1 followed by r=v2 the untouched branch still has its
+       // original contents. Do not leave v1 at both possible locations.
+-      const untouched = last && last.merged === before ? last.untouched : before
+-      const merged = new UnionValue(undefined, undefined, '<reference-write:' + node.loc?.start?.line + ':' + index + '>', node)
++      const untouched = this.previousChoice(before, target, index)
++      const merged = new UnionValue(undefined, undefined, '<reference-write:' + ++this.referenceSequence + ':' + index + '>', node.ast?.node ?? node)
+       merged.appendValue(untouched)
+       merged.appendValue(value)
+-      return { merged, untouched, written: value }
++      this.possibleWrites.set(merged, { targets: target, index, untouched, written: value })
++      return merged
+     })
+-    target.forEach((cell, index) => this.writePointee(cell, writes[index].merged, state))
+-    this.possibleWrites.set(target, writes)
++    target.forEach((cell, index) => this.writePointee(cell, writes[index], state))
+   }
+ 
+   private writePointee(location: CLocation, value: any, state: any): void {
+@@ -2144,6 +2219,11 @@ class CAnalyzer extends Analyzer {
+   }
+ 
+   protected override processIfBranches(scope: any, node: any, state: any, test: any): any {
++    if (node.test?.type === 'BinaryExpression') {
++      const choice = this.conditionalChoice(node.test, test, state)
++      if (choice !== undefined)
++        test = new PrimitiveValue(scope.qid, '<comparison>', choice, 'boolean', 'Literal', node.test.loc)
++    }
+     if (!config.makeAllCG && this.languageId === 'c' && test?.type === 'BinaryExpression') {
+       const definition = state.callstack?.at(-1)?.ast?.fdef
+       this.flow.tail ??= proveTailSteps(definition, node, test.left)
+@@ -2294,9 +2374,10 @@ class CAnalyzer extends Analyzer {
+   // Only specialize an unambiguous, unlabelled read on this invocation.
+   // A sampled loop, an uncertain write or a whole-graph pass is not proof.
+   private conditionalChoice(expr: any, value: any, state: any): boolean | undefined {
+-    if (config.makeAllCG || state.einfo?.loop_stack?.length || !value ||
++    if (config.makeAllCG || state.einfo?.loop_stack?.length || this.flow.optionalWrites || !value ||
+         value.taint?.isTaintedRec || value.taint?.isTainted || this.isNumericTaint(value)) return
+     const read = expr?._meta?.clangIntegralToBoolean ? expr.expression : expr
++    if (read?.type === 'BinaryExpression') return comparisonChoice(read, value, this.flow.uncertainWrites)
+     const clang = read?._meta?.clang
+     if (read?.type !== 'Identifier' || clang?.kind !== 'DeclRefExpr' || !read._meta.clangDeclarationId ||
+         read._meta.cFamilySymbol || this.flow.uncertainWrites?.has(read._meta.clangDeclarationId) ||
+@@ -2324,7 +2405,20 @@ class CAnalyzer extends Analyzer {
+         })
+       }
+     }
+-    return super.processConditionalBranches(scope, node, state, test)
++    const result = super.processConditionalBranches(scope, node, state, test)
++    if (!config.makeAllCG && !state.einfo?.loop_stack?.length && !this.flow.optionalWrites &&
++        node._meta?.clang?.kind === 'ConditionalOperator' && this.types.stableComparisons.has(node.test)) {
++      const id = node.test.left._meta.clangDeclarationId
++      const inputs = this.flow.indexInputs ??= new Map<string, object>()
++      const input = inputs.get(id) ?? {}
++      const condition = indexCondition(node, test, result, input)
++      if (condition && !this.flow.uncertainWrites?.has(id)) {
++        inputs.set(id, input)
++        this.indexConditions ??= new WeakMap()
++        this.indexConditions.set(result, condition)
++      }
++    }
++    return result
+   }
+ 
+   /**
+diff --git a/src/engine/analyzer/c-family/c/c-types.ts b/src/engine/analyzer/c-family/c/c-types.ts
+index 24fc7de..85657a4 100644
+--- a/src/engine/analyzer/c-family/c/c-types.ts
++++ b/src/engine/analyzer/c-family/c/c-types.ts
+@@ -18,6 +18,9 @@ const SKIP_KEYS = new Set(['loc', '_meta', 'parent', 'varType', 'returnType', 'a
+ export class CTypeIndex {
+   /** Does the source consequent contain a return or throw? Indexed before runtime annotations. */
+   readonly branchExits = new WeakMap<object, boolean>()
++  // A by-value parameter used exclusively as an operand of built-in
++  // comparisons cannot change between those tests in this invocation.
++  readonly stableComparisons = new WeakSet<object>()
+ 
+   /** struct/union 名 → 字段类型（同名定义取第一个） */
+   private structs = new Map<string, FieldTypes>()
+@@ -31,6 +34,7 @@ export class CTypeIndex {
+    */
+   annotate(unit: any): void {
+     let exits = 0
++    const compared = new Map<string, object[]>()
+     const scopes: Array<Map<string, any>> = [new Map()]
+     const define = (name: string | undefined, type: any) => {
+       if (name && type) scopes[scopes.length - 1].set(name, type)
+@@ -42,7 +46,7 @@ export class CTypeIndex {
+       }
+       return undefined
+     }
+-    const walk = (node: any): void => {
++    const walk = (node: any, parent?: any): void => {
+       if (!node || typeof node !== 'object') return
+       if (Array.isArray(node)) {
+         node.forEach(walk)
+@@ -73,7 +77,12 @@ export class CTypeIndex {
+           return
+         case 'FunctionDefinition':
+           scopes.push(new Map())
+-          for (const p of node.parameters || []) define(p?.id?.name, p?.varType)
++          for (const p of node.parameters || []) {
++            define(p?.id?.name, p?.varType)
++            const param = p?._meta?.clang
++            if (param?.kind === 'ParmVarDecl' && param.id && /^(?:const )?int$/.test(param.type))
++              compared.set(param.id, [])
++          }
+           walk(node.body)
+           scopes.pop()
+           return
+@@ -90,6 +99,14 @@ export class CTypeIndex {
+           define(node.id?.name, node.varType)
+           return
+         case 'Identifier': {
++          const id = node._meta?.clangDeclarationId
++          const tests = id && compared.get(id)
++          if (tests) {
++            if (parent?.type === 'BinaryExpression' && parent._meta?.clang?.kind === 'BinaryOperator' &&
++                ['<', '<=', '==', '!=', '>=', '>'].includes(parent.operator) && parent.left === node)
++              tests.push(parent)
++            else compared.delete(id) // includes address-taking, references and writes
++          }
+           const t = lookup(node.name)
+           if (t) {
+             node._meta = node._meta || {}
+@@ -103,11 +120,14 @@ export class CTypeIndex {
+           return
+         default:
+           for (const key in node) {
+-            if (!SKIP_KEYS.has(key) && Object.prototype.hasOwnProperty.call(node, key)) walk(node[key])
++            if (!SKIP_KEYS.has(key) && Object.prototype.hasOwnProperty.call(node, key)) walk(node[key], node)
+           }
+       }
+     }
+     walk(unit?.body)
++    for (const tests of compared.values()) {
++      if (tests.length > 1) for (const test of tests) this.stableComparisons.add(test)
++    }
+   }
+ 
+   /**
+diff --git a/test/c-family/analyzer/test-c-expression-semantics.ts b/test/c-family/analyzer/test-c-expression-semantics.ts
+index d5e3cd3..f957f24 100644
+--- a/test/c-family/analyzer/test-c-expression-semantics.ts
++++ b/test/c-family/analyzer/test-c-expression-semantics.ts
+@@ -7,6 +7,8 @@ import { after, before, describe, it } from 'mocha'
+ import { countedLoopTest, exactIterations, fitsLoopBudget, foldConstant, maxExactIterations, maxTailSteps, proveTailSteps } from '../../../src/engine/analyzer/c-family/c/c-const-eval'
+ import CFamilyAnalyzer = require('../../../src/engine/analyzer/c-family/c-family-analyzer')
+ import { joinTargets } from '../../../src/engine/analyzer/c-family/c/storage-location'
++import { CTypeIndex } from '../../../src/engine/analyzer/c-family/c/c-types'
++import { impliedArm, indexCondition, type IndexCondition } from '../../../src/engine/analyzer/c-family/c/integer-choice'
+ import { byteCount, elementSteps, integerCastOperand } from '../../../src/engine/analyzer/c-family/c/element-offset'
+ const Analyzer = require('../../../src/engine/analyzer/common/analyzer')
+ 
+@@ -246,6 +248,128 @@ describe('C expression and storage semantics', function () {
+     assert.deepEqual(calls, [n, chosen])
+   })
+ 
++  it('chooses a comparison only when all possible local integers agree', () => {
++    const analyzer = Object.create(CFamilyAnalyzer.prototype)
++    analyzer.flow = {}
++    const id = (name: string) => ({
++      type: 'Identifier', name, _meta: { clang: { kind: 'DeclRefExpr', type: 'int' }, clangDeclarationId: name },
++    })
++    const primitive = (value: number) => ({ type: 'Literal', vtype: 'primitive', value })
++    const choices = (...values: number[]) => ({ vtype: 'union', value: values.map(primitive) })
++    const choose = (operator: string, left: any, right: any, state = {}, a: any = id('x'), b: any = id('y')) =>
++      analyzer.conditionalChoice(
++        { type: 'BinaryExpression', operator, left: a, right: b, _meta: { clang: { kind: 'BinaryOperator', type: 'bool' } } },
++        { type: 'BinaryExpression', operator, left, right }, state)
++    assert.equal(choose('<', choices(-1, 2), choices(3, 4)), true)
++    assert.equal(choose('>=', primitive(2), choices(3, 4)), false)
++    assert.equal(choose('==', choices(1, 3), choices(2, 4)), false)
++    assert.equal(choose('!=', choices(2, 2), primitive(2)), false)
++    assert.equal(choose('>', choices(-1, 3), primitive(2)), undefined)
++    // Equal sets do not mean the two variables always take equal values.
++    assert.equal(choose('==', choices(1, 2), choices(1, 2)), undefined)
++    assert.equal(choose('<=', choices(0, 1), primitive(1)), true)
++    assert.equal(choose('<', primitive(1), primitive(2), { einfo: { loop_stack: [{}] } }), undefined)
++    const x = id('x')
++    for (const expr of [
++      { ...x, _meta: { ...x._meta, cFamilySymbol: { global: true } } },
++      { ...x, type: 'CallExpression' }, { ...x, _meta: { ...x._meta, clangDeclarationId: undefined } },
++      ...['volatile int', 'double', 'int *', 'T'].map(type => ({ ...x, _meta: { ...x._meta, clang: { ...x._meta.clang, type } } })),
++    ]) assert.equal(choose('<', primitive(1), primitive(2), {}, expr), undefined)
++    for (const v of [
++      { ...primitive(0), vtype: 'symbol' }, { ...primitive(1), cNumericTaint: true },
++      { ...primitive(0), taint: { isTaintedRec: true } }, { ...primitive(0), taint: { isTainted: true } },
++      primitive(1.5), primitive(65536), choices(), { ...choices(1), isTuple: true },
++      choices(...Array(17).fill(0)), { vtype: 'union', value: [primitive(0), undefined] },
++      { vtype: 'union', value: [primitive(0), { ...primitive(1), cNumericTaint: true }] },
++    ]) assert.equal(choose('<', v, primitive(2)), undefined)
++    analyzer.flow.uncertainWrites = new Set(['y'])
++    assert.equal(choose('<', primitive(1), primitive(2)), undefined)
++  })
++
++  it('uses evaluated nested integer selections without guessing through effects or conversions', () => {
++    const analyzer = Object.create(CFamilyAnalyzer.prototype)
++    analyzer.flow = {}
++    const local = (name: string, type = 'int') => ({
++      type: 'Identifier', name, _meta: { clang: { kind: 'DeclRefExpr', type }, clangDeclarationId: name },
++    })
++    const primitive = (value: number) => ({ type: 'Literal', vtype: 'primitive', value })
++    const comparison = (left: any, right: any) => ({
++      type: 'BinaryExpression', operator: '<', left, right, _meta: { clang: { kind: 'BinaryOperator', type: 'int' } },
++    })
++    const x = local('x'), y = local('y'), z = local('z', 'const int')
++    const selection = (left: any, right: any) => ({
++      type: 'ConditionalExpression', test: comparison(left, right), consequent: left, alternative: right,
++      _meta: { clang: { kind: 'ConditionalOperator', type: 'int' } },
++    })
++    const choose = (expr: any, value: any) =>
++      analyzer.conditionalChoice(comparison(expr, z), comparison(value, primitive(7)), {})
++    const inner = selection(x, y)
++    assert.equal(choose(inner, primitive(4)), true)
++    assert.equal(choose(selection(inner, z), primitive(7)), false)
++    let deep = inner
++    for (let i = 0; i < 6; i++) deep = selection(deep, z)
++    assert.equal(choose(deep, primitive(4)), undefined)
++    assert.equal(choose(inner, { vtype: 'union', value: [primitive(2), primitive(6)] }), true)
++    assert.equal(choose(inner, { vtype: 'union', value: [primitive(4), primitive(8)] }), undefined)
++    assert.equal(choose(inner, { ...primitive(4), cNumericTaint: true }), undefined)
++    for (const alternative of [
++      local('y', 'volatile int'), local('y', 'unsigned int'), { ...y, type: 'CallExpression' },
++      { ...y, type: 'UpdateExpression' }, { ...y, _meta: { ...y._meta, cFamilySymbol: {} } },
++    ]) assert.equal(choose({ ...inner, alternative }, primitive(4)), undefined)
++    assert.equal(choose({ ...inner, test: { ...inner.test, operator: '+' } }, primitive(4)), undefined)
++    assert.equal(choose({ ...inner, test: { ...inner.test, type: 'CallExpression' } }, primitive(4)), undefined)
++    analyzer.flow.uncertainWrites = new Set(['y'])
++    assert.equal(choose(inner, primitive(4)), undefined)
++  })
++
++  it('proves implications only between stable comparisons of the same input', () => {
++    const parameter = {}
++    const literal = (value: number) => ({ type: 'Literal', value, vtype: 'primitive',
++      _meta: { clang: { kind: 'IntegerLiteral', type: 'int' } } })
++    const earlier = literal(1), later = literal(3)
++    const order = { vtype: 'union', value: [earlier, later] }
++    const create = (operator: string, bound: number, input: object, result: any = order) => {
++      const test = { type: 'BinaryExpression', operator, left: { vtype: 'uninitialized' }, right: literal(bound) }
++      return indexCondition({ test, consequent: earlier, alternative: later }, test, result, input)
++    }
++    const ops = ['<', '<=', '>', '>=', '==', '!=']
++    const guards: IndexCondition[] = []
++    for (const op of ops) for (const n of [0, 1, 2, 5]) guards.push(create(op, n, parameter)!)
++    // Enumerate a whole domain on both sides of all test boundaries. No
++    // general implication follows where the previous result can be either.
++    for (const prior of guards) for (const current of guards) for (const select of [false, true]) {
++      const possible = new Set<boolean>()
++      for (let i = -20; i <= 20; ++i)
++        if (current.compare(i, current.bound) === select) possible.add(prior.compare(i, prior.bound))
++      assert.equal(impliedArm(prior, current, select), possible.size === 1 ? [...possible][0] : undefined)
++    }
++    assert.equal(impliedArm(guards[0], { ...guards[0], input: {} }, true), undefined)
++    assert.equal(create('==', 2, parameter, { ...order, value: [later, earlier] }), undefined)
++    assert.equal(create('==', 2, parameter, { ...order, value: [later] }), undefined)
++    assert.equal(create('==', 2, parameter, { ...order, cNumericTaint: true }), undefined)
++  })
++
++  it('rejects a mutable, escaping or volatile parameter as a shared guard', () => {
++    const id = () => ({ type: 'Identifier', name: 'k', _meta: { clangDeclarationId: 'p' } })
++    const test = () => ({ type: 'BinaryExpression', operator: '>', left: id(),
++      _meta: { clang: { kind: 'BinaryOperator' } }, right: { type: 'Literal', value: 1 } })
++    const stable = (type: string, extra?: any) => {
++      const index = new CTypeIndex()
++      const a = test(), b = test()
++      index.annotate({ body: [{ type: 'FunctionDefinition', parameters: [
++        { id: id(), _meta: { clang: { kind: 'ParmVarDecl', type, id: 'p' } } },
++      ], body: [a, extra, b] }] })
++      assert.equal(index.stableComparisons.has(a), index.stableComparisons.has(b))
++      return index.stableComparisons.has(a)
++    }
++    assert.equal(stable('int'), true)
++    assert.equal(stable('const int'), true)
++    for (const t of ['int &', 'volatile int', 'double', 'int *']) assert.equal(stable(t), false)
++    for (const use of [{ type: 'AssignmentExpression', left: id() }, { type: 'ReferenceExpression', argument: id() },
++      { type: 'UnaryExpression', operator: '++', argument: id() }, { type: 'CallExpression', arguments: [id()] }])
++      assert.equal(stable('int', use), false)
++  })
++
+   it('bounds evaluated index arithmetic and preserves labelled, wrapping and target-specific results', () => {
+     const analyzer = Object.create(CFamilyAnalyzer.prototype)
+     analyzer.processInstruction = () => { throw new Error('an index was replayed') }
+@@ -388,6 +512,35 @@ describe('C expression and storage semantics', function () {
+     assert.equal(joinTargets(Array.from({ length: 16 }, (_, i) => at(i)), at(16)), undefined)
+   })
+ 
++  it('tracks a saved finite index by identity and resolves all candidate array offsets', () => {
++    const analyzer = Object.create(CFamilyAnalyzer.prototype)
++    analyzer.arrayStorage = new WeakMap()
++    analyzer.arrayCursors = new WeakMap()
++    const array = () => ({ qid: 'arr', vtype: 'object',
++      ast: { node: { _meta: { isArray: true, clang: { type: 'int[5]' } } } } })
++    const arr = array(), ptr = {}
++    analyzer.arrayCursors.set(ptr, { array: arr, offset: 2, length: 5, type: 'int*' })
++    const union = (...ns: number[]) => ({ vtype: 'union', value: ns.map(value => ({
++      type: 'Literal', vtype: 'primitive', value,
++    })) })
++    const saved = union(0, 2)
++    const slots = (scope: any, key: any) => analyzer.indexTargets(scope, key, {})
++    const cells = slots(arr, saved)
++    assert.deepEqual(cells.map((c: any) => c.node.value), [0, 2])
++    assert.equal(slots(arr, saved), cells)
++    assert.notEqual(slots(arr, union(0, 2)), cells)
++    assert.notEqual(slots(array(), saved), cells)
++    assert.deepEqual(slots(ptr, saved).map((c: any) => c.node.value), [2, 4])
++    assert.deepEqual(slots(ptr, union(-2, 0)).map((c: any) => c.node.value), [0, 2])
++    assert.equal(slots(arr, union(1, 1)).node.value, 1)
++    assert.equal(slots(arr, union(-1, 1)), undefined)
++    assert.equal(slots(ptr, union(0, 3)), undefined)
++    assert.equal(slots({}, saved), undefined)
++    assert.equal(slots(arr, { ...saved, isTuple: true }), undefined)
++    saved.value[0].value = 1
++    assert.notEqual(slots(arr, saved), cells)
++  })
++
+   it('keeps a weak store at either cell, but a precise read through that same saved reference', () => {
+     const registry = require('../../../src/util/global-registry')
+     const SymbolTable = require('../../../src/engine/analyzer/common/symbol-table-manager')
+@@ -397,6 +550,7 @@ describe('C expression and storage semantics', function () {
+       const { PrimitiveValue } = require('../../../src/engine/analyzer/common').valueUtil.ValueUtil
+       const analyzer = Object.create(CFamilyAnalyzer.prototype)
+       analyzer.possibleWrites = new WeakMap()
++      analyzer.referenceSequence = 0
+       const id = (name: string) => ({ type: 'Identifier', name })
+       const literal = (n: number) => new PrimitiveValue('frame', 'v' + n, n, 'number', 'Literal')
+       const store = new Map([['x', literal(14)], ['y', literal(16)]])
+@@ -423,6 +577,48 @@ describe('C expression and storage semantics', function () {
+     }
+   })
+ 
++  it('reads the first selected element after a second possibly overlapping store', () => {
++    const registry = require('../../../src/util/global-registry')
++    const SymbolTable = require('../../../src/engine/analyzer/common/symbol-table-manager')
++    const previous = registry.getGlobalSymbolTable()
++    registry.setGlobalSymbolTable(new SymbolTable())
++    try {
++      const { PrimitiveValue } = require('../../../src/engine/analyzer/common').valueUtil.ValueUtil
++      const analyzer = Object.create(CFamilyAnalyzer.prototype)
++      analyzer.referenceSequence = 0
++      analyzer.possibleWrites = new WeakMap()
++      analyzer.indexConditions = new WeakMap()
++      const literal = (n: number) => new PrimitiveValue('frame', 'v' + n, n, 'number', 'Literal')
++      const store = [literal(17), literal(19), literal(23)]
++      analyzer.readLocation = (cell: any) => cell.scope[cell.node.value]
++      analyzer.writePointee = (cell: any, v: any) => { cell.scope[cell.node.value] = v }
++      const input = {}
++      const guard = (bound: number, yes: number, no: number) => {
++        const cells = [yes, no].map(n => ({ scope: store, member: true, node: literal(n) }))
++        analyzer.indexConditions.set(cells, { input, bound, yes, no, compare: (a: number, b: number) => a < b })
++        return cells
++      }
++      const i = guard(5, 0, 1)
++      const j = guard(2, 0, 1)
++      const node = { type: 'Identifier', name: 'index' }
++      const read = (cells: any[]) => {
++        const v = analyzer.readChoices(cells, {}, node)
++        return v.vtype === 'union' ? [...new Set(v.value.map((p: any) => p.value))].sort() : [v.value]
++      }
++      analyzer.writeTarget(i, literal(41), {}, node)
++      analyzer.writeTarget(j, literal(53), {}, node)
++      // Same slot for n < 2 and n >= 5, different slots for 2 <= n < 5.
++      assert.deepEqual(read(i), [41, 53])
++      assert.deepEqual(read(j), [53])
++      assert.deepEqual(read(guard(5, 0, 2)), [23, 41, 53])
++      store[0] = literal(67)
++      assert.deepEqual(read(i), [53, 67])
++      assert.deepEqual(read(j), [53, 67])
++    } finally {
++      registry.setGlobalSymbolTable(previous)
++    }
++  })
++
+   it('never invokes an unresolved reference-returning call twice to store a result', () => {
+     const analyzer = Object.create(CFamilyAnalyzer.prototype)
+     const call = { type: 'CallExpression', _meta: { clangLvalueCall: true } }
+diff --git a/src/engine/analyzer/c-family/c/integer-choice.ts b/src/engine/analyzer/c-family/c/integer-choice.ts
+new file mode 100644
+index 0000000..850fc53
+--- /dev/null
++++ b/src/engine/analyzer/c-family/c/integer-choice.ts
+@@ -0,0 +1,127 @@
++import { integerTypeOf } from './element-offset'
++
++// A union here means alternatives, not a tuple. Never discard an unknown
++// alternative, use a symbolic property's key, or take a prefix of a large set.
++function unlabelled(v: any): boolean {
++  return !!v && !v.cNumericTaint && !v.taint?.isTainted && !v.taint?.isTaintedRec
++}
++
++export function integerChoices(value: any): number[] | undefined {
++  if (!unlabelled(value)) return
++  const values = value.vtype === 'union' && !value.isTuple ? value.value : [value]
++  if (!Array.isArray(values) || !values.length || values.length > 16) return
++  const result: number[] = []
++  for (const part of values) {
++    if (part?.vtype !== 'primitive' || part.type !== 'Literal' || !unlabelled(part) ||
++        !Number.isSafeInteger(part.value) || Math.abs(part.value) > 32767) return
++    if (!result.includes(part.value)) result.push(part.value)
++  }
++  return result
++}
++
++function localInteger(expr: any, uncertain?: Set<string>): boolean {
++  const meta = expr?._meta
++  return expr?.type === 'Identifier' && meta?.clang?.kind === 'DeclRefExpr' &&
++    !!meta.clangDeclarationId && !meta.cFamilySymbol && !uncertain?.has(meta.clangDeclarationId)
++}
++
++// The common analyzer already evaluated the selection. Reuse that value
++// only for small pure trees with the same signed int type throughout.
++// Never execute a condition or either arm again. Bound the walk even for
++// macros which repeatedly substitute the expression into several places.
++function pureSelection(expr: any, uncertain?: Set<string>): boolean {
++  let remaining = 32
++  function valid(node: any): boolean {
++    const clang = node?._meta?.clang
++    if (--remaining < 0 || !/^(?:const )?int$/.test(clang?.type) ||
++        !/^(?:const )?int$/.test(integerTypeOf(node))) return false
++    if (localInteger(node, uncertain)) return true
++    if (node.type === 'Literal') return clang.kind === 'IntegerLiteral' && Number.isSafeInteger(node.value)
++    const test = node.test
++    return node.type === 'ConditionalExpression' && clang.kind === 'ConditionalOperator' &&
++      test?.type === 'BinaryExpression' && test._meta?.clang?.kind === 'BinaryOperator' &&
++      ['int', 'bool'].includes(test._meta.clang.type) && relations.has(test.operator) &&
++      valid(test.left) && valid(test.right) && valid(node.consequent) && valid(node.alternative)
++  }
++  return valid(expr)
++}
++
++function operand(expr: any, value: any, uncertain?: Set<string>): number[] | undefined {
++  const type = integerTypeOf(expr)
++  if (!/^(?:const )?(?:unsigned )?(?:short|int|long|long long)$/.test(type)) return
++  if (expr.type === 'Literal') {
++    if (expr._meta?.clang?.kind !== 'IntegerLiteral' || expr.value !== value?.value || value?.vtype !== 'primitive') return
++  } else if (expr.type === 'ConditionalExpression') {
++    if (!pureSelection(expr, uncertain)) return
++  } else if (!localInteger(expr, uncertain)) return
++  const numbers = integerChoices(value)
++  if (numbers && (!type.includes('unsigned') || numbers.every(n => n >= 0))) return numbers
++}
++
++type Relation = (a: number, b: number) => boolean
++const relations: ReadonlyMap<string, Relation> = new Map([
++  ['<', (a, b) => a < b], ['<=', (a, b) => a <= b],
++  ['>', (a, b) => a > b], ['>=', (a, b) => a >= b],
++  ['==', (a, b) => a === b], ['!=', (a, b) => a !== b],
++])
++
++/** Restrict a branch only if every pair of possible inputs agrees. Using
++ * the Cartesian product is conservative even when operands are correlated.
++ * Both operands have already been evaluated by the common analyzer. */
++export function comparisonChoice(expr: any, result: any, uncertain?: Set<string>): boolean | undefined {
++  if (expr?.type !== 'BinaryExpression' || expr._meta?.clang?.kind !== 'BinaryOperator' ||
++      !['int', 'bool'].includes(expr._meta.clang.type) || result?.type !== 'BinaryExpression' ||
++      result.operator !== expr.operator || !unlabelled(result)) return
++  const compare = relations.get(expr.operator)
++  if (!compare) return
++  const left = operand(expr.left, result.left, uncertain)
++  const right = operand(expr.right, result.right, uncertain)
++  if (!left || !right) return
++  // Conversions between signed and unsigned types can change a negative
++  // value. A nonnegative small integer is representable in either type.
++  if ((integerTypeOf(expr.left).includes('unsigned') && right.some(n => n < 0)) ||
++      (integerTypeOf(expr.right).includes('unsigned') && left.some(n => n < 0))) return
++  const first = compare(left[0], right[0])
++  for (const a of left) for (const b of right) if (compare(a, b) !== first) return
++  return first
++}
++
++export interface IndexCondition {
++  input: object
++  compare: Relation
++  bound: number
++  yes: number
++  no: number
++}
++
++// The caller has already proved that the parameter is used only in
++// comparisons. Record arm order only when both alternatives survived.
++export function indexCondition(node: any, test: any, result: any, input: object): IndexCondition | undefined {
++  const { operator, right } = node.test
++  const compare = relations.get(operator)
++  const literal = (n: any) => n?.type === 'Literal' && n._meta?.clang?.kind === 'IntegerLiteral' &&
++    n._meta.clang.type === 'int' && Number.isSafeInteger(n.value) && n.value >= 0 && n.value <= 32767
++  if (!compare || test?.type !== 'BinaryExpression' || test.operator !== operator ||
++      !unlabelled(test) || !unlabelled(test.left) || !unlabelled(test.right) ||
++      !literal(right) || !literal(node.consequent) || !literal(node.alternative)) return
++  const values = integerChoices(result)
++  if (values?.length !== 2 || values[0] !== node.consequent.value || values[1] !== node.alternative.value) return
++  return { input, compare, bound: right.value, yes: values[0], no: values[1] }
++}
++
++/** On the selected side of the new test, which side of the old test
++ * must hold? A pair of integer comparisons can change truth only at
++ * their two thresholds. Test each endpoint and both adjacent intervals. */
++export function impliedArm(old: IndexCondition, current: IndexCondition, takeTrue: boolean): boolean | undefined {
++  if (old.input !== current.input) return
++  let arm: boolean | undefined
++  for (const bound of [old.bound, current.bound]) {
++    for (const n of [bound - 1, bound, bound + 1]) {
++      if (current.compare(n, current.bound) !== takeTrue) continue
++      const previous = old.compare(n, old.bound)
++      if (arm !== undefined && previous !== arm) return
++      arm = previous
++    }
++  }
++  return arm
++}

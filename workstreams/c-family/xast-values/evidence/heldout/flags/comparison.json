@@ -1,0 +1,82 @@
+{
+  "project": "onetbb",
+  "database_sha256": "d96696c3c709536380ab7330038ed175c9705d17455ea8aa190a15a7e76b8b09",
+  "patch_sha256": "9910ecce5ea2e8fa2828f886e77ed995ba9794e8ee26c5ecc8295c20b8b4f3c4",
+  "before": {
+    "src/engine/parser/c-family/compiler-export-options.ts": "48073901b6904b408731eca2f64c2ef15880abeac9426c7bf027bf10ef3ec568",
+    "native/clang-extractor/selection.cpp": "b4388244fb1c6bfc2ac32fa976bf5986ed6b3943295f177efdf0dc0bfc77ade2",
+    "native/clang-extractor/build/yasa-clang-extractor": "e40f31434ac20d9cbfec752fb3ffe942a6734a3b343a492c660ce77907c41c9a"
+  },
+  "after": {
+    "src/engine/parser/c-family/compiler-export-options.ts": "64ca8f77b2fbd426194f124222806052a64530881a5e0f99659df743349b428c",
+    "native/clang-extractor/selection.cpp": "b4388244fb1c6bfc2ac32fa976bf5986ed6b3943295f177efdf0dc0bfc77ade2",
+    "native/clang-extractor/build/yasa-clang-extractor": "e40f31434ac20d9cbfec752fb3ffe942a6734a3b343a492c660ce77907c41c9a"
+  },
+  "flags": [
+    "-fstack-clash-protection",
+    "-fcf-protection=full"
+  ],
+  "comparison": {
+    "recovered": 32
+  },
+  "export": {
+    "failures": {},
+    "units": 32,
+    "files": 32,
+    "roots": 32,
+    "states": {
+      "partial_conversion": 30,
+      "no_syntax_errors": 2
+    },
+    "frontends": {
+      "native": 32
+    },
+    "syntax": 0,
+    "missing_syntax_counts": 0,
+    "partial_units": 30,
+    "conversion_reports": 7885,
+    "reasons": {
+      "dependent_member_resolution": 2457,
+      "dependent_name_resolution": 1803,
+      "cpp_baseclass_semantics": 1188,
+      "dependent_parenthesized_initialization": 640,
+      "base_or_delegating_constructor": 517,
+      "cpp_virtual_dispatch": 263,
+      "PackExpansionExpr": 254,
+      "dependent_construction": 202,
+      "cpp_allocation_semantics": 195,
+      "lambda_capture_semantics": 107,
+      "pseudo_destructor_lifetime": 102,
+      "member_pointer_resolution": 57,
+      "assignment_location_semantics": 39,
+      "CompoundAssignOperator": 31,
+      "dependent_using_resolution": 20,
+      "cpp_delete_semantics": 8,
+      "BinaryOperator": 1,
+      "initializer_list_object_semantics": 1
+    },
+    "affected_units": {
+      "cpp_virtual_dispatch": 30,
+      "dependent_member_resolution": 29,
+      "dependent_name_resolution": 29,
+      "dependent_parenthesized_initialization": 29,
+      "lambda_capture_semantics": 29,
+      "PackExpansionExpr": 29,
+      "cpp_baseclass_semantics": 29,
+      "base_or_delegating_constructor": 28,
+      "dependent_construction": 27,
+      "cpp_allocation_semantics": 20,
+      "pseudo_destructor_lifetime": 19,
+      "dependent_using_resolution": 17,
+      "member_pointer_resolution": 15,
+      "CompoundAssignOperator": 15,
+      "assignment_location_semantics": 15,
+      "cpp_delete_semantics": 2,
+      "BinaryOperator": 1,
+      "initializer_list_object_semantics": 1
+    },
+    "target": "tbb",
+    "database_sha256": "d96696c3c709536380ab7330038ed175c9705d17455ea8aa190a15a7e76b8b09",
+    "dump_seconds": 34.831
+  }
+}

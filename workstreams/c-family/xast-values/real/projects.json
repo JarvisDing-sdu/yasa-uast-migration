@@ -1,0 +1,226 @@
+{
+  "zlib": {
+    "project": "zlib",
+    "language": "C",
+    "repo": "madler/zlib",
+    "ref": "v1.3.1",
+    "sha256": "17e88863f3600672ab49182f217281b6fc4d3c762bde361935e436a95214d05c",
+    "target": "zlibstatic",
+    "configure": [
+      "ZLIB_BUILD_EXAMPLES=OFF"
+    ]
+  },
+  "libpng": {
+    "project": "libpng",
+    "language": "C",
+    "repo": "pnggroup/libpng",
+    "ref": "v1.6.50",
+    "sha256": "71158e53cfdf2877bc99bcab33641d78df3f48e6e0daad030afe9cb8c031aa46",
+    "target": "png_static",
+    "configure": [
+      "PNG_SHARED=OFF",
+      "PNG_TESTS=OFF",
+      "PNG_TOOLS=OFF"
+    ]
+  },
+  "box2d": {
+    "project": "Box2D",
+    "language": "C",
+    "repo": "erincatto/box2d",
+    "ref": "v3.1.1",
+    "sha256": "fb6ef914b50f4312d7d921a600eabc12318bb3c55a0b8c0b90608fa4488ef2e4",
+    "target": "box2d",
+    "configure": [
+      "BOX2D_UNIT_TESTS=OFF",
+      "BOX2D_SAMPLES=OFF",
+      "BOX2D_BENCHMARKS=OFF"
+    ]
+  },
+  "libuv": {
+    "project": "libuv",
+    "language": "C",
+    "repo": "libuv/libuv",
+    "ref": "v1.51.0",
+    "sha256": "27e55cf7083913bfb6826ca78cde9de7647cded648d35f24163f2d31bb9f51cd",
+    "target": "uv_a",
+    "configure": [
+      "LIBUV_BUILD_SHARED=OFF",
+      "LIBUV_BUILD_TESTS=OFF",
+      "LIBUV_BUILD_BENCH=OFF"
+    ]
+  },
+  "libjpeg": {
+    "project": "libjpeg-turbo",
+    "language": "C",
+    "repo": "libjpeg-turbo/libjpeg-turbo",
+    "ref": "3.1.1",
+    "sha256": "304165ae11e64ab752e9cfc07c37bfdc87abd0bfe4bc699e59f34036d9c84f72",
+    "target": "jpeg-static",
+    "configure": [
+      "WITH_SIMD=OFF",
+      "ENABLE_SHARED=OFF",
+      "WITH_TURBOJPEG=OFF"
+    ]
+  },
+  "webp": {
+    "project": "libwebp",
+    "language": "C",
+    "repo": "webmproject/libwebp",
+    "ref": "v1.5.0",
+    "sha256": "668c9aba45565e24c27e17f7aaf7060a399f7f31dba6c97a044e1feacb930f37",
+    "target": "webp",
+    "configure": [
+      "WEBP_BUILD_ANIM_UTILS=OFF",
+      "WEBP_BUILD_CWEBP=OFF",
+      "WEBP_BUILD_DWEBP=OFF",
+      "WEBP_BUILD_GIF2WEBP=OFF",
+      "WEBP_BUILD_IMG2WEBP=OFF",
+      "WEBP_BUILD_VWEBP=OFF",
+      "WEBP_BUILD_WEBPINFO=OFF",
+      "WEBP_BUILD_WEBPMUX=OFF",
+      "WEBP_BUILD_EXTRAS=OFF",
+      "WEBP_BUILD_LIBWEBPMUX=OFF"
+    ]
+  },
+  "freetype": {
+    "project": "FreeType",
+    "language": "C",
+    "repo": "freetype/freetype",
+    "ref": "VER-2-13-3",
+    "sha256": "bc5c898e4756d373e0d991bab053036c5eb2aa7c0d5c67e8662ddc6da40c4103",
+    "target": "freetype",
+    "configure": [
+      "FT_DISABLE_PNG=ON",
+      "FT_DISABLE_HARFBUZZ=ON",
+      "FT_DISABLE_BZIP2=ON",
+      "FT_DISABLE_BROTLI=ON"
+    ]
+  },
+  "sdl": {
+    "project": "SDL",
+    "language": "C",
+    "repo": "libsdl-org/SDL",
+    "ref": "release-3.2.16",
+    "sha256": "a1af401fb49b824ba721683862439e014498f79753602827e174f3613357aff0",
+    "target": "SDL3-static",
+    "configure": [
+      "SDL_TESTS=OFF",
+      "SDL_TEST_LIBRARY=OFF",
+      "SDL_SHARED=OFF",
+      "SDL_EXAMPLES=OFF",
+      "SDL_X11=OFF",
+      "SDL_WAYLAND=OFF",
+      "SDL_STATIC=ON",
+      "SDL_UNIX_CONSOLE_BUILD=ON",
+      "CMAKE_DISABLE_PRECOMPILE_HEADERS=ON",
+      "SDL_PRECOMPILED_HEADERS=OFF"
+    ]
+  },
+  "fmt": {
+    "project": "fmt",
+    "language": "C++",
+    "repo": "fmtlib/fmt",
+    "ref": "11.2.0",
+    "sha256": "bc23066d87ab3168f27cef3e97d545fa63314f5c79df5ea444d41d56f962c6af",
+    "target": "fmt",
+    "configure": [
+      "FMT_DOC=OFF",
+      "FMT_TEST=OFF"
+    ]
+  },
+  "yaml": {
+    "project": "yaml-cpp",
+    "language": "C++",
+    "repo": "jbeder/yaml-cpp",
+    "ref": "0.8.0",
+    "sha256": "fbe74bbdcee21d656715688706da3c8becfd946d92cd44705cc6098bb23b3a16",
+    "target": "yaml-cpp",
+    "configure": [
+      "YAML_CPP_BUILD_TESTS=OFF",
+      "YAML_CPP_BUILD_TOOLS=OFF",
+      "YAML_CPP_BUILD_CONTRIB=OFF",
+      "CMAKE_CXX_FLAGS=-include cstdint"
+    ]
+  },
+  "jsoncpp": {
+    "project": "JsonCpp",
+    "language": "C++",
+    "repo": "open-source-parsers/jsoncpp",
+    "ref": "1.9.6",
+    "sha256": "f93b6dd7ce796b13d02c108bc9f79812245a82e577581c4c9aabe57075c90ea2",
+    "target": "jsoncpp_static",
+    "configure": [
+      "JSONCPP_WITH_TESTS=OFF",
+      "JSONCPP_WITH_POST_BUILD_UNITTEST=OFF",
+      "BUILD_OBJECT_LIBS=OFF"
+    ]
+  },
+  "leveldb": {
+    "project": "LevelDB",
+    "language": "C++",
+    "repo": "google/leveldb",
+    "ref": "1.23",
+    "sha256": "9a37f8a6174f09bd622bc723b55881dc541cd50747cbd08831c2a82d620f6d76",
+    "target": "leveldb",
+    "configure": [
+      "LEVELDB_BUILD_TESTS=OFF",
+      "LEVELDB_BUILD_BENCHMARKS=OFF"
+    ]
+  },
+  "catch2": {
+    "project": "Catch2",
+    "language": "C++",
+    "repo": "catchorg/Catch2",
+    "ref": "v3.8.1",
+    "sha256": "18b3f70ac80fccc340d8c6ff0f339b2ae64944782f8d2fca2bd705cf47cadb79",
+    "target": "Catch2",
+    "configure": [
+      "CATCH_DEVELOPMENT_BUILD=OFF"
+    ]
+  },
+  "spdlog": {
+    "project": "spdlog",
+    "language": "C++",
+    "repo": "gabime/spdlog",
+    "ref": "v1.15.3",
+    "sha256": "15a04e69c222eb6c01094b5c7ff8a249b36bb22788d72519646fb85feb267e67",
+    "target": "spdlog",
+    "configure": [
+      "SPDLOG_BUILD_EXAMPLE=OFF",
+      "SPDLOG_BUILD_TESTS=OFF"
+    ]
+  },
+  "abseil": {
+    "project": "Abseil",
+    "language": "C++",
+    "repo": "abseil/abseil-cpp",
+    "ref": "20250127.1",
+    "sha256": "b396401fd29e2e679cace77867481d388c807671dc2acc602a0259eeb79b7811",
+    "target": "all",
+    "configure": [
+      "ABSL_BUILD_TESTING=OFF",
+      "CMAKE_CXX_STANDARD=17",
+      "ABSL_PROPAGATE_CXX_STD=ON"
+    ]
+  },
+  "ncnn": {
+    "project": "ncnn",
+    "language": "C++",
+    "repo": "Tencent/ncnn",
+    "ref": "a09676f20b9b829f74b7fb344616070eefdde2c1",
+    "sha256": "38e5d0e852b93136cc57995d7918fab9bcc4643484454b4f64c8f70083ade476",
+    "target": "ncnn",
+    "configure": [
+      "NCNN_OPENMP=OFF",
+      "NCNN_VULKAN=OFF",
+      "NCNN_RUNTIME_CPU=OFF",
+      "NCNN_BUILD_EXAMPLES=OFF",
+      "NCNN_BUILD_TOOLS=OFF",
+      "NCNN_BUILD_BENCHMARK=OFF",
+      "NCNN_BUILD_TESTS=OFF",
+      "NCNN_AVX=OFF",
+      "NCNN_AVX2=OFF",
+      "NCNN_AVX512=OFF"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "tested": {
+    "engine": {
+      "head": "6e6a17ab2909f83e5e207a000ec779434b6c4e69",
+      "dirty": false,
+      "source_sha256": "f2e15a8081cf252263cf33344ff9450bdbf1e5b066eabab36375471d21989a55"
+    },
+    "uast": {
+      "head": "6f10528fa45e98312279163ffefbcd25cb128758",
+      "dirty": false,
+      "source_sha256": "383f938c452d3e88baae0cf58f43f47562f3151be99fdbbd6a6b61326167dcb0"
+    },
+    "compiler": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+    "node": "v22.22.1",
+    "native": "required",
+    "extractor_sha256": "4ffaa7a677eb6f1c1071881f3a554f1faf229e34e966fc98de01adbf43380fe0"
+  },
+  "merged": {
+    "engine": {
+      "head": "6c03d9159b159cfa20050565148270b98f6a458f",
+      "dirty": false,
+      "source_sha256": "f2e15a8081cf252263cf33344ff9450bdbf1e5b066eabab36375471d21989a55"
+    },
+    "uast": {
+      "head": "6f10528fa45e98312279163ffefbcd25cb128758",
+      "dirty": false,
+      "source_sha256": "383f938c452d3e88baae0cf58f43f47562f3151be99fdbbd6a6b61326167dcb0"
+    },
+    "compiler": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+    "node": "v22.22.1",
+    "native": "required",
+    "extractor_sha256": "4ffaa7a677eb6f1c1071881f3a554f1faf229e34e966fc98de01adbf43380fe0"
+  },
+  "engine_git_tree": "254e78d2eb0c86fa5da3fd18169b750fbe7c4883",
+  "uast_git_tree": "eef42e05dca9613ca0230ad58f889b7c0aea4527",
+  "engine_files": {
+    "src/engine/parser/c-family/compiler-export-options.ts": "1c4ab0004e97198fde4bb1b89beda523e4b06ca937aecd05bbddf9fe741c5ecd",
+    "native/clang-extractor/selection.cpp": "21759a673ed30da16097d5363e2ac47774d583e11a6bc2f0ce21aa8e8ba39286",
+    "native/clang-extractor/build/yasa-clang-extractor": "4ffaa7a677eb6f1c1071881f3a554f1faf229e34e966fc98de01adbf43380fe0"
+  },
+  "build_inputs_sha256": "7439a76cbf1acb7a8e610275ec9634ad7d2c1ad8a6437c33503c652f9dcbc81f",
+  "test_scope": "C and C++ only. Source digest uses astcheck.snapshot. Git tree identifies all tracked Engine files. Concurrent runs, not a timing benchmark."
+}

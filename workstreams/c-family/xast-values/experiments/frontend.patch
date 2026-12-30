@@ -1,0 +1,26 @@
+--- a/native/clang-extractor/selection.cpp
++++ b/native/clang-extractor/selection.cpp
+@@ -308,6 +308,12 @@
+     if (auto n = select(d, s))
+       roots.push_back(std::move(*n));
+   }
++  // Clang emits no "inner" key when a declaration has no children. Keep
++  // an explicit empty list at the root of a successful project selection.
++  if (roots.empty()) {
++    out << R"({"kind":"TranslationUnitDecl","inner":[]})";
++    return;
++  }
+   // Cache type spellings and token offsets within one ASTContext only.
+   // Keep the C++ selection tree (including declaration shells, template
+   // arguments and specializations) intact even for deserialized declarations.
+--- a/src/engine/parser/c-family/compiler-export-options.ts
++++ b/src/engine/parser/c-family/compiler-export-options.ts
+@@ -11,6 +11,8 @@
+     }
+     if (/^-(?:D|U|I).+/.test(arg) || /^-(?:isystem|iquote|idirafter|include|imacros).+/.test(arg) ||
+         /^(?:--sysroot|--target|--std|-std)=.+/.test(arg) || /^-fvisibility=(?:default|hidden|protected|internal)$/.test(arg) ||
++        /^-ffp-contract=(?:off|on|fast)$/.test(arg) ||
++        /^-fcomment-block-commands=[A-Za-z][A-Za-z0-9_]*(?:,[A-Za-z][A-Za-z0-9_]*)*$/.test(arg) ||
+         /^-fdiagnostics-color(?:=(?:always|auto|never))?$/.test(arg) ||
+         /^-f(?:no-)?stack-protector(?:-all|-strong|-explicit)?$/.test(arg) ||
+         /^-f(?:no-)?(?:fast-math|math-errno|merge-all-constants|vectorize|slp-vectorize|visibility-inlines-hidden|strict-aliasing|unwind-tables|semantic-interposition|exceptions|cxx-exceptions|rtti)$/.test(arg) ||

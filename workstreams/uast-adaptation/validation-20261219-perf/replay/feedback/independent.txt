@@ -1,0 +1,5 @@
+libzip nih-at/libzip v1.11.3 61bcfa2a852b59b7dc31a5c59c244a49a196df075805cfe6c1cfd09b3247990a
+brotli google/brotli v1.1.0 e720a6ca29428b803f4ad165371771f5398faba397edf6778837a18599ea13ff
+libzmq zeromq/libzmq v4.3.5 6c972d1e6a91a0ecd79c3236f04cf0126f2f4dfbbad407d72b4606a7ba93f9c6
+ebml Matroska-Org/libebml release-1.4.5 86c99573cd0957884f26547d1a8fa0c979e4d6d57484dfd387345846e6720f49
+glslang KhronosGroup/glslang 15.1.0 4bdcd8cdb330313f0d4deed7be527b0ac1c115ff272e492853a6e98add61b4bc

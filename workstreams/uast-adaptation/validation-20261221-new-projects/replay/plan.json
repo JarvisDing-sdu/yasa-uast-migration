@@ -1,0 +1,62 @@
+{
+  "libxmp": {
+    "units": 175,
+    "main": "src/src/memio.c",
+    "origin": "src/src/memio.c",
+    "probe": "CAN_READ",
+    "second": "mgetc",
+    "expect": "A nonnegative position returns size-pos, a negative one returns 0. mgetc calls CAN_READ once on m and only increments pos inside the successful read.",
+    "positive": "size=3, pos=1, bytes={13,27,42}: 2 remaining; mgetc reads 27 and moves pos to 2",
+    "negative": "pos=3 returns EOF and pos stays 3. pos=-1 gives zero remaining."
+  },
+  "sndfile": {
+    "units": 92,
+    "main": "src/src/pcm.c",
+    "origin": "src/src/pcm.c",
+    "probe": "uc2s_array",
+    "second": "sc2s_array",
+    "expect": "Loop runs while i<count, copies src[i] to dest[i] with a left shift of 8. Only unsigned input subtracts 128.",
+    "positive": "src={129,130}, count=2, dest={7,9,11}: dest={256,512,11}",
+    "negative": "count=0 leaves dest unchanged; count=1 updates only the first slot. Signed bytes {1,2} require no bias."
+  },
+  "hdf5": {
+    "units": 349,
+    "main": "src/src/H5VM.c",
+    "origin": "src/src/H5VMprivate.h",
+    "probe": "H5VM_vector_inc",
+    "second": "H5VM_vector_reduce_product",
+    "expect": "while(n--) executes a compound add through both old pointers and then advances v1 and v2 separately. The product loop multiplies, starting at 1.",
+    "positive": "n=2, v1={7,9,11}, v2={3,5,8}: v1={10,14,11}, v2 unchanged",
+    "negative": "n=0 changes neither array. n=1 changes only v1[0]."
+  },
+  "openal": {
+    "units": 92,
+    "main": "src/core/voice.cpp",
+    "origin": "src/common/alnumeric.h",
+    "probe": "clampi",
+    "second": "maxi",
+    "expect": "Return mini(max,maxi(min,val)), with 2 bound binary calls. The inner comparison chooses the larger value.",
+    "positive": "min=3, max=9, val=1,5,14 produces 3,5,9",
+    "negative": "Values already inside the range stay unchanged. Reversing the bounds gives the upper argument as the answer."
+  },
+  "jolt": {
+    "units": 138,
+    "main": "src/Jolt/Physics/Collision/Shape/BoxShape.cpp",
+    "origin": "src/Jolt/Math/Math.h",
+    "probe": "Square",
+    "second": "Cubed",
+    "expect": "Square returns one multiplication of inV with itself and Cubed performs two multiplications, all references use the same parameter.",
+    "positive": "-3 maps to 9 and -27, 4 to 16 and 64",
+    "negative": "Zero remains zero in both, the sign is kept for the odd power only."
+  },
+  "assimp": {
+    "units": 232,
+    "main": "src/code/Common/SceneCombiner.cpp",
+    "origin": "src/include/assimp/color4.inl",
+    "probe": "aiColor4t::operator[]",
+    "second": "aiColor4t::operator[]",
+    "expect": "Both overloads select r,g,b,a by cases 0..3. Non-const returns a reference for writing, const returns a copy.",
+    "positive": "Starting with (1,0,1,0), store 1 into index 1. Only g changes. Copy taken from the const overload before the write stays 0.",
+    "negative": "Writing index 3 targets a only, reading index 1 should still give 0. Check both copies and members."
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "libxmp": {
+    "url": "https://codeload.github.com/libxmp/libxmp/tar.gz/refs/tags/libxmp-4.6.2",
+    "release": "libxmp-4.6.2",
+    "sha256": "88c8c68a5e38966c8735b20e63c552ed014ec75dde711dc7549a3eff4e4555cd",
+    "target": "xmp_static",
+    "flags": [
+      "BUILD_STATIC=ON",
+      "BUILD_SHARED=OFF",
+      "WITH_UNIT_TESTS=OFF"
+    ],
+    "cmake": "."
+  },
+  "sndfile": {
+    "url": "https://codeload.github.com/libsndfile/libsndfile/tar.gz/refs/tags/1.2.2",
+    "release": "1.2.2",
+    "sha256": "ffe12ef8add3eaca876f04087734e6e8e029350082f3251f565fa9da55b52121",
+    "target": "sndfile",
+    "flags": [
+      "BUILD_SHARED_LIBS=OFF",
+      "BUILD_PROGRAMS=OFF",
+      "BUILD_EXAMPLES=OFF",
+      "BUILD_TESTING=OFF",
+      "ENABLE_EXTERNAL_LIBS=OFF",
+      "ENABLE_MPEG=OFF",
+      "ENABLE_CPACK=OFF"
+    ],
+    "cmake": "."
+  },
+  "hdf5": {
+    "url": "https://codeload.github.com/HDFGroup/hdf5/tar.gz/refs/tags/hdf5_1.14.5",
+    "release": "hdf5_1.14.5",
+    "sha256": "c83996dc79080a34e7b5244a1d5ea076abfd642ec12d7c25388e2fdd81d26350",
+    "target": "hdf5-static",
+    "flags": [
+      "BUILD_STATIC_LIBS=ON",
+      "BUILD_SHARED_LIBS=OFF",
+      "BUILD_TESTING=OFF",
+      "HDF5_BUILD_TOOLS=OFF",
+      "HDF5_BUILD_EXAMPLES=OFF",
+      "HDF5_BUILD_HL_LIB=OFF",
+      "HDF5_ENABLE_Z_LIB_SUPPORT=OFF",
+      "HDF5_ENABLE_SZIP_SUPPORT=OFF",
+      "HDF5_BUILD_CPP_LIB=OFF",
+      "HDF5_NO_PACKAGES=ON"
+    ],
+    "cmake": "."
+  },
+  "openal": {
+    "url": "https://codeload.github.com/kcat/openal-soft/tar.gz/refs/tags/1.23.1",
+    "release": "1.23.1",
+    "sha256": "dfddf3a1f61059853c625b7bb03de8433b455f2f79f89548cbcbd5edca3d4a4a",
+    "target": "OpenAL",
+    "flags": [
+      "LIBTYPE=STATIC",
+      "ALSOFT_EXAMPLES=OFF",
+      "ALSOFT_UTILS=OFF",
+      "ALSOFT_INSTALL=OFF",
+      "ALSOFT_UPDATE_BUILD_VERSION=OFF",
+      "CMAKE_CXX_FLAGS=-include cstdint"
+    ],
+    "cmake": "."
+  },
+  "jolt": {
+    "url": "https://codeload.github.com/jrouwe/JoltPhysics/tar.gz/refs/tags/v5.2.0",
+    "release": "v5.2.0",
+    "sha256": "f478afe3050c885e21403748e10ab18e3e8df8b0982c540e75f1e078ef8b2c88",
+    "target": "Jolt",
+    "flags": [
+      "TARGET_UNIT_TESTS=OFF",
+      "TARGET_HELLO_WORLD=OFF",
+      "TARGET_PERFORMANCE_TEST=OFF",
+      "TARGET_SAMPLES=OFF",
+      "TARGET_VIEWER=OFF",
+      "INTERPROCEDURAL_OPTIMIZATION=OFF",
+      "ENABLE_ALL_WARNINGS=OFF"
+    ],
+    "cmake": "Build"
+  },
+  "assimp": {
+    "url": "https://codeload.github.com/assimp/assimp/tar.gz/refs/tags/v5.4.3",
+    "release": "v5.4.3",
+    "sha256": "66dfbaee288f2bc43172440a55d0235dfc7bf885dda6435c038e8000e79582cb",
+    "target": "assimp",
+    "flags": [
+      "BUILD_SHARED_LIBS=OFF",
+      "ASSIMP_BUILD_ASSIMP_TOOLS=OFF",
+      "ASSIMP_BUILD_TESTS=OFF",
+      "ASSIMP_BUILD_SAMPLES=OFF",
+      "ASSIMP_BUILD_ZLIB=ON",
+      "ASSIMP_INSTALL=OFF",
+      "ASSIMP_WARNINGS_AS_ERRORS=OFF",
+      "ASSIMP_BUILD_USE_CCACHE=OFF"
+    ],
+    "cmake": "."
+  }
+}

@@ -1,0 +1,1763 @@
+{
+  "engine_baseline": "906c7a83d9d86c63c96412b69767f89b6cb47a0d",
+  "integration": "9c8d2f76c10072c70fa8cf28c09727a354eabdb3",
+  "patch": "fc2cab034fa56b11a66ccb812f3508c2fedfd6cc643181dcb44a9af9fc83082e",
+  "headers": {
+    "project_sites": {
+      "EdgeWeight": {
+        "lines": 99,
+        "units": 5,
+        "occurrences": 398
+      },
+      "FaceWeight": {
+        "lines": 36,
+        "units": 5,
+        "occurrences": 147
+      },
+      "VertexWeight": {
+        "lines": 48,
+        "units": 5,
+        "occurrences": 199
+      }
+    },
+    "drivers": {
+      "float-direct": {
+        "lang": "cpp",
+        "expected": [
+          [
+            23,
+            1
+          ],
+          [
+            24,
+            -1
+          ],
+          [
+            25,
+            -1
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            0
+          ],
+          [
+            28,
+            0
+          ],
+          [
+            29,
+            1
+          ],
+          [
+            30,
+            31
+          ],
+          [
+            31,
+            32
+          ],
+          [
+            32,
+            33
+          ]
+        ],
+        "sha": "cb9612a019d671c5792fddd394a3719dd96fb5a2afbf119d1d831979a15c4b97"
+      },
+      "float-accessor": {
+        "lang": "cpp",
+        "expected": [
+          [
+            23,
+            1
+          ],
+          [
+            24,
+            -1
+          ],
+          [
+            25,
+            -1
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            0
+          ],
+          [
+            28,
+            0
+          ],
+          [
+            29,
+            1
+          ],
+          [
+            30,
+            31
+          ],
+          [
+            31,
+            32
+          ],
+          [
+            32,
+            33
+          ]
+        ],
+        "sha": "d36e68d6e1bfeb51d9ade564db70dad5dee5fda438288844f3389e11ee1b1369"
+      },
+      "float-template": {
+        "lang": "cpp",
+        "expected": [
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            -1
+          ],
+          [
+            20,
+            -1
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            22,
+            0
+          ],
+          [
+            23,
+            0
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            25,
+            31
+          ],
+          [
+            26,
+            32
+          ],
+          [
+            27,
+            33
+          ]
+        ],
+        "sha": "23e5e0eaca4e7111cb7fdade2725f18be1f00acb37befbf575c4a65ecbf30a8c"
+      },
+      "int-direct": {
+        "lang": "cpp",
+        "expected": [
+          [
+            23,
+            1
+          ],
+          [
+            24,
+            -1
+          ],
+          [
+            25,
+            -1
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            0
+          ],
+          [
+            28,
+            0
+          ],
+          [
+            29,
+            1
+          ],
+          [
+            30,
+            31
+          ],
+          [
+            31,
+            32
+          ],
+          [
+            32,
+            33
+          ]
+        ],
+        "sha": "6e1d38d8016cc319426316bdb8bf1ed9b09099ed4b18368212b39c33281fce3e"
+      },
+      "int-accessor": {
+        "lang": "cpp",
+        "expected": [
+          [
+            23,
+            1
+          ],
+          [
+            24,
+            -1
+          ],
+          [
+            25,
+            -1
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            0
+          ],
+          [
+            28,
+            0
+          ],
+          [
+            29,
+            1
+          ],
+          [
+            30,
+            31
+          ],
+          [
+            31,
+            32
+          ],
+          [
+            32,
+            33
+          ]
+        ],
+        "sha": "f17e7698a3f7a5367f4654550e79ae33154655778193a549bdd80263057a5999"
+      },
+      "int-template": {
+        "lang": "cpp",
+        "expected": [
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            -1
+          ],
+          [
+            20,
+            -1
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            22,
+            0
+          ],
+          [
+            23,
+            0
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            25,
+            31
+          ],
+          [
+            26,
+            32
+          ],
+          [
+            27,
+            33
+          ]
+        ],
+        "sha": "18299afd63772ffe47f83d2f410efc42d04f6a0b12434a1f279229e84c920435"
+      }
+    },
+    "expected": [
+      [
+        "p[0]",
+        1
+      ],
+      [
+        "u[0]",
+        -1
+      ],
+      [
+        "v[0]",
+        -1
+      ],
+      [
+        "e1[0]",
+        1
+      ],
+      [
+        "e1[1]",
+        0
+      ],
+      [
+        "e2[0]",
+        0
+      ],
+      [
+        "e2[1]",
+        1
+      ],
+      [
+        "e0[0]",
+        31
+      ],
+      [
+        "e0[1]",
+        32
+      ],
+      [
+        "f[0]",
+        33
+      ]
+    ],
+    "snapshots": {
+      "r8": {
+        "code": "2966cbd956e3f34d697390993b5a8372d4ac132f0b84d463da879d4e01ca6998",
+        "cases": {
+          "float-direct": {
+            "entry_points": 51,
+            "direct_targets": [],
+            "conversion": {
+              "auto": {
+                "dependent_member_resolution": 103,
+                "dependent_assignment_target": 19,
+                "dependent_name_resolution": 1,
+                "dependent_parenthesized_initialization": 1,
+                "cpp_baseclass_semantics": 1
+              },
+              "off": {
+                "dependent_member_resolution": 103,
+                "dependent_assignment_target": 19,
+                "dependent_name_resolution": 1,
+                "SourceLocExpr": 2,
+                "dependent_parenthesized_initialization": 1,
+                "cpp_baseclass_semantics": 1
+              }
+            },
+            "actual": [
+              1,
+              null,
+              null,
+              1,
+              0,
+              0,
+              1,
+              31,
+              32,
+              33
+            ],
+            "kinds": [
+              "Literal",
+              "UnaryExpression",
+              "UnaryExpression",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal"
+            ],
+            "unresolved": 2,
+            "changed_ok": 5,
+            "unchanged_ok": 3
+          },
+          "float-accessor": {
+            "entry_points": 51,
+            "direct_targets": [
+              [
+                16,
+                "VertexWeight",
+                "scheme.h",
+                235
+              ],
+              [
+                17,
+                "VertexWeight",
+                "scheme.h",
+                235
+              ],
+              [
+                18,
+                "EdgeWeight",
+                "scheme.h",
+                236
+              ],
+              [
+                19,
+                "EdgeWeight",
+                "scheme.h",
+                236
+              ],
+              [
+                20,
+                "VertexWeight",
+                "scheme.h",
+                235
+              ],
+              [
+                21,
+                "EdgeWeight",
+                "scheme.h",
+                236
+              ],
+              [
+                22,
+                "EdgeWeight",
+                "scheme.h",
+                236
+              ]
+            ],
+            "conversion": {
+              "auto": {
+                "dependent_member_resolution": 103,
+                "dependent_assignment_target": 19,
+                "dependent_name_resolution": 1,
+                "dependent_parenthesized_initialization": 1,
+                "cpp_baseclass_semantics": 1
+              },
+              "off": {
+                "dependent_member_resolution": 103,
+                "dependent_assignment_target": 19,
+                "dependent_name_resolution": 1,
+                "SourceLocExpr": 2,
+                "dependent_parenthesized_initialization": 1,
+                "cpp_baseclass_semantics": 1
+              }
+            },
+            "actual": [
+              11,
+              12,
+              13,
+              21,
+              22,
+              23,
+              24,
+              31,
+              32,
+              33
+            ],
+            "kinds": [
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal"
+            ],
+            "unresolved": 0,
+            "changed_ok": 0,
+            "unchanged_ok": 3
+          },
+          "float-template": {
+            "entry_points": 47,
+            "direct_targets": [],
+            "conversion": {
+              "auto": {
+                "dependent_member_resolution": 103,
+                "dependent_assignment_target": 19,
+                "dependent_name_resolution": 1,
+                "dependent_parenthesized_initialization": 1,
+                "cpp_baseclass_semantics": 1
+              },
+              "off": {
+                "dependent_member_resolution": 103,
+                "dependent_assignment_target": 19,
+                "dependent_name_resolution": 1,
+                "SourceLocExpr": 2,
+                "dependent_parenthesized_initialization": 1,
+                "cpp_baseclass_semantics": 1
+              }
+            },
+            "actual": [
+              11,
+              12,
+              13,
+              21,
+              22,
+              23,
+              24,
+              31,
+              32,
+              33
+            ],
+            "kinds": [
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal"
+            ],
+            "unresolved": 0,
+            "changed_ok": 0,
+            "unchanged_ok": 3
+          },
+          "int-direct": {
+            "entry_points": 51,
+            "direct_targets": [],
+            "conversion": {
+              "auto": {
+                "dependent_member_resolution": 103,
+                "dependent_assignment_target": 19,
+                "dependent_name_resolution": 1,
+                "dependent_parenthesized_initialization": 1,
+                "cpp_baseclass_semantics": 1
+              },
+              "off": {
+                "dependent_member_resolution": 103,
+                "dependent_assignment_target": 19,
+                "dependent_name_resolution": 1,
+                "SourceLocExpr": 2,
+                "dependent_parenthesized_initialization": 1,
+                "cpp_baseclass_semantics": 1
+              }
+            },
+            "actual": [
+              1,
+              null,
+              null,
+              1,
+              0,
+              0,
+              1,
+              31,
+              32,
+              33
+            ],
+            "kinds": [
+              "Literal",
+              "UnaryExpression",
+              "UnaryExpression",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal"
+            ],
+            "unresolved": 2,
+            "changed_ok": 5,
+            "unchanged_ok": 3
+          },
+          "int-accessor": {
+            "entry_points": 51,
+            "direct_targets": [
+              [
+                16,
+                "VertexWeight",
+                "scheme.h",
+                235
+              ],
+              [
+                17,
+                "VertexWeight",
+                "scheme.h",
+                235
+              ],
+              [
+                18,
+                "EdgeWeight",
+                "scheme.h",
+                236
+              ],
+              [
+                19,
+                "EdgeWeight",
+                "scheme.h",
+                236
+              ],
+              [
+                20,
+                "VertexWeight",
+                "scheme.h",
+                235
+              ],
+              [
+                21,
+                "EdgeWeight",
+                "scheme.h",
+                236
+              ],
+              [
+                22,
+                "EdgeWeight",
+                "scheme.h",
+                236
+              ]
+            ],
+            "conversion": {
+              "auto": {
+                "dependent_member_resolution": 103,
+                "dependent_assignment_target": 19,
+                "dependent_name_resolution": 1,
+                "dependent_parenthesized_initialization": 1,
+                "cpp_baseclass_semantics": 1
+              },
+              "off": {
+                "dependent_member_resolution": 103,
+                "dependent_assignment_target": 19,
+                "dependent_name_resolution": 1,
+                "SourceLocExpr": 2,
+                "dependent_parenthesized_initialization": 1,
+                "cpp_baseclass_semantics": 1
+              }
+            },
+            "actual": [
+              11,
+              12,
+              13,
+              21,
+              22,
+              23,
+              24,
+              31,
+              32,
+              33
+            ],
+            "kinds": [
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal"
+            ],
+            "unresolved": 0,
+            "changed_ok": 0,
+            "unchanged_ok": 3
+          },
+          "int-template": {
+            "entry_points": 47,
+            "direct_targets": [],
+            "conversion": {
+              "auto": {
+                "dependent_member_resolution": 103,
+                "dependent_assignment_target": 19,
+                "dependent_name_resolution": 1,
+                "dependent_parenthesized_initialization": 1,
+                "cpp_baseclass_semantics": 1
+              },
+              "off": {
+                "dependent_member_resolution": 103,
+                "dependent_assignment_target": 19,
+                "dependent_name_resolution": 1,
+                "SourceLocExpr": 2,
+                "dependent_parenthesized_initialization": 1,
+                "cpp_baseclass_semantics": 1
+              }
+            },
+            "actual": [
+              11,
+              12,
+              13,
+              21,
+              22,
+              23,
+              24,
+              31,
+              32,
+              33
+            ],
+            "kinds": [
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal"
+            ],
+            "unresolved": 0,
+            "changed_ok": 0,
+            "unchanged_ok": 3
+          }
+        },
+        "written": 10,
+        "untouched": 18,
+        "unknown": 4
+      },
+      "r9": {
+        "code": "2ac1ce9ecc1c6d063a7ed3f3b50ae501c57b05e024dfec946e821fffa01a8e36",
+        "cases": {
+          "float-direct": {
+            "entry_points": 50,
+            "direct_targets": [
+              [
+                14,
+                "LocalMask",
+                "scheme.h",
+                215
+              ],
+              [
+                14,
+                "LocalMask",
+                "scheme.h",
+                215
+              ],
+              [
+                14,
+                "LocalMask",
+                "scheme.h",
+                215
+              ]
+            ],
+            "conversion": {
+              "auto": {
+                "dependent_member_resolution": 103,
+                "dependent_assignment_target": 19,
+                "dependent_name_resolution": 1,
+                "dependent_parenthesized_initialization": 1,
+                "cpp_baseclass_semantics": 1
+              },
+              "off": {
+                "dependent_member_resolution": 103,
+                "dependent_assignment_target": 19,
+                "dependent_name_resolution": 1,
+                "SourceLocExpr": 2,
+                "dependent_parenthesized_initialization": 1,
+                "cpp_baseclass_semantics": 1
+              }
+            },
+            "actual": [
+              1,
+              -1,
+              -1,
+              1,
+              0,
+              0,
+              1,
+              31,
+              32,
+              33
+            ],
+            "kinds": [
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal"
+            ],
+            "unresolved": 0,
+            "changed_ok": 7,
+            "unchanged_ok": 3
+          },
+          "float-accessor": {
+            "entry_points": 50,
+            "direct_targets": [
+              [
+                14,
+                "LocalMask",
+                "scheme.h",
+                215
+              ],
+              [
+                14,
+                "LocalMask",
+                "scheme.h",
+                215
+              ],
+              [
+                14,
+                "LocalMask",
+                "scheme.h",
+                215
+              ],
+              [
+                16,
+                "VertexWeight",
+                "scheme.h",
+                235
+              ],
+              [
+                17,
+                "VertexWeight",
+                "scheme.h",
+                235
+              ],
+              [
+                18,
+                "EdgeWeight",
+                "scheme.h",
+                236
+              ],
+              [
+                19,
+                "EdgeWeight",
+                "scheme.h",
+                236
+              ],
+              [
+                20,
+                "VertexWeight",
+                "scheme.h",
+                235
+              ],
+              [
+                21,
+                "EdgeWeight",
+                "scheme.h",
+                236
+              ],
+              [
+                22,
+                "EdgeWeight",
+                "scheme.h",
+                236
+              ]
+            ],
+            "conversion": {
+              "auto": {
+                "dependent_member_resolution": 103,
+                "dependent_assignment_target": 19,
+                "dependent_name_resolution": 1,
+                "dependent_parenthesized_initialization": 1,
+                "cpp_baseclass_semantics": 1
+              },
+              "off": {
+                "dependent_member_resolution": 103,
+                "dependent_assignment_target": 19,
+                "dependent_name_resolution": 1,
+                "SourceLocExpr": 2,
+                "dependent_parenthesized_initialization": 1,
+                "cpp_baseclass_semantics": 1
+              }
+            },
+            "actual": [
+              1,
+              -1,
+              -1,
+              1,
+              0,
+              0,
+              1,
+              31,
+              32,
+              33
+            ],
+            "kinds": [
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal"
+            ],
+            "unresolved": 0,
+            "changed_ok": 7,
+            "unchanged_ok": 3
+          },
+          "float-template": {
+            "entry_points": 46,
+            "direct_targets": [
+              [
+                14,
+                "LocalMask",
+                "scheme.h",
+                215
+              ],
+              [
+                14,
+                "LocalMask",
+                "scheme.h",
+                215
+              ],
+              [
+                14,
+                "LocalMask",
+                "scheme.h",
+                215
+              ],
+              [
+                16,
+                "assignCornerLimitMask",
+                "bilinearScheme.h",
+                83
+              ],
+              [
+                17,
+                "assignCornerLimitTangentMasks",
+                "bilinearScheme.h",
+                117
+              ]
+            ],
+            "conversion": {
+              "auto": {
+                "dependent_member_resolution": 103,
+                "dependent_assignment_target": 19,
+                "dependent_name_resolution": 1,
+                "dependent_parenthesized_initialization": 1,
+                "cpp_baseclass_semantics": 1
+              },
+              "off": {
+                "dependent_member_resolution": 103,
+                "dependent_assignment_target": 19,
+                "dependent_name_resolution": 1,
+                "SourceLocExpr": 2,
+                "dependent_parenthesized_initialization": 1,
+                "cpp_baseclass_semantics": 1
+              }
+            },
+            "actual": [
+              1,
+              -1,
+              -1,
+              1,
+              0,
+              0,
+              1,
+              31,
+              32,
+              33
+            ],
+            "kinds": [
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal"
+            ],
+            "unresolved": 0,
+            "changed_ok": 7,
+            "unchanged_ok": 3
+          },
+          "int-direct": {
+            "entry_points": 50,
+            "direct_targets": [
+              [
+                14,
+                "LocalMask",
+                "scheme.h",
+                215
+              ],
+              [
+                14,
+                "LocalMask",
+                "scheme.h",
+                215
+              ],
+              [
+                14,
+                "LocalMask",
+                "scheme.h",
+                215
+              ]
+            ],
+            "conversion": {
+              "auto": {
+                "dependent_member_resolution": 103,
+                "dependent_assignment_target": 19,
+                "dependent_name_resolution": 1,
+                "dependent_parenthesized_initialization": 1,
+                "cpp_baseclass_semantics": 1
+              },
+              "off": {
+                "dependent_member_resolution": 103,
+                "dependent_assignment_target": 19,
+                "dependent_name_resolution": 1,
+                "SourceLocExpr": 2,
+                "dependent_parenthesized_initialization": 1,
+                "cpp_baseclass_semantics": 1
+              }
+            },
+            "actual": [
+              1,
+              -1,
+              -1,
+              1,
+              0,
+              0,
+              1,
+              31,
+              32,
+              33
+            ],
+            "kinds": [
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal"
+            ],
+            "unresolved": 0,
+            "changed_ok": 7,
+            "unchanged_ok": 3
+          },
+          "int-accessor": {
+            "entry_points": 50,
+            "direct_targets": [
+              [
+                14,
+                "LocalMask",
+                "scheme.h",
+                215
+              ],
+              [
+                14,
+                "LocalMask",
+                "scheme.h",
+                215
+              ],
+              [
+                14,
+                "LocalMask",
+                "scheme.h",
+                215
+              ],
+              [
+                16,
+                "VertexWeight",
+                "scheme.h",
+                235
+              ],
+              [
+                17,
+                "VertexWeight",
+                "scheme.h",
+                235
+              ],
+              [
+                18,
+                "EdgeWeight",
+                "scheme.h",
+                236
+              ],
+              [
+                19,
+                "EdgeWeight",
+                "scheme.h",
+                236
+              ],
+              [
+                20,
+                "VertexWeight",
+                "scheme.h",
+                235
+              ],
+              [
+                21,
+                "EdgeWeight",
+                "scheme.h",
+                236
+              ],
+              [
+                22,
+                "EdgeWeight",
+                "scheme.h",
+                236
+              ]
+            ],
+            "conversion": {
+              "auto": {
+                "dependent_member_resolution": 103,
+                "dependent_assignment_target": 19,
+                "dependent_name_resolution": 1,
+                "dependent_parenthesized_initialization": 1,
+                "cpp_baseclass_semantics": 1
+              },
+              "off": {
+                "dependent_member_resolution": 103,
+                "dependent_assignment_target": 19,
+                "dependent_name_resolution": 1,
+                "SourceLocExpr": 2,
+                "dependent_parenthesized_initialization": 1,
+                "cpp_baseclass_semantics": 1
+              }
+            },
+            "actual": [
+              1,
+              -1,
+              -1,
+              1,
+              0,
+              0,
+              1,
+              31,
+              32,
+              33
+            ],
+            "kinds": [
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal"
+            ],
+            "unresolved": 0,
+            "changed_ok": 7,
+            "unchanged_ok": 3
+          },
+          "int-template": {
+            "entry_points": 46,
+            "direct_targets": [
+              [
+                14,
+                "LocalMask",
+                "scheme.h",
+                215
+              ],
+              [
+                14,
+                "LocalMask",
+                "scheme.h",
+                215
+              ],
+              [
+                14,
+                "LocalMask",
+                "scheme.h",
+                215
+              ],
+              [
+                16,
+                "assignCornerLimitMask",
+                "bilinearScheme.h",
+                83
+              ],
+              [
+                17,
+                "assignCornerLimitTangentMasks",
+                "bilinearScheme.h",
+                117
+              ]
+            ],
+            "conversion": {
+              "auto": {
+                "dependent_member_resolution": 103,
+                "dependent_assignment_target": 19,
+                "dependent_name_resolution": 1,
+                "dependent_parenthesized_initialization": 1,
+                "cpp_baseclass_semantics": 1
+              },
+              "off": {
+                "dependent_member_resolution": 103,
+                "dependent_assignment_target": 19,
+                "dependent_name_resolution": 1,
+                "SourceLocExpr": 2,
+                "dependent_parenthesized_initialization": 1,
+                "cpp_baseclass_semantics": 1
+              }
+            },
+            "actual": [
+              1,
+              -1,
+              -1,
+              1,
+              0,
+              0,
+              1,
+              31,
+              32,
+              33
+            ],
+            "kinds": [
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal",
+              "Literal"
+            ],
+            "unresolved": 0,
+            "changed_ok": 7,
+            "unchanged_ok": 3
+          }
+        },
+        "written": 42,
+        "untouched": 18,
+        "unknown": 0
+      }
+    },
+    "paired_controls": 24
+  },
+  "matrix": {
+    "matched": {
+      "single_input": {
+        "programs": 110,
+        "exact": 646
+      },
+      "two_inputs": {
+        "programs": 27,
+        "exact": 96
+      }
+    },
+    "controls": 274,
+    "negative_controls": 30,
+    "trees": {
+      "auto": {
+        "pairs": 137,
+        "facts": 1111
+      },
+      "off": {
+        "pairs": 137,
+        "facts": 1111
+      }
+    },
+    "toolchain": {
+      "clang": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+      "clang++": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+      "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "g++": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "node": "v22.22.1",
+      "python3": "Python 3.14.4"
+    }
+  },
+  "permutations": {
+    "positions": [
+      "u[0]",
+      "v[0]",
+      "x[0]",
+      "x[1]",
+      "y[0]",
+      "y[1]",
+      "f[0]",
+      "f[1]",
+      "g[0]",
+      "g[1]"
+    ],
+    "cases": {
+      "forward": {
+        "values": [
+          -1,
+          -1,
+          1,
+          0,
+          0,
+          1,
+          13,
+          8,
+          -6,
+          13
+        ],
+        "calls": [
+          [
+            12,
+            "LocalMask",
+            "scheme.h",
+            215
+          ],
+          [
+            12,
+            "LocalMask",
+            "scheme.h",
+            215
+          ],
+          [
+            13,
+            "assignCornerLimitTangentMasks",
+            "bilinearScheme.h",
+            117
+          ],
+          [
+            14,
+            "SetNumFaceWeights",
+            "scheme.h",
+            229
+          ],
+          [
+            15,
+            "SetNumFaceWeights",
+            "scheme.h",
+            229
+          ],
+          [
+            16,
+            "FaceWeight",
+            "scheme.h",
+            237
+          ],
+          [
+            17,
+            "FaceWeight",
+            "scheme.h",
+            237
+          ]
+        ],
+        "gaps": {
+          "auto": {
+            "dependent_member_resolution": 103,
+            "dependent_assignment_target": 19,
+            "dependent_name_resolution": 1,
+            "dependent_parenthesized_initialization": 1,
+            "cpp_baseclass_semantics": 1
+          },
+          "off": {
+            "dependent_member_resolution": 103,
+            "dependent_assignment_target": 19,
+            "dependent_name_resolution": 1,
+            "SourceLocExpr": 2,
+            "dependent_parenthesized_initialization": 1,
+            "cpp_baseclass_semantics": 1
+          }
+        },
+        "entry_points": 46
+      },
+      "reverse": {
+        "values": [
+          -1,
+          -1,
+          0,
+          1,
+          1,
+          0,
+          13,
+          8,
+          -6,
+          13
+        ],
+        "calls": [
+          [
+            12,
+            "LocalMask",
+            "scheme.h",
+            215
+          ],
+          [
+            12,
+            "LocalMask",
+            "scheme.h",
+            215
+          ],
+          [
+            13,
+            "assignCornerLimitTangentMasks",
+            "bilinearScheme.h",
+            117
+          ],
+          [
+            14,
+            "SetNumFaceWeights",
+            "scheme.h",
+            229
+          ],
+          [
+            15,
+            "SetNumFaceWeights",
+            "scheme.h",
+            229
+          ],
+          [
+            16,
+            "FaceWeight",
+            "scheme.h",
+            237
+          ],
+          [
+            17,
+            "FaceWeight",
+            "scheme.h",
+            237
+          ]
+        ],
+        "gaps": {
+          "auto": {
+            "dependent_member_resolution": 103,
+            "dependent_assignment_target": 19,
+            "dependent_name_resolution": 1,
+            "dependent_parenthesized_initialization": 1,
+            "cpp_baseclass_semantics": 1
+          },
+          "off": {
+            "dependent_member_resolution": 103,
+            "dependent_assignment_target": 19,
+            "dependent_name_resolution": 1,
+            "SourceLocExpr": 2,
+            "dependent_parenthesized_initialization": 1,
+            "cpp_baseclass_semantics": 1
+          }
+        },
+        "entry_points": 46
+      },
+      "shared": {
+        "values": [
+          -1,
+          -1,
+          0,
+          1,
+          13,
+          13,
+          13,
+          8,
+          -6,
+          13
+        ],
+        "calls": [
+          [
+            12,
+            "LocalMask",
+            "scheme.h",
+            215
+          ],
+          [
+            12,
+            "LocalMask",
+            "scheme.h",
+            215
+          ],
+          [
+            13,
+            "assignCornerLimitTangentMasks",
+            "bilinearScheme.h",
+            117
+          ],
+          [
+            14,
+            "SetNumFaceWeights",
+            "scheme.h",
+            229
+          ],
+          [
+            15,
+            "SetNumFaceWeights",
+            "scheme.h",
+            229
+          ],
+          [
+            16,
+            "FaceWeight",
+            "scheme.h",
+            237
+          ],
+          [
+            17,
+            "FaceWeight",
+            "scheme.h",
+            237
+          ]
+        ],
+        "gaps": {
+          "auto": {
+            "dependent_member_resolution": 103,
+            "dependent_assignment_target": 19,
+            "dependent_name_resolution": 1,
+            "dependent_parenthesized_initialization": 1,
+            "cpp_baseclass_semantics": 1
+          },
+          "off": {
+            "dependent_member_resolution": 103,
+            "dependent_assignment_target": 19,
+            "dependent_name_resolution": 1,
+            "SourceLocExpr": 2,
+            "dependent_parenthesized_initialization": 1,
+            "cpp_baseclass_semantics": 1
+          }
+        },
+        "entry_points": 46
+      },
+      "skip": {
+        "values": [
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          8,
+          -6,
+          13
+        ],
+        "calls": [
+          [
+            12,
+            "LocalMask",
+            "scheme.h",
+            215
+          ],
+          [
+            12,
+            "LocalMask",
+            "scheme.h",
+            215
+          ],
+          [
+            13,
+            "SetNumFaceWeights",
+            "scheme.h",
+            229
+          ],
+          [
+            14,
+            "SetNumFaceWeights",
+            "scheme.h",
+            229
+          ],
+          [
+            15,
+            "FaceWeight",
+            "scheme.h",
+            237
+          ],
+          [
+            16,
+            "FaceWeight",
+            "scheme.h",
+            237
+          ]
+        ],
+        "gaps": {
+          "auto": {
+            "dependent_member_resolution": 103,
+            "dependent_assignment_target": 19,
+            "dependent_name_resolution": 1,
+            "dependent_parenthesized_initialization": 1,
+            "cpp_baseclass_semantics": 1
+          },
+          "off": {
+            "dependent_member_resolution": 103,
+            "dependent_assignment_target": 19,
+            "dependent_name_resolution": 1,
+            "SourceLocExpr": 2,
+            "dependent_parenthesized_initialization": 1,
+            "cpp_baseclass_semantics": 1
+          }
+        },
+        "entry_points": 49
+      }
+    },
+    "written": 24,
+    "untouched": 16
+  },
+  "projects": {
+    "projects": [
+      {
+        "project": "deflate",
+        "c": 11,
+        "cpp": 0,
+        "units": 11,
+        "partial": 0,
+        "syntax": 0,
+        "strict": true,
+        "conversion": 0,
+        "fallback": 0,
+        "witnesses": 1,
+        "reviewed": 0,
+        "pending": {}
+      },
+      {
+        "project": "qhull",
+        "c": 17,
+        "cpp": 21,
+        "units": 38,
+        "partial": 20,
+        "syntax": 0,
+        "strict": false,
+        "conversion": 2466,
+        "fallback": 0,
+        "witnesses": 2,
+        "reviewed": 8,
+        "pending": {}
+      },
+      {
+        "project": "flac",
+        "c": 29,
+        "cpp": 3,
+        "units": 32,
+        "partial": 3,
+        "syntax": 0,
+        "strict": false,
+        "conversion": 117,
+        "fallback": 0,
+        "witnesses": 4,
+        "reviewed": 0,
+        "pending": {}
+      },
+      {
+        "project": "glog",
+        "c": 0,
+        "cpp": 10,
+        "units": 10,
+        "partial": 8,
+        "syntax": 0,
+        "strict": false,
+        "conversion": 144,
+        "fallback": 0,
+        "witnesses": 2,
+        "reviewed": 7,
+        "pending": {}
+      },
+      {
+        "project": "pugixml",
+        "c": 0,
+        "cpp": 1,
+        "units": 1,
+        "partial": 1,
+        "syntax": 0,
+        "strict": false,
+        "conversion": 144,
+        "fallback": 0,
+        "witnesses": 1,
+        "reviewed": 0,
+        "pending": {}
+      },
+      {
+        "project": "opensubdiv",
+        "c": 0,
+        "cpp": 47,
+        "units": 47,
+        "partial": 43,
+        "syntax": 0,
+        "strict": false,
+        "conversion": 5890,
+        "fallback": 0,
+        "witnesses": 4,
+        "reviewed": 0,
+        "pending": {
+          "dependent_assignment_target": {
+            "units": 5,
+            "lines": 183,
+            "occurrences": 744
+          }
+        }
+      },
+      {
+        "project": "leptonica",
+        "c": 182,
+        "cpp": 0,
+        "units": 182,
+        "partial": 0,
+        "syntax": 0,
+        "strict": true,
+        "conversion": 0,
+        "fallback": 0,
+        "witnesses": 1,
+        "reviewed": 0,
+        "pending": {}
+      },
+      {
+        "project": "exr",
+        "c": 33,
+        "cpp": 102,
+        "units": 135,
+        "partial": 78,
+        "syntax": 0,
+        "strict": false,
+        "conversion": 9024,
+        "fallback": 2,
+        "witnesses": 2,
+        "reviewed": 0,
+        "pending": {
+          "assignment_location_semantics": {
+            "units": 8,
+            "lines": 17,
+            "occurrences": 17
+          }
+        }
+      },
+      {
+        "project": "mesh",
+        "c": 0,
+        "cpp": 16,
+        "units": 16,
+        "partial": 16,
+        "syntax": 0,
+        "strict": false,
+        "conversion": 1942,
+        "fallback": 0,
+        "witnesses": 2,
+        "reviewed": 0,
+        "pending": {}
+      }
+    ],
+    "totals": {
+      "units": 472,
+      "c": 272,
+      "cpp": 200,
+      "syntax": 0,
+      "conversion": 19727,
+      "partial": 169,
+      "fallback": 2,
+      "reviewed": 15,
+      "witnesses": 19,
+      "strict": 2
+    },
+    "excluded_attempt": {
+      "target": "exr",
+      "failed": 1,
+      "completed": 135,
+      "entry": "8dec4315c5ab0850d9aed04a803495eaf2f3e78fa3647ae3549ff204f3efe90f"
+    }
+  },
+  "regression": {
+    "programs": 303,
+    "executions": 1818,
+    "tests": {
+      "parser9": 434,
+      "analyzer9": 277
+    }
+  }
+}

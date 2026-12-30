@@ -1,0 +1,39 @@
+
+
+  Engine consumption of Clang-produced UAST
+    1) shares indexed storage between an owning array and its forwarding accessor
+    ✓ writes through a templated subscript once and isolates const reads of adjacent slots (1113ms)
+
+
+  1 passing (3s)
+  1 failing
+
+  1) Engine consumption of Clang-produced UAST
+       shares indexed storage between an owning array and its forwarding accessor:
+
+      AssertionError [ERR_ASSERTION]: owned-index
++ actual - expected
+
+  [
+    13,
+    14,
++   15,
+    18,
++   18,
++   20
+  ]
+
+      + expected - actual
+
+       [
+         13
+         14
+      -  15
+         18
+      -  18
+      -  20
+       ]
+
+      at checkValueFlow (test/c-family/analyzer/test-clang-engine.ts:478:12)
+      at Context.<anonymous> (test/c-family/analyzer/test-clang-engine.ts:482:5)
+      at process.processImmediate (node:internal/timers:484:21)

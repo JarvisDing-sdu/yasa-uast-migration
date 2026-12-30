@@ -1,0 +1,2192 @@
+{
+  "reference_sha256": "b0348705c2ced00f8c372d5a8c7f338dec17c70a7e171746d3019d37a9426479",
+  "control": {
+    "required": {
+      "blank.c": {
+        "flags": [],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Invalid native AST or declaration metadata\n\n\n",
+        "passed": false
+      },
+      "system_only.c": {
+        "flags": [],
+        "bytes_nonblank": 312,
+        "expected_selected": false,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Invalid native AST or declaration metadata\n\n\n",
+        "passed": false
+      },
+      "system_disabled.c": {
+        "flags": [
+          "-DENABLE_FEATURE=0"
+        ],
+        "bytes_nonblank": 3014,
+        "expected_selected": false,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Invalid native AST or declaration metadata\n\n\n",
+        "passed": false
+      },
+      "system_active.c": {
+        "flags": [
+          "-DENABLE_FEATURE=1"
+        ],
+        "bytes_nonblank": 3046,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "pragma_only.c": {
+        "flags": [],
+        "bytes_nonblank": 28,
+        "expected_selected": false,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Invalid native AST or declaration metadata\n\n\n",
+        "passed": false
+      },
+      "fp_on.c": {
+        "flags": [
+          "-ffp-contract=on"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Unsupported compiler option in AST export: -ffp-contract=on",
+        "passed": false
+      },
+      "fp_fast.c": {
+        "flags": [
+          "-ffp-contract=fast"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Unsupported compiler option in AST export: -ffp-contract=fast",
+        "passed": false
+      },
+      "comments_multi.c": {
+        "flags": [
+          "-fcomment-block-commands=math,steps"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Unsupported compiler option in AST export: -fcomment-block-commands=math,steps",
+        "passed": false
+      },
+      "comments.c": {
+        "flags": [],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Invalid native AST or declaration metadata\n\n\n",
+        "passed": false
+      },
+      "macros.c": {
+        "flags": [],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Invalid native AST or declaration metadata\n\n\n",
+        "passed": false
+      },
+      "disabled.c": {
+        "flags": [
+          "-DENABLE_FEATURE=0"
+        ],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Invalid native AST or declaration metadata\n\n\n",
+        "passed": false
+      },
+      "enabled.c": {
+        "flags": [
+          "-DENABLE_FEATURE=1"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "type.c": {
+        "flags": [],
+        "bytes_nonblank": 41,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "header_only.c": {
+        "flags": [],
+        "bytes_nonblank": 28,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "prototype.c": {
+        "flags": [],
+        "bytes_nonblank": 18,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "ordinary.c": {
+        "flags": [],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "comment_option.c": {
+        "flags": [
+          "-fcomment-block-commands=threadsafety"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Unsupported compiler option in AST export: -fcomment-block-commands=threadsafety",
+        "passed": false
+      },
+      "fp_option.c": {
+        "flags": [
+          "-ffp-contract=off"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Unsupported compiler option in AST export: -ffp-contract=off",
+        "passed": false
+      },
+      "constraint.c": {
+        "flags": [],
+        "bytes_nonblank": 41,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "enum.c": {
+        "flags": [],
+        "bytes_nonblank": 26,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "tag.c": {
+        "flags": [],
+        "bytes_nonblank": 18,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "blank.cpp": {
+        "flags": [],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Invalid native AST or declaration metadata\n\n\n",
+        "passed": false
+      },
+      "system_only.cpp": {
+        "flags": [],
+        "bytes_nonblank": 291,
+        "expected_selected": false,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Invalid native AST or declaration metadata\n\n\n",
+        "passed": false
+      },
+      "system_disabled.cpp": {
+        "flags": [
+          "-DENABLE_FEATURE=0"
+        ],
+        "bytes_nonblank": 3014,
+        "expected_selected": false,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Invalid native AST or declaration metadata\n\n\n",
+        "passed": false
+      },
+      "system_active.cpp": {
+        "flags": [
+          "-DENABLE_FEATURE=1"
+        ],
+        "bytes_nonblank": 3046,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "pragma_only.cpp": {
+        "flags": [],
+        "bytes_nonblank": 28,
+        "expected_selected": false,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Invalid native AST or declaration metadata\n\n\n",
+        "passed": false
+      },
+      "fp_on.cpp": {
+        "flags": [
+          "-ffp-contract=on"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Unsupported compiler option in AST export: -ffp-contract=on",
+        "passed": false
+      },
+      "fp_fast.cpp": {
+        "flags": [
+          "-ffp-contract=fast"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Unsupported compiler option in AST export: -ffp-contract=fast",
+        "passed": false
+      },
+      "comments_multi.cpp": {
+        "flags": [
+          "-fcomment-block-commands=math,steps"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Unsupported compiler option in AST export: -fcomment-block-commands=math,steps",
+        "passed": false
+      },
+      "comments.cpp": {
+        "flags": [],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Invalid native AST or declaration metadata\n\n\n",
+        "passed": false
+      },
+      "macros.cpp": {
+        "flags": [],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Invalid native AST or declaration metadata\n\n\n",
+        "passed": false
+      },
+      "disabled.cpp": {
+        "flags": [
+          "-DENABLE_FEATURE=0"
+        ],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Invalid native AST or declaration metadata\n\n\n",
+        "passed": false
+      },
+      "enabled.cpp": {
+        "flags": [
+          "-DENABLE_FEATURE=1"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "type.cpp": {
+        "flags": [],
+        "bytes_nonblank": 41,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "header_only.cpp": {
+        "flags": [],
+        "bytes_nonblank": 28,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "prototype.cpp": {
+        "flags": [],
+        "bytes_nonblank": 18,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "ordinary.cpp": {
+        "flags": [],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "comment_option.cpp": {
+        "flags": [
+          "-fcomment-block-commands=threadsafety"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Unsupported compiler option in AST export: -fcomment-block-commands=threadsafety",
+        "passed": false
+      },
+      "fp_option.cpp": {
+        "flags": [
+          "-ffp-contract=off"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Unsupported compiler option in AST export: -ffp-contract=off",
+        "passed": false
+      },
+      "empty_namespace.cpp": {
+        "flags": [],
+        "bytes_nonblank": 18,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "constraint.cpp": {
+        "flags": [],
+        "bytes_nonblank": 29,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "template.cpp": {
+        "flags": [],
+        "bytes_nonblank": 40,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      }
+    },
+    "off": {
+      "blank.c": {
+        "flags": [],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "system_only.c": {
+        "flags": [],
+        "bytes_nonblank": 312,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "system_disabled.c": {
+        "flags": [
+          "-DENABLE_FEATURE=0"
+        ],
+        "bytes_nonblank": 3014,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "system_active.c": {
+        "flags": [
+          "-DENABLE_FEATURE=1"
+        ],
+        "bytes_nonblank": 3046,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "pragma_only.c": {
+        "flags": [],
+        "bytes_nonblank": 28,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "fp_on.c": {
+        "flags": [
+          "-ffp-contract=on"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Unsupported compiler option in AST export: -ffp-contract=on",
+        "passed": false
+      },
+      "fp_fast.c": {
+        "flags": [
+          "-ffp-contract=fast"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Unsupported compiler option in AST export: -ffp-contract=fast",
+        "passed": false
+      },
+      "comments_multi.c": {
+        "flags": [
+          "-fcomment-block-commands=math,steps"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Unsupported compiler option in AST export: -fcomment-block-commands=math,steps",
+        "passed": false
+      },
+      "comments.c": {
+        "flags": [],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "macros.c": {
+        "flags": [],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "disabled.c": {
+        "flags": [
+          "-DENABLE_FEATURE=0"
+        ],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "enabled.c": {
+        "flags": [
+          "-DENABLE_FEATURE=1"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "type.c": {
+        "flags": [],
+        "bytes_nonblank": 41,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "header_only.c": {
+        "flags": [],
+        "bytes_nonblank": 28,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "prototype.c": {
+        "flags": [],
+        "bytes_nonblank": 18,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "ordinary.c": {
+        "flags": [],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "comment_option.c": {
+        "flags": [
+          "-fcomment-block-commands=threadsafety"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Unsupported compiler option in AST export: -fcomment-block-commands=threadsafety",
+        "passed": false
+      },
+      "fp_option.c": {
+        "flags": [
+          "-ffp-contract=off"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Unsupported compiler option in AST export: -ffp-contract=off",
+        "passed": false
+      },
+      "constraint.c": {
+        "flags": [],
+        "bytes_nonblank": 41,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "enum.c": {
+        "flags": [],
+        "bytes_nonblank": 26,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "tag.c": {
+        "flags": [],
+        "bytes_nonblank": 18,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "blank.cpp": {
+        "flags": [],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "system_only.cpp": {
+        "flags": [],
+        "bytes_nonblank": 291,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "system_disabled.cpp": {
+        "flags": [
+          "-DENABLE_FEATURE=0"
+        ],
+        "bytes_nonblank": 3014,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "system_active.cpp": {
+        "flags": [
+          "-DENABLE_FEATURE=1"
+        ],
+        "bytes_nonblank": 3046,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "pragma_only.cpp": {
+        "flags": [],
+        "bytes_nonblank": 28,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "fp_on.cpp": {
+        "flags": [
+          "-ffp-contract=on"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Unsupported compiler option in AST export: -ffp-contract=on",
+        "passed": false
+      },
+      "fp_fast.cpp": {
+        "flags": [
+          "-ffp-contract=fast"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Unsupported compiler option in AST export: -ffp-contract=fast",
+        "passed": false
+      },
+      "comments_multi.cpp": {
+        "flags": [
+          "-fcomment-block-commands=math,steps"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Unsupported compiler option in AST export: -fcomment-block-commands=math,steps",
+        "passed": false
+      },
+      "comments.cpp": {
+        "flags": [],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "macros.cpp": {
+        "flags": [],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "disabled.cpp": {
+        "flags": [
+          "-DENABLE_FEATURE=0"
+        ],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "enabled.cpp": {
+        "flags": [
+          "-DENABLE_FEATURE=1"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "type.cpp": {
+        "flags": [],
+        "bytes_nonblank": 41,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "header_only.cpp": {
+        "flags": [],
+        "bytes_nonblank": 28,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "prototype.cpp": {
+        "flags": [],
+        "bytes_nonblank": 18,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "ordinary.cpp": {
+        "flags": [],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "comment_option.cpp": {
+        "flags": [
+          "-fcomment-block-commands=threadsafety"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Unsupported compiler option in AST export: -fcomment-block-commands=threadsafety",
+        "passed": false
+      },
+      "fp_option.cpp": {
+        "flags": [
+          "-ffp-contract=off"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "failed",
+        "exported": false,
+        "diagnostics": {},
+        "syntax": null,
+        "actual_selected": null,
+        "error": "Unsupported compiler option in AST export: -ffp-contract=off",
+        "passed": false
+      },
+      "empty_namespace.cpp": {
+        "flags": [],
+        "bytes_nonblank": 18,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "constraint.cpp": {
+        "flags": [],
+        "bytes_nonblank": 29,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "template.cpp": {
+        "flags": [],
+        "bytes_nonblank": 40,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      }
+    }
+  },
+  "candidate": {
+    "required": {
+      "blank.c": {
+        "flags": [],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "system_only.c": {
+        "flags": [],
+        "bytes_nonblank": 312,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "system_disabled.c": {
+        "flags": [
+          "-DENABLE_FEATURE=0"
+        ],
+        "bytes_nonblank": 3014,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "system_active.c": {
+        "flags": [
+          "-DENABLE_FEATURE=1"
+        ],
+        "bytes_nonblank": 3046,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "pragma_only.c": {
+        "flags": [],
+        "bytes_nonblank": 28,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "fp_on.c": {
+        "flags": [
+          "-ffp-contract=on"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "fp_fast.c": {
+        "flags": [
+          "-ffp-contract=fast"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "comments_multi.c": {
+        "flags": [
+          "-fcomment-block-commands=math,steps"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "comments.c": {
+        "flags": [],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "macros.c": {
+        "flags": [],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "disabled.c": {
+        "flags": [
+          "-DENABLE_FEATURE=0"
+        ],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "enabled.c": {
+        "flags": [
+          "-DENABLE_FEATURE=1"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "type.c": {
+        "flags": [],
+        "bytes_nonblank": 41,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "header_only.c": {
+        "flags": [],
+        "bytes_nonblank": 28,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "prototype.c": {
+        "flags": [],
+        "bytes_nonblank": 18,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "ordinary.c": {
+        "flags": [],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "comment_option.c": {
+        "flags": [
+          "-fcomment-block-commands=threadsafety"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "fp_option.c": {
+        "flags": [
+          "-ffp-contract=off"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "constraint.c": {
+        "flags": [],
+        "bytes_nonblank": 41,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "enum.c": {
+        "flags": [],
+        "bytes_nonblank": 26,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "tag.c": {
+        "flags": [],
+        "bytes_nonblank": 18,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "blank.cpp": {
+        "flags": [],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "system_only.cpp": {
+        "flags": [],
+        "bytes_nonblank": 291,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "system_disabled.cpp": {
+        "flags": [
+          "-DENABLE_FEATURE=0"
+        ],
+        "bytes_nonblank": 3014,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "system_active.cpp": {
+        "flags": [
+          "-DENABLE_FEATURE=1"
+        ],
+        "bytes_nonblank": 3046,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "pragma_only.cpp": {
+        "flags": [],
+        "bytes_nonblank": 28,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "fp_on.cpp": {
+        "flags": [
+          "-ffp-contract=on"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "fp_fast.cpp": {
+        "flags": [
+          "-ffp-contract=fast"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "comments_multi.cpp": {
+        "flags": [
+          "-fcomment-block-commands=math,steps"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "comments.cpp": {
+        "flags": [],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "macros.cpp": {
+        "flags": [],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "disabled.cpp": {
+        "flags": [
+          "-DENABLE_FEATURE=0"
+        ],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "enabled.cpp": {
+        "flags": [
+          "-DENABLE_FEATURE=1"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "type.cpp": {
+        "flags": [],
+        "bytes_nonblank": 41,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "header_only.cpp": {
+        "flags": [],
+        "bytes_nonblank": 28,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "prototype.cpp": {
+        "flags": [],
+        "bytes_nonblank": 18,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "ordinary.cpp": {
+        "flags": [],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "comment_option.cpp": {
+        "flags": [
+          "-fcomment-block-commands=threadsafety"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "fp_option.cpp": {
+        "flags": [
+          "-ffp-contract=off"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "empty_namespace.cpp": {
+        "flags": [],
+        "bytes_nonblank": 18,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "constraint.cpp": {
+        "flags": [],
+        "bytes_nonblank": 29,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "template.cpp": {
+        "flags": [],
+        "bytes_nonblank": 40,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      }
+    },
+    "off": {
+      "blank.c": {
+        "flags": [],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "system_only.c": {
+        "flags": [],
+        "bytes_nonblank": 312,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "system_disabled.c": {
+        "flags": [
+          "-DENABLE_FEATURE=0"
+        ],
+        "bytes_nonblank": 3014,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "system_active.c": {
+        "flags": [
+          "-DENABLE_FEATURE=1"
+        ],
+        "bytes_nonblank": 3046,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "pragma_only.c": {
+        "flags": [],
+        "bytes_nonblank": 28,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "fp_on.c": {
+        "flags": [
+          "-ffp-contract=on"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "fp_fast.c": {
+        "flags": [
+          "-ffp-contract=fast"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "comments_multi.c": {
+        "flags": [
+          "-fcomment-block-commands=math,steps"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "comments.c": {
+        "flags": [],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "macros.c": {
+        "flags": [],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "disabled.c": {
+        "flags": [
+          "-DENABLE_FEATURE=0"
+        ],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "enabled.c": {
+        "flags": [
+          "-DENABLE_FEATURE=1"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "type.c": {
+        "flags": [],
+        "bytes_nonblank": 41,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "header_only.c": {
+        "flags": [],
+        "bytes_nonblank": 28,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "prototype.c": {
+        "flags": [],
+        "bytes_nonblank": 18,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "ordinary.c": {
+        "flags": [],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "comment_option.c": {
+        "flags": [
+          "-fcomment-block-commands=threadsafety"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "fp_option.c": {
+        "flags": [
+          "-ffp-contract=off"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "constraint.c": {
+        "flags": [],
+        "bytes_nonblank": 41,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "enum.c": {
+        "flags": [],
+        "bytes_nonblank": 26,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "tag.c": {
+        "flags": [],
+        "bytes_nonblank": 18,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "blank.cpp": {
+        "flags": [],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "system_only.cpp": {
+        "flags": [],
+        "bytes_nonblank": 291,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "system_disabled.cpp": {
+        "flags": [
+          "-DENABLE_FEATURE=0"
+        ],
+        "bytes_nonblank": 3014,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "system_active.cpp": {
+        "flags": [
+          "-DENABLE_FEATURE=1"
+        ],
+        "bytes_nonblank": 3046,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "pragma_only.cpp": {
+        "flags": [],
+        "bytes_nonblank": 28,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "fp_on.cpp": {
+        "flags": [
+          "-ffp-contract=on"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "fp_fast.cpp": {
+        "flags": [
+          "-ffp-contract=fast"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "comments_multi.cpp": {
+        "flags": [
+          "-fcomment-block-commands=math,steps"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "comments.cpp": {
+        "flags": [],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "macros.cpp": {
+        "flags": [],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "disabled.cpp": {
+        "flags": [
+          "-DENABLE_FEATURE=0"
+        ],
+        "bytes_nonblank": 0,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "enabled.cpp": {
+        "flags": [
+          "-DENABLE_FEATURE=1"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "type.cpp": {
+        "flags": [],
+        "bytes_nonblank": 41,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "header_only.cpp": {
+        "flags": [],
+        "bytes_nonblank": 28,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "prototype.cpp": {
+        "flags": [],
+        "bytes_nonblank": 18,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "ordinary.cpp": {
+        "flags": [],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "comment_option.cpp": {
+        "flags": [
+          "-fcomment-block-commands=threadsafety"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "fp_option.cpp": {
+        "flags": [
+          "-ffp-contract=off"
+        ],
+        "bytes_nonblank": 30,
+        "expected_selected": true,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 1,
+        "error": null,
+        "passed": true
+      },
+      "empty_namespace.cpp": {
+        "flags": [],
+        "bytes_nonblank": 18,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "constraint.cpp": {
+        "flags": [],
+        "bytes_nonblank": 29,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      },
+      "template.cpp": {
+        "flags": [],
+        "bytes_nonblank": 40,
+        "expected_selected": false,
+        "status": "no_syntax_errors",
+        "exported": true,
+        "diagnostics": {},
+        "syntax": 0,
+        "actual_selected": 0,
+        "error": null,
+        "passed": true
+      }
+    }
+  },
+  "engine_files": {
+    "control": {
+      "src/engine/parser/c-family/compiler-export-options.ts": "48073901b6904b408731eca2f64c2ef15880abeac9426c7bf027bf10ef3ec568",
+      "native/clang-extractor/selection.cpp": "b4388244fb1c6bfc2ac32fa976bf5986ed6b3943295f177efdf0dc0bfc77ade2",
+      "native/clang-extractor/build/yasa-clang-extractor": "e488fd87d3bd840bc21674c93a2adfa6fb336827b507ea1ccb04cb397ad7e638"
+    },
+    "candidate": {
+      "src/engine/parser/c-family/compiler-export-options.ts": "2f3427d3d4040d77a7654d353aa5e2f85547bf0d9411cad3a854a038bfa4f6d9",
+      "native/clang-extractor/selection.cpp": "21759a673ed30da16097d5363e2ac47774d583e11a6bc2f0ce21aa8e8ba39286",
+      "native/clang-extractor/build/yasa-clang-extractor": "4ffaa7a677eb6f1c1071881f3a554f1faf229e34e966fc98de01adbf43380fe0"
+    }
+  },
+  "patch_sha256": "53de9abaf20e16b35f054ec910d3691ad449928f3b280c4ae48c29c7e6ceaac1",
+  "repeat_box2d_unit_sha256": {
+    "control": "b76677423be7751175e8227f6bd9520ba86bd22a8fe37b4d46143e134ab03e63",
+    "candidate": "dea25b2e5aabafffd21c77f4be02998cf901c05cb3ab2f5937d6090dae475a13"
+  }
+}

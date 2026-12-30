@@ -1,0 +1,1084 @@
+{
+  "baseline": "906c7a83d9d86c63c96412b69767f89b6cb47a0d",
+  "integration": "9c8d2f76c10072c70fa8cf28c09727a354eabdb3",
+  "source_versions": {
+    "base": "188c18f03bf9cc3253440cda140b27e4e176315b691804fc989e11147e93c13d",
+    "c1": "a445c2b1b5dd69ef05db486f64ac7b2719771db1d37713ccf2157b54020f2787",
+    "r1": "14353773e1c666d71141722aebfb71d30494a5b33f94474e40fb28b1aec1c3b3",
+    "r2": "fb910c5a76785a6cf5389018c123f85249f3853808290754f21b69492d35ab3b",
+    "r3": "ba1b6a1164da7c7e2ce7a1e5bb5fb0002499f2363a3df42101f5866491425998",
+    "r4": "f09c4702c39721c3a1282277b69717188f973f7ae0b8d755fccc58eeb5972c2a",
+    "r5": "7eafc76d7dfefdd6543b4b5e701ded82937951069c8588eed13a4becc5dc7221",
+    "r6a": "867240fe94ad36c8b2c1bd803ee3df9357021f8e79d636b3d786c0114b95ad3a",
+    "r6": "1578b06947765afd0834fb99a543606469e9323d3cbbe79ec56a6315f321cd65",
+    "r7": "65170073b6fd2b42082a26277027bdd8c277247908f2b571f1eda9ce68db8aa8",
+    "r8": "2966cbd956e3f34d697390993b5a8372d4ac132f0b84d463da879d4e01ca6998"
+  },
+  "patches": {
+    "c1": "56a31d9f157577959b61d854ea2423938aa75bf7ba0fa60b6df1dbb2cb94cfff",
+    "r1": "ae0de16e9ba298a3a2f79206c68e911d339fe6e1de5127709fa32e23f34a3b33",
+    "r2": "cba9be20d9c86ab6f4bf88a62b3aa2af1853443c5518edfc8253860cf71e3478",
+    "r3": "c98ae7f9e76e01ff6a9df7f7f76241b508955a252d5613af7666ec8333c25c3d",
+    "r4": "ee46335bb07700898c4191a517bdfe328fec95184b577e55b7ea2ce466b0dde0",
+    "r5": "da3baf06e437c083a708d7cfb81e48d3c928453c5db27adb3444094505609754",
+    "r6a": "cc309fd1a686cae82bd143de464a6c2231fac4c0a3d16e0e1c76ce7b7069ba90",
+    "r6": "e8f0c54d5be2c4f31477a67f7c0c2d01f84ed476570f2ee9a7cb190f6b0e434e",
+    "r7": "7c925c2408b8c7dc82281164d5146d0cc05a353e24139059404bebd8953f5093",
+    "r8": "753ffc365f7e20914510eb40d3075d5220018ec55a1cf903814d926516af9617"
+  },
+  "toolchain": {
+    "clang": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+    "clang++": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+    "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "g++": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "node": "v22.22.1",
+    "python3": "Python 3.14.4"
+  },
+  "strata": {
+    "fixed-development": {
+      "both": {
+        "before": {
+          "programs": 92,
+          "sites": 517,
+          "matched": 274,
+          "wrong": 243,
+          "unresolved": 28,
+          "all_matched": 13,
+          "complete": 46,
+          "complete_wrong": 35
+        },
+        "after": {
+          "programs": 92,
+          "sites": 517,
+          "matched": 517,
+          "wrong": 0,
+          "unresolved": 0,
+          "all_matched": 92,
+          "complete": 92,
+          "complete_wrong": 0
+        }
+      },
+      "c": {
+        "before": {
+          "programs": 20,
+          "sites": 121,
+          "matched": 87,
+          "wrong": 34,
+          "unresolved": 11,
+          "all_matched": 7,
+          "complete": 20,
+          "complete_wrong": 13
+        },
+        "after": {
+          "programs": 20,
+          "sites": 121,
+          "matched": 121,
+          "wrong": 0,
+          "unresolved": 0,
+          "all_matched": 20,
+          "complete": 20,
+          "complete_wrong": 0
+        }
+      },
+      "cpp": {
+        "before": {
+          "programs": 72,
+          "sites": 396,
+          "matched": 187,
+          "wrong": 209,
+          "unresolved": 17,
+          "all_matched": 6,
+          "complete": 26,
+          "complete_wrong": 22
+        },
+        "after": {
+          "programs": 72,
+          "sites": 396,
+          "matched": 396,
+          "wrong": 0,
+          "unresolved": 0,
+          "all_matched": 72,
+          "complete": 72,
+          "complete_wrong": 0
+        }
+      }
+    },
+    "fixed-transfer": {
+      "both": {
+        "before": {
+          "programs": 18,
+          "sites": 129,
+          "matched": 45,
+          "wrong": 84,
+          "unresolved": 31,
+          "all_matched": 0,
+          "complete": 13,
+          "complete_wrong": 13
+        },
+        "after": {
+          "programs": 18,
+          "sites": 129,
+          "matched": 129,
+          "wrong": 0,
+          "unresolved": 0,
+          "all_matched": 18,
+          "complete": 18,
+          "complete_wrong": 0
+        }
+      },
+      "c": {
+        "before": {
+          "programs": 6,
+          "sites": 43,
+          "matched": 14,
+          "wrong": 29,
+          "unresolved": 11,
+          "all_matched": 0,
+          "complete": 6,
+          "complete_wrong": 6
+        },
+        "after": {
+          "programs": 6,
+          "sites": 43,
+          "matched": 43,
+          "wrong": 0,
+          "unresolved": 0,
+          "all_matched": 6,
+          "complete": 6,
+          "complete_wrong": 0
+        }
+      },
+      "cpp": {
+        "before": {
+          "programs": 12,
+          "sites": 86,
+          "matched": 31,
+          "wrong": 55,
+          "unresolved": 20,
+          "all_matched": 0,
+          "complete": 7,
+          "complete_wrong": 7
+        },
+        "after": {
+          "programs": 12,
+          "sites": 86,
+          "matched": 86,
+          "wrong": 0,
+          "unresolved": 0,
+          "all_matched": 12,
+          "complete": 12,
+          "complete_wrong": 0
+        }
+      }
+    },
+    "fixed-all": {
+      "both": {
+        "before": {
+          "programs": 110,
+          "sites": 646,
+          "matched": 319,
+          "wrong": 327,
+          "unresolved": 59,
+          "all_matched": 13,
+          "complete": 59,
+          "complete_wrong": 48
+        },
+        "after": {
+          "programs": 110,
+          "sites": 646,
+          "matched": 646,
+          "wrong": 0,
+          "unresolved": 0,
+          "all_matched": 110,
+          "complete": 110,
+          "complete_wrong": 0
+        }
+      },
+      "c": {
+        "before": {
+          "programs": 26,
+          "sites": 164,
+          "matched": 101,
+          "wrong": 63,
+          "unresolved": 22,
+          "all_matched": 7,
+          "complete": 26,
+          "complete_wrong": 19
+        },
+        "after": {
+          "programs": 26,
+          "sites": 164,
+          "matched": 164,
+          "wrong": 0,
+          "unresolved": 0,
+          "all_matched": 26,
+          "complete": 26,
+          "complete_wrong": 0
+        }
+      },
+      "cpp": {
+        "before": {
+          "programs": 84,
+          "sites": 482,
+          "matched": 218,
+          "wrong": 264,
+          "unresolved": 37,
+          "all_matched": 6,
+          "complete": 33,
+          "complete_wrong": 29
+        },
+        "after": {
+          "programs": 84,
+          "sites": 482,
+          "matched": 482,
+          "wrong": 0,
+          "unresolved": 0,
+          "all_matched": 84,
+          "complete": 84,
+          "complete_wrong": 0
+        }
+      }
+    },
+    "two-input": {
+      "both": {
+        "before": {
+          "programs": 27,
+          "sites": 96,
+          "matched": 50,
+          "wrong": 46,
+          "unresolved": 0,
+          "all_matched": 3,
+          "complete": 21,
+          "complete_wrong": 18
+        },
+        "after": {
+          "programs": 27,
+          "sites": 96,
+          "matched": 96,
+          "wrong": 0,
+          "unresolved": 0,
+          "all_matched": 27,
+          "complete": 27,
+          "complete_wrong": 0
+        }
+      },
+      "c": {
+        "before": {
+          "programs": 0,
+          "sites": 0,
+          "matched": 0,
+          "wrong": 0,
+          "unresolved": 0,
+          "all_matched": 0,
+          "complete": 0,
+          "complete_wrong": 0
+        },
+        "after": {
+          "programs": 0,
+          "sites": 0,
+          "matched": 0,
+          "wrong": 0,
+          "unresolved": 0,
+          "all_matched": 0,
+          "complete": 0,
+          "complete_wrong": 0
+        }
+      },
+      "cpp": {
+        "before": {
+          "programs": 27,
+          "sites": 96,
+          "matched": 50,
+          "wrong": 46,
+          "unresolved": 0,
+          "all_matched": 3,
+          "complete": 21,
+          "complete_wrong": 18
+        },
+        "after": {
+          "programs": 27,
+          "sites": 96,
+          "matched": 96,
+          "wrong": 0,
+          "unresolved": 0,
+          "all_matched": 27,
+          "complete": 27,
+          "complete_wrong": 0
+        }
+      }
+    },
+    "all": {
+      "both": {
+        "before": {
+          "programs": 137,
+          "sites": 742,
+          "matched": 369,
+          "wrong": 373,
+          "unresolved": 59,
+          "all_matched": 16,
+          "complete": 80,
+          "complete_wrong": 66
+        },
+        "after": {
+          "programs": 137,
+          "sites": 742,
+          "matched": 742,
+          "wrong": 0,
+          "unresolved": 0,
+          "all_matched": 137,
+          "complete": 137,
+          "complete_wrong": 0
+        }
+      },
+      "c": {
+        "before": {
+          "programs": 26,
+          "sites": 164,
+          "matched": 101,
+          "wrong": 63,
+          "unresolved": 22,
+          "all_matched": 7,
+          "complete": 26,
+          "complete_wrong": 19
+        },
+        "after": {
+          "programs": 26,
+          "sites": 164,
+          "matched": 164,
+          "wrong": 0,
+          "unresolved": 0,
+          "all_matched": 26,
+          "complete": 26,
+          "complete_wrong": 0
+        }
+      },
+      "cpp": {
+        "before": {
+          "programs": 111,
+          "sites": 578,
+          "matched": 268,
+          "wrong": 310,
+          "unresolved": 37,
+          "all_matched": 9,
+          "complete": 54,
+          "complete_wrong": 47
+        },
+        "after": {
+          "programs": 111,
+          "sites": 578,
+          "matched": 578,
+          "wrong": 0,
+          "unresolved": 0,
+          "all_matched": 111,
+          "complete": 111,
+          "complete_wrong": 0
+        }
+      }
+    }
+  },
+  "batches": {
+    "pre": {
+      "stage": "base",
+      "group": "dev",
+      "programs": 20,
+      "sites": 150,
+      "matched": 92,
+      "wrong": 58,
+      "unresolved": 0,
+      "all_matched": 9,
+      "complete": 11,
+      "complete_wrong": 3
+    },
+    "var0": {
+      "stage": "base",
+      "group": "var",
+      "programs": 24,
+      "sites": 124,
+      "matched": 72,
+      "wrong": 52,
+      "unresolved": 2,
+      "all_matched": 2,
+      "complete": 15,
+      "complete_wrong": 13
+    },
+    "check0": {
+      "stage": "base",
+      "group": "check",
+      "programs": 16,
+      "sites": 101,
+      "matched": 58,
+      "wrong": 43,
+      "unresolved": 6,
+      "all_matched": 1,
+      "complete": 4,
+      "complete_wrong": 4
+    },
+    "edge0": {
+      "stage": "base",
+      "group": "edge",
+      "programs": 18,
+      "sites": 91,
+      "matched": 29,
+      "wrong": 62,
+      "unresolved": 15,
+      "all_matched": 0,
+      "complete": 11,
+      "complete_wrong": 11
+    },
+    "guard0": {
+      "stage": "base",
+      "group": "guard",
+      "programs": 14,
+      "sites": 51,
+      "matched": 23,
+      "wrong": 28,
+      "unresolved": 5,
+      "all_matched": 1,
+      "complete": 5,
+      "complete_wrong": 4
+    },
+    "paths0": {
+      "stage": "base",
+      "group": "paths",
+      "programs": 12,
+      "sites": 36,
+      "matched": 14,
+      "wrong": 22,
+      "unresolved": 0,
+      "all_matched": 0,
+      "complete": 6,
+      "complete_wrong": 6
+    },
+    "aliases0": {
+      "stage": "base",
+      "group": "aliases",
+      "programs": 15,
+      "sites": 60,
+      "matched": 36,
+      "wrong": 24,
+      "unresolved": 0,
+      "all_matched": 3,
+      "complete": 15,
+      "complete_wrong": 12
+    },
+    "reserve0": {
+      "stage": "base",
+      "group": "reserve",
+      "programs": 18,
+      "sites": 129,
+      "matched": 45,
+      "wrong": 84,
+      "unresolved": 31,
+      "all_matched": 0,
+      "complete": 13,
+      "complete_wrong": 13
+    },
+    "c1": {
+      "stage": "c1",
+      "group": "dev",
+      "programs": 8,
+      "sites": 63,
+      "matched": 63,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 8,
+      "complete": 8,
+      "complete_wrong": 0
+    },
+    "r1": {
+      "stage": "r1",
+      "group": "dev",
+      "programs": 20,
+      "sites": 150,
+      "matched": 150,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 20,
+      "complete": 20,
+      "complete_wrong": 0
+    },
+    "var1": {
+      "stage": "r1",
+      "group": "var",
+      "programs": 24,
+      "sites": 124,
+      "matched": 107,
+      "wrong": 17,
+      "unresolved": 1,
+      "all_matched": 15,
+      "complete": 23,
+      "complete_wrong": 8
+    },
+    "var2": {
+      "stage": "r2",
+      "group": "var",
+      "programs": 24,
+      "sites": 124,
+      "matched": 119,
+      "wrong": 5,
+      "unresolved": 1,
+      "all_matched": 21,
+      "complete": 24,
+      "complete_wrong": 3
+    },
+    "var3check": {
+      "stage": "r3",
+      "group": "var",
+      "programs": 3,
+      "sites": 18,
+      "matched": 18,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 3,
+      "complete": 3,
+      "complete_wrong": 0
+    },
+    "var3": {
+      "stage": "r3",
+      "group": "var",
+      "programs": 24,
+      "sites": 124,
+      "matched": 124,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 24,
+      "complete": 24,
+      "complete_wrong": 0
+    },
+    "r3": {
+      "stage": "r3",
+      "group": "dev",
+      "programs": 20,
+      "sites": 150,
+      "matched": 150,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 20,
+      "complete": 20,
+      "complete_wrong": 0
+    },
+    "check3": {
+      "stage": "r3",
+      "group": "check",
+      "programs": 16,
+      "sites": 101,
+      "matched": 97,
+      "wrong": 4,
+      "unresolved": 0,
+      "all_matched": 12,
+      "complete": 15,
+      "complete_wrong": 4
+    },
+    "check4": {
+      "stage": "r4",
+      "group": "check",
+      "programs": 16,
+      "sites": 101,
+      "matched": 101,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 16,
+      "complete": 16,
+      "complete_wrong": 0
+    },
+    "edge5": {
+      "stage": "r5",
+      "group": "edge",
+      "programs": 18,
+      "sites": 91,
+      "matched": 86,
+      "wrong": 5,
+      "unresolved": 1,
+      "all_matched": 15,
+      "complete": 18,
+      "complete_wrong": 3
+    },
+    "edge6a": {
+      "stage": "r6a",
+      "group": "edge",
+      "programs": 3,
+      "sites": 10,
+      "matched": 10,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 3,
+      "complete": 3,
+      "complete_wrong": 0
+    },
+    "guard6a": {
+      "stage": "r6a",
+      "group": "guard",
+      "programs": 14,
+      "sites": 51,
+      "matched": 45,
+      "wrong": 6,
+      "unresolved": 0,
+      "all_matched": 8,
+      "complete": 14,
+      "complete_wrong": 6
+    },
+    "guard6": {
+      "stage": "r6",
+      "group": "guard",
+      "programs": 14,
+      "sites": 51,
+      "matched": 51,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 14,
+      "complete": 14,
+      "complete_wrong": 0
+    },
+    "edge6": {
+      "stage": "r6",
+      "group": "edge",
+      "programs": 18,
+      "sites": 91,
+      "matched": 91,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 18,
+      "complete": 18,
+      "complete_wrong": 0
+    },
+    "paths6": {
+      "stage": "r6",
+      "group": "paths",
+      "programs": 12,
+      "sites": 36,
+      "matched": 14,
+      "wrong": 22,
+      "unresolved": 0,
+      "all_matched": 0,
+      "complete": 12,
+      "complete_wrong": 12
+    },
+    "paths7": {
+      "stage": "r7",
+      "group": "paths",
+      "programs": 12,
+      "sites": 36,
+      "matched": 36,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 12,
+      "complete": 12,
+      "complete_wrong": 0
+    },
+    "aliases7": {
+      "stage": "r7",
+      "group": "aliases",
+      "programs": 15,
+      "sites": 60,
+      "matched": 42,
+      "wrong": 18,
+      "unresolved": 0,
+      "all_matched": 3,
+      "complete": 15,
+      "complete_wrong": 12
+    },
+    "paths8": {
+      "stage": "r8",
+      "group": "paths",
+      "programs": 12,
+      "sites": 36,
+      "matched": 36,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 12,
+      "complete": 12,
+      "complete_wrong": 0
+    },
+    "aliases8": {
+      "stage": "r8",
+      "group": "aliases",
+      "programs": 15,
+      "sites": 60,
+      "matched": 60,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 15,
+      "complete": 15,
+      "complete_wrong": 0
+    },
+    "reserve8": {
+      "stage": "r8",
+      "group": "reserve",
+      "programs": 18,
+      "sites": 129,
+      "matched": 129,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 18,
+      "complete": 18,
+      "complete_wrong": 0
+    },
+    "final-auto-dev": {
+      "stage": "r8",
+      "group": "dev",
+      "programs": 20,
+      "sites": 150,
+      "matched": 150,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 20,
+      "complete": 20,
+      "complete_wrong": 0
+    },
+    "final-off-dev": {
+      "stage": "r8",
+      "group": "dev",
+      "programs": 20,
+      "sites": 150,
+      "matched": 150,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 20,
+      "complete": 20,
+      "complete_wrong": 0
+    },
+    "final-auto-var": {
+      "stage": "r8",
+      "group": "var",
+      "programs": 24,
+      "sites": 124,
+      "matched": 124,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 24,
+      "complete": 24,
+      "complete_wrong": 0
+    },
+    "final-off-var": {
+      "stage": "r8",
+      "group": "var",
+      "programs": 24,
+      "sites": 124,
+      "matched": 124,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 24,
+      "complete": 24,
+      "complete_wrong": 0
+    },
+    "final-auto-check": {
+      "stage": "r8",
+      "group": "check",
+      "programs": 16,
+      "sites": 101,
+      "matched": 101,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 16,
+      "complete": 16,
+      "complete_wrong": 0
+    },
+    "final-off-check": {
+      "stage": "r8",
+      "group": "check",
+      "programs": 16,
+      "sites": 101,
+      "matched": 101,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 16,
+      "complete": 16,
+      "complete_wrong": 0
+    },
+    "final-auto-edge": {
+      "stage": "r8",
+      "group": "edge",
+      "programs": 18,
+      "sites": 91,
+      "matched": 91,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 18,
+      "complete": 18,
+      "complete_wrong": 0
+    },
+    "final-off-edge": {
+      "stage": "r8",
+      "group": "edge",
+      "programs": 18,
+      "sites": 91,
+      "matched": 91,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 18,
+      "complete": 18,
+      "complete_wrong": 0
+    },
+    "final-auto-guard": {
+      "stage": "r8",
+      "group": "guard",
+      "programs": 14,
+      "sites": 51,
+      "matched": 51,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 14,
+      "complete": 14,
+      "complete_wrong": 0
+    },
+    "final-off-guard": {
+      "stage": "r8",
+      "group": "guard",
+      "programs": 14,
+      "sites": 51,
+      "matched": 51,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 14,
+      "complete": 14,
+      "complete_wrong": 0
+    },
+    "final-auto-paths": {
+      "stage": "r8",
+      "group": "paths",
+      "programs": 12,
+      "sites": 36,
+      "matched": 36,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 12,
+      "complete": 12,
+      "complete_wrong": 0
+    },
+    "final-off-paths": {
+      "stage": "r8",
+      "group": "paths",
+      "programs": 12,
+      "sites": 36,
+      "matched": 36,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 12,
+      "complete": 12,
+      "complete_wrong": 0
+    },
+    "final-auto-aliases": {
+      "stage": "r8",
+      "group": "aliases",
+      "programs": 15,
+      "sites": 60,
+      "matched": 60,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 15,
+      "complete": 15,
+      "complete_wrong": 0
+    },
+    "final-off-aliases": {
+      "stage": "r8",
+      "group": "aliases",
+      "programs": 15,
+      "sites": 60,
+      "matched": 60,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 15,
+      "complete": 15,
+      "complete_wrong": 0
+    },
+    "final-auto-reserve": {
+      "stage": "r8",
+      "group": "reserve",
+      "programs": 18,
+      "sites": 129,
+      "matched": 129,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 18,
+      "complete": 18,
+      "complete_wrong": 0
+    },
+    "final-off-reserve": {
+      "stage": "r8",
+      "group": "reserve",
+      "programs": 18,
+      "sites": 129,
+      "matched": 129,
+      "wrong": 0,
+      "unresolved": 0,
+      "all_matched": 18,
+      "complete": 18,
+      "complete_wrong": 0
+    }
+  },
+  "control_pairs": 274,
+  "rejected_controls": 30,
+  "dumps": {
+    "auto": {
+      "pairs": 137,
+      "facts": 1111
+    },
+    "off": {
+      "pairs": 137,
+      "facts": 1111
+    }
+  },
+  "real": {
+    "projects": [
+      {
+        "project": "deflate",
+        "c": 11,
+        "cpp": 0,
+        "units": 11,
+        "partial": 0,
+        "syntax": 0,
+        "strict": true,
+        "conversion": 0,
+        "fallback": 0,
+        "witnesses": 1,
+        "reviewed": 0,
+        "pending": {}
+      },
+      {
+        "project": "qhull",
+        "c": 17,
+        "cpp": 21,
+        "units": 38,
+        "partial": 20,
+        "syntax": 0,
+        "strict": false,
+        "conversion": 2466,
+        "fallback": 0,
+        "witnesses": 2,
+        "reviewed": 8,
+        "pending": {}
+      },
+      {
+        "project": "flac",
+        "c": 29,
+        "cpp": 3,
+        "units": 32,
+        "partial": 3,
+        "syntax": 0,
+        "strict": false,
+        "conversion": 117,
+        "fallback": 0,
+        "witnesses": 4,
+        "reviewed": 0,
+        "pending": {}
+      },
+      {
+        "project": "glog",
+        "c": 0,
+        "cpp": 10,
+        "units": 10,
+        "partial": 8,
+        "syntax": 0,
+        "strict": false,
+        "conversion": 144,
+        "fallback": 0,
+        "witnesses": 2,
+        "reviewed": 7,
+        "pending": {}
+      },
+      {
+        "project": "pugixml",
+        "c": 0,
+        "cpp": 1,
+        "units": 1,
+        "partial": 1,
+        "syntax": 0,
+        "strict": false,
+        "conversion": 144,
+        "fallback": 0,
+        "witnesses": 1,
+        "reviewed": 0,
+        "pending": {}
+      },
+      {
+        "project": "opensubdiv",
+        "c": 0,
+        "cpp": 47,
+        "units": 47,
+        "partial": 43,
+        "syntax": 0,
+        "strict": false,
+        "conversion": 5890,
+        "fallback": 0,
+        "witnesses": 4,
+        "reviewed": 0,
+        "pending": {
+          "dependent_assignment_target": {
+            "units": 5,
+            "lines": 183,
+            "occurrences": 744
+          }
+        }
+      },
+      {
+        "project": "leptonica",
+        "c": 182,
+        "cpp": 0,
+        "units": 182,
+        "partial": 0,
+        "syntax": 0,
+        "strict": true,
+        "conversion": 0,
+        "fallback": 0,
+        "witnesses": 1,
+        "reviewed": 0,
+        "pending": {}
+      },
+      {
+        "project": "exr",
+        "c": 33,
+        "cpp": 102,
+        "units": 135,
+        "partial": 78,
+        "syntax": 0,
+        "strict": false,
+        "conversion": 9024,
+        "fallback": 2,
+        "witnesses": 2,
+        "reviewed": 0,
+        "pending": {
+          "assignment_location_semantics": {
+            "units": 8,
+            "lines": 17,
+            "occurrences": 17
+          }
+        }
+      },
+      {
+        "project": "mesh",
+        "c": 0,
+        "cpp": 16,
+        "units": 16,
+        "partial": 16,
+        "syntax": 0,
+        "strict": false,
+        "conversion": 1942,
+        "fallback": 0,
+        "witnesses": 2,
+        "reviewed": 0,
+        "pending": {}
+      }
+    ],
+    "totals": {
+      "units": 472,
+      "c": 272,
+      "cpp": 200,
+      "syntax": 0,
+      "conversion": 19727,
+      "partial": 169,
+      "fallback": 2,
+      "reviewed": 15,
+      "witnesses": 19,
+      "strict": 2
+    },
+    "interrupted": 125
+  },
+  "legacy": {
+    "programs": 303,
+    "executions": 1818,
+    "tests": {
+      "parser8": 433,
+      "analyzer8": 276
+    }
+  }
+}

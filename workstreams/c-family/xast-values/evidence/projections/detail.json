@@ -1,0 +1,235 @@
+{
+  "scope": "Selected fields only, not evaluation of the functions.",
+  "grouped_typed_equal": 1600,
+  "anonymous_shape_equal": 1600,
+  "anonymous_before_renaming_equal": 1586,
+  "anonymous_after_renaming_equal": 1600,
+  "canonical_typed_sha256": "1b58683dcc3ec1dd7d97c793a4f12c6c687e5b973a5268a9a2ae84f0d911f521",
+  "same_canonical_typed_pairs": [
+    "cx_virt_ref",
+    "cx_virt_select",
+    "cx_inherit_hide",
+    "cx_inherit_type",
+    "cx_lambda_template",
+    "cx_spec_full",
+    "cx_spec_partial",
+    "cx_spec_function",
+    "cx_spec_default",
+    "cx_tmpl_if",
+    "cx_tmpl_index",
+    "cx_tmpl_struct",
+    "cx_tmpl_member",
+    "cx_dep_typename",
+    "cx_dep_template",
+    "cx_sfinae_cv",
+    "cx_pp_template",
+    "cx_scope_names",
+    "cx_scope_global",
+    "cx_rec_template",
+    "cx_state_template",
+    "ce_aligned_off"
+  ],
+  "renamings": {
+    "cx_bind_array.a": {
+      "<binding.object.3>": "<binding.object.1>"
+    },
+    "cx_bind_array.b": {
+      "<binding.object.4>": "<binding.object.1>"
+    },
+    "cx_bind_pair.b": {
+      "<binding.object.2>": "<binding.object.1>"
+    },
+    "cx_bind_record.a": {
+      "<binding.object.5>": "<binding.object.1>"
+    },
+    "cx_bind_record.b": {
+      "<binding.object.6>": "<binding.object.1>"
+    },
+    "cx_fields_binding.b": {
+      "<binding.object.2>": "<binding.object.1>"
+    },
+    "cx_iter_pair.b": {
+      "<binding.object.2>": "<binding.object.1>"
+    },
+    "cx_tuple_alias.a": {
+      "<binding.object.3>": "<binding.object.1>"
+    },
+    "cx_tuple_alias.b": {
+      "<binding.object.4>": "<binding.object.1>"
+    },
+    "cx_tuple_const.a": {
+      "<binding.object.5>": "<binding.object.1>"
+    },
+    "cx_tuple_const.b": {
+      "<binding.object.6>": "<binding.object.1>"
+    },
+    "cx_tuple_judge.b": {
+      "<binding.object.2>": "<binding.object.1>"
+    },
+    "cx_tuple_rvalue.a": {
+      "<binding.object.7>": "<binding.object.1>"
+    },
+    "cx_tuple_rvalue.b": {
+      "<binding.object.8>": "<binding.object.1>"
+    }
+  },
+  "grouped_hints": {
+    "cx_virt_ref": {
+      "field": "clangQualifiedMethod",
+      "left": [
+        "anonymous_namespace::Rule"
+      ],
+      "right": []
+    },
+    "cx_virt_select": {
+      "field": "clangQualifiedMethod",
+      "left": [
+        "anonymous_namespace::Rule"
+      ],
+      "right": []
+    },
+    "cx_inherit_hide": {
+      "field": "clangDeclarationId",
+      "names": [
+        "tag"
+      ]
+    },
+    "cx_inherit_type": {
+      "field": "typeArguments",
+      "left": [
+        [
+          "Root"
+        ],
+        [
+          "Right"
+        ]
+      ],
+      "right": [
+        [
+          "Root"
+        ],
+        [
+          "Both"
+        ]
+      ]
+    },
+    "cx_lambda_template": {
+      "field": "clangDeclarationId",
+      "names": [
+        "I",
+        "operator()"
+      ]
+    },
+    "cx_spec_full": {
+      "field": "clangDeclarationId",
+      "names": [
+        "run"
+      ]
+    },
+    "cx_spec_partial": {
+      "field": "clangDeclarationId",
+      "names": [
+        "run"
+      ]
+    },
+    "cx_spec_function": {
+      "field": "clangDeclarationId",
+      "names": [
+        "extract"
+      ]
+    },
+    "cx_spec_default": {
+      "field": "clangDeclarationId",
+      "names": [
+        "pick"
+      ]
+    },
+    "cx_tmpl_if": {
+      "field": "clangDeclarationId",
+      "names": [
+        "field"
+      ]
+    },
+    "cx_tmpl_index": {
+      "field": "clangDeclarationId",
+      "names": [
+        "at"
+      ]
+    },
+    "cx_tmpl_struct": {
+      "field": "clangDeclarationId",
+      "names": [
+        "by_object"
+      ]
+    },
+    "cx_tmpl_member": {
+      "field": "clangDeclarationId",
+      "names": [
+        "read"
+      ]
+    },
+    "cx_dep_typename": {
+      "field": "clangDeclarationId",
+      "names": [
+        "via_type"
+      ]
+    },
+    "cx_dep_template": {
+      "field": "clangDeclarationId",
+      "names": [
+        "via_member"
+      ]
+    },
+    "cx_sfinae_cv": {
+      "field": "clangDeclarationId",
+      "names": [
+        "tag"
+      ]
+    },
+    "cx_pp_template": {
+      "field": "clangDeclarationId",
+      "names": [
+        "at"
+      ]
+    },
+    "cx_scope_names": {
+      "field": "clangDeclarationId",
+      "names": [
+        "value"
+      ]
+    },
+    "cx_scope_global": {
+      "field": "clangDeclarationId",
+      "names": [
+        "n"
+      ]
+    },
+    "cx_rec_template": {
+      "field": "clangDeclarationId",
+      "names": [
+        "repeat"
+      ]
+    },
+    "cx_state_template": {
+      "field": "clangDeclarationId",
+      "names": [
+        "slot"
+      ]
+    },
+    "ce_aligned_off": {
+      "field": "clangOffsetOf",
+      "left": [
+        "__builtin_offsetof(Aligned, payload)"
+      ],
+      "right": [
+        "__builtin_offsetof(Aligned, extra)"
+      ]
+    }
+  },
+  "hint_counts": {
+    "clangQualifiedMethod": 2,
+    "clangDeclarationId": 18,
+    "typeArguments": 1,
+    "clangOffsetOf": 1
+  }
+}

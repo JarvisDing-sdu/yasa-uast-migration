@@ -1,0 +1,10 @@
+
+
+  experimental Clang AST to UAST
+    ✓ binds array ownership and forwarding operators only with a proven unshifted raw index (1158ms)
+    ✓ binds a scalar std::array and a forwarding subscript to the same initialized elements (656ms)
+    ✓ models real standard vector references while preserving proxy and custom subscript calls (1483ms)
+    ✓ binds only proven indexed storage to the selected overload, including a later definition (449ms)
+
+
+  4 passing (5s)

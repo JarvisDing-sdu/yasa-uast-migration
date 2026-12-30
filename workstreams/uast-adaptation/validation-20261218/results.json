@@ -1,0 +1,351 @@
+{
+  "date": "2026-12-18",
+  "corpus": "development/regression, reused source archives, fresh builds",
+  "base_engine": "6c03d9159b159cfa20050565148270b98f6a458f",
+  "uast": "6f10528fa45e98312279163ffefbcd25cb128758",
+  "final_patch_sha256": "c8e422a4fb1f70dceabb22dd4f62f1cf63dd7b53a7864a0d0b6a11f85017b4d1",
+  "versions": {
+    "node": "v22.22.1",
+    "cmake": "cmake version 4.2.3",
+    "ninja": "1.13.2",
+    "python3": "Python 3.14.4",
+    "runtime/llvm-23.1.8/bin/clang": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)"
+  },
+  "projects": {
+    "libgit2": {
+      "archive": "libgit2.tar.gz",
+      "root": "libgit2-1.9.1",
+      "sha256": "14cab3014b2b7ad75970ff4548e83615f74d719afe00aa479b4a889c1e13fc00",
+      "rounds": {
+        "r1": {
+          "units": 203,
+          "verified": 203,
+          "syntax": 0,
+          "partial_units": 0,
+          "conversion_occurrences": 0,
+          "calls": 39206,
+          "definitions": 19879,
+          "batch_seconds": 21.53,
+          "strict_exit": 0,
+          "db_sha256": "5a206e0679b1ab55712385924d88b5aeb039d478b06e93ce1d7592e8aa44554f",
+          "actual_frontends": {
+            "native": 203
+          },
+          "by_reason": {},
+          "single_and_bulk_assertions": [
+            "git_libgit2_version"
+          ]
+        },
+        "r2": {
+          "units": 203,
+          "verified": 203,
+          "syntax": 0,
+          "partial_units": 0,
+          "conversion_occurrences": 0,
+          "calls": 39206,
+          "definitions": 19879,
+          "batch_seconds": 22.27,
+          "strict_exit": 0,
+          "db_sha256": "5a206e0679b1ab55712385924d88b5aeb039d478b06e93ce1d7592e8aa44554f",
+          "actual_frontends": {
+            "native": 203
+          },
+          "by_reason": {},
+          "single_and_bulk_assertions": [
+            "git_libgit2_version"
+          ]
+        }
+      },
+      "same_name_and_line_multisets": true,
+      "published_db_sha256": "9bf3d0e85192a3fb307e0a149b8446358265747f2b5bb2f39f2b5a889b3a7439"
+    },
+    "libxml2": {
+      "archive": "libxml2.tar.gz",
+      "root": "libxml2-74f3154320df8950eceae4951975cc9dfc3a254d",
+      "sha256": "a6b1c55ac8f7b5a446129e5f269148b551e114f105ca29072293cdcaf7c2d36e",
+      "rounds": {
+        "r1": {
+          "units": 39,
+          "verified": 39,
+          "syntax": 0,
+          "partial_units": 0,
+          "conversion_occurrences": 0,
+          "calls": 17859,
+          "definitions": 2968,
+          "batch_seconds": 6.09,
+          "strict_exit": 0,
+          "db_sha256": "9daf03bec8834ff7327981562859fb478be4fdc1bc691868dcffe377342a911d",
+          "actual_frontends": {
+            "native": 39
+          },
+          "by_reason": {},
+          "single_and_bulk_assertions": [
+            "xmlStrQEqual"
+          ]
+        },
+        "r2": {
+          "units": 39,
+          "verified": 39,
+          "syntax": 0,
+          "partial_units": 0,
+          "conversion_occurrences": 0,
+          "calls": 17859,
+          "definitions": 2968,
+          "batch_seconds": 6.28,
+          "strict_exit": 0,
+          "db_sha256": "9daf03bec8834ff7327981562859fb478be4fdc1bc691868dcffe377342a911d",
+          "actual_frontends": {
+            "native": 39
+          },
+          "by_reason": {},
+          "single_and_bulk_assertions": [
+            "xmlStrQEqual"
+          ]
+        }
+      },
+      "same_name_and_line_multisets": true,
+      "published_db_sha256": "61b8d0e8a59c897fab296cfd44eb90b275bbabfcd6e22275e8f31ab9987c9a07"
+    },
+    "leveldb": {
+      "archive": "leveldb.tar.gz",
+      "root": "leveldb-1.23",
+      "sha256": "9a37f8a6174f09bd622bc723b55881dc541cd50747cbd08831c2a82d620f6d76",
+      "rounds": {
+        "r1": {
+          "units": 39,
+          "verified": 39,
+          "syntax": 0,
+          "partial_units": 25,
+          "conversion_occurrences": 401,
+          "calls": 5289,
+          "definitions": 3568,
+          "batch_seconds": 6.58,
+          "strict_exit": 3,
+          "db_sha256": "c84d7127bfc5ae00b766edfed1cbc89c5513b3489def139e16a59995d8483268",
+          "actual_frontends": {
+            "native": 39
+          },
+          "by_reason": {
+            "cpp_baseclass_semantics": 22,
+            "base_or_delegating_constructor": 25,
+            "cpp_allocation_semantics": 96,
+            "cpp_delete_semantics": 89,
+            "cpp_virtual_dispatch": 8,
+            "dependent_name_resolution": 46,
+            "dependent_parenthesized_initialization": 22,
+            "dependent_member_resolution": 90,
+            "PackExpansionExpr": 1,
+            "assignment_location_semantics": 2
+          },
+          "single_and_bulk_assertions": [
+            "GetVarint32"
+          ]
+        },
+        "r2": {
+          "units": 39,
+          "verified": 39,
+          "syntax": 0,
+          "partial_units": 25,
+          "conversion_occurrences": 401,
+          "calls": 5289,
+          "definitions": 3568,
+          "batch_seconds": 6.44,
+          "strict_exit": 3,
+          "db_sha256": "c84d7127bfc5ae00b766edfed1cbc89c5513b3489def139e16a59995d8483268",
+          "actual_frontends": {
+            "native": 39
+          },
+          "by_reason": {
+            "cpp_baseclass_semantics": 22,
+            "base_or_delegating_constructor": 25,
+            "cpp_allocation_semantics": 96,
+            "cpp_delete_semantics": 89,
+            "cpp_virtual_dispatch": 8,
+            "dependent_name_resolution": 46,
+            "dependent_parenthesized_initialization": 22,
+            "dependent_member_resolution": 90,
+            "PackExpansionExpr": 1,
+            "assignment_location_semantics": 2
+          },
+          "single_and_bulk_assertions": [
+            "GetVarint32"
+          ]
+        }
+      },
+      "same_name_and_line_multisets": true,
+      "published_db_sha256": "170d5c70333b17bc76e93f874001613c787637b12649b3e92d0017081fb76870"
+    },
+    "re2": {
+      "archive": "re2.tar.gz",
+      "root": "re2-2022-06-01",
+      "sha256": "f89c61410a072e5cbcf8c27e3a778da7d6fd2f2b5b1445cd4f4508bee946ab0f",
+      "rounds": {
+        "r1": {
+          "units": 22,
+          "verified": 22,
+          "syntax": 0,
+          "partial_units": 18,
+          "conversion_occurrences": 1983,
+          "calls": 8549,
+          "definitions": 3836,
+          "batch_seconds": 6.15,
+          "strict_exit": 3,
+          "db_sha256": "1c1c2888412ac39d45b075e3a19d83f93b9daa33c59e9fe0ededa9a611ff81f5",
+          "actual_frontends": {
+            "native": 22
+          },
+          "by_reason": {
+            "cpp_baseclass_semantics": 226,
+            "base_or_delegating_constructor": 39,
+            "dependent_parenthesized_initialization": 187,
+            "dependent_construction": 148,
+            "dependent_member_resolution": 618,
+            "PackExpansionExpr": 55,
+            "dependent_name_resolution": 367,
+            "cpp_allocation_semantics": 142,
+            "cpp_delete_semantics": 89,
+            "assignment_location_semantics": 68,
+            "cpp_virtual_dispatch": 37,
+            "member_pointer_resolution": 1,
+            "initializer_list_object_semantics": 3,
+            "nested_switch_label_control_flow": 2,
+            "lambda_capture_semantics": 1
+          },
+          "single_and_bulk_assertions": [
+            "FullMatchN",
+            "PartialMatchN"
+          ]
+        },
+        "r2": {
+          "units": 22,
+          "verified": 22,
+          "syntax": 0,
+          "partial_units": 18,
+          "conversion_occurrences": 1933,
+          "calls": 8549,
+          "definitions": 3836,
+          "batch_seconds": 6.2,
+          "strict_exit": 3,
+          "db_sha256": "1c1c2888412ac39d45b075e3a19d83f93b9daa33c59e9fe0ededa9a611ff81f5",
+          "actual_frontends": {
+            "native": 22
+          },
+          "by_reason": {
+            "cpp_baseclass_semantics": 226,
+            "base_or_delegating_constructor": 39,
+            "dependent_parenthesized_initialization": 187,
+            "dependent_construction": 148,
+            "dependent_member_resolution": 618,
+            "PackExpansionExpr": 55,
+            "dependent_name_resolution": 367,
+            "cpp_allocation_semantics": 142,
+            "cpp_delete_semantics": 89,
+            "assignment_location_semantics": 18,
+            "cpp_virtual_dispatch": 37,
+            "member_pointer_resolution": 1,
+            "initializer_list_object_semantics": 3,
+            "nested_switch_label_control_flow": 2,
+            "lambda_capture_semantics": 1
+          },
+          "single_and_bulk_assertions": [
+            "FullMatchN",
+            "PartialMatchN"
+          ]
+        }
+      },
+      "same_name_and_line_multisets": true,
+      "published_db_sha256": "a1cd96a5ba9e8535e8ad5541148421462324ad15fcc553f5d94baf6467de7733"
+    },
+    "box2d": {
+      "archive": "box2d.tar.gz",
+      "root": "box2d-2.4.1",
+      "sha256": "d6b4650ff897ee1ead27cf77a5933ea197cbeef6705638dd181adc2e816b23c2",
+      "rounds": {
+        "r1": {
+          "units": 45,
+          "verified": 45,
+          "syntax": 0,
+          "partial_units": 42,
+          "conversion_occurrences": 537,
+          "calls": 9960,
+          "definitions": 8343,
+          "batch_seconds": 4.34,
+          "strict_exit": 3,
+          "db_sha256": "66fc2610e603e9ab289fb2d057d486aa189d459c83fc23a17302df4b5910a9fc",
+          "actual_frontends": {
+            "native": 45
+          },
+          "by_reason": {
+            "dependent_construction": 42,
+            "dependent_name_resolution": 176,
+            "dependent_member_resolution": 47,
+            "cpp_virtual_dispatch": 198,
+            "base_or_delegating_constructor": 36,
+            "cpp_allocation_semantics": 23,
+            "assignment_location_semantics": 1,
+            "cpp_baseclass_semantics": 14
+          },
+          "single_and_bulk_assertions": [
+            "Step"
+          ]
+        },
+        "r2": {
+          "units": 45,
+          "verified": 45,
+          "syntax": 0,
+          "partial_units": 42,
+          "conversion_occurrences": 537,
+          "calls": 9960,
+          "definitions": 8343,
+          "batch_seconds": 4.47,
+          "strict_exit": 3,
+          "db_sha256": "66fc2610e603e9ab289fb2d057d486aa189d459c83fc23a17302df4b5910a9fc",
+          "actual_frontends": {
+            "native": 45
+          },
+          "by_reason": {
+            "dependent_construction": 42,
+            "dependent_name_resolution": 176,
+            "dependent_member_resolution": 47,
+            "cpp_virtual_dispatch": 198,
+            "base_or_delegating_constructor": 36,
+            "cpp_allocation_semantics": 23,
+            "assignment_location_semantics": 1,
+            "cpp_baseclass_semantics": 14
+          },
+          "single_and_bulk_assertions": [
+            "Step"
+          ]
+        }
+      },
+      "same_name_and_line_multisets": true,
+      "published_db_sha256": "130a27d052b209a1ae6f33aa57cd1d7e784218fbb6baec0f2ae62e1d50ab6b5e"
+    }
+  },
+  "rounds": {
+    "r1": {
+      "mapper_sha256": "2ed2f305db2259dd58ba842933f1c537f7734c10ab215f0dfb4ad397449666cc",
+      "totals": {
+        "units": 348,
+        "verified": 348,
+        "syntax": 0,
+        "partial_units": 85,
+        "conversion_occurrences": 2921,
+        "calls": 80863,
+        "definitions": 38594
+      }
+    },
+    "r2": {
+      "mapper_sha256": "9ecf591f6ec66969aa44bb21d81483245672bd65ee9ea7839d2bac476a6ae0dd",
+      "totals": {
+        "units": 348,
+        "verified": 348,
+        "syntax": 0,
+        "partial_units": 85,
+        "conversion_occurrences": 2871,
+        "calls": 80863,
+        "definitions": 38594
+      }
+    }
+  }
+}

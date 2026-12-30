@@ -1,0 +1,537 @@
+{
+  "engine": {
+    "before": "80f418c351c36aa7713a1aa82475798356adc1259d0a0224d4146d1e1151adfe",
+    "final": "7fd1e3446fecebb4a3e2659b69c7d7dea5daa7a0b93ecc3479dc14bb7ed9982c",
+    "checkpoint": "91506996931d04aad4a52a3f6448ca1bd41f323d2c729671ef3527cd15daa4cd"
+  },
+  "versions": {
+    "python3": "Python 3.14.4",
+    "node": "v22.22.1",
+    "clang": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+    "clang++": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+    "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "g++": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "glib": "2.88.0"
+  },
+  "groups": {
+    "sequencing": {
+      "programs": 38,
+      "sites": 118,
+      "executions": 132,
+      "headers": 0,
+      "beforeWrong": 54,
+      "beforeProgramsWithDifferences": 34,
+      "beforePartialAuto": 0,
+      "beforePartialOff": 0,
+      "finalWrong": 0,
+      "finalProgramsWithDifferences": 0,
+      "finalPartialAuto": 0,
+      "finalPartialOff": 0,
+      "sameAutoUAST": 38,
+      "sameAutoUASTWithDifferences": 34,
+      "multiple": 14,
+      "fixed": 54,
+      "fixedWithSameAutoUAST": 54,
+      "beforeCorrect": 64,
+      "finalCorrect": 118,
+      "regressed": 0,
+      "beforeMissing": 18,
+      "beforeExtra": 46,
+      "finalMissing": 0,
+      "finalExtra": 0,
+      "beforeUnknown": 4
+    },
+    "gates": {
+      "programs": 21,
+      "sites": 78,
+      "executions": 105,
+      "headers": 0,
+      "beforeWrong": 47,
+      "beforeProgramsWithDifferences": 21,
+      "beforePartialAuto": 0,
+      "beforePartialOff": 0,
+      "finalWrong": 0,
+      "finalProgramsWithDifferences": 0,
+      "finalPartialAuto": 0,
+      "finalPartialOff": 0,
+      "sameAutoUAST": 19,
+      "sameAutoUASTWithDifferences": 19,
+      "multiple": 16,
+      "fixed": 47,
+      "fixedWithSameAutoUAST": 39,
+      "beforeCorrect": 31,
+      "finalCorrect": 78,
+      "regressed": 0,
+      "beforeUnknown": 20,
+      "finalMissing": 0,
+      "finalExtra": 0,
+      "beforeMissing": 14,
+      "beforeExtra": 23
+    },
+    "nested": {
+      "programs": 14,
+      "sites": 30,
+      "executions": 108,
+      "headers": 0,
+      "beforeWrong": 28,
+      "beforeProgramsWithDifferences": 14,
+      "beforePartialAuto": 0,
+      "beforePartialOff": 0,
+      "finalWrong": 0,
+      "finalProgramsWithDifferences": 0,
+      "finalPartialAuto": 0,
+      "finalPartialOff": 0,
+      "sameAutoUAST": 14,
+      "sameAutoUASTWithDifferences": 14,
+      "multiple": 28,
+      "fixed": 28,
+      "fixedWithSameAutoUAST": 28,
+      "beforeCorrect": 2,
+      "finalCorrect": 30,
+      "regressed": 0,
+      "beforeUnknown": 22,
+      "finalMissing": 0,
+      "finalExtra": 0,
+      "beforeMissing": 4,
+      "beforeExtra": 2
+    },
+    "pairs": {
+      "programs": 12,
+      "sites": 48,
+      "executions": 216,
+      "headers": 0,
+      "beforeWrong": 16,
+      "beforeProgramsWithDifferences": 12,
+      "beforePartialAuto": 0,
+      "beforePartialOff": 0,
+      "finalWrong": 0,
+      "finalProgramsWithDifferences": 0,
+      "finalPartialAuto": 0,
+      "finalPartialOff": 0,
+      "sameAutoUAST": 12,
+      "sameAutoUASTWithDifferences": 12,
+      "multiple": 44,
+      "fixed": 16,
+      "fixedWithSameAutoUAST": 16,
+      "beforeCorrect": 32,
+      "finalCorrect": 48,
+      "regressed": 0,
+      "beforeMissing": 0,
+      "beforeExtra": 4,
+      "finalMissing": 0,
+      "finalExtra": 0,
+      "beforeUnknown": 12
+    },
+    "lifetimes": {
+      "programs": 20,
+      "sites": 42,
+      "executions": 60,
+      "headers": 4,
+      "beforeWrong": 5,
+      "beforeProgramsWithDifferences": 3,
+      "beforePartialAuto": 8,
+      "beforePartialOff": 8,
+      "finalWrong": 0,
+      "finalProgramsWithDifferences": 0,
+      "finalPartialAuto": 8,
+      "finalPartialOff": 8,
+      "sameAutoUAST": 16,
+      "sameAutoUASTWithDifferences": 1,
+      "multiple": 0,
+      "fixed": 5,
+      "fixedWithSameAutoUAST": 1,
+      "beforeCorrect": 37,
+      "finalCorrect": 42,
+      "regressed": 0,
+      "beforeMissing": 4,
+      "beforeExtra": 4,
+      "finalMissing": 0,
+      "finalExtra": 0,
+      "beforeUnknown": 1
+    },
+    "ownership": {
+      "programs": 10,
+      "sites": 27,
+      "executions": 30,
+      "headers": 0,
+      "beforeWrong": 13,
+      "beforeProgramsWithDifferences": 9,
+      "beforePartialAuto": 3,
+      "beforePartialOff": 3,
+      "finalWrong": 0,
+      "finalProgramsWithDifferences": 0,
+      "finalPartialAuto": 2,
+      "finalPartialOff": 2,
+      "sameAutoUAST": 5,
+      "sameAutoUASTWithDifferences": 5,
+      "multiple": 0,
+      "fixed": 13,
+      "fixedWithSameAutoUAST": 9,
+      "beforeCorrect": 14,
+      "finalCorrect": 27,
+      "regressed": 0,
+      "beforeMissing": 8,
+      "beforeExtra": 8,
+      "finalMissing": 0,
+      "finalExtra": 0,
+      "beforeUnknown": 5
+    },
+    "conversions": {
+      "programs": 10,
+      "sites": 48,
+      "executions": 30,
+      "headers": 0,
+      "beforeWrong": 18,
+      "beforeProgramsWithDifferences": 10,
+      "beforePartialAuto": 0,
+      "beforePartialOff": 0,
+      "finalWrong": 0,
+      "finalProgramsWithDifferences": 0,
+      "finalPartialAuto": 0,
+      "finalPartialOff": 0,
+      "sameAutoUAST": 8,
+      "sameAutoUASTWithDifferences": 8,
+      "multiple": 0,
+      "fixed": 18,
+      "fixedWithSameAutoUAST": 12,
+      "beforeCorrect": 30,
+      "finalCorrect": 48,
+      "regressed": 0,
+      "beforeMissing": 14,
+      "beforeExtra": 14,
+      "finalMissing": 0,
+      "finalExtra": 0,
+      "beforeUnknown": 4
+    },
+    "widths": {
+      "programs": 10,
+      "sites": 46,
+      "executions": 30,
+      "headers": 0,
+      "beforeWrong": 32,
+      "beforeProgramsWithDifferences": 10,
+      "beforePartialAuto": 0,
+      "beforePartialOff": 0,
+      "finalWrong": 0,
+      "finalProgramsWithDifferences": 0,
+      "finalPartialAuto": 0,
+      "finalPartialOff": 0,
+      "sameAutoUAST": 10,
+      "sameAutoUASTWithDifferences": 10,
+      "multiple": 0,
+      "fixed": 32,
+      "fixedWithSameAutoUAST": 32,
+      "beforeCorrect": 14,
+      "finalCorrect": 46,
+      "regressed": 0,
+      "beforeMissing": 12,
+      "beforeExtra": 32,
+      "finalMissing": 0,
+      "finalExtra": 0
+    },
+    "transfer_check": {
+      "programs": 10,
+      "sites": 50,
+      "executions": 30,
+      "headers": 10,
+      "beforeWrong": 12,
+      "beforeProgramsWithDifferences": 10,
+      "beforePartialAuto": 5,
+      "beforePartialOff": 5,
+      "finalWrong": 0,
+      "finalProgramsWithDifferences": 0,
+      "finalPartialAuto": 5,
+      "finalPartialOff": 5,
+      "sameAutoUAST": 10,
+      "sameAutoUASTWithDifferences": 10,
+      "multiple": 0,
+      "fixed": 12,
+      "fixedWithSameAutoUAST": 12,
+      "beforeCorrect": 38,
+      "finalCorrect": 50,
+      "regressed": 0,
+      "beforeMissing": 2,
+      "beforeExtra": 12,
+      "finalMissing": 0,
+      "finalExtra": 0
+    }
+  },
+  "languages": {
+    "c": {
+      "programs": 56,
+      "sites": 204,
+      "executions": 321,
+      "headers": 5,
+      "beforeWrong": 101,
+      "beforeProgramsWithDifferences": 54,
+      "beforePartialAuto": 0,
+      "beforePartialOff": 0,
+      "finalWrong": 0,
+      "finalProgramsWithDifferences": 0,
+      "finalPartialAuto": 0,
+      "finalPartialOff": 0,
+      "sameAutoUAST": 56,
+      "sameAutoUASTWithDifferences": 54,
+      "multiple": 51,
+      "fixed": 101,
+      "fixedWithSameAutoUAST": 101,
+      "beforeCorrect": 103,
+      "finalCorrect": 204,
+      "regressed": 0,
+      "beforeMissing": 31,
+      "beforeExtra": 66,
+      "finalMissing": 0,
+      "finalExtra": 0,
+      "beforeUnknown": 29
+    },
+    "cpp": {
+      "programs": 89,
+      "sites": 283,
+      "executions": 420,
+      "headers": 9,
+      "beforeWrong": 124,
+      "beforeProgramsWithDifferences": 69,
+      "beforePartialAuto": 16,
+      "beforePartialOff": 16,
+      "finalWrong": 0,
+      "finalProgramsWithDifferences": 0,
+      "finalPartialAuto": 15,
+      "finalPartialOff": 15,
+      "sameAutoUAST": 76,
+      "sameAutoUASTWithDifferences": 59,
+      "multiple": 51,
+      "fixed": 124,
+      "fixedWithSameAutoUAST": 102,
+      "beforeCorrect": 159,
+      "finalCorrect": 283,
+      "regressed": 0,
+      "beforeMissing": 45,
+      "beforeExtra": 79,
+      "finalMissing": 0,
+      "finalExtra": 0,
+      "beforeUnknown": 39
+    }
+  },
+  "total": {
+    "programs": 145,
+    "sites": 487,
+    "executions": 741,
+    "headers": 14,
+    "beforeWrong": 225,
+    "beforeProgramsWithDifferences": 123,
+    "beforePartialAuto": 16,
+    "beforePartialOff": 16,
+    "finalWrong": 0,
+    "finalProgramsWithDifferences": 0,
+    "finalPartialAuto": 15,
+    "finalPartialOff": 15,
+    "sameAutoUAST": 132,
+    "sameAutoUASTWithDifferences": 113,
+    "multiple": 102,
+    "fixed": 225,
+    "fixedWithSameAutoUAST": 203,
+    "beforeCorrect": 262,
+    "finalCorrect": 487,
+    "regressed": 0,
+    "beforeMissing": 76,
+    "beforeExtra": 145,
+    "finalMissing": 0,
+    "finalExtra": 0,
+    "beforeUnknown": 68
+  },
+  "intermediate": {
+    "gates": {
+      "auto": {
+        "programs": 21,
+        "sites": 78,
+        "wrong": {
+          "index-1-c": [
+            9
+          ],
+          "optional-array-c": [
+            9
+          ],
+          "index-1-cpp": [
+            9
+          ],
+          "optional-array-cpp": [
+            9
+          ]
+        }
+      },
+      "off": {
+        "programs": 21,
+        "sites": 78,
+        "wrong": {
+          "index-1-c": [
+            9
+          ],
+          "optional-array-c": [
+            9
+          ],
+          "index-1-cpp": [
+            9
+          ],
+          "optional-array-cpp": [
+            9
+          ]
+        }
+      }
+    },
+    "nested": {
+      "auto": {
+        "programs": 14,
+        "sites": 30,
+        "wrong": {
+          "nested-left-c": [
+            6,
+            7
+          ],
+          "nested-right-c": [
+            6,
+            7
+          ],
+          "nested-pass-c": [
+            6,
+            7
+          ],
+          "nested-skip-c": [
+            6
+          ],
+          "nested-left-cpp": [
+            6,
+            7
+          ],
+          "nested-right-cpp": [
+            6,
+            7
+          ],
+          "nested-pass-cpp": [
+            6,
+            7
+          ],
+          "nested-skip-cpp": [
+            6
+          ]
+        }
+      }
+    },
+    "lifetimes": {
+      "auto": {
+        "programs": 3,
+        "sites": 7,
+        "wrong": {}
+      },
+      "off": {
+        "programs": 3,
+        "sites": 7,
+        "wrong": {
+          "recast-timer-false": [
+            15,
+            16,
+            17
+          ]
+        }
+      }
+    }
+  },
+  "followup": {
+    "combinations": {
+      "programs": 32,
+      "c": 13,
+      "cpp": 19,
+      "executions": 216,
+      "sites": 140,
+      "partial": 0,
+      "checkpointWrong": 6,
+      "finalWrong": 0,
+      "sameAutoUAST": 32,
+      "intermediateUnknown": 6
+    },
+    "bindings": {
+      "programs": 22,
+      "c": 9,
+      "cpp": 13,
+      "executions": 66,
+      "sites": 60,
+      "partial": 0,
+      "checkpointWrong": 21,
+      "finalWrong": 0,
+      "sameAutoUAST": 22
+    },
+    "renaming": {
+      "programs": 24,
+      "c": 8,
+      "cpp": 16,
+      "executions": 72,
+      "sites": 64,
+      "partial": 0,
+      "finalWrong": 0,
+      "unchangedPairs": 12
+    }
+  },
+  "newPrograms": {
+    "c": {
+      "programs": 86,
+      "executions": 471,
+      "sites": 319,
+      "matching": 319
+    },
+    "cpp": {
+      "programs": 137,
+      "executions": 624,
+      "sites": 432,
+      "matching": 432
+    },
+    "all": {
+      "programs": 223,
+      "executions": 1095,
+      "sites": 751,
+      "matching": 751
+    }
+  },
+  "projects": {
+    "recast": {
+      "units": 30,
+      "matched": 30,
+      "syntax": 0,
+      "partial": 21,
+      "gaps": {
+        "cpp_allocation_semantics": 63,
+        "cpp_virtual_dispatch": 75,
+        "dependent_parenthesized_initialization": 111,
+        "dependent_member_resolution": 80,
+        "dependent_name_resolution": 140,
+        "pseudo_destructor_lifetime": 41,
+        "cpp_baseclass_semantics": 33,
+        "base_or_delegating_constructor": 124
+      },
+      "clampCalls": 10,
+      "timerUnits": 9,
+      "declarations": 30,
+      "linked": 30,
+      "oldLinked": 0,
+      "treesChanged": 23
+    },
+    "webp": {
+      "units": 117,
+      "matched": 117,
+      "syntax": 0,
+      "partial": 0,
+      "gaps": {},
+      "colorUnits": 11,
+      "callCopies": 110
+    }
+  },
+  "regression": {
+    "history": {
+      "programs": 152,
+      "sites": 912
+    },
+    "rechecked": {
+      "programs": 106,
+      "sites": 568
+    }
+  },
+  "worktreeTests": 581
+}

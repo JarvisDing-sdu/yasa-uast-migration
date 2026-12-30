@@ -1,0 +1,923 @@
+{
+  "scope": "Selected source locations and output sites in API clients; not a call graph",
+  "plan_sha256": "61d4207242f0182dd166feae794998fa3106e20ce15041910fb05f7002648608",
+  "anchors_sha256": "32be07ec2360b93eadf0097450c3c27b53e18b31ddf00c62dfc72d25591906ad",
+  "backends": {
+    "required": {
+      "environment": {
+        "engine": {
+          "head": "508b006fd86f678e5a718eaba2a63be7af21650a",
+          "dirty": true,
+          "source_sha256": "928c807a7924e69f60740478ba6af9b12c09cc9674bda86ccdb9cf11ee0ac9a6"
+        },
+        "uast": {
+          "head": "7c70b427eecc6b4b9165f0244f5e1e618e73739a",
+          "dirty": true,
+          "source_sha256": "383f938c452d3e88baae0cf58f43f47562f3151be99fdbbd6a6b61326167dcb0"
+        },
+        "compiler": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+        "node": "v22.22.1",
+        "native": "required",
+        "extractor_sha256": "e40f31434ac20d9cbfec752fb3ffe942a6734a3b343a492c660ce77907c41c9a"
+      },
+      "summary": {
+        "failures": {},
+        "units": 4,
+        "files": 4,
+        "roots": 4,
+        "states": {
+          "no_syntax_errors": 3,
+          "partial_conversion": 1
+        },
+        "frontends": {
+          "native": 4
+        },
+        "syntax": 0,
+        "missing_syntax_counts": 0,
+        "partial_units": 1,
+        "conversion_reports": 1,
+        "reasons": {
+          "lambda_capture_semantics": 1
+        },
+        "affected_units": {
+          "lambda_capture_semantics": 1
+        }
+      },
+      "clients": {
+        "openjpeg": {
+          "sha256": "d136c6af8eeaf03f32b7b49edb5db81f6bad81f089410e5c4920e794db22d12d",
+          "diagnostics": {},
+          "signature": true,
+          "names_and_lines": true,
+          "outputs_and_lines": true,
+          "passed": true,
+          "calls": [
+            [
+              "opj_image_create",
+              9
+            ],
+            [
+              "opj_image_destroy",
+              14
+            ],
+            [
+              "opj_image_destroy",
+              23
+            ]
+          ],
+          "outputs": [
+            [
+              0,
+              17,
+              "assign"
+            ],
+            [
+              1,
+              18,
+              "assign"
+            ],
+            [
+              2,
+              21,
+              "assign"
+            ],
+            [
+              3,
+              22,
+              "assign"
+            ]
+          ],
+          "found_calls": [
+            [
+              "opj_image_create",
+              9
+            ],
+            [
+              "opj_image_destroy",
+              14
+            ],
+            [
+              "opj_image_destroy",
+              23
+            ]
+          ],
+          "found_outputs": [
+            [
+              0,
+              17,
+              "assign"
+            ],
+            [
+              1,
+              18,
+              "assign"
+            ],
+            [
+              2,
+              21,
+              "assign"
+            ],
+            [
+              3,
+              22,
+              "assign"
+            ]
+          ],
+          "body_shape_sha256": "ce69b358c24059ba1aa7baf7816f9f3b99730c99092ff7cc64aab22d130c6587"
+        },
+        "zstd": {
+          "sha256": "072d2d46b5cf86c8c73bf2beaec25f4c07246d5c85bcb540c50510cc144d29a6",
+          "diagnostics": {},
+          "signature": true,
+          "names_and_lines": true,
+          "outputs_and_lines": true,
+          "passed": true,
+          "calls": [
+            [
+              "ZSTD_compress",
+              8
+            ],
+            [
+              "ZSTD_decompress",
+              12
+            ],
+            [
+              "ZSTD_getFrameContentSize",
+              11
+            ],
+            [
+              "ZSTD_isError",
+              9
+            ],
+            [
+              "ZSTD_isError",
+              13
+            ]
+          ],
+          "outputs": [
+            [
+              0,
+              15,
+              "assign"
+            ],
+            [
+              1,
+              16,
+              "assign"
+            ],
+            [
+              2,
+              17,
+              "assign"
+            ],
+            [
+              3,
+              18,
+              "assign"
+            ]
+          ],
+          "found_calls": [
+            [
+              "ZSTD_compress",
+              8
+            ],
+            [
+              "ZSTD_decompress",
+              12
+            ],
+            [
+              "ZSTD_getFrameContentSize",
+              11
+            ],
+            [
+              "ZSTD_isError",
+              13
+            ],
+            [
+              "ZSTD_isError",
+              9
+            ]
+          ],
+          "found_outputs": [
+            [
+              0,
+              15,
+              "assign"
+            ],
+            [
+              1,
+              16,
+              "assign"
+            ],
+            [
+              2,
+              17,
+              "assign"
+            ],
+            [
+              3,
+              18,
+              "assign"
+            ]
+          ],
+          "body_shape_sha256": "1e68dbada3d635ebc3ebe36aad16a254739f444817129bdf1352e8e2c534f081"
+        },
+        "onetbb": {
+          "sha256": "853f3d5bbe99c403b2f05b1e24e7ff93cd1d32472861d126e800eec9176287a0",
+          "diagnostics": {
+            "lambda_capture_semantics": 1
+          },
+          "signature": true,
+          "names_and_lines": true,
+          "outputs_and_lines": true,
+          "passed": true,
+          "calls": [
+            [
+              "parallel_for",
+              8
+            ],
+            [
+              "parallel_reduce",
+              14
+            ],
+            [
+              "parallel_reduce",
+              15
+            ]
+          ],
+          "outputs": [
+            [
+              0,
+              9,
+              "assign"
+            ],
+            [
+              1,
+              10,
+              "assign"
+            ],
+            [
+              2,
+              14,
+              "assign"
+            ],
+            [
+              3,
+              15,
+              "assign"
+            ]
+          ],
+          "found_calls": [
+            [
+              "parallel_for",
+              8
+            ],
+            [
+              "parallel_reduce",
+              14
+            ],
+            [
+              "parallel_reduce",
+              15
+            ]
+          ],
+          "found_outputs": [
+            [
+              0,
+              9,
+              "assign"
+            ],
+            [
+              1,
+              10,
+              "assign"
+            ],
+            [
+              2,
+              14,
+              "assign"
+            ],
+            [
+              3,
+              15,
+              "assign"
+            ]
+          ],
+          "body_shape_sha256": "8d5231a4f197c117614638a343e136e778ee69e24df066132e78caea46c5e2bc"
+        },
+        "rocksdb": {
+          "sha256": "34b3633655d0f766df7085e7bd9184cf7aac5555ea64f7fc2a775aea1209c9bd",
+          "diagnostics": {},
+          "signature": true,
+          "names_and_lines": true,
+          "outputs_and_lines": true,
+          "passed": true,
+          "calls": [
+            [
+              "Count",
+              18
+            ],
+            [
+              "Count",
+              21
+            ],
+            [
+              "Put",
+              12
+            ],
+            [
+              "Put",
+              16
+            ],
+            [
+              "RollbackToSavePoint",
+              19
+            ],
+            [
+              "SetSavePoint",
+              14
+            ],
+            [
+              "ok",
+              12
+            ],
+            [
+              "ok",
+              16
+            ],
+            [
+              "ok",
+              19
+            ],
+            [
+              "remove_prefix",
+              7
+            ],
+            [
+              "size",
+              8
+            ],
+            [
+              "size",
+              9
+            ]
+          ],
+          "outputs": [
+            [
+              0,
+              8,
+              "assign"
+            ],
+            [
+              1,
+              9,
+              "assign"
+            ],
+            [
+              2,
+              18,
+              "assign"
+            ],
+            [
+              3,
+              21,
+              "assign"
+            ]
+          ],
+          "found_calls": [
+            [
+              "Count",
+              18
+            ],
+            [
+              "Count",
+              21
+            ],
+            [
+              "Put",
+              12
+            ],
+            [
+              "Put",
+              16
+            ],
+            [
+              "RollbackToSavePoint",
+              19
+            ],
+            [
+              "SetSavePoint",
+              14
+            ],
+            [
+              "ok",
+              12
+            ],
+            [
+              "ok",
+              16
+            ],
+            [
+              "ok",
+              19
+            ],
+            [
+              "remove_prefix",
+              7
+            ],
+            [
+              "size",
+              8
+            ],
+            [
+              "size",
+              9
+            ]
+          ],
+          "found_outputs": [
+            [
+              0,
+              8,
+              "assign"
+            ],
+            [
+              1,
+              9,
+              "assign"
+            ],
+            [
+              2,
+              18,
+              "assign"
+            ],
+            [
+              3,
+              21,
+              "assign"
+            ]
+          ],
+          "body_shape_sha256": "cce446b96a4a7527e4bd46572f39ec11fbdbdfbb45e45f974e6fa7ee1feba3af"
+        }
+      },
+      "failed": []
+    },
+    "off": {
+      "environment": {
+        "engine": {
+          "head": "508b006fd86f678e5a718eaba2a63be7af21650a",
+          "dirty": true,
+          "source_sha256": "928c807a7924e69f60740478ba6af9b12c09cc9674bda86ccdb9cf11ee0ac9a6"
+        },
+        "uast": {
+          "head": "7c70b427eecc6b4b9165f0244f5e1e618e73739a",
+          "dirty": true,
+          "source_sha256": "383f938c452d3e88baae0cf58f43f47562f3151be99fdbbd6a6b61326167dcb0"
+        },
+        "compiler": "Ubuntu clang version 23.1.8 (++20261201073802+07d1eed783f3-1~exp1~20261201193827.102)",
+        "node": "v22.22.1",
+        "native": "off",
+        "extractor_sha256": null
+      },
+      "summary": {
+        "failures": {},
+        "units": 4,
+        "files": 4,
+        "roots": 4,
+        "states": {
+          "no_syntax_errors": 3,
+          "partial_conversion": 1
+        },
+        "frontends": {
+          "cli": 4
+        },
+        "syntax": 0,
+        "missing_syntax_counts": 0,
+        "partial_units": 1,
+        "conversion_reports": 1,
+        "reasons": {
+          "lambda_capture_semantics": 1
+        },
+        "affected_units": {
+          "lambda_capture_semantics": 1
+        }
+      },
+      "clients": {
+        "openjpeg": {
+          "sha256": "d136c6af8eeaf03f32b7b49edb5db81f6bad81f089410e5c4920e794db22d12d",
+          "diagnostics": {},
+          "signature": true,
+          "names_and_lines": true,
+          "outputs_and_lines": true,
+          "passed": true,
+          "calls": [
+            [
+              "opj_image_create",
+              9
+            ],
+            [
+              "opj_image_destroy",
+              14
+            ],
+            [
+              "opj_image_destroy",
+              23
+            ]
+          ],
+          "outputs": [
+            [
+              0,
+              17,
+              "assign"
+            ],
+            [
+              1,
+              18,
+              "assign"
+            ],
+            [
+              2,
+              21,
+              "assign"
+            ],
+            [
+              3,
+              22,
+              "assign"
+            ]
+          ],
+          "found_calls": [
+            [
+              "opj_image_create",
+              9
+            ],
+            [
+              "opj_image_destroy",
+              14
+            ],
+            [
+              "opj_image_destroy",
+              23
+            ]
+          ],
+          "found_outputs": [
+            [
+              0,
+              17,
+              "assign"
+            ],
+            [
+              1,
+              18,
+              "assign"
+            ],
+            [
+              2,
+              21,
+              "assign"
+            ],
+            [
+              3,
+              22,
+              "assign"
+            ]
+          ],
+          "body_shape_sha256": "ce69b358c24059ba1aa7baf7816f9f3b99730c99092ff7cc64aab22d130c6587"
+        },
+        "zstd": {
+          "sha256": "072d2d46b5cf86c8c73bf2beaec25f4c07246d5c85bcb540c50510cc144d29a6",
+          "diagnostics": {},
+          "signature": true,
+          "names_and_lines": true,
+          "outputs_and_lines": true,
+          "passed": true,
+          "calls": [
+            [
+              "ZSTD_compress",
+              8
+            ],
+            [
+              "ZSTD_decompress",
+              12
+            ],
+            [
+              "ZSTD_getFrameContentSize",
+              11
+            ],
+            [
+              "ZSTD_isError",
+              9
+            ],
+            [
+              "ZSTD_isError",
+              13
+            ]
+          ],
+          "outputs": [
+            [
+              0,
+              15,
+              "assign"
+            ],
+            [
+              1,
+              16,
+              "assign"
+            ],
+            [
+              2,
+              17,
+              "assign"
+            ],
+            [
+              3,
+              18,
+              "assign"
+            ]
+          ],
+          "found_calls": [
+            [
+              "ZSTD_compress",
+              8
+            ],
+            [
+              "ZSTD_decompress",
+              12
+            ],
+            [
+              "ZSTD_getFrameContentSize",
+              11
+            ],
+            [
+              "ZSTD_isError",
+              13
+            ],
+            [
+              "ZSTD_isError",
+              9
+            ]
+          ],
+          "found_outputs": [
+            [
+              0,
+              15,
+              "assign"
+            ],
+            [
+              1,
+              16,
+              "assign"
+            ],
+            [
+              2,
+              17,
+              "assign"
+            ],
+            [
+              3,
+              18,
+              "assign"
+            ]
+          ],
+          "body_shape_sha256": "1e68dbada3d635ebc3ebe36aad16a254739f444817129bdf1352e8e2c534f081"
+        },
+        "onetbb": {
+          "sha256": "853f3d5bbe99c403b2f05b1e24e7ff93cd1d32472861d126e800eec9176287a0",
+          "diagnostics": {
+            "lambda_capture_semantics": 1
+          },
+          "signature": true,
+          "names_and_lines": true,
+          "outputs_and_lines": true,
+          "passed": true,
+          "calls": [
+            [
+              "parallel_for",
+              8
+            ],
+            [
+              "parallel_reduce",
+              14
+            ],
+            [
+              "parallel_reduce",
+              15
+            ]
+          ],
+          "outputs": [
+            [
+              0,
+              9,
+              "assign"
+            ],
+            [
+              1,
+              10,
+              "assign"
+            ],
+            [
+              2,
+              14,
+              "assign"
+            ],
+            [
+              3,
+              15,
+              "assign"
+            ]
+          ],
+          "found_calls": [
+            [
+              "parallel_for",
+              8
+            ],
+            [
+              "parallel_reduce",
+              14
+            ],
+            [
+              "parallel_reduce",
+              15
+            ]
+          ],
+          "found_outputs": [
+            [
+              0,
+              9,
+              "assign"
+            ],
+            [
+              1,
+              10,
+              "assign"
+            ],
+            [
+              2,
+              14,
+              "assign"
+            ],
+            [
+              3,
+              15,
+              "assign"
+            ]
+          ],
+          "body_shape_sha256": "8d5231a4f197c117614638a343e136e778ee69e24df066132e78caea46c5e2bc"
+        },
+        "rocksdb": {
+          "sha256": "34b3633655d0f766df7085e7bd9184cf7aac5555ea64f7fc2a775aea1209c9bd",
+          "diagnostics": {},
+          "signature": true,
+          "names_and_lines": true,
+          "outputs_and_lines": true,
+          "passed": true,
+          "calls": [
+            [
+              "Count",
+              18
+            ],
+            [
+              "Count",
+              21
+            ],
+            [
+              "Put",
+              12
+            ],
+            [
+              "Put",
+              16
+            ],
+            [
+              "RollbackToSavePoint",
+              19
+            ],
+            [
+              "SetSavePoint",
+              14
+            ],
+            [
+              "ok",
+              12
+            ],
+            [
+              "ok",
+              16
+            ],
+            [
+              "ok",
+              19
+            ],
+            [
+              "remove_prefix",
+              7
+            ],
+            [
+              "size",
+              8
+            ],
+            [
+              "size",
+              9
+            ]
+          ],
+          "outputs": [
+            [
+              0,
+              8,
+              "assign"
+            ],
+            [
+              1,
+              9,
+              "assign"
+            ],
+            [
+              2,
+              18,
+              "assign"
+            ],
+            [
+              3,
+              21,
+              "assign"
+            ]
+          ],
+          "found_calls": [
+            [
+              "Count",
+              18
+            ],
+            [
+              "Count",
+              21
+            ],
+            [
+              "Put",
+              12
+            ],
+            [
+              "Put",
+              16
+            ],
+            [
+              "RollbackToSavePoint",
+              19
+            ],
+            [
+              "SetSavePoint",
+              14
+            ],
+            [
+              "ok",
+              12
+            ],
+            [
+              "ok",
+              16
+            ],
+            [
+              "ok",
+              19
+            ],
+            [
+              "remove_prefix",
+              7
+            ],
+            [
+              "size",
+              8
+            ],
+            [
+              "size",
+              9
+            ]
+          ],
+          "found_outputs": [
+            [
+              0,
+              8,
+              "assign"
+            ],
+            [
+              1,
+              9,
+              "assign"
+            ],
+            [
+              2,
+              18,
+              "assign"
+            ],
+            [
+              3,
+              21,
+              "assign"
+            ]
+          ],
+          "body_shape_sha256": "cce446b96a4a7527e4bd46572f39ec11fbdbdfbb45e45f974e6fa7ee1feba3af"
+        }
+      },
+      "failed": []
+    }
+  }
+}

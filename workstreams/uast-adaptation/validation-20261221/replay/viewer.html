@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>数组里究竟写进了什么？ · YASA C / C++</title>
+<style>
+:root{color-scheme:light;--ink:#142c36;--teal:#006c61;--muted:#526771;--line:#dce3e2;--bg:#f6f7f3;--pale:#e5f4ec;--red:#a04023}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--bg);color:var(--ink);max-width:1320px;padding:24px clamp(14px,4vw,60px) 38px;font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+header,header div,.kicker,footer,.shortcuts,.run{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.run{justify-content:space-between}
+header{padding-bottom:14px;border-bottom:1px solid #bdceca}
+header small,.kicker,footer{font-size:13px;color:var(--muted)}
+header strong,.kicker{color:var(--teal);font-weight:750;letter-spacing:.06em}
+a{color:var(--teal);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #c39320;outline-offset:3px}
+h1,h2,p,pre{margin:0}
+h1{font-size:clamp(25px,3vw,39px);letter-spacing:-.04em;line-height:1.32}
+.intro{padding:26px 0 18px}
+.intro p{color:var(--muted);margin-top:7px}
+.shortcut,select{font:inherit;color:var(--ink);background:white;border:1px solid #bbcdca;border-radius:6px;padding:6px 11px;min-width:0;max-width:100%;cursor:pointer}
+.shortcut{font-size:14px}
+.shortcut:hover{border-color:var(--teal)}
+.shortcut[aria-pressed="true"]{color:white;background:var(--teal);border-color:var(--teal)}
+.filters{display:grid;grid-template-columns:1.25fr .58fr 1.45fr .57fr;gap:14px;padding:20px 0}
+label{font-size:13px;font-weight:600;color:var(--muted);min-width:0}
+select{display:block;font-size:15px;width:100%;font-weight:500;height:41px;margin-top:4px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:white}
+section{padding:20px 23px;min-width:0}
+.source{background:#102d34;color:#c9e6e6}
+.source .kicker{color:#92cac1}
+.source small{color:#aac7c6}
+.kicker{font-size:12px;text-transform:uppercase}
+h2{font-size:20px;line-height:1.45;margin:4px 0 15px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.source h2{color:white}
+pre{font:13px/1.76 ui-monospace,"Cascadia Code","DejaVu Sans Mono",monospace;tab-size:2;white-space:pre-wrap;overflow-wrap:anywhere}
+pre span{display:block;padding-left:3em;text-indent:-3em}
+pre i{display:inline-block;color:#8badaf;font:inherit;text-align:right;margin-right:1.3em;width:1.7em;user-select:none;text-indent:0}
+pre span.mark{color:#ffe496;background:#364949}
+pre span.key{color:#fafcff}
+pre span.obs{color:#b8d3d5}
+.source p{font-size:12px;color:#b0cbcb;margin-top:15px}
+.run .count{background:var(--pale);color:#00584d;border-radius:4px;padding:1px 7px;font-size:13px;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;text-align:right;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 7px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{text-align:right;font-size:13px;color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:left;padding-left:1px}
+td:last-child{font-weight:750;color:var(--teal)}
+td.issue{color:var(--red);background:#fff1e6;font-weight:750}
+td.hit{color:var(--teal);background:var(--pale);font-weight:750}
+td small{color:var(--muted);margin-left:8px}
+.caption{color:var(--muted);font-size:13px;margin:13px 0}
+.note{background:#eef4f3;border-left:3px solid var(--teal);padding:12px 15px;margin-top:14px;font-size:14px}
+.note strong{color:var(--teal)}
+#explain{margin-top:3px}
+footer{margin-top:18px;line-height:1.8;align-items:flex-start}
+footer p{max-width:830px}
+@media(max-width:930px){main{grid-template-columns:auto}.filters{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.source{order:2}section{padding:16px}.shortcuts{gap:7px}.shortcut{padding:5px 10px}select{font-size:14px}}
+@media(max-width:490px){body{padding:14px 10px 18px}.intro{padding-top:19px}.filters{gap:10px}td,th{padding:7px 5px;font-size:13px}td small{margin-left:3px}section{padding:14px 12px}.source pre{font-size:12px}.shortcuts{gap:6px}header small{display:none}}
+@media print{header a,.shortcuts,footer a{display:none}.source{color:#172d34!important;background:white!important}.source *{color:#172d34!important}.filters{grid-template-columns:1fr 1fr}.filters label{font-size:11px}main{display:block}.source pre{font-size:11px}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div><strong>YASA　/　C &amp; C++</strong><small>2026.12.21　·　行为验证</small></div><div><a href="readings.csv" download>逐位置数据</a><a href="units.csv" download>九项目明细</a></div></header>
+<div class="intro"><h1>数组里究竟写进了什么？</h1>
+<p>152 个程序，每个程序读取 6 个位置。将分析器推算的值与 Clang、GCC 实际运行的结果逐个对照。</p></div>
+<div class="shortcuts" aria-label="示例">
+<button class="shortcut" data-id="word-copy-c" data-v="r12">读回刚写入的值</button>
+<button class="shortcut" data-id="qual-nested-cpp" data-v="r12">复制指针</button>
+<button class="shortcut" data-id="g-last-c" data-v="r11">最后一个元素</button>
+<button class="shortcut" data-id="mat-element" data-v="r10">图像行跨度</button>
+<button class="shortcut" data-id="exr-row" data-v="r9">引用返回</button>
+</div>
+<div class="filters">
+<label>案例组<select id="group"></select></label>
+<label>语言<select id="lang"><option value="all">全部</option><option value="c">C</option><option value="cpp">C++</option></select></label>
+<label>源程序 <span id="amount"></span><select id="program"></select></label>
+<label>对照版本<select id="version"></select></label>
+</div>
+<main>
+<section class="source">
+<div class="run"><span class="kicker" id="srcLang"></span><small>原始行号</small></div>
+<h2 id="srcTitle"></h2>
+<pre id="code"></pre>
+<p>高亮标出对照版本读错或没有算出值的观察行。每个 observe_integer 调用都记录元素值和源码行号。</p>
+</section>
+<section aria-live="polite">
+<div class="run"><span class="kicker">同一程序　/　同一输入</span><span id="count" class="count"></span></div>
+<h2 id="finding"></h2>
+<div class="scroll">
+<table aria-label="六个数组位置的预期和分析结果">
+<thead><tr><th>位置</th><th>初值</th><th>实测</th><th id="baseline"></th><th>R13</th></tr></thead>
+<tbody id="result"></tbody>
+</table></div>
+<p class="caption" id="caption"></p>
+<div class="note"><strong id="diagnosis"></strong><p id="explain"></p></div>
+</section>
+</main>
+<footer><p>实测取 Clang 的两档优化和 GCC 的一次执行，三次结果必须一致。两个前端执行模式都要匹配，计数只计一次。此处验证所列程序的整数读写，不代表整库覆盖率或污点检出率。</p><a href="summary.json">版本与汇总</a></footer>
+<script type="application/json" id="data"><!--OBSERVATIONS--></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),{groups,cases}=JSON.parse($('data').textContent);
+const pick=name=>cases.find(c=>c.name===name);
+const shortcuts=Array.from(document.querySelectorAll('.shortcut'));
+const tips={
+  raster:'Leptonica 的写入宏使用可写指针，读取宏使用指向只读元素的指针。R13 在元素类型一致时保留同一块数组的位置。',
+  qualifiers:'这组程序不包含第三方头文件。比较两个只读指针是否仍指向同一块数组，以及偏移是否各自保留。',
+  glib:'GLib 用 guint 表示长度。R12 在保留别名的同时记录底层整数类型，分析器据此计算下标。',
+  aliases:'用不同整数别名检验下标的取值、表达式保存和求值次数。',
+  vision:'OpenCV 的 C 风格图像宏按行跨度和列位置计算字节偏移。本组用 C++ 编译。另有 29 条外部头文件初始化提示，未计入转换诊断。',
+  suite:'这一组检验引用返回、数组偏移和指针读写。其中六例直接包含 OpenEXR 的头文件。',
+  limits:'这一组检查多次偏移、类型转换和相同初始值。应当保持不变的邻居位置也要检查。',
+  fields:'这一组检查结构体字段间的别名和行跨度，同一个地址表达式只能求值一次。',
+  bounds:'这一组把窄化、整数边界和下标更新放在一起检查。'
+};
+function fill(node,list,chosen){
+  node.replaceChildren(...list.map(([id,label])=>new Option(label,id)));
+  if(list.some(([id])=>id===chosen))node.value=chosen;
+}
+function draw(){
+  const c=pick($('program').value),v=$('version').value,title=v.toUpperCase();
+  const bad=c.rows.filter(r=>r[v]!==r.expected),lines=new Set(bad.map(r=>r.line));
+  const changes=c.rows.filter(r=>r.initial!==r.expected).length;
+  const final=c.rows.filter(r=>r.r13===r.expected).length;
+  const unknown=bad.filter(r=>r[v]===null).length, lang=c.language==='c'?'C':'C++';
+  $('srcLang').textContent=lang+'　/　'+groups[c.group];
+  $('srcTitle').textContent=c.name;
+  $('baseline').textContent=title;
+  $('count').textContent=title+'　'+(6-bad.length)+'/6　→　R13　'+final+'/6';
+  const example=bad[0];
+  $('finding').textContent=bad.length===0?'两个版本都读对了 6 个位置':
+    bad.length===1?'data['+example.index+'] 应读到 '+example.expected:
+    unknown===bad.length?'原先未确定的 '+unknown+' 个值都已读出':'修正了 '+bad.length+' 个位置的读数';
+  $('code').replaceChildren(...c.code.split('\n').map((line,i)=>{
+    const span=document.createElement('span'),num=document.createElement('i');
+    num.textContent=i+1;
+    span.className=lines.has(i+1)?'mark':line.includes('observe_integer')?'obs':'key';
+    span.append(num,document.createTextNode(line));return span;
+  }));
+  $('result').replaceChildren(...c.rows.map(r=>{
+    const tr=document.createElement('tr'),changed=r[v]!==r.expected;
+    const values=['data['+r.index+']',r.initial,r.expected,r[v]===null?'未确定':r[v],r.r13];
+    values.forEach((val,i)=>{
+      const td=document.createElement('td');td.textContent=val;
+      if(changed&&i===3)td.className='issue';
+      if(changed&&i===4)td.className='hit';
+      if(i===0){const sub=document.createElement('small');sub.textContent='L'+r.line;td.append(sub);}
+      tr.append(td);
+    });return tr;
+  }));
+  $('caption').textContent=changes+' 个位置应改变，'+(6-changes)+' 个应保持原值。未确定的读数也计为错误。';
+  $('diagnosis').textContent='转换诊断　'+title+'　'+c.diagnostics[v]+' 条　→　R13　'+c.diagnostics.r13+' 条';
+  $('explain').textContent=tips[c.group];
+  shortcuts.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===c.name&&b.dataset.v===v)));
+}
+function versions(v){
+  const c=pick($('program').value);
+  const changed=c.versions.filter(k=>c.rows.some(r=>r[k]!==r.expected));
+  fill($('version'),c.versions.map(k=>[k,k.toUpperCase()]),v||changed.at(-1)||c.versions.at(-1));
+  draw();
+}
+function list(name,v){
+  const g=$('group').value,lang=$('lang').value;
+  const choices=cases.filter(c=>(g==='all'||c.group===g)&&(lang==='all'||c.language===lang));
+  $('amount').textContent='（'+choices.length+'）';
+  fill($('program'),choices.map(c=>[c.name,c.name]),name);
+  versions(v);
+}
+function show(name,version){
+  const c=pick(name);
+  $('group').value=c.group;$('lang').value='all';list(name,version);
+}
+fill($('group'),[['all','全部案例'],...Object.entries(groups)],'all');
+$('group').addEventListener('change',()=>{
+  const g=$('group').value;
+  if(g!=='all'&&!cases.some(c=>c.group===g&&c.language===$('lang').value))$('lang').value='all';
+  list();
+});
+$('lang').addEventListener('change',()=>{
+  const lang=$('lang').value;
+  if(lang!=='all'&&!cases.some(c=>c.group===$('group').value&&c.language===lang))$('group').value='all';
+  list();
+});
+$('program').addEventListener('change',()=>versions());
+$('version').addEventListener('change',draw);
+shortcuts.forEach(b=>b.addEventListener('click',()=>show(b.dataset.id,b.dataset.v)));
+show('word-copy-c','r12');
+</script>
+</body>
+</html>

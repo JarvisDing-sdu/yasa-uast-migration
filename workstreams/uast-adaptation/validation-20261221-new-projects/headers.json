@@ -1,0 +1,206 @@
+{
+  "archive": "1f260ebbdcbbec0215c221c0466719c6f5d490f90f918f38a7f160817290722e",
+  "measurements": "7650e5a88c1c263b4839ea5d631ed175f810a517af67bbe5f2ad9bbc75c4e836",
+  "projects": {
+    "libxmp": {
+      "expected": 2085,
+      "found": 2085,
+      "missed": 0,
+      "missingInSystem": 0,
+      "sameLineOtherName": 0,
+      "units": 175,
+      "tested": 173,
+      "affected": 0,
+      "silent": 0,
+      "headers": 8,
+      "affectedHeaders": 0,
+      "distinct": 44,
+      "always": 44,
+      "never": 0,
+      "sometimes": 0,
+      "categories": {
+        "found/local": 2085
+      },
+      "lines": {
+        "expected": 2085,
+        "found": 2085,
+        "missed": 0,
+        "missingInSystem": 0,
+        "distinct": 44,
+        "always": 44,
+        "never": 0,
+        "sometimes": 0,
+        "affectedHeaders": 0,
+        "affected": 0,
+        "silent": 0
+      }
+    },
+    "sndfile": {
+      "expected": 1667,
+      "found": 1667,
+      "missed": 0,
+      "missingInSystem": 0,
+      "sameLineOtherName": 0,
+      "units": 92,
+      "tested": 90,
+      "affected": 0,
+      "silent": 0,
+      "headers": 5,
+      "affectedHeaders": 0,
+      "distinct": 42,
+      "always": 42,
+      "never": 0,
+      "sometimes": 0,
+      "categories": {
+        "found/local": 1667
+      },
+      "lines": {
+        "expected": 1667,
+        "found": 1667,
+        "missed": 0,
+        "missingInSystem": 0,
+        "distinct": 42,
+        "always": 42,
+        "never": 0,
+        "sometimes": 0,
+        "affectedHeaders": 0,
+        "affected": 0,
+        "silent": 0
+      }
+    },
+    "hdf5": {
+      "expected": 708,
+      "found": 708,
+      "missed": 0,
+      "missingInSystem": 0,
+      "sameLineOtherName": 0,
+      "units": 349,
+      "tested": 59,
+      "affected": 0,
+      "silent": 0,
+      "headers": 2,
+      "affectedHeaders": 0,
+      "distinct": 60,
+      "always": 60,
+      "never": 0,
+      "sometimes": 0,
+      "categories": {
+        "found/local": 708
+      },
+      "lines": {
+        "expected": 700,
+        "found": 700,
+        "missed": 0,
+        "missingInSystem": 0,
+        "distinct": 20,
+        "always": 20,
+        "never": 0,
+        "sometimes": 0,
+        "affectedHeaders": 0,
+        "affected": 0,
+        "silent": 0
+      }
+    },
+    "openal": {
+      "expected": 16481,
+      "found": 16481,
+      "missed": 0,
+      "missingInSystem": 0,
+      "sameLineOtherName": 0,
+      "units": 92,
+      "tested": 88,
+      "affected": 0,
+      "silent": 0,
+      "headers": 38,
+      "affectedHeaders": 0,
+      "distinct": 407,
+      "always": 407,
+      "never": 0,
+      "sometimes": 0,
+      "categories": {
+        "found/local": 16481
+      },
+      "lines": {
+        "expected": 16063,
+        "found": 16063,
+        "missed": 0,
+        "missingInSystem": 0,
+        "distinct": 374,
+        "always": 374,
+        "never": 0,
+        "sometimes": 0,
+        "affectedHeaders": 0,
+        "affected": 0,
+        "silent": 0
+      }
+    },
+    "assimp": {
+      "expected": 106057,
+      "found": 49284,
+      "missed": 56773,
+      "missingInSystem": 56723,
+      "sameLineOtherName": 50,
+      "units": 232,
+      "tested": 220,
+      "affected": 204,
+      "silent": 4,
+      "headers": 241,
+      "affectedHeaders": 38,
+      "distinct": 4581,
+      "always": 4064,
+      "never": 49,
+      "sometimes": 468,
+      "categories": {
+        "found/local": 49284,
+        "nameDifference/local": 50,
+        "noNamedBodiesInHeader/system": 56723
+      },
+      "lines": {
+        "expected": 103456,
+        "found": 48672,
+        "missed": 54784,
+        "missingInSystem": 54784,
+        "distinct": 4411,
+        "always": 3922,
+        "never": 34,
+        "sometimes": 455,
+        "affectedHeaders": 38,
+        "affected": 204,
+        "silent": 4
+      }
+    }
+  },
+  "trial": {
+    "expected": 137053,
+    "found": 137053,
+    "missed": 0,
+    "missingInSystem": 0,
+    "sameLineOtherName": 0,
+    "units": 138,
+    "tested": 138,
+    "affected": 0,
+    "silent": 0,
+    "headers": 241,
+    "affectedHeaders": 0,
+    "distinct": 2881,
+    "always": 2881,
+    "never": 0,
+    "sometimes": 0,
+    "categories": {
+      "found/local": 137053
+    },
+    "lines": {
+      "expected": 135612,
+      "found": 135612,
+      "missed": 0,
+      "missingInSystem": 0,
+      "distinct": 2808,
+      "always": 2808,
+      "never": 0,
+      "sometimes": 0,
+      "affectedHeaders": 0,
+      "affected": 0,
+      "silent": 0
+    }
+  }
+}

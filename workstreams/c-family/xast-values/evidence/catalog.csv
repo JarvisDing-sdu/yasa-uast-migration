@@ -1,0 +1,801 @@
+language,cohort,item,scene,level,split,pair,positive,file,a,b,macro_mode,diagnostic_a,diagnostic_b
+c,c11-base,准确度->指针指向->直接别名,指针别名写回,2,core,alias,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/pointer/directAlias.c,alias_a,alias_b,,clear,clear
+c,c11-base,准确度->指针指向->直接别名,写回之前重绑定指针,2,core,redirect,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/pointer/directAlias.c,redirect_a,redirect_b,,clear,clear
+c,c11-base,准确度->指针指向->直接别名,条件选择目标后读取同一对象或另一对象,3,core,conditional_ptr,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/pointer/directAlias.c,conditional_ptr_a,conditional_ptr_b,,clear,clear
+c,c11-base,准确度->指针指向->直接别名,比较指针身份后选择读取分支,3,core,pointer_equal,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/pointer/directAlias.c,pointer_equal_a,pointer_equal_b,,clear,clear
+c,c11-base,准确度->指针指向->间接寻址,二级指针修改指向而非原对象,2,core,double_ptr,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/pointer/indirectAlias.c,double_ptr_a,double_ptr_b,,clear,clear
+c,c11-base,准确度->指针指向->间接寻址,通过二级指针写入选中对象,2,core,double_write,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/pointer/indirectAlias.c,double_write_a,double_write_b,,clear,clear
+c,c11-base,准确度->指针指向->间接寻址,指针数组内的槽位替换,3,core,ptr_slot,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/pointer/indirectAlias.c,ptr_slot_a,ptr_slot_b,,clear,clear
+c,c11-base,准确度->指针指向->间接寻址,对象指针经过 void 指针往返,2,core,void_roundtrip,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/pointer/indirectAlias.c,void_roundtrip_a,void_roundtrip_b,,clear,clear
+c,c11-base,准确度->指针指向->合法对象内偏移,指针偏移与负下标,2,core,offset,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/pointer/offset.c,offset_a,offset_b,,clear,clear
+c,c11-base,准确度->指针指向->合法对象内偏移,尾后指针退回有效元素,2,core,end_cursor,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/pointer/offset.c,end_cursor_a,end_cursor_b,,clear,clear
+c,c11-base,准确度->指针指向->合法对象内偏移,行指针按整行移动,3,core,ptr_stride,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/pointer/offset.c,ptr_stride_a,ptr_stride_b,,clear,clear
+c,c11-base,准确度->指针指向->合法对象内偏移,同一数组内指针相减得到下标,2,core,index_distance,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/pointer/offset.c,index_distance_a,index_distance_b,,clear,clear
+c,c11-base,准确度->字段区分->结构体成员,指定初始化与字段区分,1,core,field,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/fields/record.c,field_a,field_b,,clear,clear
+c,c11-base,准确度->字段区分->结构体成员,复合字面量与箭头访问,2,core,compound,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/fields/record.c,compound_a,compound_b,,clear,clear
+c,c11-base,准确度->字段区分->结构体成员,经指针覆盖单个字段,2,core,field_update,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/fields/record.c,field_update_a,field_update_b,,clear,clear
+c,c11-base,准确度->字段区分->结构体成员,省略的结构体字段隐式初始化,1,core,record_zero,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/fields/record.c,record_zero_a,record_zero_b,,clear,clear
+c,c11-base,准确度->字段区分->数组与下标,相邻数组元素,2,core,array,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/fields/array.c,array_a,array_b,,clear,clear
+c,c11-base,准确度->字段区分->数组与下标,指定下标和未显式赋值的空位,1,core,sparse_init,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/fields/array.c,sparse_init_a,sparse_init_b,,clear,clear
+c,c11-base,准确度->字段区分->数组与下标,下标表的两次索引,3,core,permutation,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/fields/array.c,permutation_a,permutation_b,,clear,clear
+c,c11-base,准确度->字段区分->数组与下标,顺序初始化中的尾部补零,1,core,zero_tail,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/fields/array.c,zero_tail_a,zero_tail_b,,clear,clear
+c,c11-base,准确度->字段区分->嵌套对象,外层成员不同但内层字段同名,2,core,nested_fields,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/fields/nested.c,nested_fields_a,nested_fields_b,,clear,clear
+c,c11-base,准确度->字段区分->嵌套对象,结构体数组的同名字段,2,core,array_of_records,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/fields/nested.c,array_of_records_a,array_of_records_b,,clear,clear
+c,c11-base,准确度->字段区分->嵌套对象,数组内嵌记录的局部覆盖,3,core,deep_record,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/fields/nested.c,deep_record_a,deep_record_b,,clear,clear
+c,c11-base,准确度->字段区分->嵌套对象,二维数组的行列选择,2,core,matrix,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/fields/nested.c,matrix_a,matrix_b,,clear,clear
+c,c11-base,准确度->字段区分->值复制和共享对象,结构体按值复制后修改原对象,2,core,copy,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/fields/copy.c,copy_a,copy_b,,clear,clear
+c,c11-base,准确度->字段区分->值复制和共享对象,浅拷贝共享指针但不共享普通字段,3,core,shallow,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/fields/copy.c,shallow_a,shallow_b,,clear,clear
+c,c11-base,准确度->字段区分->值复制和共享对象,结构体内嵌数组按值复制,2,core,array_copy,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/fields/copy.c,array_copy_a,array_copy_b,,clear,clear
+c,c11-base,准确度->字段区分->值复制和共享对象,整结构体赋值使旧字段失效,2,core,whole_record,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/fields/copy.c,whole_record_a,whole_record_b,,clear,clear
+c,c11-base,准确度->字段区分->位域和联合体,相邻无符号位域分别读取,2,review,bit_member,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/fields/bitFields.c,bit_member_a,bit_member_b,,clear,clear
+c,c11-base,准确度->字段区分->位域和联合体,二位无符号位域截断高位,3,review,bit_truncate,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/fields/bitFields.c,bit_truncate_a,bit_truncate_b,,clear,clear
+c,c11-base,准确度->字段区分->位域和联合体,联合体活动成员重写后读取最后写入的值,2,review,union_active,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/fields/bitFields.c,union_active_a,union_active_b,,clear,clear
+c,c11-base,准确度->字段区分->位域和联合体,联合体中两个结构体的公共初始序列,3,review,union_common,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/fields/bitFields.c,union_common_a,union_common_b,,clear,clear
+c,c11-base,准确度->顺序敏感->读取时机,无条件和条件覆盖,1,core,overwrite,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/flow/sequential.c,overwrite_a,overwrite_b,,clear,clear
+c,c11-base,准确度->顺序敏感->读取时机,覆盖前快照与覆盖后的对象,1,core,snapshot,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/flow/sequential.c,snapshot_a,snapshot_b,,clear,clear
+c,c11-base,准确度->顺序敏感->读取时机,经临时变量交换两个值,1,core,swap,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/flow/sequential.c,swap_a,swap_b,,clear,clear
+c,c11-base,准确度->顺序敏感->读取时机,逗号运算符保证左侧先求值,2,core,sequenced,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/flow/sequential.c,sequenced_a,sequenced_b,,clear,clear
+c,c11-base,准确度->顺序敏感->循环携带依赖,循环能否执行零次,2,core,loop,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/flow/loop.c,loop_a,loop_b,,clear,clear
+c,c11-base,准确度->顺序敏感->循环携带依赖,do-while 先执行一次再判断条件,2,core,do_once,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/flow/loop.c,do_once_a,do_once_b,,clear,clear
+c,c11-base,准确度->顺序敏感->循环携带依赖,循环移位后值所在的位置,3,core,shift_register,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/flow/loop.c,shift_register_a,shift_register_b,,clear,clear
+c,c11-base,准确度->顺序敏感->循环携带依赖,内外两层循环分开累积,3,core,nested_loop,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/flow/loop.c,nested_loop_a,nested_loop_b,,clear,clear
+c,c11-base,准确度->路径敏感->关联条件,前后分支条件相关,2,core,branch,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/path/condition.c,branch_a,branch_b,,clear,clear
+c,c11-base,准确度->路径敏感->关联条件,提前返回限制后续可达路径,2,core,early_return,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/path/condition.c,early_return_a,early_return_b,,clear,clear
+c,c11-base,准确度->路径敏感->关联条件,逻辑与短路决定是否执行赋值,2,core,short_and,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/path/condition.c,short_and_a,short_and_b,,clear,clear
+c,c11-base,准确度->路径敏感->关联条件,逻辑或短路决定右侧副作用,2,core,short_or,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/path/condition.c,short_or_a,short_or_b,,clear,clear
+c,c11-base,准确度->路径敏感->显式跳转,goto 汇合后的覆盖,2,core,jump,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/path/jump.c,jump_a,jump_b,,clear,clear
+c,c11-base,准确度->路径敏感->显式跳转,break 与赋值的先后顺序,2,core,break_order,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/path/jump.c,break_order_a,break_order_b,,clear,clear
+c,c11-base,准确度->路径敏感->显式跳转,continue 跳过一个循环槽位,2,core,continue_slot,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/path/jump.c,continue_slot_a,continue_slot_b,,clear,clear
+c,c11-base,准确度->路径敏感->显式跳转,有界反向 goto 与循环末次写入,3,core,back_edge,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/path/jump.c,back_edge_a,back_edge_b,,clear,clear
+c,c11-base,准确度->路径敏感->多路分支,switch 在有限输入域中的可达性,2,core,choice,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/path/switch.c,choice_a,choice_b,,clear,clear
+c,c11-base,准确度->路径敏感->多路分支,switch 穿透与显式 break,2,core,fallthrough,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/path/switch.c,fallthrough_a,fallthrough_b,,clear,clear
+c,c11-base,准确度->路径敏感->多路分支,共享 case 标签和不可达 default,2,core,case_group,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/path/switch.c,case_group_a,case_group_b,,clear,clear
+c,c11-base,准确度->路径敏感->多路分支,switch 中 break 只退出内层分支,3,core,switch_in_loop,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/path/switch.c,switch_in_loop_a,switch_in_loop_b,,clear,clear
+c,c11-base,准确度->路径敏感->有限域约束,两个区间交集是否为空,2,review,interval,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/path/constraints.c,interval_a,interval_b,,clear,clear
+c,c11-base,准确度->路径敏感->有限域约束,互补下标与等式约束,2,review,complement,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/path/constraints.c,complement_a,complement_b,,clear,clear
+c,c11-base,准确度->路径敏感->有限域约束,奇偶条件与倍数约束,3,review,congruence,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/path/constraints.c,congruence_a,congruence_b,,clear,clear
+c,c11-base,准确度->路径敏感->有限域约束,乘积为零的可行条件,3,review,path_product,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/path/constraints.c,path_product_a,path_product_b,,clear,clear
+c,c11-base,准确度->调用上下文->实参位置,同一形参接收不同位置的实参,1,core,args,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/context/argument.c,args_a,args_b,,clear,clear
+c,c11-base,准确度->调用上下文->实参位置,嵌套调用对调参数,2,core,reverse_call,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/context/argument.c,reverse_call_a,reverse_call_b,,clear,clear
+c,c11-base,准确度->调用上下文->实参位置,参数决定从哪一槽返回,2,core,dispatch_arg,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/context/argument.c,dispatch_arg_a,dispatch_arg_b,,clear,clear
+c,c11-base,准确度->调用上下文->实参位置,一个调用的返回值作为另一个调用的实参,2,core,nested_return,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/context/argument.c,nested_return_a,nested_return_b,,clear,clear
+c,c11-base,准确度->调用上下文->多个调用点,同一函数在两个调用点分别求值,2,core,two_calls,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/context/repeat.c,two_calls_a,two_calls_b,,clear,clear
+c,c11-base,准确度->调用上下文->多个调用点,相同写回过程作用于不同对象,2,core,context_out,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/context/repeat.c,context_out_a,context_out_b,,clear,clear
+c,c11-base,准确度->调用上下文->多个调用点,工厂函数的不同返回对象,2,core,by_value,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/context/repeat.c,by_value_a,by_value_b,,clear,clear
+c,c11-base,准确度->调用上下文->多个调用点,同一读取操作绑定不同接收对象,2,core,bound_receiver,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/context/repeat.c,bound_receiver_a,bound_receiver_b,,clear,clear
+c,c11-base,准确度->调用上下文->形参和输出参数,输出参数写回,2,core,output,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/context/outputs.c,output_a,output_b,,clear,clear
+c,c11-base,准确度->调用上下文->形参和输出参数,修改指针形参只改变本次调用的副本,2,core,local_ptr,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/context/outputs.c,local_ptr_a,local_ptr_b,,clear,clear
+c,c11-base,准确度->调用上下文->形参和输出参数,通过传入地址改写调用方指针,3,core,ptr_out,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/context/outputs.c,ptr_out_a,ptr_out_b,,clear,clear
+c,c11-base,准确度->调用上下文->形参和输出参数,两个输出地址相同导致后写覆盖,3,core,overlap_out,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/context/outputs.c,overlap_out_a,overlap_out_b,,clear,clear
+c,c11-base,准确度->存储与作用域->同名变量,内层变量与外层变量同名,1,core,block_scope,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/storage/shadow.c,block_scope_a,block_scope_b,,clear,clear
+c,c11-base,准确度->存储与作用域->同名变量,循环初始化声明的作用域止于循环,2,core,loop_scope,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/storage/shadow.c,loop_scope_a,loop_scope_b,,clear,clear
+c,c11-base,准确度->存储与作用域->同名变量,局部声明遮蔽文件作用域变量,2,core,file_scope,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/storage/shadow.c,file_scope_a,file_scope_b,,clear,clear
+c,c11-base,准确度->存储与作用域->同名变量,成员名与局部变量使用不同名字空间,1,core,member_name,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/storage/shadow.c,member_name_a,member_name_b,,clear,clear
+c,c11-base,准确度->存储与作用域->存储期和显式复位,文件内静态数组的独立槽位,2,review,global_slot,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/storage/duration.c,global_slot_a,global_slot_b,,clear,clear
+c,c11-base,准确度->存储与作用域->存储期和显式复位,函数内静态量读取上次写入,3,review,static_exchange,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/storage/duration.c,static_exchange_a,static_exchange_b,,clear,clear
+c,c11-base,准确度->存储与作用域->存储期和显式复位,复位操作隔离两次累加,3,review,static_reset,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/storage/duration.c,static_reset_a,static_reset_b,,clear,clear
+c,c11-base,准确度->存储与作用域->存储期和显式复位,单线程内线程局部量的覆盖,2,review,thread_local,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/storage/duration.c,thread_local_a,thread_local_b,,clear,clear
+c,c11-base,完整度->函数机制->间接调用,回调选择实参,2,core,callback,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/functions/indirect.c,callback_a,callback_b,,clear,clear
+c,c11-base,完整度->函数机制->间接调用,函数指针表,3,core,table,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/functions/indirect.c,table_a,table_b,,clear,clear
+c,c11-base,完整度->函数机制->间接调用,返回函数指针后立即调用,3,core,factory_op,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/functions/indirect.c,factory_op_a,factory_op_b,,clear,clear
+c,c11-base,完整度->函数机制->间接调用,从结构体成员取得函数指针,2,core,op_member,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/functions/indirect.c,op_member_a,op_member_b,,clear,clear
+c,c11-base,完整度->函数机制->有界递归,递归深度与返回值,2,core,recursion,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/functions/recursive.c,recursion_a,recursion_b,,clear,clear
+c,c11-base,完整度->函数机制->有界递归,递归求和落在不同长度的前缀中,3,core,recursive_array,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/functions/recursive.c,recursive_array_a,recursive_array_b,,clear,clear
+c,c11-base,完整度->函数机制->有界递归,互递归奇偶深度对应不同返回值,3,core,mutual,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/functions/recursive.c,mutual_a,mutual_b,,clear,clear
+c,c11-base,完整度->函数机制->有界递归,递归传递递增指针到终止层,3,core,recursive_out,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/functions/recursive.c,recursive_out_a,recursive_out_b,,clear,clear
+c,c11-base,完整度->函数机制->可变参数,读取指定位置的变参,2,core,vararg,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/functions/variadic.c,vararg_a,vararg_b,,clear,clear
+c,c11-base,完整度->函数机制->可变参数,复制参数游标后分别读取,3,core,vararg_copy,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/functions/variadic.c,vararg_copy_a,vararg_copy_b,,clear,clear
+c,c11-base,完整度->函数机制->可变参数,float 变参按 double 取出,2,core,vararg_promote,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/functions/variadic.c,vararg_promote_a,vararg_promote_b,,clear,clear
+c,c11-base,完整度->函数机制->可变参数,窄整型通过默认实参提升传递,2,core,vararg_small,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/functions/variadic.c,vararg_small_a,vararg_small_b,,clear,clear
+c,c11-base,完整度->函数机制->聚合类型传参,返回整个结构体后取字段,2,core,rotate,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/functions/aggregate.c,rotate_a,rotate_b,,clear,clear
+c,c11-base,完整度->函数机制->聚合类型传参,值形参变更不修改调用者,2,core,parameter_copy,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/functions/aggregate.c,parameter_copy_a,parameter_copy_b,,clear,clear
+c,c11-base,完整度->函数机制->聚合类型传参,返回调用者数组内元素的地址,2,core,ptr_return,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/functions/aggregate.c,ptr_return_a,ptr_return_b,,clear,clear
+c,c11-base,完整度->函数机制->聚合类型传参,带最小长度约定的数组形参,2,core,array_parameter,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/functions/aggregate.c,array_parameter_a,array_parameter_b,,clear,clear
+c,c11-base,完整度->编译单元->外部链接,跨编译单元的算术运算,3,core,external,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/linkage/crossUnit.c,external_a,external_b,,clear,clear
+c,c11-base,完整度->编译单元->外部链接,头文件内联函数,2,core,inline,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/linkage/crossUnit.c,inline_a,inline_b,,clear,clear
+c,c11-base,完整度->编译单元->外部链接,extern 对象的跨单元读写,3,core,external_slot,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/linkage/crossUnit.c,external_slot_a,external_slot_b,,clear,clear
+c,c11-base,完整度->编译单元->外部链接,跨单元函数经指针写回,3,core,external_ptr,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/linkage/crossUnit.c,external_ptr_a,external_ptr_b,,clear,clear
+c,c11-base,完整度->编译单元->头文件与内部链接,头文件静态对象在两个编译单元各有副本,3,review,private_copy,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/linkage/header.c,private_copy_a,private_copy_b,,clear,clear
+c,c11-base,完整度->编译单元->头文件与内部链接,函数指针作为实参跨编译单元,3,review,header_callback,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/linkage/header.c,header_callback_a,header_callback_b,,clear,clear
+c,c11-base,完整度->编译单元->头文件与内部链接,头文件定义结构体并跨文件返回,3,review,extern_record,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/linkage/header.c,extern_record_a,extern_record_b,,clear,clear
+c,c11-base,完整度->编译单元->头文件与内部链接,头文件宏与外部函数组合,2,review,macro_header,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/linkage/header.c,macro_header_a,macro_header_b,,clear,clear
+c,c11-base,完整度->函数机制->间接调度组合,通过二级指针交换函数指针,3,review,fn_swap,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/functions/dispatch.c,fn_swap_a,fn_swap_b,,clear,clear
+c,c11-base,完整度->函数机制->间接调度组合,相同函数指针配合不同上下文对象,3,review,fn_context,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/functions/dispatch.c,fn_context_a,fn_context_b,,clear,clear
+c,c11-base,完整度->函数机制->间接调度组合,顺序组合两个回调的结果,3,review,fn_pipeline,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/functions/dispatch.c,fn_pipeline_a,fn_pipeline_b,,clear,clear
+c,c11-base,完整度->函数机制->间接调度组合,记录内保存不同的操作表,3,review,virtual_table,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/functions/dispatch.c,virtual_table_a,virtual_table_b,,clear,clear
+c,c11-base,完整度->预处理->宏选择和条件编译,宏参数取舍,1,core,macro,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/preprocessor/selection.c,macro_a,macro_b,,clear,clear
+c,c11-base,完整度->预处理->宏选择和条件编译,条件编译 USE_FIRST=0,2,core,config@0,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/preprocessor/selection.c,config_a,config_b,0,clear,clear
+c,c11-base,完整度->预处理->宏选择和条件编译,条件编译 USE_FIRST=1,2,core,config@1,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/preprocessor/selection.c,config_a,config_b,1,clear,clear
+c,c11-base,完整度->预处理->宏选择和条件编译,通过 defined 分支选择宏实参,2,core,defined_guard,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/preprocessor/selection.c,defined_guard_a,defined_guard_b,,clear,clear
+c,c11-base,完整度->预处理->多层展开,两层宏展开后拼接标识符,2,core,paste_name,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/preprocessor/expansion.c,paste_name_a,paste_name_b,,clear,clear
+c,c11-base,完整度->预处理->多层展开,宏实参求值与字符串化,2,core,stringify,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/preprocessor/expansion.c,stringify_a,stringify_b,,clear,clear
+c,c11-base,完整度->预处理->多层展开,函数式宏接收另一个宏作为参数,2,core,nested_macro,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/preprocessor/expansion.c,nested_macro_a,nested_macro_b,,clear,clear
+c,c11-base,完整度->预处理->多层展开,变参宏忽略固定参数,2,core,variadic_macro,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/preprocessor/expansion.c,variadic_macro_a,variadic_macro_b,,clear,clear
+c,c11-base,完整度->预处理->宏作用范围,宏重定义之前和之后的展开位置,2,core,undef,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/preprocessor/scope.c,undef_a,undef_b,,clear,clear
+c,c11-base,完整度->预处理->宏作用范围,语句宏的临时变量具有独立块作用域,2,core,stmt_macro,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/preprocessor/scope.c,stmt_macro_a,stmt_macro_b,,clear,clear
+c,c11-base,完整度->预处理->宏作用范围,宏生成指定初始化器,2,core,designated_macro,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/preprocessor/scope.c,designated_macro_a,designated_macro_b,,clear,clear
+c,c11-base,完整度->预处理->宏作用范围,列表宏生成两次数组赋值,3,core,x_macro,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/preprocessor/scope.c,x_macro_a,x_macro_b,,clear,clear
+c,c11-base,完整度->类型系统->不求值语境和泛型选择,sizeof 与表达式求值,1,core,unevaluated,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/selection.c,unevaluated_a,unevaluated_b,,clear,clear
+c,c11-base,完整度->类型系统->不求值语境和泛型选择,泛型选择按类型而非数值分派,2,core,generic_type,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/selection.c,generic_type_a,generic_type_b,,clear,clear
+c,c11-base,完整度->类型系统->不求值语境和泛型选择,typedef 与原始类型兼容,2,core,generic_alias,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/selection.c,generic_alias_a,generic_alias_b,,clear,clear
+c,c11-base,完整度->类型系统->不求值语境和泛型选择,指向常量的指针参与泛型分派,2,core,generic_qualifier,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/selection.c,generic_qualifier_a,generic_qualifier_b,,clear,clear
+c,c11-base,完整度->类型系统->整数转换,转为布尔值时非零输入合并,1,core,bool_cast,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/conversion.c,bool_cast_a,bool_cast_b,,clear,clear
+c,c11-base,完整度->类型系统->整数转换,窄化为无符号字符时模数回绕,2,core,unsigned_char,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/conversion.c,unsigned_char_a,unsigned_char_b,,clear,clear
+c,c11-base,完整度->类型系统->整数转换,有符号窄整型提升后保留符号,2,core,signed_promote,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/conversion.c,signed_promote_a,signed_promote_b,,clear,clear
+c,c11-base,完整度->类型系统->整数转换,无符号减法以模数运算,2,core,unsigned_wrap,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/conversion.c,unsigned_wrap_a,unsigned_wrap_b,,clear,clear
+c,c11-base,完整度->类型系统->可精确表示的浮点运算,正浮点数向零取整,1,core,truncate_float,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/floating.c,truncate_float_a,truncate_float_b,,clear,clear
+c,c11-base,完整度->类型系统->可精确表示的浮点运算,负浮点数向零取整,1,core,truncate_negative,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/floating.c,truncate_negative_a,truncate_negative_b,,clear,clear
+c,c11-base,完整度->类型系统->可精确表示的浮点运算,浮点与整数相加后进行比较,2,core,mixed_precision,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/floating.c,mixed_precision_a,mixed_precision_b,,clear,clear
+c,c11-base,完整度->类型系统->可精确表示的浮点运算,复数的实部与虚部分开读取,2,core,complex_value,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/floating.c,complex_value_a,complex_value_b,,increased,increased
+c,c11-base,完整度->类型系统->类型限定符,只读指针观察原对象更新,2,core,const_view,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/qualifier.c,const_view_a,const_view_b,,clear,clear
+c,c11-base,完整度->类型系统->类型限定符,局部 volatile 对象的顺序读写,2,core,volatile_view,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/qualifier.c,volatile_view_a,volatile_view_b,,clear,clear
+c,c11-base,完整度->类型系统->类型限定符,restrict 形参接收互不重叠的对象,2,core,restrict_objects,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/qualifier.c,restrict_objects_a,restrict_objects_b,,clear,clear
+c,c11-base,完整度->类型系统->类型限定符,不可改指向的指针允许更新所指值,2,core,const_pointer,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/qualifier.c,const_pointer_a,const_pointer_b,,clear,clear
+c,c11-base,完整度->类型系统->数组大小与对象布局,固定数组成员值与数组长度,1,core,length_fixed,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/size.c,length_fixed_a,length_fixed_b,,clear,clear
+c,c11-base,完整度->类型系统->数组大小与对象布局,变长数组的运行时长度,2,core,vla_length,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/size.c,vla_length_a,vla_length_b,,clear,clear
+c,c11-base,完整度->类型系统->数组大小与对象布局,变长数组长度在声明时确定,3,core,vla_snapshot,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/size.c,vla_snapshot_a,vla_snapshot_b,,clear,clear
+c,c11-base,完整度->类型系统->数组大小与对象布局,成员偏移与成员值分离,2,core,member_offset,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/size.c,member_offset_a,member_offset_b,,clear,clear
+c,c11-base,完整度->表达式->整数算术,加法与相消,1,core,add,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/expressions/integer.c,add_a,add_b,,clear,clear
+c,c11-base,完整度->表达式->整数算术,乘法中的零因子,1,core,multiply,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/expressions/integer.c,multiply_a,multiply_b,,clear,clear
+c,c11-base,完整度->表达式->整数算术,整数除法分段常量,1,core,divide,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/expressions/integer.c,divide_a,divide_b,,clear,clear
+c,c11-base,完整度->表达式->整数算术,余数保留低位信息,1,core,remainder,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/expressions/integer.c,remainder_a,remainder_b,,clear,clear
+c,c11-base,完整度->表达式->位操作,掩码选择输入域内外的位,1,core,mask,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/expressions/bitwise.c,mask_a,mask_b,,clear,clear
+c,c11-base,完整度->表达式->位操作,按位或合并的两个字段,2,core,pack,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/expressions/bitwise.c,pack_a,pack_b,,clear,clear
+c,c11-base,完整度->表达式->位操作,异或可逆与重复操作抵消,1,core,xor,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/expressions/bitwise.c,xor_a,xor_b,,clear,clear
+c,c11-base,完整度->表达式->位操作,无符号四位循环移位,2,core,rotate_bits,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/expressions/bitwise.c,rotate_bits_a,rotate_bits_b,,clear,clear
+c,c11-base,完整度->表达式->赋值与副作用,后置自增的结果与更新后值,2,core,postfix,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/expressions/updates.c,postfix_a,postfix_b,,clear,clear
+c,c11-base,完整度->表达式->赋值与副作用,链式赋值完成后局部覆盖,1,core,assign_chain,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/expressions/updates.c,assign_chain_a,assign_chain_b,,clear,clear
+c,c11-base,完整度->表达式->赋值与副作用,复合赋值累加或覆盖原信息,1,core,compound_assign,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/expressions/updates.c,compound_assign_a,compound_assign_b,,clear,clear
+c,c11-base,完整度->表达式->赋值与副作用,后置自增前后的指针解引用,2,core,prefix_ptr,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/expressions/updates.c,prefix_ptr_a,prefix_ptr_b,,clear,clear
+c,c11-base,完整度->表达式->条件表达式,三目表达式在域内可选分支,1,core,ternary,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/expressions/conditional.c,ternary_a,ternary_b,,clear,clear
+c,c11-base,完整度->表达式->条件表达式,返回值仅由布尔控制条件决定,2,core,conditional_value,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/expressions/conditional.c,conditional_value_a,conditional_value_b,,clear,clear
+c,c11-base,完整度->表达式->条件表达式,仅选中分支更新变量,2,core,lazy_conditional,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/expressions/conditional.c,lazy_conditional_a,lazy_conditional_b,,clear,clear
+c,c11-base,完整度->表达式->条件表达式,嵌套三目中的相关条件,3,core,nested_conditional,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/expressions/conditional.c,nested_conditional_a,nested_conditional_b,,clear,clear
+c,c11-base,完整度->表达式->关系与逻辑运算,逻辑非反映输入是否等于选择器,1,core,negation,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/expressions/logic.c,negation_a,negation_b,,clear,clear
+c,c11-base,完整度->表达式->关系与逻辑运算,逻辑与的两个谓词取交集,2,core,predicate_and,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/expressions/logic.c,predicate_and_a,predicate_and_b,,clear,clear
+c,c11-base,完整度->表达式->关系与逻辑运算,逻辑或的覆盖范围,2,core,predicate_or,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/expressions/logic.c,predicate_or_a,predicate_or_b,,clear,clear
+c,c11-base,完整度->表达式->关系与逻辑运算,有符号偏移量与边界比较,1,core,ordered,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/expressions/logic.c,ordered_a,ordered_b,,clear,clear
+c,c11-base,完整度->对象表示->动态存储,独立分配的两个对象分别保存数值,2,core,heap_cell,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/objects/allocation.c,heap_cell_a,heap_cell_b,,clear,clear
+c,c11-base,完整度->对象表示->动态存储,calloc 清零后只写其中一项,2,core,zero_alloc,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/objects/allocation.c,zero_alloc_a,zero_alloc_b,,clear,clear
+c,c11-base,完整度->对象表示->动态存储,扩容后保留已有元素并初始化新增元素,3,core,resize,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/objects/allocation.c,resize_a,resize_b,,clear,clear
+c,c11-base,完整度->对象表示->动态存储,柔性数组成员与固定长度元数据,3,core,flexible,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/objects/allocation.c,flexible_a,flexible_b,,clear,clear
+c,c11-base,完整度->对象表示->对象与字节序列,字符指针读取首成员的对象表示,2,core,object_bytes,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/objects/layout.c,object_bytes_a,object_bytes_b,,clear,clear
+c,c11-base,完整度->对象表示->对象与字节序列,整型往返字节数组且不假定字节序,3,core,byte_roundtrip,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/objects/layout.c,byte_roundtrip_a,byte_roundtrip_b,,clear,clear
+c,c11-base,完整度->对象表示->对象与字节序列,聚合对象按字节复制后改写原对象,3,core,tile_copy,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/objects/layout.c,tile_copy_a,tile_copy_b,,clear,clear
+c,c11-base,完整度->对象表示->对象与字节序列,显式对齐不改变数组元素,2,core,aligned,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/objects/layout.c,aligned_a,aligned_b,,clear,clear
+c,c11-base,完整度->对象表示->单线程原子对象,对一个原子对象的更新不影响另一个对象,2,review,atomic_store,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/objects/atomic.c,atomic_store_a,atomic_store_b,,increased,increased
+c,c11-base,完整度->对象表示->单线程原子对象,原子交换返回旧值,2,review,atomic_exchange,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/objects/atomic.c,atomic_exchange_a,atomic_exchange_b,,increased,increased
+c,c11-base,完整度->对象表示->单线程原子对象,原子累加前的值和更新后的值,2,review,atomic_add,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/objects/atomic.c,atomic_add_a,atomic_add_b,,increased,increased
+c,c11-base,完整度->对象表示->单线程原子对象,强比较交换失败时更新期望参数,3,review,atomic_compare,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/objects/atomic.c,atomic_compare_a,atomic_compare_b,,increased,increased
+c,c11-base,完整度->标准库->有界块操作,从数组内偏移处复制单个元素,2,core,copy_element,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/block.c,copy_element_a,copy_element_b,,clear,clear
+c,c11-base,完整度->标准库->有界块操作,memmove 向后移动重叠区间,2,core,slide,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/block.c,slide_a,slide_b,,clear,clear
+c,c11-base,完整度->标准库->有界块操作,memset 局部清零,2,core,clear_subset,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/block.c,clear_subset_a,clear_subset_b,,clear,clear
+c,c11-base,完整度->标准库->有界块操作,memchr 在已知长度内查找首个相同字节,2,core,first_match,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/block.c,first_match_a,first_match_b,,clear,clear
+c,c11-base,完整度->标准库->字符序列,终止字符的位置与固定存储长度,2,core,string_length,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/text.c,string_length_a,string_length_b,,clear,clear
+c,c11-base,完整度->标准库->字符序列,仅比较第一个字符或连同第二个字符,2,core,prefix_cmp,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/text.c,prefix_cmp_a,prefix_cmp_b,,clear,clear
+c,c11-base,完整度->标准库->字符序列,查找字符本身与末尾终止符,2,core,string_char,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/text.c,string_char_a,string_char_b,,clear,clear
+c,c11-base,完整度->标准库->字符序列,前缀匹配仅统计连续允许字符,2,core,string_span,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/text.c,string_span_a,string_span_b,,clear,clear
+c,c11-base,完整度->标准库->标准数值接口,十进制解析值和结束位置,2,core,convert_decimal,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/number.c,convert_decimal_a,convert_decimal_b,,clear,clear
+c,c11-base,完整度->标准库->标准数值接口,标准库 div 的商和余数,2,core,division_pair,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/number.c,division_pair_a,division_pair_b,,clear,clear
+c,c11-base,完整度->标准库->标准数值接口,字符分类结果与单个数字值,2,core,digit_class,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/number.c,digit_class_a,digit_class_b,,clear,clear
+c,c11-base,完整度->标准库->标准数值接口,固定宽度输出的长度与末位字符,2,core,decimal_render,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/number.c,decimal_render_a,decimal_render_b,,clear,clear
+c,c11-base,完整度->标准库->排序与查找,排序固定最大值与随输入变化的最小值,3,review,sort_min,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/ordering.c,sort_min_a,sort_min_b,,clear,clear
+c,c11-base,完整度->标准库->排序与查找,只排序子区间保留外部下标,3,review,sort_span,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/ordering.c,sort_span_a,sort_span_b,,clear,clear
+c,c11-base,完整度->标准库->排序与查找,二分查找命中与命中值,3,review,binary_search,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/ordering.c,binary_search_a,binary_search_b,,clear,clear
+c,c11-base,完整度->标准库->排序与查找,绝对值和固定上界判断,2,review,abs_distance,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/ordering.c,abs_distance_a,abs_distance_b,,clear,clear
+c,c11-base,准确度->对象区分->有界链结构,链表头节点与后继节点,2,core,successor,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/objects/linked.c,successor_a,successor_b,,clear,clear
+c,c11-base,准确度->对象区分->有界链结构,重连指针跳过中间节点,3,core,bypass,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/objects/linked.c,bypass_a,bypass_b,,clear,clear
+c,c11-base,准确度->对象区分->有界链结构,两个表头共用同一尾节点,3,core,shared_tail,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/objects/linked.c,shared_tail_a,shared_tail_b,,clear,clear
+c,c11-base,准确度->对象区分->有界链结构,环形链中有界移动两次,3,core,ring,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/objects/linked.c,ring_a,ring_b,,clear,clear
+c,c11-base,准确度->对象区分->容器内别名,嵌套对象中两个字段共享相同地址,3,core,nested_alias,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/objects/nestedAliases.c,nested_alias_a,nested_alias_b,,clear,clear
+c,c11-base,准确度->对象区分->容器内别名,复制容器后单独重绑定内部指针,3,core,relink,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/objects/nestedAliases.c,relink_a,relink_b,,clear,clear
+c,c11-base,准确度->对象区分->容器内别名,指针字段指向同一结构体中的成员,3,core,self_member,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/objects/nestedAliases.c,self_member_a,self_member_b,,clear,clear
+c,c11-base,准确度->对象区分->容器内别名,二维指针表中多条路径指向同一值,3,core,ptr_matrix,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/objects/nestedAliases.c,ptr_matrix_a,ptr_matrix_b,,clear,clear
+c,c11-base,准确度->顺序敏感->迭代和终止,while 累积与终止游标区分,2,core,while_cursor,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/flow/iteration.c,while_cursor_a,while_cursor_b,,clear,clear
+c,c11-base,准确度->顺序敏感->迭代和终止,哨兵限制可访问的前缀,2,core,sentinel,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/flow/iteration.c,sentinel_a,sentinel_b,,clear,clear
+c,c11-base,准确度->顺序敏感->迭代和终止,最后一次迭代覆盖较早写入,2,core,last_write,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/flow/iteration.c,last_write_a,last_write_b,,clear,clear
+c,c11-base,准确度->顺序敏感->迭代和终止,输入只控制重复次数,2,core,trip_count,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/flow/iteration.c,trip_count_a,trip_count_b,,clear,clear
+c,c11-base,准确度->路径敏感->非局部跳转,longjmp 返回非零分支中的值选择,3,review,jump_result,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/path/nonlocal.c,jump_result_a,jump_result_b,,clear,clear
+c,c11-base,准确度->路径敏感->非局部跳转,跳转前修改的 volatile 局部量,3,review,jump_state,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/path/nonlocal.c,jump_state_a,jump_state_b,,clear,clear
+c,c11-base,准确度->路径敏感->非局部跳转,longjmp 的零参数按一返回,3,review,jump_zero,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/path/nonlocal.c,jump_zero_a,jump_zero_b,,clear,clear
+c,c11-base,准确度->路径敏感->非局部跳转,第二次返回值决定进入的分支,3,review,jump_branch,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/path/nonlocal.c,jump_branch_a,jump_branch_b,,clear,clear
+c,c11-base,完整度->类型系统->枚举与带标签的记录,枚举的指定值和后继值用作下标,2,core,enum_index,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/enumTag.c,enum_index_a,enum_index_b,,clear,clear
+c,c11-base,完整度->类型系统->枚举与带标签的记录,依据标签选择对应的活动成员,3,core,tagged_record,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/enumTag.c,tagged_record_a,tagged_record_b,,clear,clear
+c,c11-base,完整度->类型系统->枚举与带标签的记录,枚举常量与值的分类边界,2,core,enum_mode,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/enumTag.c,enum_mode_a,enum_mode_b,,clear,clear
+c,c11-base,完整度->类型系统->枚举与带标签的记录,记录同时切换枚举标签与联合体成员,3,core,mode_change,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/enumTag.c,mode_change_a,mode_change_b,,clear,clear
+c,c11-base,准确度->调用上下文->栈帧隔离,递归返回后读取调用层局部量,3,core,outer_frame,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/context/stack.c,outer_frame_a,outer_frame_b,,clear,clear
+c,c11-base,准确度->调用上下文->栈帧隔离,第二次调用返回第一次写入的旧值,3,core,write_previous,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/context/stack.c,write_previous_a,write_previous_b,,clear,clear
+c,c11-base,准确度->调用上下文->栈帧隔离,递归局部对象随栈帧区分,3,core,stack_depth,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/context/stack.c,stack_depth_a,stack_depth_b,,clear,clear
+c,c11-base,准确度->调用上下文->栈帧隔离,两个包装函数复用共同的底层函数,3,core,diamond,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/context/stack.c,diamond_a,diamond_b,,clear,clear
+c,c11-base,完整度->对象表示->矩阵视图与行跨度,二维视图的可见列和行末填充,2,core,row_padding,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/objects/matrixStride.c,row_padding_a,row_padding_b,,clear,clear
+c,c11-base,完整度->对象表示->矩阵视图与行跨度,形参中的可变列数参与行寻址,3,core,vla_parameter,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/objects/matrixStride.c,vla_parameter_a,vla_parameter_b,,clear,clear
+c,c11-base,完整度->对象表示->矩阵视图与行跨度,子视图偏移和原有行跨度组合,3,core,subgrid,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/objects/matrixStride.c,subgrid_a,subgrid_b,,clear,clear
+c,c11-base,完整度->对象表示->矩阵视图与行跨度,转置过程中行列互换,2,core,transpose,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/objects/matrixStride.c,transpose_a,transpose_b,,clear,clear
+c,c11-base,准确度->顺序敏感->状态更新阶段,暂存后尚未提交的读操作,2,core,defer,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/flow/phases.c,defer_a,defer_b,,clear,clear
+c,c11-base,准确度->顺序敏感->状态更新阶段,提交发生在两次暂存之间或之后,3,core,commit_phase,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/flow/phases.c,commit_phase_a,commit_phase_b,,clear,clear
+c,c11-base,准确度->顺序敏感->状态更新阶段,先读取再复位的有状态接口,2,core,consume,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/flow/phases.c,consume_a,consume_b,,clear,clear
+c,c11-base,准确度->顺序敏感->状态更新阶段,只提交指定对象的暂存值,3,core,selective_commit,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/flow/phases.c,selective_commit_a,selective_commit_b,,clear,clear
+c,c11-base,完整度->预处理->宏与 C 表达式边界,宏外运算符与展开结果结合,2,core,macro_precedence,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/preprocessor/token.c,macro_precedence_a,macro_precedence_b,,clear,clear
+c,c11-base,完整度->预处理->宏与 C 表达式边界,整除宏的实参在相加前或相加后展开,2,core,macro_argument,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/preprocessor/token.c,macro_argument_a,macro_argument_b,,clear,clear
+c,c11-base,完整度->预处理->宏与 C 表达式边界,间接字符串化后比较字面量长度,3,core,macro_text,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/preprocessor/token.c,macro_text_a,macro_text_b,,clear,clear
+c,c11-base,完整度->预处理->宏与 C 表达式边界,宏展开生成不同的函数调用,2,core,macro_function,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/preprocessor/token.c,macro_function_a,macro_function_b,,clear,clear
+c,c11-base,准确度->存储与作用域->初始化时机,循环内复合字面量每轮重新初始化,2,core,literal_loop,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/storage/initialization.c,literal_loop_a,literal_loop_b,,clear,clear
+c,c11-base,准确度->存储与作用域->初始化时机,指定初始化后未指定位置按顺序推进,2,core,designated_follow,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/storage/initialization.c,designated_follow_a,designated_follow_b,,clear,clear
+c,c11-base,准确度->存储与作用域->初始化时机,在内部对象生命周期结束前按值复制,2,core,inner_lifetime,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/storage/initialization.c,inner_lifetime_a,inner_lifetime_b,,clear,clear
+c,c11-base,准确度->存储与作用域->初始化时机,嵌套指定成员和未初始化的对应字段,2,core,nested_initializer,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/storage/initialization.c,nested_initializer_a,nested_initializer_b,,clear,clear
+c,c11-base,准确度->组合场景->环形队列,入队顺序与队首元素,3,review,queue_order,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/kernels/queue.c,queue_order_a,queue_order_b,,clear,clear
+c,c11-base,准确度->组合场景->环形队列,写指针在数组尾部回绕,3,review,queue_wrap,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/kernels/queue.c,queue_wrap_a,queue_wrap_b,,clear,clear
+c,c11-base,准确度->组合场景->环形队列,出队后复用已释放的槽位,3,review,queue_reuse,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/kernels/queue.c,queue_reuse_a,queue_reuse_b,,clear,clear
+c,c11-base,准确度->组合场景->环形队列,复制队列后独立更新副本,3,review,queue_copy,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/kernels/queue.c,queue_copy_a,queue_copy_b,,clear,clear
+c,c11-base,准确度->组合场景->像素通道和裁剪,交换红蓝通道后提取分量,3,review,pixel_channel,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/kernels/pixel.c,pixel_channel_a,pixel_channel_b,,clear,clear
+c,c11-base,准确度->组合场景->像素通道和裁剪,饱和上界使数值合并,2,review,pixel_clamp,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/kernels/pixel.c,pixel_clamp_a,pixel_clamp_b,,clear,clear
+c,c11-base,准确度->组合场景->像素通道和裁剪,加权混合的零权重与非零权重,3,review,pixel_blend,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/kernels/pixel.c,pixel_blend_a,pixel_blend_b,,clear,clear
+c,c11-base,准确度->组合场景->像素通道和裁剪,调色板不同通道的内容一致性,3,review,pixel_palette,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/kernels/pixel.c,pixel_palette_a,pixel_palette_b,,clear,clear
+c,c11-base,准确度->组合场景->分段累计,样本均值与样本个数,3,review,stream_mean,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/kernels/stream.c,stream_mean_a,stream_mean_b,,clear,clear
+c,c11-base,准确度->组合场景->分段累计,合并两个分片的累计状态,3,review,stream_merge,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/kernels/stream.c,stream_merge_a,stream_merge_b,,clear,clear
+c,c11-base,准确度->组合场景->分段累计,窗口重置前后的快照,3,review,stream_reset,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/kernels/stream.c,stream_reset_a,stream_reset_b,,clear,clear
+c,c11-base,准确度->组合场景->分段累计,分组聚合仅更新命中的流,3,review,stream_mask,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/kernels/stream.c,stream_mask_a,stream_mask_b,,clear,clear
+c,c11-base,准确度->组合场景->有限状态机,未完成状态转换时忽略载荷,3,review,fsm_transition,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/kernels/machine.c,fsm_transition_a,fsm_transition_b,,clear,clear
+c,c11-base,准确度->组合场景->有限状态机,状态编号与记录的载荷分离,3,review,fsm_payload,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/kernels/machine.c,fsm_payload_a,fsm_payload_b,,clear,clear
+c,c11-base,准确度->组合场景->有限状态机,完成后重新进入接收状态需要两个事件,3,review,fsm_reopen,a,../yasa-c-extension/benchmark/value-flow/cases/accuracy/kernels/machine.c,fsm_reopen_a,fsm_reopen_b,,clear,clear
+c,c11-base,准确度->组合场景->有限状态机,两台相同状态机的状态相互隔离,3,review,fsm_array,b,../yasa-c-extension/benchmark/value-flow/cases/accuracy/kernels/machine.c,fsm_array_a,fsm_array_b,,clear,clear
+c,c11-base,完整度->编译单元->三文件调用与内部名称区分,跨两个外部函数转发并交换参数,3,core,bridge_chain,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/linkage/bridge.c,bridge_chain_a,bridge_chain_b,,clear,clear
+c,c11-base,完整度->编译单元->三文件调用与内部名称区分,中间层从另一个文件返回的记录取值,3,core,bridge_record,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/linkage/bridge.c,bridge_record_a,bridge_record_b,,clear,clear
+c,c11-base,完整度->编译单元->三文件调用与内部名称区分,不同编译单元的同名 static 函数,3,core,bridge_linkage,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/linkage/bridge.c,bridge_linkage_a,bridge_linkage_b,,clear,clear
+c,c11-base,完整度->编译单元->三文件调用与内部名称区分,通过第三个文件写入并从定义处读取外部对象,3,core,bridge_global,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/linkage/bridge.c,bridge_global_a,bridge_global_b,,clear,clear
+c,c11-base,完整度->编译单元->不透明结构体接口,只见前向声明的客户端读取不同属性,3,core,opaque_read,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/linkage/opaque.c,opaque_read_a,opaque_read_b,,clear,clear
+c,c11-base,完整度->编译单元->不透明结构体接口,在隐藏实现中清空状态,3,core,opaque_reset,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/linkage/opaque.c,opaque_reset_a,opaque_reset_b,,clear,clear
+c,c11-base,完整度->编译单元->不透明结构体接口,重复获取同一个内部对象的句柄,3,core,opaque_handle,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/linkage/opaque.c,opaque_handle_a,opaque_handle_b,,clear,clear
+c,c11-base,完整度->编译单元->不透明结构体接口,值为零的更新仍累积操作次数,3,core,opaque_loops,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/linkage/opaque.c,opaque_loops_a,opaque_loops_b,,clear,clear
+c,c11-base,完整度->编译单元->跨模块回调与数组归约,被调模块回调原模块的本地函数,3,core,send_callback,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/linkage/operations.c,send_callback_a,send_callback_b,,clear,clear
+c,c11-base,完整度->编译单元->跨模块回调与数组归约,带偏置的回调逐项处理数组,3,core,map_callback,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/linkage/operations.c,map_callback_a,map_callback_b,,clear,clear
+c,c11-base,完整度->编译单元->跨模块回调与数组归约,从另一模块取得第三个模块的函数地址,3,core,returned_callback,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/linkage/operations.c,returned_callback_a,returned_callback_b,,clear,clear
+c,c11-base,完整度->编译单元->跨模块回调与数组归约,传回函数指针再用于另一个模块的归约,3,core,indirect_map,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/linkage/operations.c,indirect_map_a,indirect_map_b,,clear,clear
+c,c11-base,完整度->标准库->宽字符序列,按宽字符统计逻辑长度和物理容量,2,core,wide_count,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/wide.c,wide_count_a,wide_count_b,,clear,clear
+c,c11-base,完整度->标准库->宽字符序列,按元素复制一段宽字符,2,core,wide_copy,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/wide.c,wide_copy_a,wide_copy_b,,clear,clear
+c,c11-base,完整度->标准库->宽字符序列,宽字符转换只处理数字前缀,2,core,wide_scan,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/wide.c,wide_scan_a,wide_scan_b,,clear,clear
+c,c11-base,完整度->标准库->宽字符序列,宽字符范围写入的单位为元素,2,core,wide_set,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/wide.c,wide_set_a,wide_set_b,,clear,clear
+c,c11-base,完整度->标准库->浮点分解和重组,modf 的整数输出与小数返回值,2,core,split_fraction,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/math.c,split_fraction_a,split_fraction_b,,clear,clear
+c,c11-base,完整度->标准库->浮点分解和重组,frexp 对二的幂返回固定尾数和不同指数,2,core,decompose,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/math.c,decompose_a,decompose_b,,clear,clear
+c,c11-base,完整度->标准库->浮点分解和重组,ldexp 按二进制指数恢复量级,2,core,binary_exponent,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/math.c,binary_exponent_a,binary_exponent_b,,clear,clear
+c,c11-base,完整度->标准库->浮点分解和重组,copysign 只复制符号不复制绝对值,2,core,sign_transfer,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/math.c,sign_transfer_a,sign_transfer_b,,clear,clear
+c,c11-base,完整度->标准库->最大宽度整型与格式宏,最大宽度有符号除法同时输出商余,2,core,wide_div,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/integerWidth.c,wide_div_a,wide_div_b,,clear,clear
+c,c11-base,完整度->标准库->最大宽度整型与格式宏,strtoumax 读取固定长度的二进制文本,2,core,base_number,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/integerWidth.c,base_number_a,base_number_b,,clear,clear
+c,c11-base,完整度->标准库->最大宽度整型与格式宏,拼接 PRIuMAX 宏后提取十位字符,2,core,int_format,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/integerWidth.c,int_format_a,int_format_b,,clear,clear
+c,c11-base,完整度->标准库->最大宽度整型与格式宏,最大宽度无符号常量与常量掩码,2,core,int_mask,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/library/integerWidth.c,int_mask_a,int_mask_b,,clear,clear
+c,c11-base,完整度->预处理->重复包含定义清单,同一清单生成枚举下标和结构体字段,2,core,def_enum,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/preprocessor/definitionList.c,def_enum_a,def_enum_b,,clear,clear
+c,c11-base,完整度->预处理->重复包含定义清单,动态选择由清单生成的 switch 分支,3,core,def_switch,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/preprocessor/definitionList.c,def_switch_a,def_switch_b,,clear,clear
+c,c11-base,完整度->预处理->重复包含定义清单,包含文件展开为数组指定初始化项,2,core,def_initializer,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/preprocessor/definitionList.c,def_initializer_a,def_initializer_b,,clear,clear
+c,c11-base,完整度->预处理->重复包含定义清单,重复包含后使用两个不同的命名空间,3,core,def_array,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/preprocessor/definitionList.c,def_array_a,def_array_b,,clear,clear
+c,c11-base,完整度->函数机制->复杂声明与形参调整,函数类型形参自动调整为函数指针,2,core,function_type,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/functions/declarators.c,function_type_a,function_type_b,,clear,clear
+c,c11-base,完整度->函数机制->复杂声明与形参调整,返回指向数组的指针再选择列,2,core,array_return,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/functions/declarators.c,array_return_a,array_return_b,,clear,clear
+c,c11-base,完整度->函数机制->复杂声明与形参调整,嵌套声明符表示返回函数指针,2,core,return_decl,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/functions/declarators.c,return_decl_a,return_decl_b,,clear,clear
+c,c11-base,完整度->函数机制->复杂声明与形参调整,函数指针数组作为带最小长度的形参,3,core,array_op,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/functions/declarators.c,array_op_a,array_op_b,,clear,clear
+c,c11-base,完整度->类型系统->C 字面量和词法连接,十六进制浮点常量缩放后取整,1,core,hex_float,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/literals.c,hex_float_a,hex_float_b,,clear,clear
+c,c11-base,完整度->类型系统->C 字面量和词法连接,相邻字符串字面量在翻译期间合并,1,core,adjacent_strings,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/literals.c,adjacent_strings_a,adjacent_strings_b,,clear,clear
+c,c11-base,完整度->类型系统->C 字面量和词法连接,UTF-16 字面量按码元访问,2,core,utf16_units,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/literals.c,utf16_units_a,utf16_units_b,,clear,clear
+c,c11-base,完整度->类型系统->C 字面量和词法连接,八进制整数常量与十进制边界,1,core,octal_digits,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/types/literals.c,octal_digits_a,octal_digits_b,,clear,clear
+c,c11-base,完整度->组合计算->直方图和前缀计数,累计到指定分界位置与全部样本数,3,review,hist_prefix,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/kernels/histogram.c,hist_prefix_a,hist_prefix_b,,clear,clear
+c,c11-base,完整度->组合计算->直方图和前缀计数,合并两个直方图保留源分片,3,review,hist_merge,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/kernels/histogram.c,hist_merge_a,hist_merge_b,,clear,clear
+c,c11-base,完整度->组合计算->直方图和前缀计数,最大频次位置与重复样本数,3,review,hist_mode,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/kernels/histogram.c,hist_mode_a,hist_mode_b,,clear,clear
+c,c11-base,完整度->组合计算->直方图和前缀计数,重排桶后聚合全部或部分样本,3,review,hist_rotate,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/kernels/histogram.c,hist_rotate_a,hist_rotate_b,,clear,clear
+c,c11-base,完整度->组合计算->数列滤波与差分,三点滤波器选择不同中心权重,3,review,tap_filter,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/kernels/series.c,tap_filter_a,tap_filter_b,,clear,clear
+c,c11-base,完整度->组合计算->数列滤波与差分,一次差分保留斜率而二次差分抵消斜率,3,review,diff_signal,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/kernels/series.c,diff_signal_a,diff_signal_b,,clear,clear
+c,c11-base,完整度->组合计算->数列滤波与差分,前缀和相减后只保留目标区间,3,review,window_prefix,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/kernels/series.c,window_prefix_a,window_prefix_b,,clear,clear
+c,c11-base,完整度->组合计算->数列滤波与差分,步长为二的采样相位,3,review,downsample,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/kernels/series.c,downsample_a,downsample_b,,clear,clear
+c,c11-base,完整度->组合计算->位图和游程编码,连续相同数值影响游程数但不影响总长度,3,review,run_count,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/kernels/packing.c,run_count_a,run_count_b,,clear,clear
+c,c11-base,完整度->组合计算->位图和游程编码,单一游程的数值与重复次数,3,review,run_value,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/kernels/packing.c,run_value_a,run_value_b,,clear,clear
+c,c11-base,完整度->组合计算->位图和游程编码,两个置位请求可能指向同一位,3,review,bitmap_diff,b,../yasa-c-extension/benchmark/value-flow/cases/completeness/kernels/packing.c,bitmap_diff_a,bitmap_diff_b,,clear,clear
+c,c11-base,完整度->组合计算->位图和游程编码,跨字节打包时读取不同的四位分量,3,review,bitmap_pack,a,../yasa-c-extension/benchmark/value-flow/cases/completeness/kernels/packing.c,bitmap_pack_a,bitmap_pack_b,,clear,clear
+cpp,cpp20,准确度->引用与别名->引用绑定和写回,左值引用写入原对象,1,core,cx_alias_lvalue,b,cases/cpp/accuracy/binding/references.cpp,cx_alias_lvalue_a,cx_alias_lvalue_b,,clear,clear
+cpp,cpp20,准确度->引用与别名->引用绑定和写回,常量引用观察后续修改,2,core,cx_alias_const,b,cases/cpp/accuracy/binding/references.cpp,cx_alias_const_a,cx_alias_const_b,,clear,clear
+cpp,cpp20,准确度->引用与别名->引用绑定和写回,右值引用延长临时量存活期,2,core,cx_alias_rvalue,a,cases/cpp/accuracy/binding/references.cpp,cx_alias_rvalue_a,cx_alias_rvalue_b,,clear,clear
+cpp,cpp20,准确度->引用与别名->引用绑定和写回,条件表达式保留左值类别,2,core,cx_alias_select,a,cases/cpp/accuracy/binding/references.cpp,cx_alias_select_a,cx_alias_select_b,,clear,clear
+cpp,cpp20,准确度->引用与别名->auto 和 decltype 推导,auto 拷贝与 auto 引用,1,core,cx_ded_auto,b,cases/cpp/accuracy/binding/deduction.cpp,cx_ded_auto_a,cx_ded_auto_b,,unchanged,unchanged
+cpp,cpp20,准确度->引用与别名->auto 和 decltype 推导,decltype 成员表达式的括号改变结果,2,core,cx_ded_parens,b,cases/cpp/accuracy/binding/deduction.cpp,cx_ded_parens_a,cx_ded_parens_b,,unchanged,unchanged
+cpp,cpp20,准确度->引用与别名->auto 和 decltype 推导,decltype(auto) 函数返回对象或引用,3,core,cx_ded_return,a,cases/cpp/accuracy/binding/deduction.cpp,cx_ded_return_a,cx_ded_return_b,,unchanged,unchanged
+cpp,cpp20,准确度->引用与别名->auto 和 decltype 推导,auto 双引用绑定左值与纯右值,2,core,cx_ded_forward,a,cases/cpp/accuracy/binding/deduction.cpp,cx_ded_forward_a,cx_ded_forward_b,,unchanged,unchanged
+cpp,cpp20,准确度->引用与别名->结构化绑定,pair 结构化绑定后保留拷贝,1,core,cx_bind_pair,a,cases/cpp/accuracy/binding/decomposition.cpp,cx_bind_pair_a,cx_bind_pair_b,,increased,increased
+cpp,cpp20,准确度->引用与别名->结构化绑定,按引用解构数组并写回,2,core,cx_bind_array,a,cases/cpp/accuracy/binding/decomposition.cpp,cx_bind_array_a,cx_bind_array_b,,increased,increased
+cpp,cpp20,准确度->引用与别名->结构化绑定,tie 复制赋值与重新排列,2,core,cx_bind_tuple,b,cases/cpp/accuracy/binding/decomposition.cpp,cx_bind_tuple_a,cx_bind_tuple_b,,clear,clear
+cpp,cpp20,准确度->引用与别名->结构化绑定,自定义聚合中的引用成员,3,core,cx_bind_record,b,cases/cpp/accuracy/binding/decomposition.cpp,cx_bind_record_a,cx_bind_record_b,,increased,increased
+cpp,cpp20,准确度->引用与别名->reference_wrapper 和参数绑定,显式 ref 在函数参数上传递写回,2,core,cx_wrap_ref,a,cases/cpp/accuracy/binding/wrappers.cpp,cx_wrap_ref_a,cx_wrap_ref_b,,clear,clear
+cpp,cpp20,准确度->引用与别名->reference_wrapper 和参数绑定,引用包装器赋值会更换目标,2,core,cx_wrap_switch,a,cases/cpp/accuracy/binding/wrappers.cpp,cx_wrap_switch_a,cx_wrap_switch_b,,clear,clear
+cpp,cpp20,准确度->引用与别名->reference_wrapper 和参数绑定,bind 对普通值与引用的存储差异,3,core,cx_wrap_bind,a,cases/cpp/accuracy/binding/wrappers.cpp,cx_wrap_bind_a,cx_wrap_bind_b,,clear,clear
+cpp,cpp20,准确度->引用与别名->reference_wrapper 和参数绑定,引用包装器数组对不同位置写回,3,core,cx_wrap_table,a,cases/cpp/accuracy/binding/wrappers.cpp,cx_wrap_table_a,cx_wrap_table_b,,increased,increased
+cpp,cpp20,准确度->引用与别名->重载取址与成员指针,重载取址与 addressof 得到不同类型,2,review,cx_addr_op,b,cases/cpp/accuracy/binding/address.cpp,cx_addr_op_a,cx_addr_op_b,,clear,clear
+cpp,cpp20,准确度->引用与别名->重载取址与成员指针,指向成员的数据指针运行期选择,2,review,cx_addr_member,a,cases/cpp/accuracy/binding/address.cpp,cx_addr_member_a,cx_addr_member_b,,increased,clear
+cpp,cpp20,准确度->引用与别名->重载取址与成员指针,指向成员的函数指针和对象指针,3,review,cx_addr_method,b,cases/cpp/accuracy/binding/address.cpp,cx_addr_method_a,cx_addr_method_b,,increased,increased
+cpp,cpp20,准确度->引用与别名->重载取址与成员指针,invoke 对成员访问保留引用返回,3,review,cx_addr_invoke,b,cases/cpp/accuracy/binding/address.cpp,cx_addr_invoke_a,cx_addr_invoke_b,,clear,clear
+cpp,cpp20,准确度->引用与别名->span 与数组视图,span 子视图与原数组共享存储,2,core,cx_view_sub,a,cases/cpp/accuracy/binding/views.cpp,cx_view_sub_a,cx_view_sub_b,,increased,increased
+cpp,cpp20,准确度->引用与别名->span 与数组视图,动态跨度和末端切片,2,core,cx_view_last,b,cases/cpp/accuracy/binding/views.cpp,cx_view_last_a,cx_view_last_b,,clear,clear
+cpp,cpp20,准确度->引用与别名->span 与数组视图,视图重绑定不复制旧内容,3,core,cx_view_assign,b,cases/cpp/accuracy/binding/views.cpp,cx_view_assign_a,cx_view_assign_b,,clear,clear
+cpp,cpp20,准确度->引用与别名->span 与数组视图,部分重叠的两个切片分别读取,3,core,cx_view_overlap,b,cases/cpp/accuracy/binding/views.cpp,cx_view_overlap_a,cx_view_overlap_b,,increased,increased
+cpp,cpp20,准确度->引用与别名->独占所有权与数组对象,独占指针解引用与局部快照,1,core,cx_owner_local,a,cases/cpp/accuracy/binding/storage.cpp,cx_owner_local_a,cx_owner_local_b,,increased,increased
+cpp,cpp20,准确度->引用与别名->独占所有权与数组对象,独占所有权转移后通过新所有者读取,2,core,cx_owner_move,a,cases/cpp/accuracy/binding/storage.cpp,cx_owner_move_a,cx_owner_move_b,,clear,clear
+cpp,cpp20,准确度->引用与别名->独占所有权与数组对象,重置独占指针前后值隔离,2,core,cx_owner_reset,a,cases/cpp/accuracy/binding/storage.cpp,cx_owner_reset_a,cx_owner_reset_b,,clear,clear
+cpp,cpp20,准确度->引用与别名->独占所有权与数组对象,数组独占指针下标访问,2,core,cx_owner_array,b,cases/cpp/accuracy/binding/storage.cpp,cx_owner_array_a,cx_owner_array_b,,increased,increased
+cpp,cpp20,准确度->引用与别名->共享所有权和弱引用,共享指针复制后经副本修改,2,review,cx_shared_copy,b,cases/cpp/accuracy/binding/shared.cpp,cx_shared_copy_a,cx_shared_copy_b,,increased,increased
+cpp,cpp20,准确度->引用与别名->共享所有权和弱引用,弱引用锁定和对象更新,2,review,cx_shared_weak,a,cases/cpp/accuracy/binding/shared.cpp,cx_shared_weak_a,cx_shared_weak_b,,increased,increased
+cpp,cpp20,准确度->引用与别名->共享所有权和弱引用,别名构造函数共享控制块且指向不同成员,3,review,cx_shared_alias,b,cases/cpp/accuracy/binding/shared.cpp,cx_shared_alias_a,cx_shared_alias_b,,clear,clear
+cpp,cpp20,准确度->引用与别名->共享所有权和弱引用,释放最后一个所有者后弱引用过期,3,review,cx_shared_expired,b,cases/cpp/accuracy/binding/shared.cpp,cx_shared_expired_a,cx_shared_expired_b,,clear,clear
+cpp,cpp20,完整度->对象生命周期->构造顺序和委托,默认成员初始化读取前一个成员,2,core,cx_ctor_default,b,cases/cpp/completeness/lifetime/construction.cpp,cx_ctor_default_a,cx_ctor_default_b,,clear,clear
+cpp,cpp20,完整度->对象生命周期->构造顺序和委托,委托构造后改写一个成员,2,core,cx_ctor_delegate,b,cases/cpp/completeness/lifetime/construction.cpp,cx_ctor_delegate_a,cx_ctor_delegate_b,,clear,clear
+cpp,cpp20,完整度->对象生命周期->构造顺序和委托,派生对象的基类与直接成员初始化,2,core,cx_ctor_base,a,cases/cpp/completeness/lifetime/construction.cpp,cx_ctor_base_a,cx_ctor_base_b,,clear,clear
+cpp,cpp20,完整度->对象生命周期->构造顺序和委托,C++20 指定初始化与聚合省略成员,1,core,cx_ctor_designate,a,cases/cpp/completeness/lifetime/construction.cpp,cx_ctor_designate_a,cx_ctor_designate_b,,clear,clear
+cpp,cpp20,完整度->对象生命周期->复制构造和复制赋值,隐式复制构造隔离后续字段写入,1,core,cx_copy_implicit,a,cases/cpp/completeness/lifetime/copy.cpp,cx_copy_implicit_a,cx_copy_implicit_b,,clear,clear
+cpp,cpp20,完整度->对象生命周期->复制构造和复制赋值,自定义复制构造改变字段对应关系,2,core,cx_copy_reverse,a,cases/cpp/completeness/lifetime/copy.cpp,cx_copy_reverse_a,cx_copy_reverse_b,,clear,clear
+cpp,cpp20,完整度->对象生命周期->复制构造和复制赋值,自定义复制赋值只复制选定字段,2,core,cx_copy_assign,b,cases/cpp/completeness/lifetime/copy.cpp,cx_copy_assign_a,cx_copy_assign_b,,clear,clear
+cpp,cpp20,完整度->对象生命周期->复制构造和复制赋值,含指针的浅复制保留共享存储,2,core,cx_copy_shallow,b,cases/cpp/completeness/lifetime/copy.cpp,cx_copy_shallow_a,cx_copy_shallow_b,,clear,clear
+cpp,cpp20,完整度->对象生命周期->移动和完美转发,自定义移动构造显式重置源对象,2,core,cx_move_custom,a,cases/cpp/completeness/lifetime/move.cpp,cx_move_custom_a,cx_move_custom_b,,unchanged,unchanged
+cpp,cpp20,完整度->对象生命周期->移动和完美转发,移动赋值从旧对象取出并写回固定值,2,core,cx_move_assign,a,cases/cpp/completeness/lifetime/move.cpp,cx_move_assign_a,cx_move_assign_b,,unchanged,unchanged
+cpp,cpp20,完整度->对象生命周期->移动和完美转发,完美转发选择右值或左值重载,3,core,cx_move_forward,b,cases/cpp/completeness/lifetime/move.cpp,cx_move_forward_a,cx_move_forward_b,,unchanged,unchanged
+cpp,cpp20,完整度->对象生命周期->移动和完美转发,exchange 的旧值与目标新值,2,core,cx_move_exchange,a,cases/cpp/completeness/lifetime/move.cpp,cx_move_exchange_a,cx_move_exchange_b,,unchanged,unchanged
+cpp,cpp20,准确度->对象生命周期->作用域退出和析构副作用,离开内层块时执行析构写回,2,review,cx_dtor_exit,a,cases/cpp/accuracy/lifetime/destruct.cpp,cx_dtor_exit_a,cx_dtor_exit_b,,clear,clear
+cpp,cpp20,准确度->对象生命周期->作用域退出和析构副作用,同层局部对象按构造逆序析构,3,review,cx_dtor_order,b,cases/cpp/accuracy/lifetime/destruct.cpp,cx_dtor_order_a,cx_dtor_order_b,,clear,clear
+cpp,cpp20,准确度->对象生命周期->作用域退出和析构副作用,返回值初始化早于局部析构,3,review,cx_dtor_return,a,cases/cpp/accuracy/lifetime/destruct.cpp,cx_dtor_return_a,cx_dtor_return_b,,clear,clear
+cpp,cpp20,准确度->对象生命周期->作用域退出和析构副作用,循环 continue 也触发离开作用域,3,review,cx_dtor_loop,a,cases/cpp/accuracy/lifetime/destruct.cpp,cx_dtor_loop_a,cx_dtor_loop_b,,clear,clear
+cpp,cpp20,准确度->对象生命周期->临时对象和返回值,不可复制对象的保证复制消除,2,core,cx_temp_elide,a,cases/cpp/accuracy/lifetime/temporary.cpp,cx_temp_elide_a,cx_temp_elide_b,,clear,clear
+cpp,cpp20,准确度->对象生命周期->临时对象和返回值,常量引用延长聚合临时对象生命周期,2,core,cx_temp_const,a,cases/cpp/accuracy/lifetime/temporary.cpp,cx_temp_const_a,cx_temp_const_b,,clear,clear
+cpp,cpp20,准确度->对象生命周期->临时对象和返回值,直接绑定临时对象的子对象,3,core,cx_temp_sub,a,cases/cpp/accuracy/lifetime/temporary.cpp,cx_temp_sub_a,cx_temp_sub_b,,clear,clear
+cpp,cpp20,准确度->对象生命周期->临时对象和返回值,完整表达式结束才销毁临时量,3,core,cx_temp_full,b,cases/cpp/accuracy/lifetime/temporary.cpp,cx_temp_full_a,cx_temp_full_b,,clear,clear
+cpp,cpp20,完整度->对象生命周期->动态对象和显式生存期,标量 new 调用显式构造函数,1,core,cx_new_init,a,cases/cpp/completeness/lifetime/allocation.cpp,cx_new_init_a,cx_new_init_b,,increased,increased
+cpp,cpp20,完整度->对象生命周期->动态对象和显式生存期,带元素初始化的数组 new 和 delete[],2,core,cx_new_array,b,cases/cpp/completeness/lifetime/allocation.cpp,cx_new_array_a,cx_new_array_b,,clear,clear
+cpp,cpp20,完整度->对象生命周期->动态对象和显式生存期,定位构造两次并遵守对象生存期,3,core,cx_new_placement,b,cases/cpp/completeness/lifetime/allocation.cpp,cx_new_placement_a,cx_new_placement_b,,increased,increased
+cpp,cpp20,完整度->对象生命周期->动态对象和显式生存期,独占指针自定义删除器回写数值,3,core,cx_new_deleter,b,cases/cpp/completeness/lifetime/allocation.cpp,cx_new_deleter_a,cx_new_deleter_b,,increased,increased
+cpp,cpp20,完整度->名称绑定与分派->普通重载和默认实参,同名函数由精确参数类型决定,2,core,cx_call_overload,b,cases/cpp/completeness/dispatch/overloads.cpp,cx_call_overload_a,cx_call_overload_b,,clear,clear
+cpp,cpp20,完整度->名称绑定与分派->普通重载和默认实参,显式给出参数与省略末尾实参,2,core,cx_call_default,b,cases/cpp/completeness/dispatch/overloads.cpp,cx_call_default_a,cx_call_default_b,,clear,clear
+cpp,cpp20,完整度->名称绑定与分派->普通重载和默认实参,默认表达式本身包含重载调用,3,core,cx_call_default_expr,a,cases/cpp/completeness/dispatch/overloads.cpp,cx_call_default_expr_a,cx_call_default_expr_b,,clear,clear
+cpp,cpp20,完整度->名称绑定与分派->普通重载和默认实参,默认对象在调用处构造,3,core,cx_call_default_ctor,b,cases/cpp/completeness/dispatch/overloads.cpp,cx_call_default_ctor_a,cx_call_default_ctor_b,,clear,clear
+cpp,cpp20,完整度->名称绑定与分派->成员函数限定符,按对象 const 属性选择成员函数,2,core,cx_method_const,a,cases/cpp/completeness/dispatch/qualifiers.cpp,cx_method_const_a,cx_method_const_b,,clear,clear
+cpp,cpp20,完整度->名称绑定与分派->成员函数限定符,按对象值类别选择成员函数,2,core,cx_method_ref,a,cases/cpp/completeness/dispatch/qualifiers.cpp,cx_method_ref_a,cx_method_ref_b,,clear,clear
+cpp,cpp20,完整度->名称绑定与分派->成员函数限定符,volatile 对象的限定成员重载,2,core,cx_method_volatile,b,cases/cpp/completeness/dispatch/qualifiers.cpp,cx_method_volatile_a,cx_method_volatile_b,,clear,clear
+cpp,cpp20,完整度->名称绑定与分派->成员函数限定符,显式消歧后调用重载成员指针,3,core,cx_method_ptr,a,cases/cpp/completeness/dispatch/qualifiers.cpp,cx_method_ptr_a,cx_method_ptr_b,,increased,increased
+cpp,cpp20,准确度->名称绑定与分派->虚分派和静态绑定,基类引用虚调用与限定基类调用,2,core,cx_virt_ref,b,cases/cpp/accuracy/dispatch/virtuals.cpp,cx_virt_ref_a,cx_virt_ref_b,,unchanged,unchanged
+cpp,cpp20,准确度->名称绑定与分派->虚分派和静态绑定,按值传递发生对象切片,3,core,cx_virt_slice,a,cases/cpp/accuracy/dispatch/virtuals.cpp,cx_virt_slice_a,cx_virt_slice_b,,unchanged,unchanged
+cpp,cpp20,准确度->名称绑定与分派->虚分派和静态绑定,动态分派与默认实参按静态类型绑定,3,core,cx_virt_defaults,b,cases/cpp/accuracy/dispatch/virtuals.cpp,cx_virt_defaults_a,cx_virt_defaults_b,,unchanged,unchanged
+cpp,cpp20,准确度->名称绑定与分派->虚分派和静态绑定,按分支选择多态对象指针,3,core,cx_virt_select,b,cases/cpp/accuracy/dispatch/virtuals.cpp,cx_virt_select_a,cx_virt_select_b,,unchanged,unchanged
+cpp,cpp20,准确度->名称绑定与分派->多重继承与运行期类型,同名字段隐藏和基类限定访问,2,review,cx_inherit_hide,a,cases/cpp/accuracy/dispatch/inheritance.cpp,cx_inherit_hide_a,cx_inherit_hide_b,,unchanged,unchanged
+cpp,cpp20,准确度->名称绑定与分派->多重继承与运行期类型,菱形继承共享虚基类子对象,3,review,cx_inherit_diamond,a,cases/cpp/accuracy/dispatch/inheritance.cpp,cx_inherit_diamond_a,cx_inherit_diamond_b,,increased,increased
+cpp,cpp20,准确度->名称绑定与分派->多重继承与运行期类型,dynamic_cast 跨基类访问兄弟子对象,3,review,cx_inherit_cross,a,cases/cpp/accuracy/dispatch/inheritance.cpp,cx_inherit_cross_a,cx_inherit_cross_b,,increased,increased
+cpp,cpp20,准确度->名称绑定与分派->多重继承与运行期类型,typeid 经多态引用取得动态类型,3,review,cx_inherit_type,b,cases/cpp/accuracy/dispatch/inheritance.cpp,cx_inherit_type_a,cx_inherit_type_b,,increased,increased
+cpp,cpp20,完整度->运算符与转换->重载算术和自增,成员加号和隐藏友元组合,2,core,cx_op_sum,b,cases/cpp/completeness/operators/arithmetic.cpp,cx_op_sum_a,cx_op_sum_b,,clear,clear
+cpp,cpp20,完整度->运算符与转换->重载算术和自增,复合赋值运算符自定义写回,2,core,cx_op_assign,a,cases/cpp/completeness/operators/arithmetic.cpp,cx_op_assign_a,cx_op_assign_b,,clear,clear
+cpp,cpp20,完整度->运算符与转换->重载算术和自增,前置自增返回原对象引用,2,core,cx_op_prefix,a,cases/cpp/completeness/operators/arithmetic.cpp,cx_op_prefix_a,cx_op_prefix_b,,clear,clear
+cpp,cpp20,完整度->运算符与转换->重载算术和自增,后置自增返回更新前的对象,2,core,cx_op_postfix,b,cases/cpp/completeness/operators/arithmetic.cpp,cx_op_postfix_a,cx_op_postfix_b,,clear,clear
+cpp,cpp20,准确度->运算符与转换->下标和代理对象,下标重载返回左值并写入,2,core,cx_op_subscript,b,cases/cpp/accuracy/operators/index.cpp,cx_op_subscript_a,cx_op_subscript_b,,clear,clear
+cpp,cpp20,准确度->运算符与转换->下标和代理对象,常量对象触发不同下标重载,2,core,cx_op_const,b,cases/cpp/accuracy/operators/index.cpp,cx_op_const_a,cx_op_const_b,,clear,clear
+cpp,cpp20,准确度->运算符与转换->下标和代理对象,箭头与解引用重载指向同一对象,2,core,cx_op_arrow,a,cases/cpp/accuracy/operators/index.cpp,cx_op_arrow_a,cx_op_arrow_b,,clear,clear
+cpp,cpp20,准确度->运算符与转换->下标和代理对象,按值返回的代理持有原成员引用,3,core,cx_op_proxy,a,cases/cpp/accuracy/operators/index.cpp,cx_op_proxy_a,cx_op_proxy_b,,clear,clear
+cpp,cpp20,完整度->运算符与转换->用户定义转换和比较,条件上下文选择显式布尔转换,2,core,cx_conv_context,a,cases/cpp/completeness/operators/conversion.cpp,cx_conv_context_a,cx_conv_context_b,,clear,clear
+cpp,cpp20,完整度->运算符与转换->用户定义转换和比较,隐式整型转换与封装值之间的差,2,core,cx_conv_int,b,cases/cpp/completeness/operators/conversion.cpp,cx_conv_int_a,cx_conv_int_b,,clear,clear
+cpp,cpp20,完整度->运算符与转换->用户定义转换和比较,非 explicit 构造作为实参转换,2,core,cx_conv_ctor,b,cases/cpp/completeness/operators/conversion.cpp,cx_conv_ctor_a,cx_conv_ctor_b,,clear,clear
+cpp,cpp20,完整度->运算符与转换->用户定义转换和比较,三路比较生成关系运算符,3,core,cx_conv_spaceship,b,cases/cpp/completeness/operators/conversion.cpp,cx_conv_spaceship_a,cx_conv_spaceship_b,,clear,increased
+cpp,cpp20,准确度->运算符与转换->求值顺序与短路差异,逻辑与的重载形式仍求值右操作数,3,review,cx_order_bool,a,cases/cpp/accuracy/operators/order.cpp,cx_order_bool_a,cx_order_bool_b,,clear,clear
+cpp,cpp20,准确度->运算符与转换->求值顺序与短路差异,重载逗号与内建逗号的结果差异,2,review,cx_order_comma,a,cases/cpp/accuracy/operators/order.cpp,cx_order_comma_a,cx_order_comma_b,,clear,clear
+cpp,cpp20,准确度->运算符与转换->求值顺序与短路差异,条件运算只执行选中的分支,2,review,cx_order_conditional,a,cases/cpp/accuracy/operators/order.cpp,cx_order_conditional_a,cx_order_conditional_b,,clear,clear
+cpp,cpp20,准确度->运算符与转换->求值顺序与短路差异,赋值先求右侧再求左侧的下标,3,review,cx_order_assign,a,cases/cpp/accuracy/operators/order.cpp,cx_order_assign_a,cx_order_assign_b,,clear,clear
+cpp,cpp20,准确度->闭包与回调->值捕获和引用捕获,按值捕获后外部变量被覆盖,1,core,cx_lambda_byval,b,cases/cpp/accuracy/closures/capture.cpp,cx_lambda_byval_a,cx_lambda_byval_b,,clear,clear
+cpp,cpp20,准确度->闭包与回调->值捕获和引用捕获,引用捕获跟随原变量写入,1,core,cx_lambda_byref,b,cases/cpp/accuracy/closures/capture.cpp,cx_lambda_byref_a,cx_lambda_byref_b,,clear,clear
+cpp,cpp20,准确度->闭包与回调->值捕获和引用捕获,同一闭包内同时使用值捕获与引用捕获,2,core,cx_lambda_mixed,b,cases/cpp/accuracy/closures/capture.cpp,cx_lambda_mixed_a,cx_lambda_mixed_b,,clear,clear
+cpp,cpp20,准确度->闭包与回调->值捕获和引用捕获,初始化捕获表达式在创建时求值,2,core,cx_lambda_init,a,cases/cpp/accuracy/closures/capture.cpp,cx_lambda_init_a,cx_lambda_init_b,,increased,increased
+cpp,cpp20,准确度->闭包与回调->可变闭包和状态复制,mutable 修改副本不写回原变量,2,core,cx_lambda_mutable,b,cases/cpp/accuracy/closures/state.cpp,cx_lambda_mutable_a,cx_lambda_mutable_b,,clear,clear
+cpp,cpp20,准确度->闭包与回调->可变闭包和状态复制,闭包拷贝隔离累计状态,2,core,cx_lambda_copy,a,cases/cpp/accuracy/closures/state.cpp,cx_lambda_copy_a,cx_lambda_copy_b,,increased,increased
+cpp,cpp20,准确度->闭包与回调->可变闭包和状态复制,移动捕获独占资源,3,core,cx_lambda_move,b,cases/cpp/accuracy/closures/state.cpp,cx_lambda_move_a,cx_lambda_move_b,,increased,increased
+cpp,cpp20,准确度->闭包与回调->可变闭包和状态复制,嵌套闭包保存不同时间点的值,3,core,cx_lambda_nested,b,cases/cpp/accuracy/closures/state.cpp,cx_lambda_nested_a,cx_lambda_nested_b,,increased,increased
+cpp,cpp20,完整度->闭包与回调->捕获对象和泛型闭包,this 与星号 this 捕获对对象修改的可见性,2,core,cx_lambda_this,b,cases/cpp/completeness/closures/objects.cpp,cx_lambda_this_a,cx_lambda_this_b,,unchanged,unchanged
+cpp,cpp20,完整度->闭包与回调->捕获对象和泛型闭包,闭包同时引用成员与按值捕获形参,2,core,cx_lambda_object,a,cases/cpp/completeness/closures/objects.cpp,cx_lambda_object_a,cx_lambda_object_b,,unchanged,unchanged
+cpp,cpp20,完整度->闭包与回调->捕获对象和泛型闭包,泛型 lambda 推导引用参数并交换值,2,core,cx_lambda_generic,a,cases/cpp/completeness/closures/objects.cpp,cx_lambda_generic_a,cx_lambda_generic_b,,increased,increased
+cpp,cpp20,完整度->闭包与回调->捕获对象和泛型闭包,模板 lambda 显式选择非类型实参,3,core,cx_lambda_template,b,cases/cpp/completeness/closures/objects.cpp,cx_lambda_template_a,cx_lambda_template_b,,increased,increased
+cpp,cpp20,完整度->闭包与回调->可调用对象和类型擦除,函数对象的数据成员参与调用,1,core,cx_functor_state,a,cases/cpp/completeness/closures/callables.cpp,cx_functor_state_a,cx_functor_state_b,,clear,clear
+cpp,cpp20,完整度->闭包与回调->可调用对象和类型擦除,std::function 先复制再替换目标,2,core,cx_function_assign,b,cases/cpp/completeness/closures/callables.cpp,cx_function_assign_a,cx_function_assign_b,,clear,clear
+cpp,cpp20,完整度->闭包与回调->可调用对象和类型擦除,闭包通过函数包装器传递跨函数调用,2,core,cx_function_capture,b,cases/cpp/completeness/closures/callables.cpp,cx_function_capture_a,cx_function_capture_b,,clear,clear
+cpp,cpp20,完整度->闭包与回调->可调用对象和类型擦除,函数包装器中保存引用或保存副本,3,core,cx_function_ref,b,cases/cpp/completeness/closures/callables.cpp,cx_function_ref_a,cx_function_ref_b,,clear,clear
+cpp,cpp20,完整度->闭包与回调->高阶函数组合,高阶函数组合次序改变输入贡献,3,review,cx_compose_order,b,cases/cpp/completeness/closures/compose.cpp,cx_compose_order_a,cx_compose_order_b,,increased,increased
+cpp,cpp20,完整度->闭包与回调->高阶函数组合,多个 lambda 组合为重载集,3,review,cx_compose_overload,b,cases/cpp/completeness/closures/compose.cpp,cx_compose_overload_a,cx_compose_overload_b,,increased,increased
+cpp,cpp20,完整度->闭包与回调->高阶函数组合,显式 self 参数实现递归闭包,3,review,cx_compose_recursive,a,cases/cpp/completeness/closures/compose.cpp,cx_compose_recursive_a,cx_compose_recursive_b,,increased,increased
+cpp,cpp20,完整度->闭包与回调->高阶函数组合,bind_front 固定实参顺序,3,review,cx_compose_bind_front,b,cases/cpp/completeness/closures/compose.cpp,cx_compose_bind_front_a,cx_compose_bind_front_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->显式特化与偏特化,类模板主模板与完整特化,2,core,cx_spec_full,b,cases/cpp/completeness/templates/specialization.cpp,cx_spec_full_a,cx_spec_full_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->显式特化与偏特化,不同指针形式匹配更具体的偏特化,3,core,cx_spec_partial,a,cases/cpp/completeness/templates/specialization.cpp,cx_spec_partial_a,cx_spec_partial_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->显式特化与偏特化,函数模板显式特化替换函数体,2,core,cx_spec_function,b,cases/cpp/completeness/templates/specialization.cpp,cx_spec_function_a,cx_spec_function_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->显式特化与偏特化,默认模板参数经另一层模板转发,3,core,cx_spec_default,b,cases/cpp/completeness/templates/specialization.cpp,cx_spec_default_a,cx_spec_default_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->非类型参数与编译期分支,if constexpr 丢弃未选中的分支,2,core,cx_tmpl_if,a,cases/cpp/completeness/templates/constants.cpp,cx_tmpl_if_a,cx_tmpl_if_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->非类型参数与编译期分支,非类型实参指定数组位置,2,core,cx_tmpl_index,b,cases/cpp/completeness/templates/constants.cpp,cx_tmpl_index_a,cx_tmpl_index_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->非类型参数与编译期分支,结构化类类型作为非类型模板实参,3,core,cx_tmpl_struct,a,cases/cpp/completeness/templates/constants.cpp,cx_tmpl_struct_a,cx_tmpl_struct_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->非类型参数与编译期分支,成员指针作为 auto 非类型模板实参,3,core,cx_tmpl_member,a,cases/cpp/completeness/templates/constants.cpp,cx_tmpl_member_a,cx_tmpl_member_b,,increased,increased
+cpp,cpp20,完整度->模板与泛型->依赖类型与成员查找,typename 指定依赖类型后构造对象,3,core,cx_dep_typename,b,cases/cpp/completeness/templates/dependent.cpp,cx_dep_typename_a,cx_dep_typename_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->依赖类型与成员查找,template 消歧符指定依赖成员模板,3,core,cx_dep_template,b,cases/cpp/completeness/templates/dependent.cpp,cx_dep_template_a,cx_dep_template_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->依赖类型与成员查找,this 指针查找依赖基类成员,3,core,cx_dep_base,b,cases/cpp/completeness/templates/dependent.cpp,cx_dep_base_a,cx_dep_base_b,,increased,increased
+cpp,cpp20,完整度->模板与泛型->依赖类型与成员查找,using 引入依赖基类名称,3,core,cx_dep_using,b,cases/cpp/completeness/templates/dependent.cpp,cx_dep_using_a,cx_dep_using_b,,increased,increased
+cpp,cpp20,准确度->模板与泛型->依赖赋值目标和构造,泛型对象按值访问字段并写回,2,review,cx_dep_write,a,cases/cpp/accuracy/templates/dependentWrite.cpp,cx_dep_write_a,cx_dep_write_b,,unchanged,unchanged
+cpp,cpp20,准确度->模板与泛型->依赖赋值目标和构造,依赖下标产生的引用作为赋值左侧,3,review,cx_dep_ref,b,cases/cpp/accuracy/templates/dependentWrite.cpp,cx_dep_ref_a,cx_dep_ref_b,,increased,increased
+cpp,cpp20,准确度->模板与泛型->依赖赋值目标和构造,依赖类型以圆括号执行聚合初始化,3,review,cx_dep_ctor,a,cases/cpp/accuracy/templates/dependentWrite.cpp,cx_dep_ctor_a,cx_dep_ctor_b,,increased,increased
+cpp,cpp20,准确度->模板与泛型->依赖赋值目标和构造,模板成员指针写入目标字段,3,review,cx_dep_pointer,b,cases/cpp/accuracy/templates/dependentWrite.cpp,cx_dep_pointer_a,cx_dep_pointer_b,,increased,increased
+cpp,cpp20,完整度->模板与泛型->concept 和 requires,满足成员约束的模板重载优先,3,core,cx_concept_overload,a,cases/cpp/completeness/templates/constraints.cpp,cx_concept_overload_a,cx_concept_overload_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->concept 和 requires,requires 表达式控制编译期分支,3,core,cx_concept_local,b,cases/cpp/completeness/templates/constraints.cpp,cx_concept_local_a,cx_concept_local_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->concept 和 requires,requires 子句按整型或浮点选重载,2,core,cx_concept_clause,a,cases/cpp/completeness/templates/constraints.cpp,cx_concept_clause_a,cx_concept_clause_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->concept 和 requires,受约束的 auto 占位形参按符号分派,2,core,cx_concept_auto,b,cases/cpp/completeness/templates/constraints.cpp,cx_concept_auto_a,cx_concept_auto_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->替换失败和类型萃取,enable_if 筛选指针形参,3,review,cx_sfinae_enable,b,cases/cpp/completeness/templates/substitution.cpp,cx_sfinae_enable_a,cx_sfinae_enable_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->替换失败和类型萃取,尾置返回类型替换失败回退到省略参数,3,review,cx_sfinae_trail,a,cases/cpp/completeness/templates/substitution.cpp,cx_sfinae_trail_a,cx_sfinae_trail_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->替换失败和类型萃取,void_t 检查成员存在并选择偏特化,3,review,cx_sfinae_void,a,cases/cpp/completeness/templates/substitution.cpp,cx_sfinae_void_a,cx_sfinae_void_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->替换失败和类型萃取,移除类型限定后进行类型比较,2,review,cx_sfinae_cv,b,cases/cpp/completeness/templates/substitution.cpp,cx_sfinae_cv_a,cx_sfinae_cv_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->参数包和折叠表达式,加法折叠的每个实参和抵消项,2,core,cx_pack_sum,a,cases/cpp/completeness/templates/packs.cpp,cx_pack_sum_a,cx_pack_sum_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->参数包和折叠表达式,逗号折叠只保留最后一次写入,3,core,cx_pack_order,b,cases/cpp/completeness/templates/packs.cpp,cx_pack_order_a,cx_pack_order_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->参数包和折叠表达式,包展开对每一项应用同一倍数,3,core,cx_pack_expand,a,cases/cpp/completeness/templates/packs.cpp,cx_pack_expand_a,cx_pack_expand_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->参数包和折叠表达式,index_sequence 选择元组的子序列,3,core,cx_pack_indices,b,cases/cpp/completeness/templates/packs.cpp,cx_pack_indices_a,cx_pack_indices_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->类模板推导与别名,显式推导指引产生引用成员,3,core,cx_ctad_reference,a,cases/cpp/completeness/templates/deduction.cpp,cx_ctad_reference_a,cx_ctad_reference_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->类模板推导与别名,按值推导与显式引用类型区分,2,core,cx_ctad_type,b,cases/cpp/completeness/templates/deduction.cpp,cx_ctad_type_a,cx_ctad_type_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->类模板推导与别名,标准 pair 类模板参数推导,1,core,cx_ctad_pair,b,cases/cpp/completeness/templates/deduction.cpp,cx_ctad_pair_a,cx_ctad_pair_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->类模板推导与别名,模板模板形参接收类模板,3,core,cx_ctad_template,a,cases/cpp/completeness/templates/deduction.cpp,cx_ctad_template_a,cx_ctad_template_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->常量求值和未求值操作数,consteval 结果选择数组索引,2,core,cx_const_eval,a,cases/cpp/completeness/templates/constexpr.cpp,cx_const_eval_a,cx_const_eval_b,,clear,clear
+cpp,cpp20,完整度->模板与泛型->常量求值和未求值操作数,constexpr 函数在运行时使用实参,2,core,cx_const_runtime,a,cases/cpp/completeness/templates/constexpr.cpp,cx_const_runtime_a,cx_const_runtime_b,,clear,clear
+cpp,cpp20,完整度->模板与泛型->常量求值和未求值操作数,运行时分支与显式常量求值的结果隔离,3,core,cx_const_is,a,cases/cpp/completeness/templates/constexpr.cpp,cx_const_is_a,cx_const_is_b,,clear,clear
+cpp,cpp20,完整度->模板与泛型->常量求值和未求值操作数,noexcept 和 decltype 内部不执行函数调用,2,core,cx_const_uneval,a,cases/cpp/completeness/templates/constexpr.cpp,cx_const_uneval_a,cx_const_uneval_b,,clear,increased
+cpp,cpp20,完整度->模板与泛型->实参相关查找与隐藏友元,命名空间通过实参类型参与查找,3,review,cx_lookup_adl,b,cases/cpp/completeness/templates/lookup.cpp,cx_lookup_adl_a,cx_lookup_adl_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->实参相关查找与隐藏友元,模板实例化时找到隐藏友元,3,review,cx_lookup_friend,b,cases/cpp/completeness/templates/lookup.cpp,cx_lookup_friend_a,cx_lookup_friend_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->实参相关查找与隐藏友元,using 恢复基类同名重载,3,review,cx_lookup_using,b,cases/cpp/completeness/templates/lookup.cpp,cx_lookup_using_a,cx_lookup_using_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->实参相关查找与隐藏友元,内联命名空间与显式限定候选不同,2,review,cx_lookup_inline,a,cases/cpp/completeness/templates/lookup.cpp,cx_lookup_inline_a,cx_lookup_inline_b,,unchanged,unchanged
+cpp,cpp20,准确度->容器与迭代器->向量插入、删除和扩容,在向量中间插入并移动后续元素,2,core,cx_vector_insert,b,cases/cpp/accuracy/containers/vector.cpp,cx_vector_insert_a,cx_vector_insert_b,,increased,increased
+cpp,cpp20,准确度->容器与迭代器->向量插入、删除和扩容,erase 返回下一个有效迭代器,2,core,cx_vector_erase,a,cases/cpp/accuracy/containers/vector.cpp,cx_vector_erase_a,cx_vector_erase_b,,increased,increased
+cpp,cpp20,准确度->容器与迭代器->向量插入、删除和扩容,resize 只为新增位置填充值,2,core,cx_vector_resize,a,cases/cpp/accuracy/containers/vector.cpp,cx_vector_resize_a,cx_vector_resize_b,,clear,clear
+cpp,cpp20,准确度->容器与迭代器->向量插入、删除和扩容,emplace_back 返回新元素引用,2,core,cx_vector_emplace,a,cases/cpp/accuracy/containers/vector.cpp,cx_vector_emplace_a,cx_vector_emplace_b,,increased,increased
+cpp,cpp20,准确度->容器与迭代器->位代理和布尔容器,vector<bool> 的 auto 保留代理语义,3,review,cx_proxy_vector,b,cases/cpp/accuracy/containers/proxies.cpp,cx_proxy_vector_a,cx_proxy_vector_b,,clear,clear
+cpp,cpp20,准确度->容器与迭代器->位代理和布尔容器,按位翻转一个代理对象,2,review,cx_proxy_flip,a,cases/cpp/accuracy/containers/proxies.cpp,cx_proxy_flip_a,cx_proxy_flip_b,,increased,increased
+cpp,cpp20,准确度->容器与迭代器->位代理和布尔容器,bitset 的引用对象和布尔值拷贝,3,review,cx_proxy_bits,a,cases/cpp/accuracy/containers/proxies.cpp,cx_proxy_bits_a,cx_proxy_bits_b,,clear,clear
+cpp,cpp20,准确度->容器与迭代器->位代理和布尔容器,位掩码和 count 的组合,2,review,cx_proxy_mask,b,cases/cpp/accuracy/containers/proxies.cpp,cx_proxy_mask_a,cx_proxy_mask_b,,clear,clear
+cpp,cpp20,准确度->容器与迭代器->有序和无序映射,映射键相邻但对应不同值,1,core,cx_map_keys,b,cases/cpp/accuracy/containers/associative.cpp,cx_map_keys_a,cx_map_keys_b,,increased,increased
+cpp,cpp20,准确度->容器与迭代器->有序和无序映射,try_emplace 对已有键不覆盖,2,core,cx_map_emplace,b,cases/cpp/accuracy/containers/associative.cpp,cx_map_emplace_a,cx_map_emplace_b,,increased,increased
+cpp,cpp20,准确度->容器与迭代器->有序和无序映射,insert_or_assign 改写既有键,2,core,cx_map_assign,a,cases/cpp/accuracy/containers/associative.cpp,cx_map_assign_a,cx_map_assign_b,,increased,increased
+cpp,cpp20,准确度->容器与迭代器->有序和无序映射,节点句柄取出并改名后重新插入,3,core,cx_map_extract,a,cases/cpp/accuracy/containers/associative.cpp,cx_map_extract_a,cx_map_extract_b,,increased,increased
+cpp,cpp20,准确度->容器与迭代器->链表、双端队列和栈,splice 将单个节点转交另一个链表,3,core,cx_list_splice,a,cases/cpp/accuracy/containers/linked.cpp,cx_list_splice_a,cx_list_splice_b,,increased,increased
+cpp,cpp20,准确度->容器与迭代器->链表、双端队列和栈,单向链表 insert_after 的插入位置,2,core,cx_list_insert,a,cases/cpp/accuracy/containers/linked.cpp,cx_list_insert_a,cx_list_insert_b,,increased,increased
+cpp,cpp20,准确度->容器与迭代器->链表、双端队列和栈,双端队列取出头部后追加,2,core,cx_deque_rotate,a,cases/cpp/accuracy/containers/linked.cpp,cx_deque_rotate_a,cx_deque_rotate_b,,increased,increased
+cpp,cpp20,准确度->容器与迭代器->链表、双端队列和栈,栈顶修改与弹栈前后的状态,2,core,cx_stack_lifo,b,cases/cpp/accuracy/containers/linked.cpp,cx_stack_lifo_a,cx_stack_lifo_b,,clear,clear
+cpp,cpp20,完整度->容器与迭代器->范围 for 的展开,范围 for 的副本与元素引用写入,2,core,cx_iter_copy,a,cases/cpp/completeness/containers/iteration.cpp,cx_iter_copy_a,cx_iter_copy_b,,clear,clear
+cpp,cpp20,完整度->容器与迭代器->范围 for 的展开,对映射进行结构化绑定遍历,2,core,cx_iter_pair,b,cases/cpp/completeness/containers/iteration.cpp,cx_iter_pair_a,cx_iter_pair_b,,increased,increased
+cpp,cpp20,完整度->容器与迭代器->范围 for 的展开,自定义范围由自由 begin 和 end 参与展开,3,core,cx_iter_adl,b,cases/cpp/completeness/containers/iteration.cpp,cx_iter_adl_a,cx_iter_adl_b,,clear,clear
+cpp,cpp20,完整度->容器与迭代器->范围 for 的展开,范围循环直接绑定临时数组对象,2,core,cx_iter_temporary,a,cases/cpp/completeness/containers/iteration.cpp,cx_iter_temporary_a,cx_iter_temporary_b,,clear,clear
+cpp,cpp20,完整度->容器与迭代器->迭代器适配器,反向迭代器的基准位置,2,core,cx_iter_reverse,a,cases/cpp/completeness/containers/iterators.cpp,cx_iter_reverse_a,cx_iter_reverse_b,,clear,clear
+cpp,cpp20,完整度->容器与迭代器->迭代器适配器,back_inserter 向已有向量末尾复制,2,core,cx_iter_back,a,cases/cpp/completeness/containers/iterators.cpp,cx_iter_back_a,cx_iter_back_b,,increased,increased
+cpp,cpp20,完整度->容器与迭代器->迭代器适配器,迭代器推进和距离计算,2,core,cx_iter_advance,b,cases/cpp/completeness/containers/iterators.cpp,cx_iter_advance_a,cx_iter_advance_b,,clear,clear
+cpp,cpp20,完整度->容器与迭代器->迭代器适配器,移动迭代器转移独占指针,3,core,cx_iter_move,b,cases/cpp/completeness/containers/iterators.cpp,cx_iter_move_a,cx_iter_move_b,,clear,clear
+cpp,cpp20,完整度->容器与迭代器->标准算法与累加器,transform 回调与写入区间,2,core,cx_algo_transform,a,cases/cpp/completeness/containers/algorithms.cpp,cx_algo_transform_a,cx_algo_transform_b,,clear,clear
+cpp,cpp20,完整度->容器与迭代器->标准算法与累加器,accumulate 的初始值和用户二元操作,2,core,cx_algo_acc,b,cases/cpp/completeness/containers/algorithms.cpp,cx_algo_acc_a,cx_algo_acc_b,,clear,clear
+cpp,cpp20,完整度->容器与迭代器->标准算法与累加器,for_each 返回累计状态的函数对象,3,core,cx_algo_for,a,cases/cpp/completeness/containers/algorithms.cpp,cx_algo_for_a,cx_algo_for_b,,clear,clear
+cpp,cpp20,完整度->容器与迭代器->标准算法与累加器,copy_if 选出满足谓词的元素,3,core,cx_algo_partition,b,cases/cpp/completeness/containers/algorithms.cpp,cx_algo_partition_a,cx_algo_partition_b,,clear,clear
+cpp,cpp20,完整度->容器与迭代器->C++20 ranges 和视图,惰性 transform 在迭代时读取更新后的值,3,review,cx_ranges_lazy,a,cases/cpp/completeness/containers/ranges.cpp,cx_ranges_lazy_a,cx_ranges_lazy_b,,clear,clear
+cpp,cpp20,完整度->容器与迭代器->C++20 ranges 和视图,管道串联 drop 和 take,3,review,cx_ranges_drop,b,cases/cpp/completeness/containers/ranges.cpp,cx_ranges_drop_a,cx_ranges_drop_b,,clear,clear
+cpp,cpp20,完整度->容器与迭代器->C++20 ranges 和视图,filter 根据捕获值选择首个元素,3,review,cx_ranges_filter,b,cases/cpp/completeness/containers/ranges.cpp,cx_ranges_filter_a,cx_ranges_filter_b,,clear,clear
+cpp,cpp20,完整度->容器与迭代器->C++20 ranges 和视图,ranges 算法通过成员指针投影,3,review,cx_ranges_projection,a,cases/cpp/completeness/containers/ranges.cpp,cx_ranges_projection_a,cx_ranges_projection_b,,clear,clear
+cpp,cpp20,准确度->容器与迭代器->字符串对象与非拥有视图,string_view 引用原字符串中的字符,2,core,cx_text_view,b,cases/cpp/accuracy/containers/text.cpp,cx_text_view_a,cx_text_view_b,,clear,clear
+cpp,cpp20,准确度->容器与迭代器->字符串对象与非拥有视图,substr 建立独立字符串副本,2,core,cx_text_sub,b,cases/cpp/accuracy/containers/text.cpp,cx_text_sub_a,cx_text_sub_b,,clear,clear
+cpp,cpp20,准确度->容器与迭代器->字符串对象与非拥有视图,视图移除前缀只调整起点,2,core,cx_text_prefix,b,cases/cpp/accuracy/containers/text.cpp,cx_text_prefix_a,cx_text_prefix_b,,clear,clear
+cpp,cpp20,准确度->容器与迭代器->字符串对象与非拥有视图,插入字符后的位置与长度,2,core,cx_text_insert,b,cases/cpp/accuracy/containers/text.cpp,cx_text_insert_a,cx_text_insert_b,,clear,clear
+cpp,cpp20,完整度->容器与迭代器->tuple 展开和结构转换,apply 展开为两个函数实参,2,core,cx_tuple_apply,a,cases/cpp/completeness/containers/tuple.cpp,cx_tuple_apply_a,cx_tuple_apply_b,,clear,clear
+cpp,cpp20,完整度->容器与迭代器->tuple 展开和结构转换,tuple_cat 后的位置变化,2,core,cx_tuple_concat,a,cases/cpp/completeness/containers/tuple.cpp,cx_tuple_concat_a,cx_tuple_concat_b,,clear,clear
+cpp,cpp20,完整度->容器与迭代器->tuple 展开和结构转换,make_tuple 自动解开引用包装器,3,core,cx_tuple_ref,a,cases/cpp/completeness/containers/tuple.cpp,cx_tuple_ref_a,cx_tuple_ref_b,,clear,clear
+cpp,cpp20,完整度->容器与迭代器->tuple 展开和结构转换,make_from_tuple 构造聚合对象,3,core,cx_tuple_construct,b,cases/cpp/completeness/containers/tuple.cpp,cx_tuple_construct_a,cx_tuple_construct_b,,clear,clear
+cpp,cpp20,准确度->状态与类型->可选值和空状态,value_or 只在空状态采用备用值,2,core,cx_opt_default,b,cases/cpp/accuracy/state/optional.cpp,cx_opt_default_a,cx_opt_default_b,,clear,clear
+cpp,cpp20,准确度->状态与类型->可选值和空状态,reset 前的快照与之后的空状态,2,core,cx_opt_reset,b,cases/cpp/accuracy/state/optional.cpp,cx_opt_reset_a,cx_opt_reset_b,,clear,clear
+cpp,cpp20,准确度->状态与类型->可选值和空状态,emplace 返回新对象引用,2,core,cx_opt_emplace,a,cases/cpp/accuracy/state/optional.cpp,cx_opt_emplace_a,cx_opt_emplace_b,,clear,clear
+cpp,cpp20,准确度->状态与类型->可选值和空状态,外层有值不代表内层可选值存在,3,core,cx_opt_nested,b,cases/cpp/accuracy/state/optional.cpp,cx_opt_nested_a,cx_opt_nested_b,,clear,clear
+cpp,cpp20,准确度->状态与类型->变体标签和访问器,按索引区分重复类型的变体,2,core,cx_variant_get,b,cases/cpp/accuracy/state/variant.cpp,cx_variant_get_a,cx_variant_get_b,,clear,clear
+cpp,cpp20,准确度->状态与类型->变体标签和访问器,访问器的重载按当前备选类型选择,3,core,cx_variant_visit,b,cases/cpp/accuracy/state/variant.cpp,cx_variant_visit_a,cx_variant_visit_b,,clear,clear
+cpp,cpp20,准确度->状态与类型->变体标签和访问器,get_if 失败时采用固定值,2,core,cx_variant_if,b,cases/cpp/accuracy/state/variant.cpp,cx_variant_if_a,cx_variant_if_b,,clear,clear
+cpp,cpp20,准确度->状态与类型->变体标签和访问器,变体赋值切换活动成员,2,core,cx_variant_reassign,b,cases/cpp/accuracy/state/variant.cpp,cx_variant_reassign_a,cx_variant_reassign_b,,clear,clear
+cpp,cpp20,完整度->状态与类型->any、类型信息和枚举,any_cast 指针形式匹配底层类型,2,review,cx_any_get,b,cases/cpp/completeness/state/erased.cpp,cx_any_get_a,cx_any_get_b,,clear,clear
+cpp,cpp20,完整度->状态与类型->any、类型信息和枚举,类型擦除对象按值复制后独立更新,3,review,cx_any_copy,b,cases/cpp/completeness/state/erased.cpp,cx_any_copy_a,cx_any_copy_b,,increased,increased
+cpp,cpp20,完整度->状态与类型->any、类型信息和枚举,动态存储的值与其类型标识,2,review,cx_any_type,a,cases/cpp/completeness/state/erased.cpp,cx_any_type_a,cx_any_type_b,,clear,increased
+cpp,cpp20,完整度->状态与类型->any、类型信息和枚举,有作用域枚举转底层类型,1,review,cx_enum_class,a,cases/cpp/completeness/state/erased.cpp,cx_enum_class_a,cx_enum_class_b,,clear,clear
+cpp,cpp20,准确度->状态与类型->异常对象与处理顺序,异常对象携带字段的按值传递,2,core,cx_throw_object,a,cases/cpp/accuracy/state/exceptions.cpp,cx_throw_object_a,cx_throw_object_b,,clear,clear
+cpp,cpp20,准确度->状态与类型->异常对象与处理顺序,跨函数抛出选择 catch 或正常返回,3,core,cx_throw_branch,a,cases/cpp/accuracy/state/exceptions.cpp,cx_throw_branch_a,cx_throw_branch_b,,clear,clear
+cpp,cpp20,准确度->状态与类型->异常对象与处理顺序,派生异常匹配具体处理器或基类引用,3,core,cx_throw_inherit,a,cases/cpp/accuracy/state/exceptions.cpp,cx_throw_inherit_a,cx_throw_inherit_b,,clear,clear
+cpp,cpp20,准确度->状态与类型->异常对象与处理顺序,重抛原对象与抛出新异常对象,3,core,cx_throw_rethrow,a,cases/cpp/accuracy/state/exceptions.cpp,cx_throw_rethrow_a,cx_throw_rethrow_b,,clear,clear
+cpp,cpp20,准确度->状态与类型->栈展开和异常保持,栈展开时析构先于处理器执行,3,review,cx_unwind_scope,a,cases/cpp/accuracy/state/unwind.cpp,cx_unwind_scope_a,cx_unwind_scope_b,,clear,clear
+cpp,cpp20,准确度->状态与类型->栈展开和异常保持,exception_ptr 保存并恢复异常值,3,review,cx_unwind_pointer,a,cases/cpp/accuracy/state/unwind.cpp,cx_unwind_pointer_a,cx_unwind_pointer_b,,clear,clear
+cpp,cpp20,准确度->状态与类型->栈展开和异常保持,空可选值触发标准异常的备用分支,2,review,cx_unwind_optional,b,cases/cpp/accuracy/state/unwind.cpp,cx_unwind_optional_a,cx_unwind_optional_b,,clear,clear
+cpp,cpp20,准确度->状态与类型->栈展开和异常保持,处理器的值副本与异常引用修改,3,review,cx_unwind_copy,a,cases/cpp/accuracy/state/unwind.cpp,cx_unwind_copy_a,cx_unwind_copy_b,,clear,clear
+cpp,cpp20,完整度->状态与类型->单线程原子对象的值语义,exchange 的返回值和最终存储值,2,core,cx_atomic_exchange,b,cases/cpp/completeness/state/atomic.cpp,cx_atomic_exchange_a,cx_atomic_exchange_b,,clear,clear
+cpp,cpp20,完整度->状态与类型->单线程原子对象的值语义,fetch_add 先返回旧值再修改,2,core,cx_atomic_fetch,b,cases/cpp/completeness/state/atomic.cpp,cx_atomic_fetch_a,cx_atomic_fetch_b,,clear,clear
+cpp,cpp20,完整度->状态与类型->单线程原子对象的值语义,比较交换失败后写回 expected 值,3,core,cx_atomic_compare,b,cases/cpp/completeness/state/atomic.cpp,cx_atomic_compare_a,cx_atomic_compare_b,,clear,clear
+cpp,cpp20,完整度->状态与类型->单线程原子对象的值语义,atomic_ref 写回原有的对齐存储,3,core,cx_atomic_reference,a,cases/cpp/completeness/state/atomic.cpp,cx_atomic_reference_a,cx_atomic_reference_b,,clear,clear
+cpp,cpp20,完整度->状态与类型->future 结果和延迟调用,promise 设置值后 future 取回拷贝,2,review,cx_promise_value,a,cases/cpp/completeness/state/deferred.cpp,cx_promise_value_a,cx_promise_value_b,,clear,clear
+cpp,cpp20,完整度->状态与类型->future 结果和延迟调用,shared_future 的多次读取保持同一结果,3,review,cx_future_shared,a,cases/cpp/completeness/state/deferred.cpp,cx_future_shared_a,cx_future_shared_b,,clear,clear
+cpp,cpp20,完整度->状态与类型->future 结果和延迟调用,延迟执行时分别读取捕获副本和引用,3,review,cx_future_deferred,b,cases/cpp/completeness/state/deferred.cpp,cx_future_deferred_a,cx_future_deferred_b,,clear,clear
+cpp,cpp20,完整度->状态与类型->future 结果和延迟调用,packaged_task 实参与结果渠道,3,review,cx_future_task,b,cases/cpp/completeness/state/deferred.cpp,cx_future_task_a,cx_future_task_b,,clear,clear
+cpp,cpp20,完整度->状态与类型->协程挂起与恢复,生成器恢复次数决定当前产出,3,core,cx_coro_yield,a,cases/cpp/completeness/state/coroutine.cpp,cx_coro_yield_a,cx_coro_yield_b,,clear,clear
+cpp,cpp20,完整度->状态与类型->协程挂起与恢复,协程按值形参存储在协程帧中,3,core,cx_coro_args,b,cases/cpp/completeness/state/coroutine.cpp,cx_coro_args_a,cx_coro_args_b,,clear,clear
+cpp,cpp20,完整度->状态与类型->协程挂起与恢复,挂起后按引用访问仍存活的外部对象,3,core,cx_coro_refs,a,cases/cpp/completeness/state/coroutine.cpp,cx_coro_refs_a,cx_coro_refs_b,,clear,clear
+cpp,cpp20,完整度->状态与类型->协程挂起与恢复,co_await 先挂起再进入 co_yield,3,core,cx_coro_wait,a,cases/cpp/completeness/state/coroutine.cpp,cx_coro_wait_a,cx_coro_wait_b,,clear,clear
+cpp,cpp20,完整度->跨文件与预处理->声明、定义和显式实例化,另一个源文件定义的同名重载,2,core,cx_link_overload,b,cases/cpp/completeness/linkage/split.cpp,cx_link_overload_a,cx_link_overload_b,,clear,clear
+cpp,cpp20,完整度->跨文件与预处理->声明、定义和显式实例化,头文件提供默认实参而实现位于源文件,2,core,cx_link_default,a,cases/cpp/completeness/linkage/split.cpp,cx_link_default_a,cx_link_default_b,,clear,clear
+cpp,cpp20,完整度->跨文件与预处理->声明、定义和显式实例化,extern template 在单独单元显式实例化,3,core,cx_link_instance,a,cases/cpp/completeness/linkage/split.cpp,cx_link_instance_a,cx_link_instance_b,,clear,clear
+cpp,cpp20,完整度->跨文件与预处理->声明、定义和显式实例化,特化声明写在头文件而定义位于另一单元,3,core,cx_link_special,b,cases/cpp/completeness/linkage/split.cpp,cx_link_special_a,cx_link_special_b,,clear,clear
+cpp,cpp20,准确度->跨文件与预处理->引用、拷贝和共享状态,跨文件写回引用成员只覆盖一处,2,core,cx_link_mutate,a,cases/cpp/accuracy/linkage/sideEffects.cpp,cx_link_mutate_a,cx_link_mutate_b,,clear,clear
+cpp,cpp20,准确度->跨文件与预处理->引用、拷贝和共享状态,按值跨单元传递并重排聚合字段,2,core,cx_link_value,b,cases/cpp/accuracy/linkage/sideEffects.cpp,cx_link_value_a,cx_link_value_b,,clear,clear
+cpp,cpp20,准确度->跨文件与预处理->引用、拷贝和共享状态,库内局部函数和头文件内联函数分辨,3,core,cx_link_static,b,cases/cpp/accuracy/linkage/sideEffects.cpp,cx_link_static_a,cx_link_static_b,,clear,clear
+cpp,cpp20,准确度->跨文件与预处理->引用、拷贝和共享状态,内联变量跨翻译单元共享同一实例,3,core,cx_link_inline,b,cases/cpp/accuracy/linkage/sideEffects.cpp,cx_link_inline_a,cx_link_inline_b,,clear,clear
+cpp,cpp20,完整度->跨文件与预处理->对象工厂与回调形式,工厂返回抽象引用再虚调用,3,review,cx_link_factory,a,cases/cpp/completeness/linkage/factory.cpp,cx_link_factory_a,cx_link_factory_b,,clear,clear
+cpp,cpp20,完整度->跨文件与预处理->对象工厂与回调形式,跨单元多层调用沿用动态类型,3,review,cx_link_multi,b,cases/cpp/completeness/linkage/factory.cpp,cx_link_multi_a,cx_link_multi_b,,clear,clear
+cpp,cpp20,完整度->跨文件与预处理->对象工厂与回调形式,工厂返回函数指针再读取结构体字段,3,review,cx_link_reader,a,cases/cpp/completeness/linkage/factory.cpp,cx_link_reader_a,cx_link_reader_b,,clear,clear
+cpp,cpp20,完整度->跨文件与预处理->对象工厂与回调形式,外部定义的构造函数和运算符链,3,review,cx_link_score,a,cases/cpp/completeness/linkage/factory.cpp,cx_link_score_a,cx_link_score_b,,clear,clear
+cpp,cpp20,完整度->跨文件与预处理->C 接口和 C++ 调用者,C 函数按值接收结构并返回重排结果,2,core,cx_ffi_record,a,cases/cpp/completeness/linkage/cabi.cpp,cx_ffi_record_a,cx_ffi_record_b,,clear,clear
+cpp,cpp20,完整度->跨文件与预处理->C 接口和 C++ 调用者,C 函数通过指针写回两个独立输出,2,core,cx_ffi_outputs,a,cases/cpp/completeness/linkage/cabi.cpp,cx_ffi_outputs_a,cx_ffi_outputs_b,,clear,clear
+cpp,cpp20,完整度->跨文件与预处理->C 接口和 C++ 调用者,C 和 C++ 文件的内部同名函数互不覆盖,3,core,cx_ffi_static,a,cases/cpp/completeness/linkage/cabi.cpp,cx_ffi_static_a,cx_ffi_static_b,,clear,clear
+cpp,cpp20,完整度->跨文件与预处理->C 接口和 C++ 调用者,C 文件内部静态状态跨三次接口调用,3,core,cx_ffi_storage,b,cases/cpp/completeness/linkage/cabi.cpp,cx_ffi_storage_a,cx_ffi_storage_b,,clear,clear
+cpp,cpp20,准确度->跨文件与预处理->C 和 C++ 双向回调,C 接收 C++ 导出的两种 C 链接回调,3,review,cx_ffi_cb,b,cases/cpp/accuracy/linkage/callback.cpp,cx_ffi_cb_a,cx_ffi_cb_b,,clear,clear
+cpp,cpp20,准确度->跨文件与预处理->C 和 C++ 双向回调,C 转交无类型上下文给 C++ 回调,3,review,cx_ffi_context,b,cases/cpp/accuracy/linkage/callback.cpp,cx_ffi_context_a,cx_ffi_context_b,,clear,clear
+cpp,cpp20,准确度->跨文件与预处理->C 和 C++ 双向回调,跨语言回调表按控制参数选择,3,review,cx_ffi_dispatch,b,cases/cpp/accuracy/linkage/callback.cpp,cx_ffi_dispatch_a,cx_ffi_dispatch_b,,clear,clear
+cpp,cpp20,准确度->跨文件与预处理->C 和 C++ 双向回调,C++ 内联包装器再调用 C 回调,3,review,cx_ffi_roundtrip,b,cases/cpp/accuracy/linkage/callback.cpp,cx_ffi_roundtrip_a,cx_ffi_roundtrip_b,,clear,clear
+cpp,cpp20,完整度->跨文件与预处理->模板与预处理器组合,两次包含同一策略头按宏选择不同实现,3,core,cx_pp_reinclude,b,cases/cpp/completeness/linkage/macros.cpp,cx_pp_reinclude_a,cx_pp_reinclude_b,,clear,clear
+cpp,cpp20,完整度->跨文件与预处理->模板与预处理器组合,宏列表文件生成同族函数,3,core,cx_pp_include,a,cases/cpp/completeness/linkage/macros.cpp,cx_pp_include_a,cx_pp_include_b,,clear,clear
+cpp,cpp20,完整度->跨文件与预处理->模板与预处理器组合,宏展开生成模板实参和调用实参,2,core,cx_pp_template,a,cases/cpp/completeness/linkage/macros.cpp,cx_pp_template_a,cx_pp_template_b,,clear,clear
+cpp,cpp20,完整度->跨文件与预处理->模板与预处理器组合,C++20 可选变参参与算术表达式,2,core,cx_pp_vaopt,a,cases/cpp/completeness/linkage/macros.cpp,cx_pp_vaopt_a,cx_pp_vaopt_b,,clear,clear
+cpp,cpp20,准确度->跨文件与预处理->命名空间隔离和局部遮蔽,命名空间别名解析同名函数,2,core,cx_scope_names,b,cases/cpp/accuracy/linkage/lookup.cpp,cx_scope_names_a,cx_scope_names_b,,clear,clear
+cpp,cpp20,准确度->跨文件与预处理->命名空间隔离和局部遮蔽,不同命名空间的同名内联变量,2,core,cx_scope_global,a,cases/cpp/accuracy/linkage/lookup.cpp,cx_scope_global_a,cx_scope_global_b,,clear,clear
+cpp,cpp20,准确度->跨文件与预处理->命名空间隔离和局部遮蔽,形参遮蔽成员时显式 this 区分,2,core,cx_scope_this,a,cases/cpp/accuracy/linkage/lookup.cpp,cx_scope_this_a,cx_scope_this_b,,clear,clear
+cpp,cpp20,准确度->跨文件与预处理->命名空间隔离和局部遮蔽,if 初始化语句中的局部名称遮蔽,2,core,cx_scope_init,a,cases/cpp/accuracy/linkage/lookup.cpp,cx_scope_init_a,cx_scope_init_b,,clear,clear
+cpp,cpp20,完整度->跨文件与预处理->特殊成员和定制点,未限定 swap 通过 ADL 找到仅交换一个成员的友元,3,core,cx_custom_swap,b,cases/cpp/completeness/linkage/customize.cpp,cx_custom_swap_a,cx_custom_swap_b,,clear,clear
+cpp,cpp20,完整度->跨文件与预处理->特殊成员和定制点,ranges swap 定制点选择对象的友元,3,core,cx_custom_ranges,a,cases/cpp/completeness/linkage/customize.cpp,cx_custom_ranges_a,cx_custom_ranges_b,,clear,clear
+cpp,cpp20,完整度->跨文件与预处理->特殊成员和定制点,列表初始化优先选择 initializer_list 重载,2,core,cx_custom_list,b,cases/cpp/completeness/linkage/customize.cpp,cx_custom_list_a,cx_custom_list_b,,increased,increased
+cpp,cpp20,完整度->跨文件与预处理->特殊成员和定制点,用户定义字面量参与下标计算,2,core,cx_custom_literal,b,cases/cpp/completeness/linkage/customize.cpp,cx_custom_literal_a,cx_custom_literal_b,,clear,clear
+cpp,cpp20,完整度->数值与标准库->无符号位运算,popcount 与常量掩码投影,2,core,cx_bit_pop,b,cases/cpp/completeness/numeric/bits.cpp,cx_bit_pop_a,cx_bit_pop_b,,clear,clear
+cpp,cpp20,完整度->数值与标准库->无符号位运算,固定宽度循环移位保持位的对应,2,core,cx_bit_rotate,a,cases/cpp/completeness/numeric/bits.cpp,cx_bit_rotate_a,cx_bit_rotate_b,,clear,clear
+cpp,cpp20,完整度->数值与标准库->无符号位运算,bit_width 处理零和正值,2,core,cx_bit_width,b,cases/cpp/completeness/numeric/bits.cpp,cx_bit_width_a,cx_bit_width_b,,clear,clear
+cpp,cpp20,完整度->数值与标准库->无符号位运算,bit_cast 字节往返与对象大小,3,core,cx_bit_cast,a,cases/cpp/completeness/numeric/bits.cpp,cx_bit_cast_a,cx_bit_cast_b,,clear,clear
+cpp,cpp20,准确度->数值与标准库->时间单位和持续时间,整秒截断保留粗粒度部分,2,core,cx_time_cast,a,cases/cpp/accuracy/numeric/chrono.cpp,cx_time_cast_a,cx_time_cast_b,,clear,clear
+cpp,cpp20,准确度->数值与标准库->时间单位和持续时间,时间点相减和初始偏移,2,core,cx_time_point,b,cases/cpp/accuracy/numeric/chrono.cpp,cx_time_point_a,cx_time_point_b,,clear,clear
+cpp,cpp20,准确度->数值与标准库->时间单位和持续时间,持续时间向下和向上取整,3,core,cx_time_floor,a,cases/cpp/accuracy/numeric/chrono.cpp,cx_time_floor_a,cx_time_floor_b,,clear,clear
+cpp,cpp20,准确度->数值与标准库->时间单位和持续时间,标准时长字面量参与混合单位运算,2,core,cx_time_literals,b,cases/cpp/accuracy/numeric/chrono.cpp,cx_time_literals_a,cx_time_literals_b,,clear,clear
+cpp,cpp20,完整度->数值与标准库->字符转换和流状态,to_chars 写入数字与返回末端指针,2,core,cx_char_to,a,cases/cpp/completeness/numeric/conversions.cpp,cx_char_to_a,cx_char_to_b,,clear,clear
+cpp,cpp20,完整度->数值与标准库->字符转换和流状态,from_chars 只解析分隔符前的字段,2,core,cx_char_from,b,cases/cpp/completeness/numeric/conversions.cpp,cx_char_from_a,cx_char_from_b,,clear,clear
+cpp,cpp20,完整度->数值与标准库->字符转换和流状态,字符串流依次写入和读取两个整数,2,core,cx_stream_round,b,cases/cpp/completeness/numeric/conversions.cpp,cx_stream_round_a,cx_stream_round_b,,clear,clear
+cpp,cpp20,完整度->数值与标准库->字符转换和流状态,整数转字符串后读取字符与长度,2,core,cx_number_text,b,cases/cpp/completeness/numeric/conversions.cpp,cx_number_text_a,cx_number_text_b,,clear,clear
+cpp,cpp20,完整度->数值与标准库->整数算法与边界钳制,clamp 非退化和退化区间,2,core,cx_math_clamp,a,cases/cpp/completeness/numeric/maths.cpp,cx_math_clamp_a,cx_math_clamp_b,,clear,clear
+cpp,cpp20,完整度->数值与标准库->整数算法与边界钳制,midpoint 的舍入方向与对称端点,2,core,cx_math_midpoint,a,cases/cpp/completeness/numeric/maths.cpp,cx_math_midpoint_a,cx_math_midpoint_b,,clear,clear
+cpp,cpp20,完整度->数值与标准库->整数算法与边界钳制,整型公约数运算和恒等约束,2,core,cx_math_gcd,b,cases/cpp/completeness/numeric/maths.cpp,cx_math_gcd_a,cx_math_gcd_b,,clear,clear
+cpp,cpp20,完整度->数值与标准库->整数算法与边界钳制,有序限制下 minmax 的两个结果,2,core,cx_math_minmax,b,cases/cpp/completeness/numeric/maths.cpp,cx_math_minmax_a,cx_math_minmax_b,,clear,clear
+cpp,cpp20,准确度->数值与标准库->复数和坐标投影,复数实部与虚部分开读取,1,review,cx_complex_parts,b,cases/cpp/accuracy/numeric/complex.cpp,cx_complex_parts_a,cx_complex_parts_b,,clear,clear
+cpp,cpp20,准确度->数值与标准库->复数和坐标投影,共轭后实部与虚部符号,2,review,cx_complex_conj,b,cases/cpp/accuracy/numeric/complex.cpp,cx_complex_conj_a,cx_complex_conj_b,,clear,clear
+cpp,cpp20,准确度->数值与标准库->复数和坐标投影,复数乘虚数单位后分量交换,2,review,cx_complex_rotate,a,cases/cpp/accuracy/numeric/complex.cpp,cx_complex_rotate_a,cx_complex_rotate_b,,clear,clear
+cpp,cpp20,准确度->数值与标准库->复数和坐标投影,模方与分量抵消,2,review,cx_complex_norm,a,cases/cpp/accuracy/numeric/complex.cpp,cx_complex_norm_a,cx_complex_norm_b,,clear,clear
+cpp,cpp20,准确度->数值与标准库->纯词法路径操作,拼接后的末段和上级目录各自取值,2,core,cx_path_join,b,cases/cpp/accuracy/numeric/paths.cpp,cx_path_join_a,cx_path_join_b,,clear,clear
+cpp,cpp20,准确度->数值与标准库->纯词法路径操作,词法归一化消去上一级目录,3,core,cx_path_normal,b,cases/cpp/accuracy/numeric/paths.cpp,cx_path_normal_a,cx_path_normal_b,,clear,clear
+cpp,cpp20,准确度->数值与标准库->纯词法路径操作,文件名主体与扩展名的分离,2,core,cx_path_ext,b,cases/cpp/accuracy/numeric/paths.cpp,cx_path_ext_a,cx_path_ext_b,,clear,clear
+cpp,cpp20,准确度->数值与标准库->纯词法路径操作,副本替换文件名后与原路径隔离,2,core,cx_path_replace,b,cases/cpp/accuracy/numeric/paths.cpp,cx_path_replace_a,cx_path_replace_b,,clear,clear
+cpp,cpp20,完整度->数值与标准库->比较与有序区间,稳定排序中相等键保持输入次序,2,core,cx_order_sort,a,cases/cpp/completeness/numeric/ordering.cpp,cx_order_sort_a,cx_order_sort_b,,clear,clear
+cpp,cpp20,完整度->数值与标准库->比较与有序区间,lower_bound 返回插入位置,2,core,cx_order_lower,b,cases/cpp/completeness/numeric/ordering.cpp,cx_order_lower_a,cx_order_lower_b,,clear,clear
+cpp,cpp20,完整度->数值与标准库->比较与有序区间,有序集合的重复插入和固定元素,2,core,cx_order_set,a,cases/cpp/completeness/numeric/ordering.cpp,cx_order_set_a,cx_order_set_b,,increased,increased
+cpp,cpp20,完整度->数值与标准库->比较与有序区间,equal_range 在已有和缺失键上的跨度,2,core,cx_order_equal,b,cases/cpp/completeness/numeric/ordering.cpp,cx_order_equal_a,cx_order_equal_b,,clear,clear
+cpp,cpp20,完整度->数值与标准库->序列变换和前缀计算,partial_sum 计算前缀和,2,core,cx_scan_partial,a,cases/cpp/completeness/numeric/scans.cpp,cx_scan_partial_a,cx_scan_partial_b,,clear,clear
+cpp,cpp20,完整度->数值与标准库->序列变换和前缀计算,exclusive_scan 输出不包含当前位置,3,core,cx_scan_exclusive,b,cases/cpp/completeness/numeric/scans.cpp,cx_scan_exclusive_a,cx_scan_exclusive_b,,clear,clear
+cpp,cpp20,完整度->数值与标准库->序列变换和前缀计算,相邻差分中前一位置被抵消,3,core,cx_scan_diff,b,cases/cpp/completeness/numeric/scans.cpp,cx_scan_diff_a,cx_scan_diff_b,,clear,clear
+cpp,cpp20,完整度->数值与标准库->序列变换和前缀计算,内积的零权重与非零权重,2,core,cx_scan_dot,a,cases/cpp/completeness/numeric/scans.cpp,cx_scan_dot_a,cx_scan_dot_b,,clear,clear
+cpp,cpp20,准确度->组合场景->图像行跨度与视图,带填充的两行图像与实际列,3,review,cx_image_pitch,a,cases/cpp/accuracy/models/image.cpp,cx_image_pitch_a,cx_image_pitch_b,,increased,increased
+cpp,cpp20,准确度->组合场景->图像行跨度与视图,图像值拷贝与行视图写回,3,review,cx_image_copy,b,cases/cpp/accuracy/models/image.cpp,cx_image_copy_a,cx_image_copy_b,,increased,increased
+cpp,cpp20,准确度->组合场景->图像行跨度与视图,不同区域上的视图共享同一底层数组,3,review,cx_image_split,b,cases/cpp/accuracy/models/image.cpp,cx_image_split_a,cx_image_split_b,,increased,increased
+cpp,cpp20,准确度->组合场景->图像行跨度与视图,图像行末填充不参与可见像素求和,3,review,cx_image_padding,b,cases/cpp/accuracy/models/image.cpp,cx_image_padding_a,cx_image_padding_b,,increased,increased
+cpp,cpp20,准确度->组合场景->事件订阅与延迟回调,多个监听器写入独立的状态,3,review,cx_event_targets,a,cases/cpp/accuracy/models/events.cpp,cx_event_targets_a,cx_event_targets_b,,clear,clear
+cpp,cpp20,准确度->组合场景->事件订阅与延迟回调,移除监听后不会触发被删除的回调,3,review,cx_event_clear,a,cases/cpp/accuracy/models/events.cpp,cx_event_clear_a,cx_event_clear_b,,clear,clear
+cpp,cpp20,准确度->组合场景->事件订阅与延迟回调,延迟调用持有快照或现场引用,3,review,cx_event_defer,b,cases/cpp/accuracy/models/events.cpp,cx_event_defer_a,cx_event_defer_b,,clear,clear
+cpp,cpp20,准确度->组合场景->事件订阅与延迟回调,同一数值在通知前后的状态,3,review,cx_event_phase,b,cases/cpp/accuracy/models/events.cpp,cx_event_phase_a,cx_event_phase_b,,clear,clear
+cpp,cpp20,准确度->组合场景->矩阵维度和坐标变换,转置后行列语义对换,3,review,cx_shape_transpose,b,cases/cpp/accuracy/models/shapes.cpp,cx_shape_transpose_a,cx_shape_transpose_b,,clear,clear
+cpp,cpp20,准确度->组合场景->矩阵维度和坐标变换,行主序坐标映射使用列数,3,review,cx_shape_offset,b,cases/cpp/accuracy/models/shapes.cpp,cx_shape_offset_a,cx_shape_offset_b,,clear,clear
+cpp,cpp20,准确度->组合场景->矩阵维度和坐标变换,保持总元素数并合并两个维度,3,review,cx_shape_reshape,b,cases/cpp/accuracy/models/shapes.cpp,cx_shape_reshape_a,cx_shape_reshape_b,,clear,clear
+cpp,cpp20,准确度->组合场景->矩阵维度和坐标变换,分块偏移与局部索引分离,3,review,cx_shape_slice,a,cases/cpp/accuracy/models/shapes.cpp,cx_shape_slice_a,cx_shape_slice_b,,clear,clear
+cpp,cpp20,准确度->组合场景->作用域内提交和回滚,正常离开作用域时选择保留或恢复,3,review,cx_save_commit,b,cases/cpp/accuracy/models/transaction.cpp,cx_save_commit_a,cx_save_commit_b,,clear,clear
+cpp,cpp20,准确度->组合场景->作用域内提交和回滚,内外两层对象依次恢复旧状态,3,review,cx_save_nested,b,cases/cpp/accuracy/models/transaction.cpp,cx_save_nested_a,cx_save_nested_b,,clear,clear
+cpp,cpp20,准确度->组合场景->作用域内提交和回滚,抛出异常前改变提交标记,3,review,cx_save_unwind,a,cases/cpp/accuracy/models/transaction.cpp,cx_save_unwind_a,cx_save_unwind_b,,clear,clear
+cpp,cpp20,准确度->组合场景->作用域内提交和回滚,返回的局部副本先于回滚保存,3,review,cx_save_snapshot,b,cases/cpp/accuracy/models/transaction.cpp,cx_save_snapshot_a,cx_save_snapshot_b,,clear,clear
+cpp,cpp20,准确度->组合场景->分支和路径相关性,if 初始化对象在 else 内仍然有效,2,review,cx_path_ifinit,a,cases/cpp/accuracy/models/paths.cpp,cx_path_ifinit_a,cx_path_ifinit_b,,clear,clear
+cpp,cpp20,准确度->组合场景->分支和路径相关性,相同判定重复出现时的不可达分支,3,review,cx_path_equal,a,cases/cpp/accuracy/models/paths.cpp,cx_path_equal_a,cx_path_equal_b,,clear,clear
+cpp,cpp20,准确度->组合场景->分支和路径相关性,switch 初始化器和显式 fallthrough,3,review,cx_path_switch,a,cases/cpp/accuracy/models/paths.cpp,cx_path_switch_a,cx_path_switch_b,,clear,clear
+cpp,cpp20,准确度->组合场景->分支和路径相关性,提前退出避免后续覆盖,2,review,cx_path_exit,b,cases/cpp/accuracy/models/paths.cpp,cx_path_exit_a,cx_path_exit_b,,clear,clear
+cpp,cpp20,准确度->组合场景->有界环形容器,覆盖最早位置后仍保留另一元素,3,review,cx_ring_wrap,a,cases/cpp/accuracy/models/buffer.cpp,cx_ring_wrap_a,cx_ring_wrap_b,,clear,clear
+cpp,cpp20,准确度->组合场景->有界环形容器,相同下标的前后两次写入,2,review,cx_ring_state,b,cases/cpp/accuracy/models/buffer.cpp,cx_ring_state_a,cx_ring_state_b,,clear,clear
+cpp,cpp20,准确度->组合场景->有界环形容器,复制环形容器的值和写指针,3,review,cx_ring_copy,a,cases/cpp/accuracy/models/buffer.cpp,cx_ring_copy_a,cx_ring_copy_b,,clear,clear
+cpp,cpp20,准确度->组合场景->有界环形容器,以输入控制循环次数和下一写入位置,3,review,cx_ring_count,a,cases/cpp/accuracy/models/buffer.cpp,cx_ring_count_a,cx_ring_count_b,,clear,clear
+cpp,cpp20,准确度->组合场景->内存中字段分解,分隔符两侧分别转换为数值,3,review,cx_parse_tokens,b,cases/cpp/accuracy/models/parse.cpp,cx_parse_tokens_a,cx_parse_tokens_b,,clear,clear
+cpp,cpp20,准确度->组合场景->内存中字段分解,两个字段相同导致差值归零,3,review,cx_parse_duplicate,a,cases/cpp/accuracy/models/parse.cpp,cx_parse_duplicate_a,cx_parse_duplicate_b,,clear,clear
+cpp,cpp20,准确度->组合场景->内存中字段分解,同一内存中不同起点的字段视图,3,review,cx_parse_slice,b,cases/cpp/accuracy/models/parse.cpp,cx_parse_slice_a,cx_parse_slice_b,,clear,clear
+cpp,cpp20,准确度->组合场景->内存中字段分解,完整分隔符和缺失分隔符分支,3,review,cx_parse_fallback,b,cases/cpp/accuracy/models/parse.cpp,cx_parse_fallback_a,cx_parse_fallback_b,,clear,clear
+cpp,cpp20,完整度->现代 C++ 惯用法->静态多态,从模板基类静态转换到具体派生类型,3,core,cx_crtp_project,a,cases/cpp/completeness/idioms/crtp.cpp,cx_crtp_project_a,cx_crtp_project_b,,unchanged,unchanged
+cpp,cpp20,完整度->现代 C++ 惯用法->静态多态,基类模板实参由派生对象推导,3,core,cx_crtp_route,b,cases/cpp/completeness/idioms/crtp.cpp,cx_crtp_route_a,cx_crtp_route_b,,unchanged,unchanged
+cpp,cpp20,完整度->现代 C++ 惯用法->静态多态,多层依赖基类中的名称解析,3,core,cx_crtp_adapter,b,cases/cpp/completeness/idioms/crtp.cpp,cx_crtp_adapter_a,cx_crtp_adapter_b,,increased,increased
+cpp,cpp20,完整度->现代 C++ 惯用法->静态多态,变量模板存储静态策略对象,3,core,cx_crtp_table,b,cases/cpp/completeness/idioms/crtp.cpp,cx_crtp_table_a,cx_crtp_table_b,,increased,increased
+cpp,cpp20,完整度->现代 C++ 惯用法->可变参数闭包与展开,按值初始化捕获包与按引用初始化捕获包,3,core,cx_pack_lam_snapshot,a,cases/cpp/completeness/idioms/capturePack.cpp,cx_pack_lam_snapshot_a,cx_pack_lam_snapshot_b,,increased,increased
+cpp,cpp20,完整度->现代 C++ 惯用法->可变参数闭包与展开,同一对象多次出现在引用参数包,3,core,cx_pack_lam_alias,a,cases/cpp/completeness/idioms/capturePack.cpp,cx_pack_lam_alias_a,cx_pack_lam_alias_b,,increased,increased
+cpp,cpp20,完整度->现代 C++ 惯用法->可变参数闭包与展开,初始化捕获展开时逐项计算表达式,3,core,cx_pack_lam_operation,b,cases/cpp/completeness/idioms/capturePack.cpp,cx_pack_lam_operation_a,cx_pack_lam_operation_b,,increased,increased
+cpp,cpp20,完整度->现代 C++ 惯用法->可变参数闭包与展开,包捕获和模板 lambda 索引共同决定结果,3,core,cx_pack_lam_get,b,cases/cpp/completeness/idioms/capturePack.cpp,cx_pack_lam_get_a,cx_pack_lam_get_b,,increased,increased
+cpp,cpp20,完整度->现代 C++ 惯用法->递归和树结构,递归累加指针子树和仅读取根节点,3,core,cx_rec_tree,a,cases/cpp/completeness/idioms/recursion.cpp,cx_rec_tree_a,cx_rec_tree_b,,unchanged,unchanged
+cpp,cpp20,完整度->现代 C++ 惯用法->递归和树结构,移走子节点后的不同子树,3,core,cx_rec_release,a,cases/cpp/completeness/idioms/recursion.cpp,cx_rec_release_a,cx_rec_release_b,,unchanged,unchanged
+cpp,cpp20,完整度->现代 C++ 惯用法->递归和树结构,以编译期整数为终止条件的模板递归,3,core,cx_rec_template,a,cases/cpp/completeness/idioms/recursion.cpp,cx_rec_template_a,cx_rec_template_b,,unchanged,unchanged
+cpp,cpp20,完整度->现代 C++ 惯用法->递归和树结构,互递归的奇偶深度影响最终选择,3,core,cx_rec_mutual,b,cases/cpp/completeness/idioms/recursion.cpp,cx_rec_mutual_a,cx_rec_mutual_b,,unchanged,unchanged
+cpp,cpp20,准确度->现代 C++ 惯用法->共享对象与资源切换,shared_from_this 返回同一对象的另一个所有者,3,review,cx_resource_self,b,cases/cpp/accuracy/idioms/resource.cpp,cx_resource_self_a,cx_resource_self_b,,unchanged,unchanged
+cpp,cpp20,准确度->现代 C++ 惯用法->共享对象与资源切换,weak_from_this 在持有者替换后锁定旧对象,3,review,cx_resource_weak,a,cases/cpp/accuracy/idioms/resource.cpp,cx_resource_weak_a,cx_resource_weak_b,,unchanged,unchanged
+cpp,cpp20,准确度->现代 C++ 惯用法->共享对象与资源切换,共享指针动态转换可能产生空指针,3,review,cx_resource_cast,b,cases/cpp/accuracy/idioms/resource.cpp,cx_resource_cast_a,cx_resource_cast_b,,unchanged,unchanged
+cpp,cpp20,准确度->现代 C++ 惯用法->共享对象与资源切换,独占对象交换所有权后读取,2,review,cx_resource_swap,a,cases/cpp/accuracy/idioms/resource.cpp,cx_resource_swap_a,cx_resource_swap_b,,unchanged,unchanged
+cpp,cpp20,准确度->现代 C++ 惯用法->局部静态与模板静态状态,类模板各实例拥有独立静态成员,3,core,cx_state_template,a,cases/cpp/accuracy/idioms/static.cpp,cx_state_template_a,cx_state_template_b,,clear,clear
+cpp,cpp20,准确度->现代 C++ 惯用法->局部静态与模板静态状态,constinit 变量仍可在运行时重新赋值,2,core,cx_state_constinit,b,cases/cpp/accuracy/idioms/static.cpp,cx_state_constinit_a,cx_state_constinit_b,,clear,clear
+cpp,cpp20,准确度->现代 C++ 惯用法->局部静态与模板静态状态,单线程下线程局部对象与普通全局量隔离,2,core,cx_state_thread,b,cases/cpp/accuracy/idioms/static.cpp,cx_state_thread_a,cx_state_thread_b,,clear,clear
+cpp,cpp20,准确度->现代 C++ 惯用法->局部静态与模板静态状态,函数静态对象按引用返回并重复访问,3,core,cx_state_function,b,cases/cpp/accuracy/idioms/static.cpp,cx_state_function_a,cx_state_function_b,,increased,increased
+cpp,cpp20,准确度->现代 C++ 惯用法->位域、布局与非拥有字段,位域结构化绑定作为可写左值,3,core,cx_fields_binding,b,cases/cpp/accuracy/idioms/bitfields.cpp,cx_fields_binding_a,cx_fields_binding_b,,increased,increased
+cpp,cpp20,准确度->现代 C++ 惯用法->位域、布局与非拥有字段,有限宽度位域截取显式掩码,2,core,cx_fields_mask,a,cases/cpp/accuracy/idioms/bitfields.cpp,cx_fields_mask_a,cx_fields_mask_b,,clear,clear
+cpp,cpp20,准确度->现代 C++ 惯用法->位域、布局与非拥有字段,no_unique_address 空成员不影响逻辑字段选择,2,core,cx_fields_attribute,a,cases/cpp/accuracy/idioms/bitfields.cpp,cx_fields_attribute_a,cx_fields_attribute_b,,clear,clear
+cpp,cpp20,准确度->现代 C++ 惯用法->位域、布局与非拥有字段,字段偏移常量与字段保存的实际数值,2,core,cx_fields_offset,a,cases/cpp/accuracy/idioms/bitfields.cpp,cx_fields_offset_a,cx_fields_offset_b,,clear,clear
+c,c11-extension,完整度->布局与表示->offsetof 的成员设计符,数组成员两个固定下标的偏移差,2,core,ce_offset_array,b,cases/c/completeness/layout/offset.c,ce_offset_array_a,ce_offset_array_b,,increased,increased
+c,c11-extension,完整度->布局与表示->offsetof 的成员设计符,数组内嵌结构体字段的偏移选择,3,core,ce_offset_nested,b,cases/c/completeness/layout/offset.c,ce_offset_nested_a,ce_offset_nested_b,,increased,increased
+c,c11-extension,完整度->布局与表示->offsetof 的成员设计符,二维数组行内固定元素间距,3,core,ce_offset_matrix,a,cases/c/completeness/layout/offset.c,ce_offset_matrix_a,ce_offset_matrix_b,,increased,increased
+c,c11-extension,完整度->布局与表示->offsetof 的成员设计符,成员数组末元素和尾字段相对位置,2,core,ce_offset_tail,b,cases/c/completeness/layout/offset.c,ce_offset_tail_a,ce_offset_tail_b,,increased,increased
+c,c11-extension,准确度->布局与表示->匿名成员与带标签联合,匿名联合嵌套匿名结构体的字段访问,2,core,ce_union_anonymous,b,cases/c/accuracy/layout/union.c,ce_union_anonymous_a,ce_union_anonymous_b,,clear,clear
+c,c11-extension,准确度->布局与表示->匿名成员与带标签联合,以标签控制并仅读取当前活动成员,3,core,ce_union_tag,b,cases/c/accuracy/layout/union.c,ce_union_tag_a,ce_union_tag_b,,clear,clear
+c,c11-extension,准确度->布局与表示->匿名成员与带标签联合,联合成员切换前保留值快照,3,core,ce_union_switch,b,cases/c/accuracy/layout/union.c,ce_union_switch_a,ce_union_switch_b,,clear,clear
+c,c11-extension,准确度->布局与表示->匿名成员与带标签联合,复制含联合的结构体后切换一个对象的成员,3,core,ce_union_copy,a,cases/c/accuracy/layout/union.c,ce_union_copy_a,ce_union_copy_b,,clear,clear
+c,c11-extension,准确度->布局与表示->字节重叠和对象表示,memmove 向右重叠移动按原序列复制,2,core,ce_bytes_right,b,cases/c/accuracy/layout/bytes.c,ce_bytes_right_a,ce_bytes_right_b,,clear,clear
+c,c11-extension,准确度->布局与表示->字节重叠和对象表示,memmove 左移后末尾未写入位置,2,core,ce_bytes_left,b,cases/c/accuracy/layout/bytes.c,ce_bytes_left_a,ce_bytes_left_b,,clear,clear
+c,c11-extension,准确度->布局与表示->字节重叠和对象表示,固定宽度对象的字节序无关恢复,3,core,ce_bytes_round,a,cases/c/accuracy/layout/bytes.c,ce_bytes_round_a,ce_bytes_round_b,,clear,clear
+c,c11-extension,准确度->布局与表示->字节重叠和对象表示,部分清空字节数组后读取左右边界,2,core,ce_bytes_clear,a,cases/c/accuracy/layout/bytes.c,ce_bytes_clear_a,ce_bytes_clear_b,,clear,clear
+c,c11-extension,完整度->布局与表示->多层变长数组和类型名,变长数组 typedef 捕获声明时的边界,2,core,ce_vla_subtype,b,cases/c/completeness/layout/vla.c,ce_vla_subtype_a,ce_vla_subtype_b,,clear,clear
+c,c11-extension,完整度->布局与表示->多层变长数组和类型名,指向变长行的指针和二维行距,3,core,ce_vla_pointer,a,cases/c/completeness/layout/vla.c,ce_vla_pointer_a,ce_vla_pointer_b,,clear,clear
+c,c11-extension,完整度->布局与表示->多层变长数组和类型名,数组形参 static 约束和运行时行宽,3,core,ce_vla_static,a,cases/c/completeness/layout/vla.c,ce_vla_static_a,ce_vla_static_b,,clear,clear
+c,c11-extension,完整度->布局与表示->多层变长数组和类型名,动态维度三维数组的下标传递,3,core,ce_vla_3d,a,cases/c/completeness/layout/vla.c,ce_vla_3d_a,ce_vla_3d_b,,clear,clear
+c,c11-extension,准确度->布局与表示->指定初始化和复合字面量,多层成员设计符以及相邻字段隐式补零,2,core,ce_init_designators,b,cases/c/accuracy/layout/aggregate.c,ce_init_designators_a,ce_init_designators_b,,clear,clear
+c,c11-extension,准确度->布局与表示->指定初始化和复合字面量,数组指定初始化后按声明顺序延续,2,core,ce_init_continuation,b,cases/c/accuracy/layout/aggregate.c,ce_init_continuation_a,ce_init_continuation_b,,clear,clear
+c,c11-extension,准确度->布局与表示->指定初始化和复合字面量,同块中的两个复合字面量保有独立存储,2,core,ce_init_literal,b,cases/c/accuracy/layout/aggregate.c,ce_init_literal_a,ce_init_literal_b,,clear,clear
+c,c11-extension,准确度->布局与表示->指定初始化和复合字面量,结构赋值整体替换含嵌套数组的对象,3,core,ce_init_record,b,cases/c/accuracy/layout/aggregate.c,ce_init_record_a,ce_init_record_b,,clear,clear
+c,c11-extension,完整度->布局与表示->尾部可变数组和所有权,柔性数组数据项和独立长度字段,2,review,ce_flex_header,a,cases/c/completeness/layout/flexible.c,ce_flex_header_a,ce_flex_header_b,,clear,clear
+c,c11-extension,完整度->布局与表示->尾部可变数组和所有权,扩容后只访问已初始化的元素,3,review,ce_flex_realloc,b,cases/c/completeness/layout/flexible.c,ce_flex_realloc_a,ce_flex_realloc_b,,clear,clear
+c,c11-extension,完整度->布局与表示->尾部可变数组和所有权,两个独立尾部数组中的同位置元素,3,review,ce_flex_independent,a,cases/c/completeness/layout/flexible.c,ce_flex_independent_a,ce_flex_independent_b,,clear,clear
+c,c11-extension,完整度->布局与表示->尾部可变数组和所有权,保留数组槽位先前状态再写回,3,review,ce_flex_shift,a,cases/c/completeness/layout/flexible.c,ce_flex_shift_a,ce_flex_shift_b,,clear,clear
+c,c11-extension,完整度->预处理与类型选择->_Generic 的控制表达式和选择结果,泛型选择的结果继续作为函数调用,2,core,ce_generic_func,a,cases/c/completeness/macros/generic.c,ce_generic_func_a,ce_generic_func_b,,clear,clear
+c,c11-extension,完整度->预处理与类型选择->_Generic 的控制表达式和选择结果,指针所指对象的 const 决定匹配函数,2,core,ce_generic_pointee,a,cases/c/completeness/macros/generic.c,ce_generic_pointee_a,ce_generic_pointee_b,,clear,clear
+c,c11-extension,完整度->预处理与类型选择->_Generic 的控制表达式和选择结果,泛型选择结果作为赋值左侧,3,core,ce_generic_lvalue,b,cases/c/completeness/macros/generic.c,ce_generic_lvalue_a,ce_generic_lvalue_b,,clear,clear
+c,c11-extension,完整度->预处理与类型选择->_Generic 的控制表达式和选择结果,未选中的泛型关联表达式不执行赋值,2,core,ce_generic_side,a,cases/c/completeness/macros/generic.c,ce_generic_side_a,ce_generic_side_b,,clear,clear
+c,c11-extension,完整度->预处理与类型选择->二次展开与函数名隐藏,宏参数预展开后参与拼接,2,core,ce_macro_double,b,cases/c/completeness/macros/indirection.c,ce_macro_double_a,ce_macro_double_b,,clear,clear
+c,c11-extension,完整度->预处理与类型选择->二次展开与函数名隐藏,一次和二次字符串化得到不同长度,3,core,ce_macro_literal,b,cases/c/completeness/macros/indirection.c,ce_macro_literal_a,ce_macro_literal_b,,clear,clear
+c,c11-extension,完整度->预处理与类型选择->二次展开与函数名隐藏,函数名加括号阻止函数式宏展开,3,core,ce_macro_hide,b,cases/c/completeness/macros/indirection.c,ce_macro_hide_a,ce_macro_hide_b,,clear,clear
+c,c11-extension,完整度->预处理与类型选择->二次展开与函数名隐藏,同名函数式宏不影响函数地址,3,core,ce_macro_ptr,a,cases/c/completeness/macros/indirection.c,ce_macro_ptr_a,ce_macro_ptr_b,,clear,clear
+c,c11-extension,完整度->预处理与类型选择->多语句宏和可变参数宏,do while 宏在 if else 两侧写入,2,core,ce_macro_block,a,cases/c/completeness/macros/block.c,ce_macro_block_a,ce_macro_block_b,,clear,clear
+c,c11-extension,完整度->预处理与类型选择->多语句宏和可变参数宏,标准可变参数宏透传另一个宏调用,2,core,ce_macro_variadic,b,cases/c/completeness/macros/block.c,ce_macro_variadic_a,ce_macro_variadic_b,,clear,clear
+c,c11-extension,完整度->预处理与类型选择->多语句宏和可变参数宏,宏展开为复合字面量再动态取值,2,core,ce_macro_init,b,cases/c/completeness/macros/block.c,ce_macro_init_a,ce_macro_init_b,,clear,clear
+c,c11-extension,完整度->预处理与类型选择->多语句宏和可变参数宏,同一宏在比较边界两侧的输出,2,core,ce_macro_max,b,cases/c/completeness/macros/block.c,ce_macro_max_a,ce_macro_max_b,,clear,clear
+c,c11-extension,完整度->预处理与类型选择->多次包含与头文件展开,同一列表头构造枚举索引,2,review,ce_multi_enum,b,cases/c/completeness/macros/multiple.c,ce_multi_enum_a,ce_multi_enum_b,,clear,clear
+c,c11-extension,完整度->预处理与类型选择->多次包含与头文件展开,列表头的第二次展开生成字段读取器,2,review,ce_multi_access,b,cases/c/completeness/macros/multiple.c,ce_multi_access_a,ce_multi_access_b,,clear,clear
+c,c11-extension,完整度->预处理与类型选择->多次包含与头文件展开,标记拼接后形成回调参数,3,review,ce_multi_address,a,cases/c/completeness/macros/multiple.c,ce_multi_address_a,ce_multi_address_b,,clear,clear
+c,c11-extension,完整度->预处理与类型选择->多次包含与头文件展开,生成函数构成静态局部回调表,3,review,ce_multi_table,b,cases/c/completeness/macros/multiple.c,ce_multi_table_a,ce_multi_table_b,,clear,clear
+c,c11-extension,准确度->预处理与类型选择->表达式类型和数组调整,小整数提升后再按表达式类型选择,2,review,ce_generic_promote,b,cases/c/accuracy/macros/classification.c,ce_generic_promote_a,ce_generic_promote_b,,clear,clear
+c,c11-extension,准确度->预处理与类型选择->表达式类型和数组调整,条件表达式的共同类型决定泛型分支,3,review,ce_generic_cond,b,cases/c/accuracy/macros/classification.c,ce_generic_cond_a,ce_generic_cond_b,,clear,clear
+c,c11-extension,准确度->预处理与类型选择->表达式类型和数组调整,数组对象地址与首元素指针地址类型不同,2,review,ce_generic_array,b,cases/c/accuracy/macros/classification.c,ce_generic_array_a,ce_generic_array_b,,clear,clear
+c,c11-extension,准确度->预处理与类型选择->表达式类型和数组调整,数组形参调整成指针后再取地址,3,review,ce_generic_decay,a,cases/c/accuracy/macros/classification.c,ce_generic_decay_a,ce_generic_decay_b,,clear,clear
+c,c11-extension,准确度->预处理与类型选择->内联包装与作用域,宏选择内联函数并传递结构地址,2,core,ce_inline_field,b,cases/c/accuracy/macros/inline.c,ce_inline_field_a,ce_inline_field_b,,clear,clear
+c,c11-extension,准确度->预处理与类型选择->内联包装与作用域,单个宏展开成多个函数实参,3,core,ce_inline_multi,b,cases/c/accuracy/macros/inline.c,ce_inline_multi_a,ce_inline_multi_b,,clear,clear
+c,c11-extension,准确度->预处理与类型选择->内联包装与作用域,宏内局部对象整体写回后再读取,3,core,ce_inline_store,a,cases/c/accuracy/macros/inline.c,ce_inline_store_a,ce_inline_store_b,,clear,clear
+c,c11-extension,准确度->预处理与类型选择->内联包装与作用域,宏体局部变量遮蔽同名外部变量,3,core,ce_inline_shadow,b,cases/c/accuracy/macros/inline.c,ce_inline_shadow_a,ce_inline_shadow_b,,clear,clear
+c,c11-extension,完整度->回调与调用约定->复杂声明符和工厂函数,函数类型别名作为形参时调整为函数指针,2,core,ce_fn_object,b,cases/c/completeness/callback/declarators.c,ce_fn_object_a,ce_fn_object_b,,clear,clear
+c,c11-extension,完整度->回调与调用约定->复杂声明符和工厂函数,复杂返回声明符产生可调用函数指针,2,core,ce_fn_raw,a,cases/c/completeness/callback/declarators.c,ce_fn_raw_a,ce_fn_raw_b,,clear,clear
+c,c11-extension,完整度->回调与调用约定->复杂声明符和工厂函数,工厂函数指针数组的两层间接调用,3,core,ce_fn_factories,b,cases/c/completeness/callback/declarators.c,ce_fn_factories_a,ce_fn_factories_b,,clear,clear
+c,c11-extension,完整度->回调与调用约定->复杂声明符和工厂函数,通过指向函数指针的指针替换回调,3,core,ce_fn_ref,a,cases/c/completeness/callback/declarators.c,ce_fn_ref_a,ce_fn_ref_b,,clear,clear
+c,c11-extension,准确度->回调与调用约定->无类型上下文写回,回调跨源文件写回指定字段,3,review,ce_cb_opaque,b,cases/c/accuracy/callback/context.c,ce_cb_opaque_a,ce_cb_opaque_b,,clear,clear
+c,c11-extension,准确度->回调与调用约定->无类型上下文写回,相同回调绑定不同上下文实例,3,review,ce_cb_context,b,cases/c/accuracy/callback/context.c,ce_cb_context_a,ce_cb_context_b,,clear,clear
+c,c11-extension,准确度->回调与调用约定->无类型上下文写回,不同回调共用同一个无类型上下文,3,review,ce_cb_table,b,cases/c/accuracy/callback/context.c,ce_cb_table_a,ce_cb_table_b,,clear,clear
+c,c11-extension,准确度->回调与调用约定->无类型上下文写回,复制事件后替换其中一个回调,3,review,ce_cb_rebind,a,cases/c/accuracy/callback/context.c,ce_cb_rebind_a,ce_cb_rebind_b,,clear,clear
+c,c11-extension,准确度->回调与调用约定->跨函数状态和多返回值,跨单元返回结构再覆盖部分成员,3,core,ce_frame_record,a,cases/c/accuracy/callback/frames.c,ce_frame_record_a,ce_frame_record_b,,clear,clear
+c,c11-extension,准确度->回调与调用约定->跨函数状态和多返回值,同一地址作为两个输出实参按写入顺序决定结果,3,core,ce_frame_alias,a,cases/c/accuracy/callback/frames.c,ce_frame_alias_a,ce_frame_alias_b,,clear,clear
+c,c11-extension,准确度->回调与调用约定->跨函数状态和多返回值,交错重置和读取外部私有计数器,3,core,ce_frame_state,a,cases/c/accuracy/callback/frames.c,ce_frame_state_a,ce_frame_state_b,,clear,clear
+c,c11-extension,准确度->回调与调用约定->跨函数状态和多返回值,嵌套跨文件调用先交换再应用回调,3,core,ce_frame_nested,b,cases/c/accuracy/callback/frames.c,ce_frame_nested_a,ce_frame_nested_b,,clear,clear
+c,c11-extension,完整度->回调与调用约定->消费可变参数列表,按索引顺序消费提升后的多个实参,2,review,ce_args_index,b,cases/c/completeness/callback/variadic.c,ce_args_index_a,ce_args_index_b,,clear,clear
+c,c11-extension,完整度->回调与调用约定->消费可变参数列表,按值穿过省略参数的结构对象,3,review,ce_args_record,b,cases/c/completeness/callback/variadic.c,ce_args_record_a,ce_args_record_b,,clear,clear
+c,c11-extension,完整度->回调与调用约定->消费可变参数列表,省略参数携带两个不同写回指针,3,review,ce_args_outputs,b,cases/c/completeness/callback/variadic.c,ce_args_outputs_a,ce_args_outputs_b,,clear,clear
+c,c11-extension,完整度->回调与调用约定->消费可变参数列表,通过 va_list 指针跨函数推进游标,3,review,ce_args_cursor,b,cases/c/completeness/callback/variadic.c,ce_args_cursor_a,ce_args_cursor_b,,clear,clear
+c,c11-extension,准确度->回调与调用约定->间接递归和状态分派,回调互递归按剩余层数终止,3,review,ce_machine_depth,b,cases/c/accuracy/callback/indirect.c,ce_machine_depth_a,ce_machine_depth_b,,clear,clear
+c,c11-extension,准确度->回调与调用约定->间接递归和状态分派,替换回调表成员影响下次间接调用,3,review,ce_machine_replace,b,cases/c/accuracy/callback/indirect.c,ce_machine_replace_a,ce_machine_replace_b,,clear,clear
+c,c11-extension,准确度->回调与调用约定->间接递归和状态分派,复制回调表后显式传入不同接收者,3,review,ce_machine_clone,b,cases/c/accuracy/callback/indirect.c,ce_machine_clone_a,ce_machine_clone_b,,clear,clear
+c,c11-extension,准确度->回调与调用约定->间接递归和状态分派,只切换方法指针保持接收者不变,3,review,ce_machine_cycle,a,cases/c/accuracy/callback/indirect.c,ce_machine_cycle_a,ce_machine_cycle_b,,clear,clear
+c,c11-extension,准确度->回调与调用约定->指针数组与数组指针,返回行指针再按列读取,2,core,ce_slots_select,b,cases/c/accuracy/callback/arrays.c,ce_slots_select_a,ce_slots_select_b,,clear,clear
+c,c11-extension,准确度->回调与调用约定->指针数组与数组指针,交换指针数组槽位保留被指对象原值,2,core,ce_slots_swap,a,cases/c/accuracy/callback/arrays.c,ce_slots_swap_a,ce_slots_swap_b,,clear,clear
+c,c11-extension,准确度->回调与调用约定->指针数组与数组指针,多级输出参数重定向到另一局部量,3,core,ce_slots_replace,a,cases/c/accuracy/callback/arrays.c,ce_slots_replace_a,ce_slots_replace_b,,clear,clear
+c,c11-extension,准确度->回调与调用约定->指针数组与数组指针,复制行内容与指向行的别名不同,3,core,ce_slots_copy,b,cases/c/accuracy/callback/arrays.c,ce_slots_copy_a,ce_slots_copy_b,,clear,clear
+c,c11-extension,完整度->求值与系统接口->原子对象成功分支与位操作,强比较交换成功时实际存储值与期望副本,3,core,ce_atom_strong,b,cases/c/completeness/execution/atomic.c,ce_atom_strong_a,ce_atom_strong_b,,increased,increased
+c,c11-extension,完整度->求值与系统接口->原子对象成功分支与位操作,原子或操作返回修改前的位模式,2,core,ce_atom_bits,b,cases/c/completeness/execution/atomic.c,ce_atom_bits_a,ce_atom_bits_b,,clear,clear
+c,c11-extension,完整度->求值与系统接口->原子对象成功分支与位操作,异或原子操作重复后恢复原值,3,core,ce_atom_xor,a,cases/c/completeness/execution/atomic.c,ce_atom_xor_a,ce_atom_xor_b,,increased,increased
+c,c11-extension,完整度->求值与系统接口->原子对象成功分支与位操作,指针本身的原子交换与所指对象读取,3,core,ce_atom_pointer,b,cases/c/completeness/execution/atomic.c,ce_atom_pointer_a,ce_atom_pointer_b,,increased,increased
+c,c11-extension,准确度->求值与系统接口->顺序点和短路求值,逗号操作符隔开同一对象的读写,2,core,ce_sequence_comma,a,cases/c/accuracy/execution/sequence.c,ce_sequence_comma_a,ce_sequence_comma_b,,clear,clear
+c,c11-extension,准确度->求值与系统接口->顺序点和短路求值,逻辑与右侧函数的条件性副作用,2,core,ce_sequence_and,b,cases/c/accuracy/execution/sequence.c,ce_sequence_and_a,ce_sequence_and_b,,clear,clear
+c,c11-extension,准确度->求值与系统接口->顺序点和短路求值,逻辑或右操作数只在左边为零时执行,2,core,ce_sequence_or,a,cases/c/accuracy/execution/sequence.c,ce_sequence_or_a,ce_sequence_or_b,,clear,clear
+c,c11-extension,准确度->求值与系统接口->顺序点和短路求值,条件运算按选中分支更新不同目标,2,core,ce_sequence_cond,a,cases/c/accuracy/execution/sequence.c,ce_sequence_cond_a,ce_sequence_cond_b,,clear,clear
+c,c11-extension,完整度->求值与系统接口->后向跳转和标签边界,后向 goto 执行固定或零次累加,3,review,ce_labels_back,b,cases/c/completeness/execution/labels.c,ce_labels_back_a,ce_labels_back_b,,clear,clear
+c,c11-extension,完整度->求值与系统接口->后向跳转和标签边界,跨层退出在不同位置保留最近一次写入,3,review,ce_labels_block,b,cases/c/completeness/execution/labels.c,ce_labels_block_a,ce_labels_block_b,,clear,clear
+c,c11-extension,完整度->求值与系统接口->后向跳转和标签边界,标签指向复合语句并就地声明局部量,2,review,ce_labels_jump,b,cases/c/completeness/execution/labels.c,ce_labels_jump_a,ce_labels_jump_b,,clear,clear
+c,c11-extension,完整度->求值与系统接口->后向跳转和标签边界,从显式跳转进入 switch 内部普通标签,3,review,ce_labels_case,a,cases/c/completeness/execution/labels.c,ce_labels_case_a,ce_labels_case_b,,clear,clear
+c,c11-extension,完整度->求值与系统接口->标准库输出参数与区域,div 返回结构体中的商和余数,2,core,ce_result_div,b,cases/c/completeness/execution/library.c,ce_result_div_a,ce_result_div_b,,clear,clear
+c,c11-extension,完整度->求值与系统接口->标准库输出参数与区域,modf 拆分精确二进制小数和整数,2,core,ce_result_modf,b,cases/c/completeness/execution/library.c,ce_result_modf_a,ce_result_modf_b,,clear,clear
+c,c11-extension,完整度->求值与系统接口->标准库输出参数与区域,strtol 解析数值和终止游标位置,2,core,ce_result_strtol,b,cases/c/completeness/execution/library.c,ce_result_strtol_a,ce_result_strtol_b,,clear,clear
+c,c11-extension,完整度->求值与系统接口->标准库输出参数与区域,固定格式写入的字符与输出长度,2,core,ce_result_text,b,cases/c/completeness/execution/library.c,ce_result_text_a,ce_result_text_b,,clear,clear
+c,c11-extension,准确度->求值与系统接口->字节序和小规模图像处理,整数编码到两个独立的字节槽,2,review,ce_image_pack,b,cases/c/accuracy/execution/samples.c,ce_image_pack_a,ce_image_pack_b,,clear,clear
+c,c11-extension,准确度->求值与系统接口->字节序和小规模图像处理,两个字节复原后分别投影高低位,2,review,ce_image_unpack,b,cases/c/accuracy/execution/samples.c,ce_image_unpack_a,ce_image_unpack_b,,clear,clear
+c,c11-extension,准确度->求值与系统接口->字节序和小规模图像处理,行跨度回调只修改行首指定通道,3,review,ce_image_row,b,cases/c/accuracy/execution/samples.c,ce_image_row_a,ce_image_row_b,,clear,clear
+c,c11-extension,准确度->求值与系统接口->字节序和小规模图像处理,结构数组每行额外的填充元素,3,review,ce_image_stride,a,cases/c/accuracy/execution/samples.c,ce_image_stride_a,ce_image_stride_b,,clear,clear
+c,c11-extension,准确度->求值与系统接口->多阶段数值流水线,两次更新后跨文件输出新旧值,3,review,ce_pipe_order,a,cases/c/accuracy/execution/pipeline.c,ce_pipe_order_a,ce_pipe_order_b,,clear,clear
+c,c11-extension,准确度->求值与系统接口->多阶段数值流水线,早期样本移出窗口后仍影响累加值,3,review,ce_pipe_shift,b,cases/c/accuracy/execution/pipeline.c,ce_pipe_shift_a,ce_pipe_shift_b,,clear,clear
+c,c11-extension,准确度->求值与系统接口->多阶段数值流水线,流水线分支以值拷贝保留独立状态,3,review,ce_pipe_copy,a,cases/c/accuracy/execution/pipeline.c,ce_pipe_copy_a,ce_pipe_copy_b,,clear,clear
+c,c11-extension,准确度->求值与系统接口->多阶段数值流水线,复合字面量重置后旧值只保留在快照中,3,review,ce_pipe_reset,a,cases/c/accuracy/execution/pipeline.c,ce_pipe_reset_a,ce_pipe_reset_b,,clear,clear
+c,c11-extension,准确度->求值与系统接口->分支中嵌套的选择标签,嵌套块内的标签和外层 default,3,review,ce_nested_braces,b,cases/c/accuracy/execution/switchlabels.c,ce_nested_braces_a,ce_nested_braces_b,,unchanged,unchanged
+c,c11-extension,准确度->求值与系统接口->分支中嵌套的选择标签,跳入 do 语句内部时忽略标签前的一次累加,3,review,ce_nested_do,a,cases/c/accuracy/execution/switchlabels.c,ce_nested_do_a,ce_nested_do_b,,unchanged,unchanged
+c,c11-extension,准确度->求值与系统接口->分支中嵌套的选择标签,直接跳到条件体内的标签会跳过条件求值,3,review,ce_nested_if,b,cases/c/accuracy/execution/switchlabels.c,ce_nested_if_a,ce_nested_if_b,,unchanged,unchanged
+c,c11-extension,准确度->求值与系统接口->分支中嵌套的选择标签,嵌套选择的结果被第二次选择覆盖,3,review,ce_nested_mask,a,cases/c/accuracy/execution/switchlabels.c,ce_nested_mask_a,ce_nested_mask_b,,unchanged,unchanged
+c,c11-extension,完整度->求值与系统接口->线程启动与汇合,新线程写入自己的线程局部量,3,review,ce_joined_local,a,cases/c/completeness/execution/threads.c,ce_joined_local_a,ce_joined_local_b,,clear,clear
+c,c11-extension,完整度->求值与系统接口->线程启动与汇合,启动参数指向副本或原对象,3,review,ce_joined_copy,a,cases/c/completeness/execution/threads.c,ce_joined_copy_a,ce_joined_copy_b,,clear,clear
+c,c11-extension,完整度->求值与系统接口->线程启动与汇合,汇合后观察原子加法和重置之前的值,3,review,ce_joined_total,b,cases/c/completeness/execution/threads.c,ce_joined_total_a,ce_joined_total_b,,clear,clear
+c,c11-extension,完整度->求值与系统接口->线程启动与汇合,两个依次完成的线程独立初始化线程局部量,3,review,ce_joined_second,b,cases/c/completeness/execution/threads.c,ce_joined_second_a,ce_joined_second_b,,clear,clear
+c,c11-extension,完整度->对象布局->显式对齐与字节还原,对齐填充后的成员使用真实偏移读取,2,core,ce_aligned_off,a,cases/c/completeness/layout/alignment.c,ce_aligned_off_a,ce_aligned_off_b,,clear,clear
+c,c11-extension,完整度->对象布局->显式对齐与字节还原,结构体数组跨度包含尾部填充,3,core,ce_aligned_array,b,cases/c/completeness/layout/alignment.c,ce_aligned_array_a,ce_aligned_array_b,,clear,clear
+c,c11-extension,完整度->对象布局->显式对齐与字节还原,区分对象的值和静态类型对齐值,1,core,ce_aligned_type,b,cases/c/completeness/layout/alignment.c,ce_aligned_type_a,ce_aligned_type_b,,clear,clear
+c,c11-extension,完整度->对象布局->显式对齐与字节还原,对齐的字符缓冲区按完整类型往返复制,2,core,ce_aligned_round,b,cases/c/completeness/layout/alignment.c,ce_aligned_round_a,ce_aligned_round_b,,clear,clear
+c,c11-extension,准确度->回调与声明符->数值文本编解码和输出位置,多输出形参分别接收冒号两侧的数值,2,core,ce_scan_fields,a,cases/c/accuracy/callback/scan.c,ce_scan_fields_a,ce_scan_fields_b,,clear,clear
+c,c11-extension,准确度->回调与声明符->数值文本编解码和输出位置,抑制赋值的格式项不消耗输出指针,2,core,ce_scan_skip,a,cases/c/accuracy/callback/scan.c,ce_scan_skip_a,ce_scan_skip_b,,clear,clear
+c,c11-extension,准确度->回调与声明符->数值文本编解码和输出位置,已读取字符数与读出的整数数值不同,2,core,ce_scan_count,b,cases/c/accuracy/callback/scan.c,ce_scan_count_a,ce_scan_count_b,,clear,clear
+c,c11-extension,准确度->回调与声明符->数值文本编解码和输出位置,数值转换停止指针作为下一次解析的起点,3,core,ce_scan_next,a,cases/c/accuracy/callback/scan.c,ce_scan_next_a,ce_scan_next_b,,clear,clear
+cpp,cpp20,准确度->重载与分派->选择语句首标签前声明,首标签前只做声明并在各分支内完成赋值,2,core,cx_switch_unset,a,cases/cpp/accuracy/dispatch/switchinit.cpp,cx_switch_unset_a,cx_switch_unset_b,,unchanged,unchanged
+cpp,cpp20,准确度->重载与分派->选择语句首标签前声明,switch 初始化语句中的局部量参与选择,2,core,cx_switch_init,a,cases/cpp/accuracy/dispatch/switchinit.cpp,cx_switch_init_a,cx_switch_init_b,,unchanged,unchanged
+cpp,cpp20,准确度->重载与分派->选择语句首标签前声明,标签进入另一层作用域后的写入,3,core,cx_switch_nested,a,cases/cpp/accuracy/dispatch/switchinit.cpp,cx_switch_nested_a,cx_switch_nested_b,,unchanged,unchanged
+cpp,cpp20,准确度->重载与分派->选择语句首标签前声明,选择语句内部的同名量离开作用域后失效,3,core,cx_switch_shadow,b,cases/cpp/accuracy/dispatch/switchinit.cpp,cx_switch_shadow_a,cx_switch_shadow_b,,unchanged,unchanged
+cpp,cpp20,完整度->数值与序列->相同宽度的对象表示转换,非负整数在有符号与无符号表示之间转换,1,review,cx_bits_std,a,cases/cpp/completeness/numeric/bitcast.cpp,cx_bits_std_a,cx_bits_std_b,,unchanged,unchanged
+cpp,cpp20,完整度->数值与序列->相同宽度的对象表示转换,单字段记录与无填充整数表示的互换,2,review,cx_bits_record,a,cases/cpp/completeness/numeric/bitcast.cpp,cx_bits_record_a,cx_bits_record_b,,increased,increased
+cpp,cpp20,完整度->数值与序列->相同宽度的对象表示转换,转换为字节数组后按同一宽度还原,2,review,cx_bits_back,b,cases/cpp/completeness/numeric/bitcast.cpp,cx_bits_back_a,cx_bits_back_b,,increased,increased
+cpp,cpp20,完整度->数值与序列->相同宽度的对象表示转换,视图的值复制先于原始对象覆写,3,review,cx_bits_reset,a,cases/cpp/completeness/numeric/bitcast.cpp,cx_bits_reset_a,cx_bits_reset_b,,increased,increased
+cpp,cpp20,完整度->模板与泛型->依赖类型的可写目标,下标操作符在模板实例化后返回引用,3,review,cx_tgt_bracket,a,cases/cpp/completeness/templates/target.cpp,cx_tgt_bracket_a,cx_tgt_bracket_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->依赖类型的可写目标,依赖函数对象通过引用返回值复合赋值,3,review,cx_tgt_call,a,cases/cpp/completeness/templates/target.cpp,cx_tgt_call_a,cx_tgt_call_b,,increased,increased
+cpp,cpp20,完整度->模板与泛型->依赖类型的可写目标,重载解引用作为模板赋值左操作数,3,review,cx_tgt_star,b,cases/cpp/completeness/templates/target.cpp,cx_tgt_star_a,cx_tgt_star_b,,increased,increased
+cpp,cpp20,完整度->模板与泛型->依赖类型的可写目标,模板对值形参与引用形参的依赖写入,3,review,cx_tgt_copy,a,cases/cpp/completeness/templates/target.cpp,cx_tgt_copy_a,cx_tgt_copy_b,,unchanged,unchanged
+cpp,cpp20,准确度->构造与生存期->聚合默认成员的构造和析构,省略的默认成员在离开作用域时写回,3,review,cx_dfl_after,b,cases/cpp/accuracy/lifetime/defaults.cpp,cx_dfl_after_a,cx_dfl_after_b,,increased,increased
+cpp,cpp20,准确度->构造与生存期->聚合默认成员的构造和析构,显式成员初始化取代默认初始化器,3,review,cx_dfl_replace,a,cases/cpp/accuracy/lifetime/defaults.cpp,cx_dfl_replace_a,cx_dfl_replace_b,,clear,clear
+cpp,cpp20,准确度->构造与生存期->聚合默认成员的构造和析构,外层聚合销毁时释放内层默认初始化对象,3,review,cx_dfl_frame,b,cases/cpp/accuracy/lifetime/defaults.cpp,cx_dfl_frame_a,cx_dfl_frame_b,,increased,increased
+cpp,cpp20,准确度->构造与生存期->聚合默认成员的构造和析构,相同目的对象按逆构造顺序更新,3,review,cx_dfl_order,a,cases/cpp/accuracy/lifetime/defaults.cpp,cx_dfl_order_a,cx_dfl_order_b,,increased,increased
+cpp,cpp20,完整度->构造与生存期->伪析构与显式重建,同一存储连续放置整数并保留前一次的副本,3,review,cx_pseudo_old,a,cases/cpp/completeness/lifetime/pseudo.cpp,cx_pseudo_old_a,cx_pseudo_old_b,,increased,increased
+cpp,cpp20,完整度->构造与生存期->伪析构与显式重建,模板替换为记录类型后的显式析构,3,review,cx_pseudo_record,b,cases/cpp/completeness/lifetime/pseudo.cpp,cx_pseudo_record_a,cx_pseudo_record_b,,increased,increased
+cpp,cpp20,完整度->构造与生存期->伪析构与显式重建,标量伪析构后的读取仅使用新对象或旧副本,3,review,cx_pseudo_scalar,a,cases/cpp/completeness/lifetime/pseudo.cpp,cx_pseudo_scalar_a,cx_pseudo_scalar_b,,increased,increased
+cpp,cpp20,完整度->构造与生存期->伪析构与显式重建,两次重建选择不同的初始内容,3,review,cx_pseudo_scope,b,cases/cpp/completeness/lifetime/pseudo.cpp,cx_pseudo_scope_a,cx_pseudo_scope_b,,increased,increased
+cpp,cpp20,完整度->模板与泛型->显式实例化与成员定义位置,类模板的实例化点之前已有成员函数体,2,core,cx_inst_row,a,cases/cpp/completeness/templates/instances.cpp,cx_inst_row_a,cx_inst_row_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->显式实例化与成员定义位置,独立的函数模板显式实例化保留实参位置,2,core,cx_inst_direct,b,cases/cpp/completeness/templates/instances.cpp,cx_inst_direct_a,cx_inst_direct_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->显式实例化与成员定义位置,已实例化类型的静态方法仍按实参计算,2,core,cx_inst_static,a,cases/cpp/completeness/templates/instances.cpp,cx_inst_static_a,cx_inst_static_b,,unchanged,unchanged
+cpp,cpp20,完整度->模板与泛型->显式实例化与成员定义位置,函数模板接收已实例化的聚合对象,3,core,cx_inst_wrap,a,cases/cpp/completeness/templates/instances.cpp,cx_inst_wrap_a,cx_inst_wrap_b,,unchanged,unchanged
+cpp,cpp20,准确度->运算符与求值->复合表达式作为赋值位置,条件表达式保留两个可选写入位置,2,core,cx_glv_cond,a,cases/cpp/accuracy/operators/glvalues.cpp,cx_glv_cond_a,cx_glv_cond_b,,increased,increased
+cpp,cpp20,准确度->运算符与求值->复合表达式作为赋值位置,逗号表达式右侧是实际写入目标,2,core,cx_glv_comma,a,cases/cpp/accuracy/operators/glvalues.cpp,cx_glv_comma_a,cx_glv_comma_b,,increased,increased
+cpp,cpp20,准确度->运算符与求值->复合表达式作为赋值位置,引用返回值经过函数调用后再次选择,3,core,cx_glv_call,b,cases/cpp/accuracy/operators/glvalues.cpp,cx_glv_call_a,cx_glv_call_b,,increased,increased
+cpp,cpp20,准确度->运算符与求值->复合表达式作为赋值位置,赋值本身的返回引用可再次参与赋值,2,core,cx_glv_chained,b,cases/cpp/accuracy/operators/glvalues.cpp,cx_glv_chained_a,cx_glv_chained_b,,clear,clear
+cpp,cpp20,准确度->构造与生存期->联合体活动成员的转换,切换活动成员前保留数值副本,2,core,cx_union_old,b,cases/cpp/accuracy/lifetime/unionobject.cpp,cx_union_old_a,cx_union_old_b,,clear,clear
+cpp,cpp20,准确度->构造与生存期->联合体活动成员的转换,使用构造结果而非旧成员读取新内容,3,core,cx_union_rebuild,b,cases/cpp/accuracy/lifetime/unionobject.cpp,cx_union_rebuild_a,cx_union_rebuild_b,,clear,clear
+cpp,cpp20,准确度->构造与生存期->联合体活动成员的转换,第二次改变活动成员前保留第一次的副本,3,core,cx_union_twice,b,cases/cpp/accuracy/lifetime/unionobject.cpp,cx_union_twice_a,cx_union_twice_b,,clear,clear
+cpp,cpp20,准确度->构造与生存期->联合体活动成员的转换,平凡联合体复制各自保留活动成员值,2,core,cx_union_copy,a,cases/cpp/accuracy/lifetime/unionobject.cpp,cx_union_copy_a,cx_union_copy_b,,clear,clear
+cpp,cpp20,准确度->重载与分派->列表初始化的候选优先级,两个参数使用圆括号与花括号选择不同构造函数,2,core,cx_list_ctor,a,cases/cpp/accuracy/dispatch/listinit.cpp,cx_list_ctor_a,cx_list_ctor_b,,clear,increased
+cpp,cpp20,准确度->重载与分派->列表初始化的候选优先级,传参时显式对象与裸列表应用不同重载,2,core,cx_list_arg,b,cases/cpp/accuracy/dispatch/listinit.cpp,cx_list_arg_a,cx_list_arg_b,,clear,increased
+cpp,cpp20,准确度->重载与分派->列表初始化的候选优先级,动态分配使用不同初始化形式,3,core,cx_list_alloc,a,cases/cpp/accuracy/dispatch/listinit.cpp,cx_list_alloc_a,cx_list_alloc_b,,increased,increased
+cpp,cpp20,准确度->重载与分派->列表初始化的候选优先级,指定初始化时显式值覆盖成员默认值,2,core,cx_list_field,b,cases/cpp/accuracy/dispatch/listinit.cpp,cx_list_field_a,cx_list_field_b,,clear,increased
+cpp,cpp20,完整度->引用与别名->自定义分解协议和元素次序,自定义 get 调换结构化绑定可见的成员次序,3,review,cx_tuple_judge,b,cases/cpp/completeness/binding/tupleprotocol.cpp,cx_tuple_judge_a,cx_tuple_judge_b,,increased,increased
+cpp,cpp20,完整度->引用与别名->自定义分解协议和元素次序,按引用分解后修改映射的原始字段,3,review,cx_tuple_alias,b,cases/cpp/completeness/binding/tupleprotocol.cpp,cx_tuple_alias_a,cx_tuple_alias_b,,increased,increased
+cpp,cpp20,完整度->引用与别名->自定义分解协议和元素次序,只读绑定观察原记录的后续改变,3,review,cx_tuple_const,a,cases/cpp/completeness/binding/tupleprotocol.cpp,cx_tuple_const_a,cx_tuple_const_b,,increased,increased
+cpp,cpp20,完整度->引用与别名->自定义分解协议和元素次序,临时对象通过右值分解延长生存期,3,review,cx_tuple_rvalue,b,cases/cpp/completeness/binding/tupleprotocol.cpp,cx_tuple_rvalue_a,cx_tuple_rvalue_b,,increased,increased
+cpp,cpp20,完整度->运算符与求值->自定义字面量和常量下标,整数后缀转换为重载下标的参数,2,core,cx_lit_suffix,a,cases/cpp/completeness/operators/literal.cpp,cx_lit_suffix_a,cx_lit_suffix_b,,clear,clear
+cpp,cpp20,完整度->运算符与求值->自定义字面量和常量下标,用户自定义字符串字面量传递长度,2,core,cx_lit_string,a,cases/cpp/completeness/operators/literal.cpp,cx_lit_string_a,cx_lit_string_b,,clear,clear
+cpp,cpp20,完整度->运算符与求值->自定义字面量和常量下标,字面量返回值作为后续成员调用的接收者,3,core,cx_lit_flip,b,cases/cpp/completeness/operators/literal.cpp,cx_lit_flip_a,cx_lit_flip_b,,clear,clear
+cpp,cpp20,完整度->运算符与求值->自定义字面量和常量下标,条件运算符在字面量对象之间选择,3,core,cx_lit_select,b,cases/cpp/completeness/operators/literal.cpp,cx_lit_select_a,cx_lit_select_b,,clear,clear
+cpp,cpp20,完整度->运算符与求值->反向候选与比较重写,反向候选把左侧整数转换为比较实参,2,core,cx_rewritten_eq,a,cases/cpp/completeness/operators/rewritten.cpp,cx_rewritten_eq_a,cx_rewritten_eq_b,,unchanged,unchanged
+cpp,cpp20,完整度->运算符与求值->反向候选与比较重写,不等比较复用等号候选再取反,2,core,cx_rewritten_ne,b,cases/cpp/completeness/operators/rewritten.cpp,cx_rewritten_ne_a,cx_rewritten_ne_b,,unchanged,unchanged
+cpp,cpp20,完整度->运算符与求值->反向候选与比较重写,小于关系使用反向三路比较结果,3,core,cx_rewritten_less,a,cases/cpp/completeness/operators/rewritten.cpp,cx_rewritten_less_a,cx_rewritten_less_b,,unchanged,unchanged
+cpp,cpp20,完整度->运算符与求值->反向候选与比较重写,显式比较类别转换为布尔判断,3,core,cx_rewritten_cat,a,cases/cpp/completeness/operators/rewritten.cpp,cx_rewritten_cat_a,cx_rewritten_cat_b,,unchanged,unchanged
+cpp,cpp20,准确度->状态与类型->确定汇合的线程对象,工作线程和调用线程拥有不同的 thread_local 实例,3,review,cx_worker_tls,b,cases/cpp/accuracy/state/joined.cpp,cx_worker_tls_a,cx_worker_tls_b,,clear,clear
+cpp,cpp20,准确度->状态与类型->确定汇合的线程对象,引用包装显式指定由哪一个对象接收新值,3,review,cx_worker_ref,b,cases/cpp/accuracy/state/joined.cpp,cx_worker_ref_a,cx_worker_ref_b,,clear,clear
+cpp,cpp20,准确度->状态与类型->确定汇合的线程对象,线程对象析构并汇合后再交换原子计数器,3,review,cx_worker_atomic,a,cases/cpp/accuracy/state/joined.cpp,cx_worker_atomic_a,cx_worker_atomic_b,,clear,clear
+cpp,cpp20,准确度->状态与类型->确定汇合的线程对象,线程构造时按值复制与汇合后的独立赋值,3,review,cx_worker_read,b,cases/cpp/accuracy/state/joined.cpp,cx_worker_read_a,cx_worker_read_b,,clear,clear
+cpp,cpp20,完整度->状态与类型->可移动任务和共享结果,打包任务按绑定的函数签名选取值,2,core,cx_task_fn,a,cases/cpp/completeness/state/task.cpp,cx_task_fn_a,cx_task_fn_b,,clear,clear
+cpp,cpp20,完整度->状态与类型->可移动任务和共享结果,任务移动后由接收者履约,3,core,cx_task_move,b,cases/cpp/completeness/state/task.cpp,cx_task_move_a,cx_task_move_b,,clear,clear
+cpp,cpp20,完整度->状态与类型->可移动任务和共享结果,共享结果允许在原值改变后重复读取,2,core,cx_task_shared,a,cases/cpp/completeness/state/task.cpp,cx_task_shared_a,cx_task_shared_b,,clear,clear
+cpp,cpp20,完整度->状态与类型->可移动任务和共享结果,任务重置前后各有独立的共享状态,3,core,cx_task_reset,a,cases/cpp/completeness/state/task.cpp,cx_task_reset_a,cx_task_reset_b,,clear,clear
+cpp,cpp20,准确度->容器与算法->节点提取和容器合并,节点句柄修改键后重新插入,3,review,cx_map_key,a,cases/cpp/accuracy/containers/nodes.cpp,cx_map_key_a,cx_map_key_b,,increased,increased
+cpp,cpp20,准确度->容器与算法->节点提取和容器合并,合并时重复键保留在原容器,3,review,cx_map_collision,b,cases/cpp/accuracy/containers/nodes.cpp,cx_map_collision_a,cx_map_collision_b,,increased,increased
+cpp,cpp20,准确度->容器与算法->节点提取和容器合并,插入失败通过结果对象交还节点,3,review,cx_map_failed,b,cases/cpp/accuracy/containers/nodes.cpp,cx_map_failed_a,cx_map_failed_b,,increased,increased
+cpp,cpp20,准确度->容器与算法->节点提取和容器合并,链表节点移动后原迭代器仍指向该元素,3,review,cx_map_splice,b,cases/cpp/accuracy/containers/nodes.cpp,cx_map_splice_a,cx_map_splice_b,,increased,increased
+cpp,cpp20,完整度->状态与类型->协程返回值与自定义等待器,自定义等待器直接返回计算值,3,review,cx_await_ready,b,cases/cpp/completeness/state/awaiter.cpp,cx_await_ready_a,cx_await_ready_b,,clear,clear
+cpp,cpp20,完整度->状态与类型->协程返回值与自定义等待器,保存挂起前的副本并在恢复时读取引用,3,review,cx_await_paused,b,cases/cpp/completeness/state/awaiter.cpp,cx_await_paused_a,cx_await_paused_b,,clear,clear
+cpp,cpp20,完整度->状态与类型->协程返回值与自定义等待器,立即启动的协程通过 promise 传递返回值,2,review,cx_await_return,b,cases/cpp/completeness/state/awaiter.cpp,cx_await_return_a,cx_await_return_b,,clear,clear
+cpp,cpp20,完整度->状态与类型->协程返回值与自定义等待器,上一次协程的同步结果作为下一次调用的参数,3,review,cx_await_nested,a,cases/cpp/completeness/state/awaiter.cpp,cx_await_nested_a,cx_await_nested_b,,clear,clear

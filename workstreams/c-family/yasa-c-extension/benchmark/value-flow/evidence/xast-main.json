@@ -1,0 +1,71 @@
+{
+  "reference_commit": "d825758202b89066f48f4ff87d4d3539b944f513",
+  "metadata_sha256": "53433b6836f603682d9567e9d25859c27af0fd048d881d388e333b195e53024c",
+  "reference": {
+    "sast-go": {
+      "files": 56,
+      "empty": 1,
+      "items": 55,
+      "accuracy": 71,
+      "completeness": 170,
+      "scenes": 241,
+      "invalid_json": []
+    },
+    "sast-java": {
+      "files": 55,
+      "empty": 0,
+      "items": 54,
+      "accuracy": 77,
+      "completeness": 144,
+      "scenes": 221,
+      "invalid_json": []
+    },
+    "sast-js": {
+      "files": 55,
+      "empty": 0,
+      "items": 55,
+      "accuracy": 64,
+      "completeness": 202,
+      "scenes": 266,
+      "invalid_json": []
+    },
+    "sast-php": {
+      "files": 26,
+      "empty": 0,
+      "items": 26,
+      "accuracy": 32,
+      "completeness": 99,
+      "scenes": 131,
+      "invalid_json": []
+    },
+    "sast-python2": {
+      "files": 53,
+      "empty": 0,
+      "items": 52,
+      "accuracy": 61,
+      "completeness": 199,
+      "scenes": 260,
+      "invalid_json": [
+        {
+          "path": "sast-python2/case/accuracy/field_sensitive/one_dimensional_collection/numeric_index_state_solver/config.json",
+          "line": 34
+        }
+      ]
+    },
+    "sast-python3": {
+      "files": 61,
+      "empty": 0,
+      "items": 61,
+      "accuracy": 76,
+      "completeness": 251,
+      "scenes": 327,
+      "invalid_json": []
+    }
+  },
+  "local_c11_values": {
+    "items": 72,
+    "scenes": 288,
+    "accuracy": 120,
+    "completeness": 168
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "scope": "Summary printed before the in-memory counter check. Only the repeat retains individual rows.",
+  "project": "rocksdb",
+  "batch": 32,
+  "workers": 3,
+  "units": 343,
+  "roots": 127,
+  "syntax": 0,
+  "partial_units": 112,
+  "conversion_reports": 31936,
+  "dump_seconds": 467.235,
+  "reported_line": "rocksdb 343 127 0 112 31936 467.235",
+  "post_check": "ValueError: wrong project frontends",
+  "cause": "Null frontend becomes a string key when counts are written to JSON. Validate the serialized summary against its CSV."
+}
