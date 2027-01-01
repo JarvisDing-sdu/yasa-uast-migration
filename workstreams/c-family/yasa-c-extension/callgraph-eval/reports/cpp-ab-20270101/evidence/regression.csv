@@ -1,0 +1,209 @@
+﻿suite,title,A,B,equal
+clang-engine,Engine consumption of Clang-produced UAST tracks standard basic_string contents across calls without tainting lookalikes,passes,passes,True
+clang-engine,"Engine consumption of Clang-produced UAST produces resolved call edges for direct, macro, callback, lambda and template-method calls",passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST builds a direct compiler call graph without taint entrypoints,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST keeps file-local callback variables separate and resolves an externally linked slot across files,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST connects function arguments stored in callback fields across translation units,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST keeps transitive system-header wrappers during single-read graph conversion,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST binds cross-unit direct methods to the selected overload and keeps dynamic dispatch separate,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST resolves nonvirtual anonymous-namespace methods only inside their translation unit,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST reports a usable graph with incomplete virtual dispatch as partial,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST binds an assignment to the member object rather than the enclosing assignment operator,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST binds a header method to its own translation unit when that header is included twice,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST uses the receiver type for a nested overloaded subscript,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST keeps the caller object when an out-of-line method reads its fields,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST keeps pack length out of runtime call edges while preserving the call to its function,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST distinguishes unmangled template declarations in separate namespaces,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST resolves a nonvirtual destructor for an external pointer and skips a known null,passes,passes,True
+clang-engine,"Engine consumption of Clang-produced UAST calls only the proven leaf and base destructors, skipping both on null",passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST keeps out-of-line overloaded constructors inside their owning class,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST distinguishes substituted template return values and compile-time branches in a scan,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST selects the branch for each instantiated variable-template condition,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST uses two constexpr method specializations to select different runtime branches,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST uses compiler-evaluated template values to keep only the reachable tainted branch,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST branches on inherited constexpr conversion operators from type traits,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST tracks values through designated compound literals,passes,passes,True
+clang-engine,"Engine consumption of Clang-produced UAST preserves statement-expression results, side effects and local shadowing",passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST executes scalar C++ statement expressions with lexical scope and observable writes,passes,passes,True
+clang-engine,"Engine consumption of Clang-produced UAST analyzes lowered backedges, zero-filled arrays and switch-local declarations",passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST executes expanded GNU case ranges with ordinary fallthrough,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST selects a literal switch case before default and preserves fallthrough,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST reads references returned by a separate unit and distinguishes a returned value,passes,passes,True
+clang-engine,"Engine consumption of Clang-produced UAST uses the same vector position for checked, explicit and bracketed reads in both Clang exports",passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST chooses only the proven pointer argument and preserves writes to the other array,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST updates every index in a proven descending or ascending loop without conflating the arrays,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST copies a scalar class with ordinary constructors independently from its source,passes,passes,True
+clang-engine,"Engine consumption of Clang-produced UAST uses one evaluated integer key across addressing, updates and pointer offsets in C and C++",passes,passes,True
+clang-engine,"Engine consumption of Clang-produced UAST selects the exact reference slot even for equal old values, duplicated arguments and nested forwarding",passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST keeps a live const reference but preserves independent scalar snapshots and temporaries,passes,passes,True
+clang-engine,"Engine consumption of Clang-produced UAST preserves the returned cell across direct writes, aliases and reference arguments without repeating the index",passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST takes independent aggregate snapshots in calls and returns and executes user copy bodies,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST uses concrete source lines in C and C++ without guessing a constant for a column,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST uses the compiler boolean predicate to choose the value for each branch,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST reads a default functor argument only at the call that omitted it,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST uses the defaults of pragma-hidden fields only when the constructor selects them,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST keeps a C inline body after system_header and follows only its selected argument,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST evaluates a scalar init-capture at creation and reuses its value when invoked twice,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST evaluates only VLA sizeof operands and skips ordinary sizeof and alignof side effects,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST distinguishes the VLA sizeof bound from the contents of an array,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST uses each VLA size from its declaration even after rebinding its length or shadowing the array,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST evaluates runtime array bounds once and never repeats a typedef bound on each use,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST dispatches unbraced and nested labels once while skipping unreachable switch prefixes,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST enters one-shot bodies at a case without replaying the guard or the prefix,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST enters a nested loop through its selected label before the first guard,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST resumes forward goto into a switch without running skipped guards or selector,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST writes only the selected conditional arm and carries the assigned value into a return,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST writes a returned field on the exact receiver and keeps other fields separate,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST keeps returned array cells independent and consumes a postincrement once,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST writes to the current array of a const pointer view after an inert assertion,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST writes through named pointer views and follows rebinding without crossing receivers,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST connects explicit and bracketed vector references to direct and checked reads,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST preserves a constant slot and an offset from the argument without replaying it,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST keeps the original array behind a single inherited view with a reference alias,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST distinguishes the old pointer in a postfix access from its updated position in C and C++,passes,passes,True
+clang-engine,"Engine consumption of Clang-produced UAST shares cells while preserving copied pointer positions, subscripts and a one-past step",passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST preserves the array origin and offset across pointer arithmetic and helper calls,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST copies the right slots through post-increments in short counted loops,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST keeps the location of an addressed array element through compound pointer steps,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST resolves a reference view relative to a copied and shifted pointer,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST keeps boolean indices and their negations on opposite slots without replaying side effects,passes,passes,True
+clang-engine,"Engine consumption of Clang-produced UAST binds a local array reference to the original element, even across a forwarded write",passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST keeps a local checked reference and a method reference live across reads and resets,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST interprets negative subscripts relative to the current pointer in both languages,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST binds the derived scalar field of an empty-base specialization to its own receiver,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST uses the same cells for indexed and checked reads without running an index twice,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST shares checked vector references with direct access across const overloads,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST writes through a projected vector index and separates elements and receivers,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST uses immutable string keys across aliases and separate standard map receivers,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST converts unsigned map keys once and keeps the selected signed cell,passes,passes,True
+clang-engine,"Engine consumption of Clang-produced UAST keeps associative keys independent across receivers, overwrites and integer side effects",passes,passes,True
+clang-engine,"Engine consumption of Clang-produced UAST preserves both matrix coordinates, row storage and argument evaluation counts",passes,passes,True
+clang-engine,"Engine consumption of Clang-produced UAST keeps nested subscript writes separate by owner, receiver and index",passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST shares indexed storage between an owning array and its forwarding accessor,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST writes through a templated subscript once and isolates const reads of adjacent slots,passes,passes,True
+clang-engine,"Engine consumption of Clang-produced UAST honors prefix and postfix integer indices in C, including nested arrays",passes,passes,True
+clang-engine,"Engine consumption of Clang-produced UAST captures pointer values once, keeps pointee identity and follows lexical references",passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST calls the function pointer selected at lambda creation,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST keeps the original this and the destination of an escaping reference parameter,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST follows a forwarded reference but isolates by-value arguments and shadowed names,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST snapshots scalar captures at closure creation and isolates mutable captures,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST keeps separate scalar snapshots from repeated closure creation,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST keeps array elements as they were at lambda creation when the source is overwritten,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST resolves namespace aliases by declaration identity across lexical scopes,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST resolves a single base inside a namespace without confusing same-named records,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST preserves the placement address for a default-initialized scalar,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST writes and reads the selected standard vector element,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST writes and reads individual string characters,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST delegates initialization to the selected constructor on the same instance,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST runs the base constructor on the derived receiver,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST calls the compiler-selected direct base constructor on the derived object,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST does not execute a different base overload when the selected body is external,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST runs base initialization before the derived constructor body,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST propagates an implicit base member initializer to the derived receiver,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST keeps constructor writes tied to the selected object and argument,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST keeps scalar fields separate across local and range structured bindings,passes,passes,True
+clang-engine,"Engine consumption of Clang-produced UAST keeps std::array initializers, direct writes and forwarding references in the same storage",passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST writes through an indexed reference to the selected receiver and element,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST uses the backing field of the overload selected by Clang,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST writes a compound result back after evaluating its right operand,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST keeps the outer receiver when another subscript computes the index,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST writes through a void pointer view to its original backing array,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST matches external aggregate writes to reads at the selected header member,passes,passes,True
+clang-engine,"Engine consumption of Clang-produced UAST keeps anonymous initialization, underscore fields and adjacent aggregates independent",passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST initializes a base field while selecting separate hidden nonvirtual methods,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST reads the overriding method through a type alias on the actual receiver,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST uses the override when calling through a base pointer,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST uses the exact Clang overload for an explicitly qualified method,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST uses the explicitly qualified base implementation for calls on derived objects,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST keeps the receiver when a derived method explicitly calls a namespaced base,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST uses inherited instance fields through a nonvirtual single base,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST keeps initialized heap slots distinct and propagates their values,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST propagates fields through the exact nonthrowing heap constructor,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST links heap constructors across units by overload and preserves the defining scope,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST preserves forward goto state when it bypasses assignments,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST evaluates project default arguments at the caller,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST evaluates alias constructor defaults at the caller,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST uses explicit arguments without evaluating the default source,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST observes changes through simple lambda reference captures,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST writes through simple lambda reference captures,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST detects a getenv-to-system flow through native-produced C UAST,passes,passes,True
+clang-engine,Engine consumption of Clang-produced UAST keeps the constant-input safe control free of findings,passes,passes,True
+mixed-cli,mixed C/C++ public CLI acceptance (frozen gold) resolves the registered variable to its C++ definition in graph-only mode (T),passes,passes,True
+mixed-cli,mixed C/C++ public CLI acceptance (frozen gold) resolves the registered variable to its C++ definition in graph-only mode (F),passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) cpp_to_c_T: finding, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) c_to_cpp_T: finding, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) cross_language_return_T: finding, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) pointer_writeback_T: finding, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) c_registers_cpp_callback_T: finding, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) namespace_extern_c_T: finding, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) inherited_extern_c_T: finding, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) cpp_same_name_distinct_from_c_abi_T: finding, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) separate_domains_same_names_T: finding, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) header_macro_c_and_cpp_T: finding, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) static_and_anonymous_per_tu_T: finding, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) external_inline_shared_static_T: finding, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) internal_staticinline_separation_T: finding, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) cpp_to_c_F: clean, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) c_to_cpp_F: clean, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) cross_language_return_F: clean, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) pointer_writeback_F: clean, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) c_registers_cpp_callback_F: clean, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) namespace_extern_c_F: clean, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) inherited_extern_c_F: clean, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) cpp_same_name_distinct_from_c_abi_F: clean, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) separate_domains_same_names_F: clean, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) header_macro_c_and_cpp_F: clean, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) static_and_anonymous_per_tu_F: clean, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) external_inline_shared_static_F: clean, complete selected-unit coverage",passes,passes,True
+mixed-cli,"mixed C/C++ public CLI acceptance (frozen gold) internal_staticinline_separation_F: clean, complete selected-unit coverage",passes,passes,True
+mixed-cli,mixed C/C++ public CLI acceptance (frozen gold) missing_generated_header: nonzero exit and failure manifest for EVERY selected unit,passes,passes,True
+mixed-regressions,mixed scanner review regressions system-header wrapper keeps its semantics,passes,passes,True
+mixed-regressions,mixed scanner review regressions custom source rules use declared API names,passes,passes,True
+mixed-regressions,mixed scanner review regressions different C functions own different local static variables,passes,passes,True
+mixed-regressions,mixed scanner review regressions assembly aliases use the actual C ABI symbol,passes,passes,True
+mixed-regressions,mixed scanner review regressions language switches after the source do not change that source,passes,passes,True
+mixed-regressions,mixed scanner review regressions retains the allocator for a fixed-size array in a required system body,passes,passes,True
+mixed-regressions,mixed scanner review regressions unsupported semantics in a required system body prevent success,passes,passes,True
+mixed-regressions,mixed scanner review regressions system-header dynamic global initialization prevents silent success,passes,passes,True
+mixed-regressions,mixed scanner review regressions recursive main remains a program entrypoint,passes,passes,True
+mixed-regressions,mixed scanner review regressions a mutually recursive root component is not silently omitted,passes,passes,True
+cpp,C++ Regression Tests (taint-flow-cpp-default) reports if_init_condition_T,passes,passes,True
+cpp,C++ Regression Tests (taint-flow-cpp-default) reports namespace_call_T,passes,passes,True
+cpp,C++ Regression Tests (taint-flow-cpp-default) does not report namespaces_do_not_merge_F,passes,passes,True
+cpp,C++ Regression Tests (taint-flow-cpp-default) reports namespaces_do_not_merge_T,passes,passes,True
+cpp,C++ Regression Tests (taint-flow-cpp-default) reports qualified_std_system_T,passes,passes,True
+cpp,C++ Regression Tests (taint-flow-cpp-default) does not report unqualified_outside_namespace_F,passes,passes,True
+cpp,C++ Regression Tests (taint-flow-cpp-default) reports using_namespace_T,passes,passes,True
+cpp,C++ Regression Tests (taint-flow-cpp-default) cpp mode ignores .c files and parses .h as C++,passes,passes,True
+cpp,C++ Regression Tests (taint-flow-cpp-default) dumps a call graph in cpp mode,passes,passes,True
+review-regressions,C++ M1 review regressions reports global_qualifier,passes,passes,True
+review-regressions,C++ M1 review regressions reports cross_ns_lookup,passes,passes,True
+review-regressions,C++ M1 review regressions reports relative_qualifier,passes,passes,True
+review-regressions,C++ M1 review regressions reports out_of_line_ctx,passes,passes,True
+review-regressions,C++ M1 review regressions reports using_scopes,passes,passes,True
+review-regressions,C++ M1 review regressions reports using_decl_local_shadow,passes,passes,True
+review-regressions,C++ M1 review regressions reports qualified_global_write,passes,passes,True
+review-regressions,C++ M1 review regressions reports ns_extern_set,passes,passes,True
+review-regressions,C++ M1 review regressions does not report anonymous_linked,passes,passes,True
+review-regressions,C++ M1 review regressions does not report custom_system,passes,passes,True
+review-regressions,C++ M1 review regressions does not report custom_getenv,passes,passes,True
+review-regressions,C++ M1 review regressions reports conditional_safe_first,passes,passes,True
+review-regressions,C++ M1 review regressions reports conditional_ns,passes,passes,True
+review-regressions,C++ M1 review regressions reports while_decl,passes,passes,True
+review-regressions,C++ M1 review regressions reports while_assign,passes,passes,True
+review-regressions,C++ M1 review regressions reports global_qual_control,passes,passes,True
+review-regressions,C++ M1 review regressions reports cross_ns_control,passes,passes,True
+review-regressions,C++ M1 review regressions reports out_of_line_control,passes,passes,True
+review-regressions,C++ M1 review regressions reports ns_write_control,passes,passes,True
+review-regressions,C++ M1 review regressions reports using_control,passes,passes,True
+review-regressions,C++ M1 review regressions does not report using_blocks,passes,passes,True
+review-regressions,C++ M1 review regressions reports local_shadow,passes,passes,True
+review-regressions,C++ M1 review regressions does not report qualifier_no_bare_fallback,passes,passes,True
+review-regressions,C++ M1 review regressions reports qualified_store_unqualified_load,passes,passes,True
+review-regressions,C++ M1 review regressions reports unqualified_store_qualified_load,passes,passes,True
+review-regressions,C++ M1 review regressions does not report qualified_overwrite,passes,passes,True
+review-regressions,C++ M1 review regressions does not report raw_string_safe,passes,passes,True
+review-regressions,C++ M1 review regressions reports custom_atoi,passes,passes,True
+review-regressions,C++ M1 review regressions reports using_inner_hides_local,passes,passes,True
+review-regressions,C++ M1 review regressions does not report using_outer_local_shadow,passes,passes,True
+review-regressions,C++ M1 review regressions does not report using_directive_namespace_precedence,passes,passes,True

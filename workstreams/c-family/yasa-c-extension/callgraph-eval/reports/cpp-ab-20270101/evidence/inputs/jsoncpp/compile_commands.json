@@ -1,0 +1,20 @@
+[
+  {
+    "directory": "$WORK/src/build-jsoncpp/src/lib_json",
+    "command": "/opt/homebrew/opt/llvm/bin/clang++  -I$WORK/src/jsoncpp/include -I$WORK/src/jsoncpp/src/lib_json/../../include -O3 -DNDEBUG -std=c++11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wconversion -Wshadow -o CMakeFiles/jsoncpp_static.dir/json_reader.cpp.o -c $WORK/src/jsoncpp/src/lib_json/json_reader.cpp",
+    "file": "$WORK/src/jsoncpp/src/lib_json/json_reader.cpp",
+    "output": "src/lib_json/CMakeFiles/jsoncpp_static.dir/json_reader.cpp.o"
+  },
+  {
+    "directory": "$WORK/src/build-jsoncpp/src/lib_json",
+    "command": "/opt/homebrew/opt/llvm/bin/clang++  -I$WORK/src/jsoncpp/include -I$WORK/src/jsoncpp/src/lib_json/../../include -O3 -DNDEBUG -std=c++11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wconversion -Wshadow -o CMakeFiles/jsoncpp_static.dir/json_value.cpp.o -c $WORK/src/jsoncpp/src/lib_json/json_value.cpp",
+    "file": "$WORK/src/jsoncpp/src/lib_json/json_value.cpp",
+    "output": "src/lib_json/CMakeFiles/jsoncpp_static.dir/json_value.cpp.o"
+  },
+  {
+    "directory": "$WORK/src/build-jsoncpp/src/lib_json",
+    "command": "/opt/homebrew/opt/llvm/bin/clang++  -I$WORK/src/jsoncpp/include -I$WORK/src/jsoncpp/src/lib_json/../../include -O3 -DNDEBUG -std=c++11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wconversion -Wshadow -o CMakeFiles/jsoncpp_static.dir/json_writer.cpp.o -c $WORK/src/jsoncpp/src/lib_json/json_writer.cpp",
+    "file": "$WORK/src/jsoncpp/src/lib_json/json_writer.cpp",
+    "output": "src/lib_json/CMakeFiles/jsoncpp_static.dir/json_writer.cpp.o"
+  }
+]

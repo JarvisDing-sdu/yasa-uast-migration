@@ -1,0 +1,48 @@
+{
+  "abseil": {
+    "measured_pairs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "same_argv": true,
+    "same_graph_raw": true,
+    "same_manifest_input_and_unit_diagnostics": true,
+    "uast_pairs_parse_and_compare": 140
+  },
+  "jsoncpp": {
+    "measured_pairs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "same_argv": true,
+    "same_graph_raw": true,
+    "same_manifest_input_and_unit_diagnostics": true,
+    "uast_pairs_parse_and_compare": 60
+  }
+}

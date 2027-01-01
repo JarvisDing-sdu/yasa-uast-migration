@@ -1,0 +1,528 @@
+{
+  "stats": {
+    "tests": 129,
+    "passes": 129,
+    "failures": 0,
+    "pending": 0
+  },
+  "passes": [
+    {
+      "title": "Engine consumption of Clang-produced UAST tracks standard basic_string contents across calls without tainting lookalikes",
+      "duration": 2023
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST produces resolved call edges for direct, macro, callback, lambda and template-method calls",
+      "duration": 801
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST builds a direct compiler call graph without taint entrypoints",
+      "duration": 765
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps file-local callback variables separate and resolves an externally linked slot across files",
+      "duration": 829
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST connects function arguments stored in callback fields across translation units",
+      "duration": 858
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps transitive system-header wrappers during single-read graph conversion",
+      "duration": 882
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST binds cross-unit direct methods to the selected overload and keeps dynamic dispatch separate",
+      "duration": 868
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST resolves nonvirtual anonymous-namespace methods only inside their translation unit",
+      "duration": 871
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST reports a usable graph with incomplete virtual dispatch as partial",
+      "duration": 868
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST binds an assignment to the member object rather than the enclosing assignment operator",
+      "duration": 871
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST binds a header method to its own translation unit when that header is included twice",
+      "duration": 908
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST uses the receiver type for a nested overloaded subscript",
+      "duration": 934
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps the caller object when an out-of-line method reads its fields",
+      "duration": 919
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps pack length out of runtime call edges while preserving the call to its function",
+      "duration": 927
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST distinguishes unmangled template declarations in separate namespaces",
+      "duration": 968
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST resolves a nonvirtual destructor for an external pointer and skips a known null",
+      "duration": 1790
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST calls only the proven leaf and base destructors, skipping both on null",
+      "duration": 957
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps out-of-line overloaded constructors inside their owning class",
+      "duration": 1203
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST distinguishes substituted template return values and compile-time branches in a scan",
+      "duration": 1181
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST selects the branch for each instantiated variable-template condition",
+      "duration": 1165
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST uses two constexpr method specializations to select different runtime branches",
+      "duration": 1310
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST uses compiler-evaluated template values to keep only the reachable tainted branch",
+      "duration": 1160
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST branches on inherited constexpr conversion operators from type traits",
+      "duration": 1144
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST tracks values through designated compound literals",
+      "duration": 1942
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST preserves statement-expression results, side effects and local shadowing",
+      "duration": 2711
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST executes scalar C++ statement expressions with lexical scope and observable writes",
+      "duration": 3858
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST analyzes lowered backedges, zero-filled arrays and switch-local declarations",
+      "duration": 4402
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST executes expanded GNU case ranges with ordinary fallthrough",
+      "duration": 4490
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST selects a literal switch case before default and preserves fallthrough",
+      "duration": 1719
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST reads references returned by a separate unit and distinguishes a returned value",
+      "duration": 872
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST uses the same vector position for checked, explicit and bracketed reads in both Clang exports",
+      "duration": 3065
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST chooses only the proven pointer argument and preserves writes to the other array",
+      "duration": 1667
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST updates every index in a proven descending or ascending loop without conflating the arrays",
+      "duration": 1678
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST copies a scalar class with ordinary constructors independently from its source",
+      "duration": 846
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST uses one evaluated integer key across addressing, updates and pointer offsets in C and C++",
+      "duration": 1745
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST selects the exact reference slot even for equal old values, duplicated arguments and nested forwarding",
+      "duration": 911
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps a live const reference but preserves independent scalar snapshots and temporaries",
+      "duration": 903
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST preserves the returned cell across direct writes, aliases and reference arguments without repeating the index",
+      "duration": 943
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST takes independent aggregate snapshots in calls and returns and executes user copy bodies",
+      "duration": 940
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST uses concrete source lines in C and C++ without guessing a constant for a column",
+      "duration": 2080
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST uses the compiler boolean predicate to choose the value for each branch",
+      "duration": 1056
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST reads a default functor argument only at the call that omitted it",
+      "duration": 1754
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST uses the defaults of pragma-hidden fields only when the constructor selects them",
+      "duration": 1006
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps a C inline body after system_header and follows only its selected argument",
+      "duration": 820
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST evaluates a scalar init-capture at creation and reuses its value when invoked twice",
+      "duration": 809
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST evaluates only VLA sizeof operands and skips ordinary sizeof and alignof side effects",
+      "duration": 1535
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST distinguishes the VLA sizeof bound from the contents of an array",
+      "duration": 1548
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST uses each VLA size from its declaration even after rebinding its length or shadowing the array",
+      "duration": 1455
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST evaluates runtime array bounds once and never repeats a typedef bound on each use",
+      "duration": 1521
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST dispatches unbraced and nested labels once while skipping unreachable switch prefixes",
+      "duration": 1506
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST enters one-shot bodies at a case without replaying the guard or the prefix",
+      "duration": 1628
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST enters a nested loop through its selected label before the first guard",
+      "duration": 1497
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST resumes forward goto into a switch without running skipped guards or selector",
+      "duration": 1519
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST writes only the selected conditional arm and carries the assigned value into a return",
+      "duration": 750
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST writes a returned field on the exact receiver and keeps other fields separate",
+      "duration": 740
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps returned array cells independent and consumes a postincrement once",
+      "duration": 752
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST writes to the current array of a const pointer view after an inert assertion",
+      "duration": 761
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST writes through named pointer views and follows rebinding without crossing receivers",
+      "duration": 763
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST connects explicit and bracketed vector references to direct and checked reads",
+      "duration": 1030
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST preserves a constant slot and an offset from the argument without replaying it",
+      "duration": 860
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps the original array behind a single inherited view with a reference alias",
+      "duration": 772
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST distinguishes the old pointer in a postfix access from its updated position in C and C++",
+      "duration": 1554
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST shares cells while preserving copied pointer positions, subscripts and a one-past step",
+      "duration": 1629
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST preserves the array origin and offset across pointer arithmetic and helper calls",
+      "duration": 1469
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST copies the right slots through post-increments in short counted loops",
+      "duration": 1431
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps the location of an addressed array element through compound pointer steps",
+      "duration": 1450
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST resolves a reference view relative to a copied and shifted pointer",
+      "duration": 726
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps boolean indices and their negations on opposite slots without replaying side effects",
+      "duration": 722
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST binds a local array reference to the original element, even across a forwarded write",
+      "duration": 798
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps a local checked reference and a method reference live across reads and resets",
+      "duration": 1282
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST interprets negative subscripts relative to the current pointer in both languages",
+      "duration": 1525
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST binds the derived scalar field of an empty-base specialization to its own receiver",
+      "duration": 710
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST uses the same cells for indexed and checked reads without running an index twice",
+      "duration": 917
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST shares checked vector references with direct access across const overloads",
+      "duration": 923
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST writes through a projected vector index and separates elements and receivers",
+      "duration": 912
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST uses immutable string keys across aliases and separate standard map receivers",
+      "duration": 1007
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST converts unsigned map keys once and keeps the selected signed cell",
+      "duration": 946
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps associative keys independent across receivers, overwrites and integer side effects",
+      "duration": 1049
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST preserves both matrix coordinates, row storage and argument evaluation counts",
+      "duration": 720
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps nested subscript writes separate by owner, receiver and index",
+      "duration": 728
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST shares indexed storage between an owning array and its forwarding accessor",
+      "duration": 888
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST writes through a templated subscript once and isolates const reads of adjacent slots",
+      "duration": 729
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST honors prefix and postfix integer indices in C, including nested arrays",
+      "duration": 712
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST captures pointer values once, keeps pointee identity and follows lexical references",
+      "duration": 721
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST calls the function pointer selected at lambda creation",
+      "duration": 722
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps the original this and the destination of an escaping reference parameter",
+      "duration": 717
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST follows a forwarded reference but isolates by-value arguments and shadowed names",
+      "duration": 732
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST snapshots scalar captures at closure creation and isolates mutable captures",
+      "duration": 2943
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps separate scalar snapshots from repeated closure creation",
+      "duration": 1507
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps array elements as they were at lambda creation when the source is overwritten",
+      "duration": 1494
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST resolves namespace aliases by declaration identity across lexical scopes",
+      "duration": 724
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST resolves a single base inside a namespace without confusing same-named records",
+      "duration": 736
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST preserves the placement address for a default-initialized scalar",
+      "duration": 709
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST writes and reads the selected standard vector element",
+      "duration": 1818
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST writes and reads individual string characters",
+      "duration": 1841
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST delegates initialization to the selected constructor on the same instance",
+      "duration": 1404
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST runs the base constructor on the derived receiver",
+      "duration": 1473
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST calls the compiler-selected direct base constructor on the derived object",
+      "duration": 1553
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST does not execute a different base overload when the selected body is external",
+      "duration": 757
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST runs base initialization before the derived constructor body",
+      "duration": 1478
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST propagates an implicit base member initializer to the derived receiver",
+      "duration": 1490
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps constructor writes tied to the selected object and argument",
+      "duration": 782
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps scalar fields separate across local and range structured bindings",
+      "duration": 1453
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps std::array initializers, direct writes and forwarding references in the same storage",
+      "duration": 4143
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST writes through an indexed reference to the selected receiver and element",
+      "duration": 4418
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST uses the backing field of the overload selected by Clang",
+      "duration": 3451
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST writes a compound result back after evaluating its right operand",
+      "duration": 3308
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps the outer receiver when another subscript computes the index",
+      "duration": 1913
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST writes through a void pointer view to its original backing array",
+      "duration": 1557
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST matches external aggregate writes to reads at the selected header member",
+      "duration": 1479
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps anonymous initialization, underscore fields and adjacent aggregates independent",
+      "duration": 1457
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST initializes a base field while selecting separate hidden nonvirtual methods",
+      "duration": 740
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST reads the overriding method through a type alias on the actual receiver",
+      "duration": 723
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST uses the override when calling through a base pointer",
+      "duration": 749
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST uses the exact Clang overload for an explicitly qualified method",
+      "duration": 1435
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST uses the explicitly qualified base implementation for calls on derived objects",
+      "duration": 2242
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps the receiver when a derived method explicitly calls a namespaced base",
+      "duration": 742
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST uses inherited instance fields through a nonvirtual single base",
+      "duration": 748
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps initialized heap slots distinct and propagates their values",
+      "duration": 2948
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST propagates fields through the exact nonthrowing heap constructor",
+      "duration": 1532
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST links heap constructors across units by overload and preserves the defining scope",
+      "duration": 1574
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST preserves forward goto state when it bypasses assignments",
+      "duration": 1477
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST evaluates project default arguments at the caller",
+      "duration": 766
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST evaluates alias constructor defaults at the caller",
+      "duration": 712
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST uses explicit arguments without evaluating the default source",
+      "duration": 721
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST observes changes through simple lambda reference captures",
+      "duration": 1424
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST writes through simple lambda reference captures",
+      "duration": 1442
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST detects a getenv-to-system flow through native-produced C UAST",
+      "duration": 788
+    },
+    {
+      "title": "Engine consumption of Clang-produced UAST keeps the constant-input safe control free of findings",
+      "duration": 817
+    }
+  ],
+  "failures": [],
+  "pending": []
+}

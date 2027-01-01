@@ -1,0 +1,14 @@
+{
+  "A": {
+    "yasa-clang-driver": "e85fc21b2430c5fbf62bfc8648b3a886c713f7e078b7fddc332f9982511641b0",
+    "yasa-clang-extractor": "32992086b8740726e1fe75bdb0846979d0dd99b7eac5786b57c0ad3bf832e050",
+    "native-metadata-contract": "passed",
+    "package-lock.json": "418d1a21ad5aa18073c4cdf7696130f0de1e776a5385a56589b289182c22f834"
+  },
+  "B": {
+    "yasa-clang-driver": "1dfc685ff659a2fb2fe5f8e070bf851012bf206d90f418aab0318385984bb9f5",
+    "yasa-clang-extractor": "0e87c15fe4186ea7debc23ff5f5c81f725501b630ad74e04581f8f32d6036e3c",
+    "native-metadata-contract": "passed",
+    "package-lock.json": "418d1a21ad5aa18073c4cdf7696130f0de1e776a5385a56589b289182c22f834"
+  }
+}

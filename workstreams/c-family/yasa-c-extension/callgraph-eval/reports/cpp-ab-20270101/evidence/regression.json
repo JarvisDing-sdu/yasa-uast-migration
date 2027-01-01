@@ -1,0 +1,93 @@
+{
+  "suites": {
+    "clang-engine": {
+      "test_file_sha256": "9ad1b59f43e1891b91a3e93f8ae170ca1e29ca259ceba444bf655edbd4a9c262",
+      "A": {
+        "tests": 129,
+        "passes": 129,
+        "failures": 0,
+        "pending": 0,
+        "exit": 0
+      },
+      "B": {
+        "tests": 129,
+        "passes": 129,
+        "failures": 0,
+        "pending": 0,
+        "exit": 0
+      }
+    },
+    "mixed-cli": {
+      "test_file_sha256": "cf85f89cd7ecea1d684b1153f3c8f9ee45d390e5fb8ea39e6d79b8de866cb729",
+      "A": {
+        "tests": 29,
+        "passes": 29,
+        "failures": 0,
+        "pending": 0,
+        "exit": 0
+      },
+      "B": {
+        "tests": 29,
+        "passes": 29,
+        "failures": 0,
+        "pending": 0,
+        "exit": 0
+      }
+    },
+    "mixed-regressions": {
+      "test_file_sha256": "360b9cac9e5d8cda31c9939bac13af2fd3b2908ca63de58ba6524a5d02d0d45b",
+      "A": {
+        "tests": 10,
+        "passes": 10,
+        "failures": 0,
+        "pending": 0,
+        "exit": 0
+      },
+      "B": {
+        "tests": 10,
+        "passes": 10,
+        "failures": 0,
+        "pending": 0,
+        "exit": 0
+      }
+    },
+    "cpp": {
+      "test_file_sha256": "7b311144ea2ec3fcb7fdb8c2fbaaee9c25ff5b077098ade9a596967911bd0e9c",
+      "A": {
+        "tests": 9,
+        "passes": 9,
+        "failures": 0,
+        "pending": 0,
+        "exit": 0
+      },
+      "B": {
+        "tests": 9,
+        "passes": 9,
+        "failures": 0,
+        "pending": 0,
+        "exit": 0
+      }
+    },
+    "review-regressions": {
+      "test_file_sha256": "180f8f43184d5b8a597121d1190670604258ab9699e8afda1fd55b8615689ddb",
+      "A": {
+        "tests": 31,
+        "passes": 31,
+        "failures": 0,
+        "pending": 0,
+        "exit": 0
+      },
+      "B": {
+        "tests": 31,
+        "passes": 31,
+        "failures": 0,
+        "pending": 0,
+        "exit": 0
+      }
+    }
+  },
+  "total": 208,
+  "differences": 0,
+  "mixed_case_differences": [],
+  "all_passed": true
+}

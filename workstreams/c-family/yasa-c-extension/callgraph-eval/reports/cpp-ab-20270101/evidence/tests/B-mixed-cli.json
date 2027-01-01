@@ -1,0 +1,128 @@
+{
+  "stats": {
+    "tests": 29,
+    "passes": 29,
+    "failures": 0,
+    "pending": 0
+  },
+  "passes": [
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) resolves the registered variable to its C++ definition in graph-only mode (T)",
+      "duration": 1485
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) resolves the registered variable to its C++ definition in graph-only mode (F)",
+      "duration": 961
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) cpp_to_c_T: finding, complete selected-unit coverage",
+      "duration": 1032
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) c_to_cpp_T: finding, complete selected-unit coverage",
+      "duration": 1035
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) cross_language_return_T: finding, complete selected-unit coverage",
+      "duration": 1006
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) pointer_writeback_T: finding, complete selected-unit coverage",
+      "duration": 1067
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) c_registers_cpp_callback_T: finding, complete selected-unit coverage",
+      "duration": 1040
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) namespace_extern_c_T: finding, complete selected-unit coverage",
+      "duration": 1071
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) inherited_extern_c_T: finding, complete selected-unit coverage",
+      "duration": 989
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) cpp_same_name_distinct_from_c_abi_T: finding, complete selected-unit coverage",
+      "duration": 1033
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) separate_domains_same_names_T: finding, complete selected-unit coverage",
+      "duration": 1520
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) header_macro_c_and_cpp_T: finding, complete selected-unit coverage",
+      "duration": 1217
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) static_and_anonymous_per_tu_T: finding, complete selected-unit coverage",
+      "duration": 1252
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) external_inline_shared_static_T: finding, complete selected-unit coverage",
+      "duration": 1179
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) internal_staticinline_separation_T: finding, complete selected-unit coverage",
+      "duration": 1193
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) cpp_to_c_F: clean, complete selected-unit coverage",
+      "duration": 1196
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) c_to_cpp_F: clean, complete selected-unit coverage",
+      "duration": 1128
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) cross_language_return_F: clean, complete selected-unit coverage",
+      "duration": 1074
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) pointer_writeback_F: clean, complete selected-unit coverage",
+      "duration": 976
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) c_registers_cpp_callback_F: clean, complete selected-unit coverage",
+      "duration": 937
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) namespace_extern_c_F: clean, complete selected-unit coverage",
+      "duration": 972
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) inherited_extern_c_F: clean, complete selected-unit coverage",
+      "duration": 1052
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) cpp_same_name_distinct_from_c_abi_F: clean, complete selected-unit coverage",
+      "duration": 1031
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) separate_domains_same_names_F: clean, complete selected-unit coverage",
+      "duration": 1537
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) header_macro_c_and_cpp_F: clean, complete selected-unit coverage",
+      "duration": 998
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) static_and_anonymous_per_tu_F: clean, complete selected-unit coverage",
+      "duration": 1337
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) external_inline_shared_static_F: clean, complete selected-unit coverage",
+      "duration": 1118
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) internal_staticinline_separation_F: clean, complete selected-unit coverage",
+      "duration": 1156
+    },
+    {
+      "title": "mixed C/C++ public CLI acceptance (frozen gold) missing_generated_header: nonzero exit and failure manifest for EVERY selected unit",
+      "duration": 983
+    }
+  ],
+  "failures": [],
+  "pending": []
+}
