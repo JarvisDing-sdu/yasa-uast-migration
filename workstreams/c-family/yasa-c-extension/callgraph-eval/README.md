@@ -8,6 +8,20 @@ C 和 C++ 统一使用 Engine 的 `--language c-cpp --astBackend clang --callgra
 
 2026-12-08 复测中，libuv 用时为 CodeGraph 的 20.6 倍，Abseil strings 为 60.8 倍。libuv 线程池两个调用点的十个已核实回调目标全部找回。[PR #11 提交报告](reports/full-callgraph-20261208/PR-11.md) · [完整调用图复测与逐项数据](reports/full-callgraph-20261208/结果.md) · [PR #12～#14 回调补全、跨平台兼容与原生 Clang 前端提速报告](reports/full-callgraph-20261208/PR-12-to-14.md) · [前端提速通俗说明（PDF）](reports/full-callgraph-20261208/YASA-C++前端提速说明报告.pdf) · [下一步提升工作指南](reports/full-callgraph-20261208/下一步提升工作指南-20261208.md)
 
+## 历史基线与 Engine `b29dc6f` 的调用图评测
+
+复现使用普通分析器的历史报告时，按各报告指定的 Engine 版本和配置运行：C 用 `CAnalyzer`，C++ 用 `CppAnalyzer`。下面的命令在 [Engine 6f45fb7](https://github.com/JarvisDing-sdu/yasa-engine/tree/6f45fb7e0aafc786ff92760dca0eae64695214d8) 源码根目录运行，嵌套回调样例应导出 10 个节点、16 条边。
+
+```bash
+node --import tsx src/main.ts --sourcePath test/c/callgraph-cases/I_nested_local_callback \
+  --language c --analyzer CAnalyzer --checkerIds callgraph --dumpAllCG --workerCount 1 \
+  --ruleConfigFile resource/example-rule-config/rule_config_c.json --report ./report-c-baseline
+```
+
+Engine `b29dc6f` 统一了 C/C++ 项目调用图入口，无需先跑普通分析器。按[编译数据库和构建配置说明](https://github.com/JarvisDing-sdu/yasa-engine/blob/b29dc6f97368076c1b846d3986821f96522b8694/docs/c-family.md) 运行 `--language c-cpp --callgraphOnly --dumpAllCG`。同一示例在此版本中的路径为 `test/c-family/fixtures/callgraph/I_nested_local_callback/dispatch.c`。在这条路径上，`--checkerIds callgraph` 与 `--callgraphOnly` 调用同一检查器，不能算两条独立基线。
+
+记录版本、实际分析器和前端、命令、构建目标、资源限制及退出状态。保留失败和超时记录，单列其他路线的结果。比较前先对齐源码、分析范围和评分口径，分开统计直接调用和回调。前端或输入不同，耗时、准确率和召回率的差异只能归于整条路线。
+
 ## 报告
 
 | 文件 | 内容 |
