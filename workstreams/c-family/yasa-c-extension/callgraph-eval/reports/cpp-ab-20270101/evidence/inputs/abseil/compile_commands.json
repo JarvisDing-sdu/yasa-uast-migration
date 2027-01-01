@@ -1,0 +1,86 @@
+[
+  {
+    "directory": "$WORK/src/build-abseil/absl/strings",
+    "command": "/opt/homebrew/opt/llvm/bin/clang++  -I$WORK/src/abseil -O3 -DNDEBUG -std=gnu++17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wcast-qual -Wconversion -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wfor-loop-analysis -Wformat-security -Wgnu-redeclared-enum -Winfinite-recursion -Winvalid-constexpr -Wliteral-conversion -Wmissing-declarations -Woverlength-strings -Wpointer-arith -Wself-assign -Wshadow-all -Wshorten-64-to-32 -Wsign-conversion -Wstring-conversion -Wtautological-overlap-compare -Wtautological-unsigned-zero-compare -Wundef -Wuninitialized -Wunreachable-code -Wunused-comparison -Wunused-local-typedefs -Wunused-result -Wvla -Wwrite-strings -Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-unknown-warning-option -DNOMINMAX -o CMakeFiles/strings.dir/ascii.cc.o -c $WORK/src/abseil/absl/strings/ascii.cc",
+    "file": "$WORK/src/abseil/absl/strings/ascii.cc",
+    "output": "absl/strings/CMakeFiles/strings.dir/ascii.cc.o"
+  },
+  {
+    "directory": "$WORK/src/build-abseil/absl/strings",
+    "command": "/opt/homebrew/opt/llvm/bin/clang++  -I$WORK/src/abseil -O3 -DNDEBUG -std=gnu++17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wcast-qual -Wconversion -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wfor-loop-analysis -Wformat-security -Wgnu-redeclared-enum -Winfinite-recursion -Winvalid-constexpr -Wliteral-conversion -Wmissing-declarations -Woverlength-strings -Wpointer-arith -Wself-assign -Wshadow-all -Wshorten-64-to-32 -Wsign-conversion -Wstring-conversion -Wtautological-overlap-compare -Wtautological-unsigned-zero-compare -Wundef -Wuninitialized -Wunreachable-code -Wunused-comparison -Wunused-local-typedefs -Wunused-result -Wvla -Wwrite-strings -Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-unknown-warning-option -DNOMINMAX -o CMakeFiles/strings.dir/charconv.cc.o -c $WORK/src/abseil/absl/strings/charconv.cc",
+    "file": "$WORK/src/abseil/absl/strings/charconv.cc",
+    "output": "absl/strings/CMakeFiles/strings.dir/charconv.cc.o"
+  },
+  {
+    "directory": "$WORK/src/build-abseil/absl/strings",
+    "command": "/opt/homebrew/opt/llvm/bin/clang++  -I$WORK/src/abseil -O3 -DNDEBUG -std=gnu++17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wcast-qual -Wconversion -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wfor-loop-analysis -Wformat-security -Wgnu-redeclared-enum -Winfinite-recursion -Winvalid-constexpr -Wliteral-conversion -Wmissing-declarations -Woverlength-strings -Wpointer-arith -Wself-assign -Wshadow-all -Wshorten-64-to-32 -Wsign-conversion -Wstring-conversion -Wtautological-overlap-compare -Wtautological-unsigned-zero-compare -Wundef -Wuninitialized -Wunreachable-code -Wunused-comparison -Wunused-local-typedefs -Wunused-result -Wvla -Wwrite-strings -Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-unknown-warning-option -DNOMINMAX -o CMakeFiles/strings.dir/escaping.cc.o -c $WORK/src/abseil/absl/strings/escaping.cc",
+    "file": "$WORK/src/abseil/absl/strings/escaping.cc",
+    "output": "absl/strings/CMakeFiles/strings.dir/escaping.cc.o"
+  },
+  {
+    "directory": "$WORK/src/build-abseil/absl/strings",
+    "command": "/opt/homebrew/opt/llvm/bin/clang++  -I$WORK/src/abseil -O3 -DNDEBUG -std=gnu++17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wcast-qual -Wconversion -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wfor-loop-analysis -Wformat-security -Wgnu-redeclared-enum -Winfinite-recursion -Winvalid-constexpr -Wliteral-conversion -Wmissing-declarations -Woverlength-strings -Wpointer-arith -Wself-assign -Wshadow-all -Wshorten-64-to-32 -Wsign-conversion -Wstring-conversion -Wtautological-overlap-compare -Wtautological-unsigned-zero-compare -Wundef -Wuninitialized -Wunreachable-code -Wunused-comparison -Wunused-local-typedefs -Wunused-result -Wvla -Wwrite-strings -Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-unknown-warning-option -DNOMINMAX -o CMakeFiles/strings.dir/internal/charconv_bigint.cc.o -c $WORK/src/abseil/absl/strings/internal/charconv_bigint.cc",
+    "file": "$WORK/src/abseil/absl/strings/internal/charconv_bigint.cc",
+    "output": "absl/strings/CMakeFiles/strings.dir/internal/charconv_bigint.cc.o"
+  },
+  {
+    "directory": "$WORK/src/build-abseil/absl/strings",
+    "command": "/opt/homebrew/opt/llvm/bin/clang++  -I$WORK/src/abseil -O3 -DNDEBUG -std=gnu++17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wcast-qual -Wconversion -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wfor-loop-analysis -Wformat-security -Wgnu-redeclared-enum -Winfinite-recursion -Winvalid-constexpr -Wliteral-conversion -Wmissing-declarations -Woverlength-strings -Wpointer-arith -Wself-assign -Wshadow-all -Wshorten-64-to-32 -Wsign-conversion -Wstring-conversion -Wtautological-overlap-compare -Wtautological-unsigned-zero-compare -Wundef -Wuninitialized -Wunreachable-code -Wunused-comparison -Wunused-local-typedefs -Wunused-result -Wvla -Wwrite-strings -Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-unknown-warning-option -DNOMINMAX -o CMakeFiles/strings.dir/internal/charconv_parse.cc.o -c $WORK/src/abseil/absl/strings/internal/charconv_parse.cc",
+    "file": "$WORK/src/abseil/absl/strings/internal/charconv_parse.cc",
+    "output": "absl/strings/CMakeFiles/strings.dir/internal/charconv_parse.cc.o"
+  },
+  {
+    "directory": "$WORK/src/build-abseil/absl/strings",
+    "command": "/opt/homebrew/opt/llvm/bin/clang++  -I$WORK/src/abseil -O3 -DNDEBUG -std=gnu++17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wcast-qual -Wconversion -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wfor-loop-analysis -Wformat-security -Wgnu-redeclared-enum -Winfinite-recursion -Winvalid-constexpr -Wliteral-conversion -Wmissing-declarations -Woverlength-strings -Wpointer-arith -Wself-assign -Wshadow-all -Wshorten-64-to-32 -Wsign-conversion -Wstring-conversion -Wtautological-overlap-compare -Wtautological-unsigned-zero-compare -Wundef -Wuninitialized -Wunreachable-code -Wunused-comparison -Wunused-local-typedefs -Wunused-result -Wvla -Wwrite-strings -Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-unknown-warning-option -DNOMINMAX -o CMakeFiles/strings.dir/internal/damerau_levenshtein_distance.cc.o -c $WORK/src/abseil/absl/strings/internal/damerau_levenshtein_distance.cc",
+    "file": "$WORK/src/abseil/absl/strings/internal/damerau_levenshtein_distance.cc",
+    "output": "absl/strings/CMakeFiles/strings.dir/internal/damerau_levenshtein_distance.cc.o"
+  },
+  {
+    "directory": "$WORK/src/build-abseil/absl/strings",
+    "command": "/opt/homebrew/opt/llvm/bin/clang++  -I$WORK/src/abseil -O3 -DNDEBUG -std=gnu++17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wcast-qual -Wconversion -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wfor-loop-analysis -Wformat-security -Wgnu-redeclared-enum -Winfinite-recursion -Winvalid-constexpr -Wliteral-conversion -Wmissing-declarations -Woverlength-strings -Wpointer-arith -Wself-assign -Wshadow-all -Wshorten-64-to-32 -Wsign-conversion -Wstring-conversion -Wtautological-overlap-compare -Wtautological-unsigned-zero-compare -Wundef -Wuninitialized -Wunreachable-code -Wunused-comparison -Wunused-local-typedefs -Wunused-result -Wvla -Wwrite-strings -Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-unknown-warning-option -DNOMINMAX -o CMakeFiles/strings.dir/internal/memutil.cc.o -c $WORK/src/abseil/absl/strings/internal/memutil.cc",
+    "file": "$WORK/src/abseil/absl/strings/internal/memutil.cc",
+    "output": "absl/strings/CMakeFiles/strings.dir/internal/memutil.cc.o"
+  },
+  {
+    "directory": "$WORK/src/build-abseil/absl/strings",
+    "command": "/opt/homebrew/opt/llvm/bin/clang++  -I$WORK/src/abseil -O3 -DNDEBUG -std=gnu++17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wcast-qual -Wconversion -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wfor-loop-analysis -Wformat-security -Wgnu-redeclared-enum -Winfinite-recursion -Winvalid-constexpr -Wliteral-conversion -Wmissing-declarations -Woverlength-strings -Wpointer-arith -Wself-assign -Wshadow-all -Wshorten-64-to-32 -Wsign-conversion -Wstring-conversion -Wtautological-overlap-compare -Wtautological-unsigned-zero-compare -Wundef -Wuninitialized -Wunreachable-code -Wunused-comparison -Wunused-local-typedefs -Wunused-result -Wvla -Wwrite-strings -Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-unknown-warning-option -DNOMINMAX -o CMakeFiles/strings.dir/internal/stringify_sink.cc.o -c $WORK/src/abseil/absl/strings/internal/stringify_sink.cc",
+    "file": "$WORK/src/abseil/absl/strings/internal/stringify_sink.cc",
+    "output": "absl/strings/CMakeFiles/strings.dir/internal/stringify_sink.cc.o"
+  },
+  {
+    "directory": "$WORK/src/build-abseil/absl/strings",
+    "command": "/opt/homebrew/opt/llvm/bin/clang++  -I$WORK/src/abseil -O3 -DNDEBUG -std=gnu++17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wcast-qual -Wconversion -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wfor-loop-analysis -Wformat-security -Wgnu-redeclared-enum -Winfinite-recursion -Winvalid-constexpr -Wliteral-conversion -Wmissing-declarations -Woverlength-strings -Wpointer-arith -Wself-assign -Wshadow-all -Wshorten-64-to-32 -Wsign-conversion -Wstring-conversion -Wtautological-overlap-compare -Wtautological-unsigned-zero-compare -Wundef -Wuninitialized -Wunreachable-code -Wunused-comparison -Wunused-local-typedefs -Wunused-result -Wvla -Wwrite-strings -Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-unknown-warning-option -DNOMINMAX -o CMakeFiles/strings.dir/match.cc.o -c $WORK/src/abseil/absl/strings/match.cc",
+    "file": "$WORK/src/abseil/absl/strings/match.cc",
+    "output": "absl/strings/CMakeFiles/strings.dir/match.cc.o"
+  },
+  {
+    "directory": "$WORK/src/build-abseil/absl/strings",
+    "command": "/opt/homebrew/opt/llvm/bin/clang++  -I$WORK/src/abseil -O3 -DNDEBUG -std=gnu++17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wcast-qual -Wconversion -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wfor-loop-analysis -Wformat-security -Wgnu-redeclared-enum -Winfinite-recursion -Winvalid-constexpr -Wliteral-conversion -Wmissing-declarations -Woverlength-strings -Wpointer-arith -Wself-assign -Wshadow-all -Wshorten-64-to-32 -Wsign-conversion -Wstring-conversion -Wtautological-overlap-compare -Wtautological-unsigned-zero-compare -Wundef -Wuninitialized -Wunreachable-code -Wunused-comparison -Wunused-local-typedefs -Wunused-result -Wvla -Wwrite-strings -Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-unknown-warning-option -DNOMINMAX -o CMakeFiles/strings.dir/numbers.cc.o -c $WORK/src/abseil/absl/strings/numbers.cc",
+    "file": "$WORK/src/abseil/absl/strings/numbers.cc",
+    "output": "absl/strings/CMakeFiles/strings.dir/numbers.cc.o"
+  },
+  {
+    "directory": "$WORK/src/build-abseil/absl/strings",
+    "command": "/opt/homebrew/opt/llvm/bin/clang++  -I$WORK/src/abseil -O3 -DNDEBUG -std=gnu++17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wcast-qual -Wconversion -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wfor-loop-analysis -Wformat-security -Wgnu-redeclared-enum -Winfinite-recursion -Winvalid-constexpr -Wliteral-conversion -Wmissing-declarations -Woverlength-strings -Wpointer-arith -Wself-assign -Wshadow-all -Wshorten-64-to-32 -Wsign-conversion -Wstring-conversion -Wtautological-overlap-compare -Wtautological-unsigned-zero-compare -Wundef -Wuninitialized -Wunreachable-code -Wunused-comparison -Wunused-local-typedefs -Wunused-result -Wvla -Wwrite-strings -Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-unknown-warning-option -DNOMINMAX -o CMakeFiles/strings.dir/str_cat.cc.o -c $WORK/src/abseil/absl/strings/str_cat.cc",
+    "file": "$WORK/src/abseil/absl/strings/str_cat.cc",
+    "output": "absl/strings/CMakeFiles/strings.dir/str_cat.cc.o"
+  },
+  {
+    "directory": "$WORK/src/build-abseil/absl/strings",
+    "command": "/opt/homebrew/opt/llvm/bin/clang++  -I$WORK/src/abseil -O3 -DNDEBUG -std=gnu++17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wcast-qual -Wconversion -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wfor-loop-analysis -Wformat-security -Wgnu-redeclared-enum -Winfinite-recursion -Winvalid-constexpr -Wliteral-conversion -Wmissing-declarations -Woverlength-strings -Wpointer-arith -Wself-assign -Wshadow-all -Wshorten-64-to-32 -Wsign-conversion -Wstring-conversion -Wtautological-overlap-compare -Wtautological-unsigned-zero-compare -Wundef -Wuninitialized -Wunreachable-code -Wunused-comparison -Wunused-local-typedefs -Wunused-result -Wvla -Wwrite-strings -Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-unknown-warning-option -DNOMINMAX -o CMakeFiles/strings.dir/str_replace.cc.o -c $WORK/src/abseil/absl/strings/str_replace.cc",
+    "file": "$WORK/src/abseil/absl/strings/str_replace.cc",
+    "output": "absl/strings/CMakeFiles/strings.dir/str_replace.cc.o"
+  },
+  {
+    "directory": "$WORK/src/build-abseil/absl/strings",
+    "command": "/opt/homebrew/opt/llvm/bin/clang++  -I$WORK/src/abseil -O3 -DNDEBUG -std=gnu++17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wcast-qual -Wconversion -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wfor-loop-analysis -Wformat-security -Wgnu-redeclared-enum -Winfinite-recursion -Winvalid-constexpr -Wliteral-conversion -Wmissing-declarations -Woverlength-strings -Wpointer-arith -Wself-assign -Wshadow-all -Wshorten-64-to-32 -Wsign-conversion -Wstring-conversion -Wtautological-overlap-compare -Wtautological-unsigned-zero-compare -Wundef -Wuninitialized -Wunreachable-code -Wunused-comparison -Wunused-local-typedefs -Wunused-result -Wvla -Wwrite-strings -Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-unknown-warning-option -DNOMINMAX -o CMakeFiles/strings.dir/str_split.cc.o -c $WORK/src/abseil/absl/strings/str_split.cc",
+    "file": "$WORK/src/abseil/absl/strings/str_split.cc",
+    "output": "absl/strings/CMakeFiles/strings.dir/str_split.cc.o"
+  },
+  {
+    "directory": "$WORK/src/build-abseil/absl/strings",
+    "command": "/opt/homebrew/opt/llvm/bin/clang++  -I$WORK/src/abseil -O3 -DNDEBUG -std=gnu++17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wcast-qual -Wconversion -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wfor-loop-analysis -Wformat-security -Wgnu-redeclared-enum -Winfinite-recursion -Winvalid-constexpr -Wliteral-conversion -Wmissing-declarations -Woverlength-strings -Wpointer-arith -Wself-assign -Wshadow-all -Wshorten-64-to-32 -Wsign-conversion -Wstring-conversion -Wtautological-overlap-compare -Wtautological-unsigned-zero-compare -Wundef -Wuninitialized -Wunreachable-code -Wunused-comparison -Wunused-local-typedefs -Wunused-result -Wvla -Wwrite-strings -Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-unknown-warning-option -DNOMINMAX -o CMakeFiles/strings.dir/substitute.cc.o -c $WORK/src/abseil/absl/strings/substitute.cc",
+    "file": "$WORK/src/abseil/absl/strings/substitute.cc",
+    "output": "absl/strings/CMakeFiles/strings.dir/substitute.cc.o"
+  }
+]

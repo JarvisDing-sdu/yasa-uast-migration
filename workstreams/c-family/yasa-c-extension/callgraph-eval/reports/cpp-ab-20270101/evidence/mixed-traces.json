@@ -1,0 +1,1760 @@
+{
+  "A": {
+    "c_registers_cpp_callback_F": {
+      "callback_edges": [
+        [
+          "main.c",
+          6,
+          "c_dispatch",
+          "callback.cpp",
+          2,
+          "cpp_callback"
+        ]
+      ],
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "c_registers_cpp_callback_T": {
+      "callback_edges": [
+        [
+          "main.c",
+          6,
+          "c_dispatch",
+          "callback.cpp",
+          2,
+          "cpp_callback"
+        ]
+      ],
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "callback.cpp",
+              2,
+              2
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "main.c",
+                7,
+                7
+              ],
+              [
+                "main.c",
+                7,
+                7
+              ],
+              [
+                "main.c",
+                6,
+                6
+              ],
+              [
+                "main.c",
+                6,
+                6
+              ],
+              [
+                "callback.cpp",
+                2,
+                2
+              ],
+              [
+                "callback.cpp",
+                2,
+                2
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "c_to_cpp_F": {
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "c_to_cpp_T": {
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "sink.cpp",
+              2,
+              2
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "main.c",
+                3,
+                3
+              ],
+              [
+                "main.c",
+                3,
+                3
+              ],
+              [
+                "sink.cpp",
+                2,
+                2
+              ],
+              [
+                "sink.cpp",
+                2,
+                2
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "cpp_same_name_distinct_from_c_abi_F": {
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "cpp_same_name_distinct_from_c_abi_T": {
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "sink.c",
+              3,
+              3
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "main.cpp",
+                4,
+                4
+              ],
+              [
+                "main.cpp",
+                4,
+                4
+              ],
+              [
+                "main.cpp",
+                3,
+                3
+              ],
+              [
+                "main.cpp",
+                3,
+                3
+              ],
+              [
+                "sink.c",
+                3,
+                3
+              ],
+              [
+                "sink.c",
+                3,
+                3
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "cpp_to_c_F": {
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "cpp_to_c_T": {
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "sink.c",
+              2,
+              2
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "main.cpp",
+                3,
+                3
+              ],
+              [
+                "main.cpp",
+                3,
+                3
+              ],
+              [
+                "sink.c",
+                2,
+                2
+              ],
+              [
+                "sink.c",
+                2,
+                2
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "cross_language_return_F": {
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "cross_language_return_T": {
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "main.cpp",
+              3,
+              3
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "source.c",
+                2,
+                2
+              ],
+              [
+                "source.c",
+                2,
+                2
+              ],
+              [
+                "main.cpp",
+                3,
+                3
+              ],
+              [
+                "main.cpp",
+                3,
+                3
+              ],
+              [
+                "main.cpp",
+                3,
+                3
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "external_inline_shared_static_F": {
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "external_inline_shared_static_T": {
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "consume.cpp",
+              3,
+              3
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "main.c",
+                4,
+                4
+              ],
+              [
+                "main.c",
+                4,
+                4
+              ],
+              [
+                "store.cpp",
+                2,
+                2
+              ],
+              [
+                "store.cpp",
+                2,
+                2
+              ],
+              [
+                "slot.h",
+                3,
+                3
+              ],
+              [
+                "slot.h",
+                5,
+                5
+              ],
+              [
+                "slot.h",
+                6,
+                6
+              ],
+              [
+                "consume.cpp",
+                3,
+                3
+              ],
+              [
+                "consume.cpp",
+                3,
+                3
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "header_macro_c_and_cpp_F": {
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "header_macro_c_and_cpp_T": {
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "sink.c",
+              3,
+              3
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "shared.h",
+                6,
+                6
+              ],
+              [
+                "shared.h",
+                6,
+                6
+              ],
+              [
+                "main.cpp",
+                5,
+                5
+              ],
+              [
+                "main.cpp",
+                5,
+                5
+              ],
+              [
+                "sink.c",
+                3,
+                3
+              ],
+              [
+                "sink.c",
+                3,
+                3
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "inherited_extern_c_F": {
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "inherited_extern_c_T": {
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "sink.cpp",
+              3,
+              3
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "main.c",
+                3,
+                3
+              ],
+              [
+                "main.c",
+                3,
+                3
+              ],
+              [
+                "sink.cpp",
+                3,
+                3
+              ],
+              [
+                "sink.cpp",
+                3,
+                3
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "internal_staticinline_separation_F": {
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "internal_staticinline_separation_T": {
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "store.cpp",
+              4,
+              4
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "main.c",
+                5,
+                5
+              ],
+              [
+                "main.c",
+                5,
+                5
+              ],
+              [
+                "store.cpp",
+                3,
+                3
+              ],
+              [
+                "store.cpp",
+                3,
+                3
+              ],
+              [
+                "slot.h",
+                3,
+                3
+              ],
+              [
+                "slot.h",
+                5,
+                5
+              ],
+              [
+                "slot.h",
+                6,
+                6
+              ],
+              [
+                "store.cpp",
+                4,
+                4
+              ],
+              [
+                "store.cpp",
+                4,
+                4
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "missing_generated_header": {
+      "expected": "failure",
+      "status": "failed",
+      "unit_statuses": [
+        "partial",
+        "preprocess_failed"
+      ]
+    },
+    "namespace_extern_c_F": {
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "namespace_extern_c_T": {
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "sink.cpp",
+              3,
+              3
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "main.c",
+                3,
+                3
+              ],
+              [
+                "main.c",
+                3,
+                3
+              ],
+              [
+                "sink.cpp",
+                3,
+                3
+              ],
+              [
+                "sink.cpp",
+                3,
+                3
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "pointer_writeback_F": {
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "pointer_writeback_T": {
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "main.cpp",
+              3,
+              3
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "fill.c",
+                2,
+                2
+              ],
+              [
+                "fill.c",
+                2,
+                2
+              ],
+              [
+                "main.cpp",
+                3,
+                3
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "separate_domains_same_names_F": {
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed",
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "separate_domains_same_names_T": {
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "a/implementation.cpp",
+              2,
+              2
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "a/main.c",
+                3,
+                3
+              ],
+              [
+                "a/main.c",
+                3,
+                3
+              ],
+              [
+                "a/implementation.cpp",
+                2,
+                2
+              ],
+              [
+                "a/implementation.cpp",
+                2,
+                2
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed",
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "static_and_anonymous_per_tu_F": {
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "static_and_anonymous_per_tu_T": {
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "first.cpp",
+              3,
+              3
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "main.c",
+                5,
+                5
+              ],
+              [
+                "main.c",
+                5,
+                5
+              ],
+              [
+                "first.cpp",
+                4,
+                4
+              ],
+              [
+                "first.cpp",
+                4,
+                4
+              ],
+              [
+                "first.cpp",
+                3,
+                3
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed",
+        "analyzed"
+      ]
+    }
+  },
+  "B": {
+    "c_registers_cpp_callback_F": {
+      "callback_edges": [
+        [
+          "main.c",
+          6,
+          "c_dispatch",
+          "callback.cpp",
+          2,
+          "cpp_callback"
+        ]
+      ],
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "c_registers_cpp_callback_T": {
+      "callback_edges": [
+        [
+          "main.c",
+          6,
+          "c_dispatch",
+          "callback.cpp",
+          2,
+          "cpp_callback"
+        ]
+      ],
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "callback.cpp",
+              2,
+              2
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "main.c",
+                7,
+                7
+              ],
+              [
+                "main.c",
+                7,
+                7
+              ],
+              [
+                "main.c",
+                6,
+                6
+              ],
+              [
+                "main.c",
+                6,
+                6
+              ],
+              [
+                "callback.cpp",
+                2,
+                2
+              ],
+              [
+                "callback.cpp",
+                2,
+                2
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "c_to_cpp_F": {
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "c_to_cpp_T": {
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "sink.cpp",
+              2,
+              2
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "main.c",
+                3,
+                3
+              ],
+              [
+                "main.c",
+                3,
+                3
+              ],
+              [
+                "sink.cpp",
+                2,
+                2
+              ],
+              [
+                "sink.cpp",
+                2,
+                2
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "cpp_same_name_distinct_from_c_abi_F": {
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "cpp_same_name_distinct_from_c_abi_T": {
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "sink.c",
+              3,
+              3
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "main.cpp",
+                4,
+                4
+              ],
+              [
+                "main.cpp",
+                4,
+                4
+              ],
+              [
+                "main.cpp",
+                3,
+                3
+              ],
+              [
+                "main.cpp",
+                3,
+                3
+              ],
+              [
+                "sink.c",
+                3,
+                3
+              ],
+              [
+                "sink.c",
+                3,
+                3
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "cpp_to_c_F": {
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "cpp_to_c_T": {
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "sink.c",
+              2,
+              2
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "main.cpp",
+                3,
+                3
+              ],
+              [
+                "main.cpp",
+                3,
+                3
+              ],
+              [
+                "sink.c",
+                2,
+                2
+              ],
+              [
+                "sink.c",
+                2,
+                2
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "cross_language_return_F": {
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "cross_language_return_T": {
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "main.cpp",
+              3,
+              3
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "source.c",
+                2,
+                2
+              ],
+              [
+                "source.c",
+                2,
+                2
+              ],
+              [
+                "main.cpp",
+                3,
+                3
+              ],
+              [
+                "main.cpp",
+                3,
+                3
+              ],
+              [
+                "main.cpp",
+                3,
+                3
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "external_inline_shared_static_F": {
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "external_inline_shared_static_T": {
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "consume.cpp",
+              3,
+              3
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "main.c",
+                4,
+                4
+              ],
+              [
+                "main.c",
+                4,
+                4
+              ],
+              [
+                "store.cpp",
+                2,
+                2
+              ],
+              [
+                "store.cpp",
+                2,
+                2
+              ],
+              [
+                "slot.h",
+                3,
+                3
+              ],
+              [
+                "slot.h",
+                5,
+                5
+              ],
+              [
+                "slot.h",
+                6,
+                6
+              ],
+              [
+                "consume.cpp",
+                3,
+                3
+              ],
+              [
+                "consume.cpp",
+                3,
+                3
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "header_macro_c_and_cpp_F": {
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "header_macro_c_and_cpp_T": {
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "sink.c",
+              3,
+              3
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "shared.h",
+                6,
+                6
+              ],
+              [
+                "shared.h",
+                6,
+                6
+              ],
+              [
+                "main.cpp",
+                5,
+                5
+              ],
+              [
+                "main.cpp",
+                5,
+                5
+              ],
+              [
+                "sink.c",
+                3,
+                3
+              ],
+              [
+                "sink.c",
+                3,
+                3
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "inherited_extern_c_F": {
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "inherited_extern_c_T": {
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "sink.cpp",
+              3,
+              3
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "main.c",
+                3,
+                3
+              ],
+              [
+                "main.c",
+                3,
+                3
+              ],
+              [
+                "sink.cpp",
+                3,
+                3
+              ],
+              [
+                "sink.cpp",
+                3,
+                3
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "internal_staticinline_separation_F": {
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "internal_staticinline_separation_T": {
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "store.cpp",
+              4,
+              4
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "main.c",
+                5,
+                5
+              ],
+              [
+                "main.c",
+                5,
+                5
+              ],
+              [
+                "store.cpp",
+                3,
+                3
+              ],
+              [
+                "store.cpp",
+                3,
+                3
+              ],
+              [
+                "slot.h",
+                3,
+                3
+              ],
+              [
+                "slot.h",
+                5,
+                5
+              ],
+              [
+                "slot.h",
+                6,
+                6
+              ],
+              [
+                "store.cpp",
+                4,
+                4
+              ],
+              [
+                "store.cpp",
+                4,
+                4
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "missing_generated_header": {
+      "expected": "failure",
+      "status": "failed",
+      "unit_statuses": [
+        "partial",
+        "preprocess_failed"
+      ]
+    },
+    "namespace_extern_c_F": {
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "namespace_extern_c_T": {
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "sink.cpp",
+              3,
+              3
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "main.c",
+                3,
+                3
+              ],
+              [
+                "main.c",
+                3,
+                3
+              ],
+              [
+                "sink.cpp",
+                3,
+                3
+              ],
+              [
+                "sink.cpp",
+                3,
+                3
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "pointer_writeback_F": {
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "pointer_writeback_T": {
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "main.cpp",
+              3,
+              3
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "fill.c",
+                2,
+                2
+              ],
+              [
+                "fill.c",
+                2,
+                2
+              ],
+              [
+                "main.cpp",
+                3,
+                3
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "separate_domains_same_names_F": {
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed",
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "separate_domains_same_names_T": {
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "a/implementation.cpp",
+              2,
+              2
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "a/main.c",
+                3,
+                3
+              ],
+              [
+                "a/main.c",
+                3,
+                3
+              ],
+              [
+                "a/implementation.cpp",
+                2,
+                2
+              ],
+              [
+                "a/implementation.cpp",
+                2,
+                2
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed",
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "static_and_anonymous_per_tu_F": {
+      "expected": "clean",
+      "findings": [],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed",
+        "analyzed"
+      ]
+    },
+    "static_and_anonymous_per_tu_T": {
+      "expected": "finding",
+      "findings": [
+        {
+          "locations": [
+            [
+              "first.cpp",
+              3,
+              3
+            ]
+          ],
+          "sink": {
+            "sinkAttribute": [
+              "CCommandInjection"
+            ],
+            "sinkRule": "system"
+          },
+          "traces": [
+            [
+              [
+                "main.c",
+                5,
+                5
+              ],
+              [
+                "main.c",
+                5,
+                5
+              ],
+              [
+                "first.cpp",
+                4,
+                4
+              ],
+              [
+                "first.cpp",
+                4,
+                4
+              ],
+              [
+                "first.cpp",
+                3,
+                3
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "complete",
+      "unit_statuses": [
+        "analyzed",
+        "analyzed",
+        "analyzed"
+      ]
+    }
+  }
+}

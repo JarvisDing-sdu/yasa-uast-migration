@@ -26,6 +26,7 @@ Engine `b29dc6f` 统一了 C/C++ 项目调用图入口，无需先跑普通分�
 
 | 文件 | 内容 |
 | --- | --- |
+| [cpp-ab-20270101/README.md](reports/cpp-ab-20270101/README.md) | 2027-01-01 C++ A/B 对照：Engine `b29dc6f` vs `eceaf8f` 在 Abseil strings 与 JsonCpp 上的耗时、峰值 RSS、全图/UAST 一致性与 208 项回归核验（[复现与数据说明](reports/cpp-ab-20270101/REPRODUCE.md)） |
 | [PR-17.md](reports/full-callgraph-20261208/PR-17.md) | Engine PR #17：C++ 标准库污点摘要架构（`cpp-builtins.ts`）、`std::basic_string` 建模与原生提取器 C++17 一致性 |
 | [PR-16.md](reports/full-callgraph-20261208/PR-16.md) | Engine PR #16：后端 CPU 剖析、未绑定 UAST 有界内存交接提速（5/5 全胜零漂移）及被拒候选实测记录 |
 | [PR-12-to-14.md](reports/full-callgraph-20261208/PR-12-to-14.md) | Engine PR #12～#14：普通变量跨文件回调、macOS 兼容、纯 TS 前端提速与独立 C++ LibTooling 原生提取器验收 |

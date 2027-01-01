@@ -1,0 +1,52 @@
+{
+  "stats": {
+    "tests": 10,
+    "passes": 10,
+    "failures": 0,
+    "pending": 0
+  },
+  "passes": [
+    {
+      "title": "mixed scanner review regressions system-header wrapper keeps its semantics",
+      "duration": 1544
+    },
+    {
+      "title": "mixed scanner review regressions custom source rules use declared API names",
+      "duration": 1054
+    },
+    {
+      "title": "mixed scanner review regressions different C functions own different local static variables",
+      "duration": 996
+    },
+    {
+      "title": "mixed scanner review regressions assembly aliases use the actual C ABI symbol",
+      "duration": 1010
+    },
+    {
+      "title": "mixed scanner review regressions language switches after the source do not change that source",
+      "duration": 1019
+    },
+    {
+      "title": "mixed scanner review regressions retains the allocator for a fixed-size array in a required system body",
+      "duration": 995
+    },
+    {
+      "title": "mixed scanner review regressions unsupported semantics in a required system body prevent success",
+      "duration": 1002
+    },
+    {
+      "title": "mixed scanner review regressions system-header dynamic global initialization prevents silent success",
+      "duration": 1006
+    },
+    {
+      "title": "mixed scanner review regressions recursive main remains a program entrypoint",
+      "duration": 981
+    },
+    {
+      "title": "mixed scanner review regressions a mutually recursive root component is not silently omitted",
+      "duration": 977
+    }
+  ],
+  "failures": [],
+  "pending": []
+}

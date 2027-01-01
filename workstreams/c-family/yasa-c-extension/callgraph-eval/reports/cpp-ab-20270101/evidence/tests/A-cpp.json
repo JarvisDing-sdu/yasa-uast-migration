@@ -1,0 +1,48 @@
+{
+  "stats": {
+    "tests": 9,
+    "passes": 9,
+    "failures": 0,
+    "pending": 0
+  },
+  "passes": [
+    {
+      "title": "C++ Regression Tests (taint-flow-cpp-default) reports if_init_condition_T",
+      "duration": 0
+    },
+    {
+      "title": "C++ Regression Tests (taint-flow-cpp-default) reports namespace_call_T",
+      "duration": 0
+    },
+    {
+      "title": "C++ Regression Tests (taint-flow-cpp-default) does not report namespaces_do_not_merge_F",
+      "duration": 0
+    },
+    {
+      "title": "C++ Regression Tests (taint-flow-cpp-default) reports namespaces_do_not_merge_T",
+      "duration": 0
+    },
+    {
+      "title": "C++ Regression Tests (taint-flow-cpp-default) reports qualified_std_system_T",
+      "duration": 0
+    },
+    {
+      "title": "C++ Regression Tests (taint-flow-cpp-default) does not report unqualified_outside_namespace_F",
+      "duration": 0
+    },
+    {
+      "title": "C++ Regression Tests (taint-flow-cpp-default) reports using_namespace_T",
+      "duration": 0
+    },
+    {
+      "title": "C++ Regression Tests (taint-flow-cpp-default) cpp mode ignores .c files and parses .h as C++",
+      "duration": 21
+    },
+    {
+      "title": "C++ Regression Tests (taint-flow-cpp-default) dumps a call graph in cpp mode",
+      "duration": 114
+    }
+  ],
+  "failures": [],
+  "pending": []
+}

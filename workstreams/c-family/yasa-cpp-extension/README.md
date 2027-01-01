@@ -2,6 +2,7 @@
 
 目标：让 YASA 用污点分析扫描 C++ 项目，并按 C 扩展的四项验收方式评估；现有 C 支持的行为保持不变。
 
+- [2027-01-01 Engine `b29dc6f` vs `eceaf8f` C++ 性能与正确性对照](../yasa-c-extension/callgraph-eval/reports/cpp-ab-20270101/README.md)（Abseil strings / JsonCpp A/B、整图与 UAST 一致性、208 项回归，[复现与数据说明](../yasa-c-extension/callgraph-eval/reports/cpp-ab-20270101/REPRODUCE.md)）
 - [C 和 C++ 语言语义评测](../xast-values/README.md)包含 100 个 C++20 评价项、400 组对照和真实库运行记录。
 - 设计：[docs/2026-11-08-cpp-support-design.md](docs/2026-11-08-cpp-support-design.md)
 - M0 + M1 实施计划：[docs/2026-11-08-cpp-m0-m1-plan.md](docs/2026-11-08-cpp-m0-m1-plan.md)
