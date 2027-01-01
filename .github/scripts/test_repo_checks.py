@@ -16,6 +16,8 @@ import repo_checks as rc  # noqa: E402
 
 class RepoChecksTests(unittest.TestCase):
     def setUp(self) -> None:
+        self._orig_emit = rc.emit_annotation
+        rc.emit_annotation = lambda *_args, **_kwargs: None
         self._tmp = tempfile.TemporaryDirectory()
         self.root = pathlib.Path(self._tmp.name)
         subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
@@ -23,6 +25,7 @@ class RepoChecksTests(unittest.TestCase):
         subprocess.run(["git", "config", "user.email", "ci@example.com"], cwd=self.root, check=True)
 
     def tearDown(self) -> None:
+        rc.emit_annotation = self._orig_emit
         self._tmp.cleanup()
 
     def write(self, rel: str, content: str | bytes) -> pathlib.Path:
