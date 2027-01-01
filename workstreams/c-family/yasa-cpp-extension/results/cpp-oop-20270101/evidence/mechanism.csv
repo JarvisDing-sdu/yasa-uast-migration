@@ -1,0 +1,51 @@
+case,group,expected,status,exit,actual,observed_field,observed_inside,final,zones,hits,diagnostics
+basefield-distinct-F,inherit,F,complete,0,jade-17 clean clean,,,1,"11,12,14","11,14",
+basefield-distinct-T,inherit,T,complete,0,jade-17 clean jade-17,,,1,"11,12,14","11,14",
+box-owner-F,smart,F,complete,0,jade-17 clean clean,,,1,"14,15,17","14,17",
+box-owner-T,smart,T,complete,0,jade-17 clean jade-17,,,1,"14,15,17","14,17",
+box-raw-F,smart,F,complete,0,jade-17 clean clean,,,0,"14,15,17",14,
+box-raw-T,smart,T,complete,0,jade-17 clean jade-17,,,1,"14,15,17","14,17",
+focus-assignment-destructor-F,factor,F,partial,2,jade-17 clean clean clean clean,0,0,0,"8,14,15,19,23",14,cpp_allocation_semantics: 1
+focus-assignment-destructor-T,factor,T,partial,2,jade-17 clean jade-17 jade-17 jade-17,1,1,1,"8,14,15,19,23","14,19,8,23",cpp_allocation_semantics: 1
+focus-assignment-method-F,factor,F,partial,2,jade-17 clean clean clean clean,0,0,0,"8,14,15,19,23",14,cpp_allocation_semantics: 1
+focus-assignment-method-T,factor,T,partial,2,jade-17 clean jade-17 jade-17 jade-17,1,1,1,"8,14,15,19,23","14,19,8,23",cpp_allocation_semantics: 1
+focus-explicit-destructor-F,factor,F,partial,2,jade-17 clean clean clean clean,0,0,0,"9,15,16,19,23",15,cpp_allocation_semantics: 1
+focus-explicit-destructor-T,factor,T,partial,2,jade-17 clean jade-17 jade-17 jade-17,1,1,1,"9,15,16,19,23","15,19,9,23",cpp_allocation_semantics: 1
+focus-explicit-method-F,factor,F,partial,2,jade-17 clean clean clean clean,0,0,0,"9,15,16,19,23",15,cpp_allocation_semantics: 1
+focus-explicit-method-T,factor,T,partial,2,jade-17 clean jade-17 jade-17 jade-17,1,1,1,"9,15,16,19,23","15,19,9,23",cpp_allocation_semantics: 1
+focus-nothrow-destructor-F,factor,F,complete,0,jade-17 clean clean clean clean,0,0,0,"9,15,16,19,23",15,
+focus-nothrow-destructor-T,factor,T,complete,0,jade-17 clean jade-17 jade-17 jade-17,1,1,1,"9,15,16,19,23","15,19,9,23",
+focus-nothrow-method-F,factor,F,complete,0,jade-17 clean clean clean clean,0,0,0,"9,15,16,19,23",15,
+focus-nothrow-method-T,factor,T,complete,0,jade-17 clean jade-17 jade-17 jade-17,1,1,1,"9,15,16,19,23","15,19,9,23",
+focus-smart-arrow-F,factor,F,complete,0,jade-17 clean clean,,,1,"14,15,17","14,17",
+focus-smart-arrow-T,factor,T,complete,0,jade-17 clean jade-17,,,1,"14,15,17","14,17",
+focus-smart-field-F,factor,F,complete,0,jade-17 clean clean,,,1,"14,15,17","14,17",
+focus-smart-field-T,factor,T,complete,0,jade-17 clean jade-17,,,1,"14,15,17","14,17",
+focus-smart-rawget-F,factor,F,complete,0,jade-17 clean clean,,,1,"14,15,17","14,17",
+focus-smart-rawget-T,factor,T,complete,0,jade-17 clean jade-17,,,1,"14,15,17","14,17",
+focus-virtual-noexcept-F,factor,F,partial,2,jade-17 clean clean,,,0,"13,14,18",13,cpp_virtual_dispatch: 1 | cpp_delete_semantics: 1
+focus-virtual-noexcept-T,factor,T,partial,2,jade-17 clean jade-17,,,0,"13,14,18",13,cpp_virtual_dispatch: 1 | cpp_delete_semantics: 1
+global-destructor-heap-F,mechanism,F,partial,2,jade-17 clean clean clean clean,0,0,0,"8,14,15,18,22",14,cpp_allocation_semantics: 1
+global-destructor-heap-T,mechanism,T,partial,2,jade-17 clean jade-17 jade-17 jade-17,0,0,0,"8,14,15,18,22",14,cpp_allocation_semantics: 1
+global-destructor-stack-F,mechanism,F,complete,0,jade-17 clean clean clean clean,0,0,0,"8,14,15,18,22",14,
+global-destructor-stack-T,mechanism,T,complete,0,jade-17 clean jade-17 jade-17 jade-17,1,1,1,"8,14,15,18,22","14,18,8,22",
+global-method-heap-F,mechanism,F,partial,2,jade-17 clean clean clean clean,0,0,0,"8,14,15,18,22",14,cpp_allocation_semantics: 1
+global-method-heap-T,mechanism,T,partial,2,jade-17 clean jade-17 jade-17 jade-17,0,0,0,"8,14,15,18,22",14,cpp_allocation_semantics: 1
+global-method-stack-F,mechanism,F,complete,0,jade-17 clean clean clean clean,0,0,0,"8,14,15,18,22",14,
+global-method-stack-T,mechanism,T,complete,0,jade-17 clean jade-17 jade-17 jade-17,1,1,1,"8,14,15,18,22","14,18,8,22",
+pointer-destructor-heap-F,mechanism,F,partial,2,jade-17 clean clean clean clean,0,0,0,"8,14,15,18,22",14,cpp_allocation_semantics: 1
+pointer-destructor-heap-T,mechanism,T,partial,2,jade-17 clean jade-17 jade-17 jade-17,0,0,0,"8,14,15,18,22",14,cpp_allocation_semantics: 1
+pointer-destructor-stack-F,mechanism,F,complete,0,jade-17 clean clean clean clean,0,0,0,"8,14,15,18,22",14,
+pointer-destructor-stack-T,mechanism,T,complete,0,jade-17 clean jade-17 jade-17 jade-17,1,1,1,"8,14,15,18,22","14,18,8,22",
+pointer-method-heap-F,mechanism,F,partial,2,jade-17 clean clean clean clean,0,0,0,"8,14,15,18,22",14,cpp_allocation_semantics: 1
+pointer-method-heap-T,mechanism,T,partial,2,jade-17 clean jade-17 jade-17 jade-17,0,0,0,"8,14,15,18,22",14,cpp_allocation_semantics: 1
+pointer-method-stack-F,mechanism,F,complete,0,jade-17 clean clean clean clean,0,0,0,"8,14,15,18,22",14,
+pointer-method-stack-T,mechanism,T,complete,0,jade-17 clean jade-17 jade-17 jade-17,1,1,1,"8,14,15,18,22","14,18,8,22",
+reference-destructor-heap-F,mechanism,F,partial,2,jade-17 clean clean clean clean,0,0,0,"8,14,15,18,22",14,cpp_allocation_semantics: 1
+reference-destructor-heap-T,mechanism,T,partial,2,jade-17 clean jade-17 jade-17 jade-17,0,0,0,"8,14,15,18,22",14,cpp_allocation_semantics: 1
+reference-destructor-stack-F,mechanism,F,complete,0,jade-17 clean clean clean clean,0,0,0,"8,14,15,18,22",14,
+reference-destructor-stack-T,mechanism,T,complete,0,jade-17 clean jade-17 jade-17 jade-17,1,1,1,"8,14,15,18,22","14,18,8,22",
+reference-method-heap-F,mechanism,F,partial,2,jade-17 clean clean clean clean,0,0,0,"8,14,15,18,22",14,cpp_allocation_semantics: 1
+reference-method-heap-T,mechanism,T,partial,2,jade-17 clean jade-17 jade-17 jade-17,0,0,0,"8,14,15,18,22",14,cpp_allocation_semantics: 1
+reference-method-stack-F,mechanism,F,complete,0,jade-17 clean clean clean clean,0,0,0,"8,14,15,18,22",14,
+reference-method-stack-T,mechanism,T,complete,0,jade-17 clean jade-17 jade-17 jade-17,1,1,1,"8,14,15,18,22","14,18,8,22",
