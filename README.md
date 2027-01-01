@@ -55,3 +55,5 @@ git config core.hooksPath .githooks
 
 The guard checks the index and proposed pushed tree. It does not erase files
 from old commits, and local hooks do not replace a review of staged changes.
+
+Pull requests and pushes to `main` also run automated [Repository Checks](.github/workflows/repo-checks.yml) (public boundary guard, submodule pointer reachability, incremental path/JSON/Markdown link checks, `SHA256SUMS` verification, and >10 MiB file warnings).
