@@ -1,0 +1,162 @@
+[
+  {
+    "case": "positive-violet-731-archive",
+    "exit": 0,
+    "expected": [
+      "{\"label\":\"violet-731\",\"constant\":\"unchanged\"}",
+      "plain-control",
+      "violet-731"
+    ],
+    "observed": [
+      "{\"label\":\"violet-731\",\"constant\":\"unchanged\"}",
+      "plain-control",
+      "violet-731"
+    ],
+    "trace": [],
+    "verified": true
+  },
+  {
+    "case": "positive-violet-731-probed",
+    "exit": 0,
+    "expected": [
+      "{\"label\":\"violet-731\",\"constant\":\"unchanged\"}",
+      "plain-control",
+      "violet-731"
+    ],
+    "observed": [
+      "{\"label\":\"violet-731\",\"constant\":\"unchanged\"}",
+      "plain-control",
+      "violet-731"
+    ],
+    "trace": [
+      "JSONCASE:2006:Json::operator>>",
+      "JSONCASE:1994:Json::parseFromStream",
+      "JSONCASE:1880:Json::CharReaderBuilder::newCharReader",
+      "JSONCASE:1848:Json::OurCharReader::OurCharReader",
+      "JSONCASE:1986:Json::CharReader::parse",
+      "JSONCASE:1858:Json::OurCharReader::OurImpl::parse",
+      "JSONCASE:992:Json::OurReader::parse"
+    ],
+    "verified": true
+  },
+  {
+    "case": "positive-cedar-492-archive",
+    "exit": 0,
+    "expected": [
+      "{\"label\":\"cedar-492\",\"constant\":\"unchanged\"}",
+      "plain-control",
+      "cedar-492"
+    ],
+    "observed": [
+      "{\"label\":\"cedar-492\",\"constant\":\"unchanged\"}",
+      "plain-control",
+      "cedar-492"
+    ],
+    "trace": [],
+    "verified": true
+  },
+  {
+    "case": "positive-cedar-492-probed",
+    "exit": 0,
+    "expected": [
+      "{\"label\":\"cedar-492\",\"constant\":\"unchanged\"}",
+      "plain-control",
+      "cedar-492"
+    ],
+    "observed": [
+      "{\"label\":\"cedar-492\",\"constant\":\"unchanged\"}",
+      "plain-control",
+      "cedar-492"
+    ],
+    "trace": [
+      "JSONCASE:2006:Json::operator>>",
+      "JSONCASE:1994:Json::parseFromStream",
+      "JSONCASE:1880:Json::CharReaderBuilder::newCharReader",
+      "JSONCASE:1848:Json::OurCharReader::OurCharReader",
+      "JSONCASE:1986:Json::CharReader::parse",
+      "JSONCASE:1858:Json::OurCharReader::OurImpl::parse",
+      "JSONCASE:992:Json::OurReader::parse"
+    ],
+    "verified": true
+  },
+  {
+    "case": "negative-violet-731-archive",
+    "exit": 0,
+    "expected": [
+      "{\"label\":\"violet-731\",\"constant\":\"unchanged\"}",
+      "plain-control",
+      "paper-106"
+    ],
+    "observed": [
+      "{\"label\":\"violet-731\",\"constant\":\"unchanged\"}",
+      "plain-control",
+      "paper-106"
+    ],
+    "trace": [],
+    "verified": true
+  },
+  {
+    "case": "negative-violet-731-probed",
+    "exit": 0,
+    "expected": [
+      "{\"label\":\"violet-731\",\"constant\":\"unchanged\"}",
+      "plain-control",
+      "paper-106"
+    ],
+    "observed": [
+      "{\"label\":\"violet-731\",\"constant\":\"unchanged\"}",
+      "plain-control",
+      "paper-106"
+    ],
+    "trace": [
+      "JSONCASE:2006:Json::operator>>",
+      "JSONCASE:1994:Json::parseFromStream",
+      "JSONCASE:1880:Json::CharReaderBuilder::newCharReader",
+      "JSONCASE:1848:Json::OurCharReader::OurCharReader",
+      "JSONCASE:1986:Json::CharReader::parse",
+      "JSONCASE:1858:Json::OurCharReader::OurImpl::parse",
+      "JSONCASE:992:Json::OurReader::parse"
+    ],
+    "verified": true
+  },
+  {
+    "case": "negative-cedar-492-archive",
+    "exit": 0,
+    "expected": [
+      "{\"label\":\"cedar-492\",\"constant\":\"unchanged\"}",
+      "plain-control",
+      "paper-106"
+    ],
+    "observed": [
+      "{\"label\":\"cedar-492\",\"constant\":\"unchanged\"}",
+      "plain-control",
+      "paper-106"
+    ],
+    "trace": [],
+    "verified": true
+  },
+  {
+    "case": "negative-cedar-492-probed",
+    "exit": 0,
+    "expected": [
+      "{\"label\":\"cedar-492\",\"constant\":\"unchanged\"}",
+      "plain-control",
+      "paper-106"
+    ],
+    "observed": [
+      "{\"label\":\"cedar-492\",\"constant\":\"unchanged\"}",
+      "plain-control",
+      "paper-106"
+    ],
+    "trace": [
+      "JSONCASE:2006:Json::operator>>",
+      "JSONCASE:1994:Json::parseFromStream",
+      "JSONCASE:1880:Json::CharReaderBuilder::newCharReader",
+      "JSONCASE:1848:Json::OurCharReader::OurCharReader",
+      "JSONCASE:1986:Json::CharReader::parse",
+      "JSONCASE:1858:Json::OurCharReader::OurImpl::parse",
+      "JSONCASE:992:Json::OurReader::parse"
+    ],
+    "verified": true
+  }
+]

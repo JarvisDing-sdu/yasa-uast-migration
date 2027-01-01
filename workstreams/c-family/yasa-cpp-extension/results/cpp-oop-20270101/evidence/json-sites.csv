@@ -1,0 +1,13 @@
+variant,caller,call,callee,expression,observed,graph_hit,edges,placeholders,target_lines,target_defined
+positive,2006,2009,1994,parseFromStream(,True,True,1,0,1994,True
+positive,1994,2002,1880,fact.newCharReader(,True,False,1,1,,True
+positive,1880,1898,1848,new OurCharReader(,True,True,1,0,1848,True
+positive,1994,2003,1986,reader->parse(,True,False,2,2,,True
+positive,1986,1988,1858,_impl->parse(,True,False,2,2,,True
+positive,1858,1860,992,reader_.parse(,True,True,1,0,992,True
+negative,2006,2009,1994,parseFromStream(,True,True,1,0,1994,True
+negative,1994,2002,1880,fact.newCharReader(,True,False,1,1,,True
+negative,1880,1898,1848,new OurCharReader(,True,True,1,0,1848,True
+negative,1994,2003,1986,reader->parse(,True,False,2,2,,True
+negative,1986,1988,1858,_impl->parse(,True,False,2,2,,True
+negative,1858,1860,992,reader_.parse(,True,True,1,0,992,True

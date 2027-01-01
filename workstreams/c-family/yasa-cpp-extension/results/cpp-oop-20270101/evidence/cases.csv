@@ -1,0 +1,141 @@
+key,group,title,variant,multi,status,graph_status,entries,expected_edges,graph_hits,combined_hits,different_mode_edges,control,observed,score,root_source_trace,source_line,observe_line,diag_same,diagnostics,sha256
+V01T,virtual,基类指针派发到派生类覆盖方法,T,False,partial,partial,4,1,1,1,0,True,True,TP,True,17,22,True,cpp_virtual_dispatch: 2,d3539e9ccf329979cec4f03274403a327c5b2c225283538ee0a6762dc7be52bf
+V01F,virtual,基类指针派发到派生类覆盖方法,F,False,partial,partial,4,1,1,1,0,True,False,TN,False,17,22,True,cpp_virtual_dispatch: 2,fda57bd12dc77d2cbbbbd2412548ebc441ce28d21685d4a4eae62c337bad53a3
+V02T,virtual,常量基类引用派发到最下层覆盖方法,T,False,partial,partial,5,1,1,1,0,True,True,TP,True,21,26,True,cpp_virtual_dispatch: 1,7e20210cab0b983b525273f37af564b50c3d3153ea53de7f54a5f6505fc207a5
+V02F,virtual,常量基类引用派发到最下层覆盖方法,F,False,partial,partial,5,1,1,1,0,True,False,TN,False,21,26,True,cpp_virtual_dispatch: 1,d514b9cf0daae1c33d6c2f03f499d9746464aa6e6f609edaa50804a47c4fede4
+V03T,virtual,分支合流后在两个子类间动态派发,T,True,partial,partial,4,2,2,2,0,True,True,TP,True,22,29,True,cpp_virtual_dispatch: 2,c2a2f2e927f7d29d0068ca42f307200dfd85571d3614a0970927a35cd1c8118f
+V03F,virtual,分支合流后在两个子类间动态派发,F,True,partial,partial,4,2,2,2,0,True,False,TN,False,22,29,True,cpp_virtual_dispatch: 2,7bd0136cc2d603f58e8c846ce3cc6c5980382f9163ff7e2c49a0f3b951254713
+V04T,virtual,显式基类限定抑制虚派发,T,False,partial,partial,2,1,1,1,0,True,True,TP,True,13,20,True,cpp_virtual_dispatch: 1,af12fca2ee2c6132a8e3ec1360ee557b437a37057f294507d1415c1937edf1bc
+V04F,virtual,显式基类限定抑制虚派发,F,False,partial,partial,2,1,1,1,0,True,False,TN,False,13,20,True,cpp_virtual_dispatch: 1,fd1e006ba6a560bd4713151826155e6190bb19d8c33a065fe483eb1cae384f61
+V05T,virtual,末层继承中间类的最终覆盖方法,T,False,partial,partial,4,1,1,1,0,True,True,TP,True,18,23,True,cpp_virtual_dispatch: 2,71453c8a2ebbde655714eec75f9303c2974d883abb959d41b3dcdd33865a2174
+V05F,virtual,末层继承中间类的最终覆盖方法,F,False,partial,partial,4,1,1,1,0,True,False,TN,False,18,23,True,cpp_virtual_dispatch: 2,a40ce9a406c8cf2c80ccbf6834e43c1186b6a2282fa1f88a3bc515846c2b58f5
+V06T,virtual,按值传参切片后调用基类虚方法,T,False,partial,partial,3,1,0,1,1,True,False,FN,False,16,22,True,cpp_virtual_dispatch: 1,abbb95c1aeb2572d65bcf091d6af35a1b3fad6bac25fd99dbc7e31d373e3d7f0
+V06F,virtual,按值传参切片后调用基类虚方法,F,False,partial,partial,3,1,0,1,1,True,False,TN,False,16,22,True,cpp_virtual_dispatch: 1,ed1528ce906960356d1e5337477ae730d027dd0b7b83fad6e041746261b36f5e
+V07T,virtual,工厂返回基类智能指针后虚派发,T,False,partial,partial,5,1,0,0,0,True,True,TP,True,23,27,True,std::__1::make_unique | cpp_virtual_dispatch: 2,b66156fa49d420c302c60b42d95c19216c7ca15784fe4a238348e8d77dca2863
+V07F,virtual,工厂返回基类智能指针后虚派发,F,False,partial,partial,5,1,0,0,0,True,True,FP,True,23,27,True,std::__1::make_unique | cpp_virtual_dispatch: 2,b1faea91bfba80ded77ef0f47ddaf8806105c9d281e6b1d573528eb861651994
+V08T,virtual,跨函数转发基类指针和引用,T,False,partial,partial,5,1,0,1,1,True,True,TP,True,22,26,True,cpp_virtual_dispatch: 2,c88690dfd6fecf3ac41058cff5c4a0892db8616d0f2de3d8d924f7dc3c5502e0
+V08F,virtual,跨函数转发基类指针和引用,F,False,partial,partial,5,1,0,1,1,True,False,TN,False,22,26,True,cpp_virtual_dispatch: 2,93d0815a21d30243434d6169145c2aa8b6bbe88c7130c9bdd82003126d322501
+V09T,virtual,派生类同名带参方法隐藏但不覆盖基类虚方法,T,False,partial,partial,2,1,0,0,0,True,False,FN,False,13,20,True,cpp_baseclass_semantics: 1 | cpp_virtual_dispatch: 1,0234004aafe6adf9189b8fd6aca1670893b46e75313a4d3886fe24be95ba9125
+V09F,virtual,派生类同名带参方法隐藏但不覆盖基类虚方法,F,False,partial,partial,2,1,0,0,0,True,True,FP,True,13,20,True,cpp_baseclass_semantics: 1 | cpp_virtual_dispatch: 1,52725b4bdfac522bf1166db739a1d9e38637a07c79455c20b7024a34a778618b
+V10T,virtual,基类非虚入口内部调用纯虚钩子,T,False,complete,complete,2,1,1,1,0,True,True,TP,True,16,22,True,,ea9b06cdb38b0fb12e9ce0fc7cbbd40ddd01eea0423db66762e01ba061a06624
+V10F,virtual,基类非虚入口内部调用纯虚钩子,F,False,complete,complete,2,1,1,1,0,True,False,TN,False,16,22,True,,bb00964881e0a728a06c83cce8874001e0343d9b3b9420f8f17e1b77f301eb34
+V11T,virtual,基类虚成员函数指针保留动态派发,T,False,partial,partial,4,1,1,1,0,True,True,TP,True,17,23,True,cpp_virtual_dispatch: 2 | member_pointer_resolution: 1,d3347097ab70cc82e6d68be8027aee169f2a1d64f225747ce7e26eb5f7e9ef32
+V11F,virtual,基类虚成员函数指针保留动态派发,F,False,partial,partial,4,1,1,1,0,True,False,TN,False,17,23,True,cpp_virtual_dispatch: 2 | member_pointer_resolution: 1,4875d3e0b299163094c8d9ca630ef8beaef42805ada2e3be5f68e3a1331b7534
+V12T,virtual,基类静态绑定默认实参与派生类动态实现,T,False,complete,complete,1,1,1,1,0,True,True,TP,True,13,20,True,,e2861de339067e8b7859df96ac6a9055f76b9881d856a3376af53060de07bfc7
+V12F,virtual,基类静态绑定默认实参与派生类动态实现,F,False,complete,complete,1,1,1,1,0,True,False,TN,False,13,20,True,,03c34fcdaf1386bec8ba01bb25f4c25507f467e1aad4fcaea738e2ad78be2b33
+I01T,inherit,同名字段隐藏时限定读取基类字段,T,False,complete,complete,1,1,1,1,0,True,True,TP,True,10,14,True,,cbf7aa438a0bc33a89db391df92cc1e6e66ee541bafbc506e97f7ade089dd74b
+I01F,inherit,同名字段隐藏时限定读取基类字段,F,False,complete,complete,1,1,1,1,0,True,True,FP,True,10,14,True,,ca849cd83db0911ff79a9d1322ec4ded656c62c7936de28ac3b55f5028d8641c
+I02T,inherit,多重继承中区分两个基类的同名字段,T,False,partial,partial,1,1,1,1,0,True,True,TP,True,10,14,True,cpp_baseclass_semantics: 1,becf56b49055822c1a0a042baef77683d81e5691c4e9929d5ac3ecac41301bda
+I02F,inherit,多重继承中区分两个基类的同名字段,F,False,partial,partial,1,1,1,1,0,True,True,FP,True,10,14,True,cpp_baseclass_semantics: 1,522105d9c3cbe45786dbb46c806b0f7876622356fb53a720c035c3d83e75e770
+I03T,inherit,虚基菱形左路写入右路读取共享字段,T,False,partial,partial,1,1,1,1,0,True,True,TP,True,11,19,True,cpp_baseclass_semantics: 3,c065ed3b89ab99def2044ac8d3ac0b539e46cd6d12f0c6261783f5a8136d2cf2
+I03F,inherit,虚基菱形左路写入右路读取共享字段,F,False,partial,partial,1,1,1,1,0,True,False,TN,False,11,19,True,cpp_baseclass_semantics: 3,3035e8b3a28d6868b8ebcfc0cf4c440bbb4c7b370ba2445c951c7240fe99080b
+I04T,inherit,非虚菱形保留两份独立祖先子对象,T,False,partial,partial,1,1,1,1,0,True,False,FN,False,12,19,True,cpp_baseclass_semantics: 1,344a1b40cdae6874f4a868d3498ada6662a425a70d0987747cc92d24502ead27
+I04F,inherit,非虚菱形保留两份独立祖先子对象,F,False,partial,partial,1,1,1,1,0,True,True,FP,True,12,19,True,cpp_baseclass_semantics: 1,d78dec25a386463f8fd4b6bf19174d571f41c777257587c7b74ebbf3fea9a971
+I05T,inherit,上转型到第二基类后修改子对象,T,False,partial,partial,1,1,1,1,0,True,True,TP,True,10,17,True,cpp_baseclass_semantics: 1,17a47d93476e27c5d567af038af9ceb00cfcee5baaa89600e2ef5860adb78868
+I05F,inherit,上转型到第二基类后修改子对象,F,False,partial,partial,1,1,1,1,0,True,False,TN,False,10,17,True,cpp_baseclass_semantics: 1,d736c42ec2b465a52ff119287162e184cd6a1f6568de84d780d0102d0b88d397
+I06T,inherit,多态引用横向转换后访问兄弟基类,T,False,partial,partial,2,1,1,1,0,True,True,TP,True,11,19,True,cpp_virtual_dispatch: 1 | cpp_baseclass_semantics: 1,e79165a98447ca604aaf58252faf826ed1648fae2cd338ac10df34c1ce60e42b
+I06F,inherit,多态引用横向转换后访问兄弟基类,F,False,partial,partial,2,1,1,1,0,True,False,TN,False,11,19,True,cpp_virtual_dispatch: 1 | cpp_baseclass_semantics: 1,7bb83c4c5f83347b0e22a72863b50b160d30b09e0437648c1046e076b8468720
+I07T,inherit,派生类初始化基类受保护字段,T,False,complete,complete,1,1,1,1,0,True,True,TP,True,15,19,True,,b56c013fa8a29ccd11e606479da8cf1d87332012115e2f5ae0cc9320cef77796
+I07F,inherit,派生类初始化基类受保护字段,F,False,complete,complete,1,1,1,1,0,True,False,TN,False,15,19,True,,572ff5d8638c7faf098f7639ec1762b2af5b20a5e6cc766c579fd81f79b90e55
+I08T,inherit,私有继承通过使用声明公开基类方法,T,False,partial,partial,1,1,1,1,0,True,False,FN,False,14,18,True,base_or_delegating_constructor: 1,c419731a67dac0aff77913cb297a439409eb9340b676d722b48bb90de3258100
+I08F,inherit,私有继承通过使用声明公开基类方法,F,False,partial,partial,1,1,1,1,0,True,False,TN,False,14,18,True,base_or_delegating_constructor: 1,af9cc3bc63a17066407dd6f422628e0fc08cbaf2ccbd398453fe51cd5ba00f21
+I09T,inherit,通过基类引用赋值只替换基类子对象,T,False,complete,complete,1,1,1,1,0,True,True,TP,True,10,17,True,,c6b6d7e71f0f1795932fdcf7039e0274d99af969ba46a99422bb488f05061881
+I09F,inherit,通过基类引用赋值只替换基类子对象,F,False,complete,complete,1,1,1,1,0,True,False,TN,False,10,17,True,,d1a89fa20043105bd9b0a95e55fd099a236a9b99899461bd47d561e51b0f96f5
+I10T,inherit,最派生类负责初始化共享虚基类,T,False,partial,partial,2,1,1,1,0,True,False,FN,False,15,19,True,cpp_baseclass_semantics: 3 | base_or_delegating_constructor: 5,aca96545d710dc73c380bef986fa31d326501eeb3f6579ff0dd261d054ac0b85
+I10F,inherit,最派生类负责初始化共享虚基类,F,False,partial,partial,2,1,1,1,0,True,False,TN,False,15,19,True,cpp_baseclass_semantics: 3 | base_or_delegating_constructor: 5,ceaa66c374111902d347a9da9672c788dbaa95ad4cf4a2b42fa2c37bb01ae56a
+C01T,ctor,直接初始化按参数位置交叉绑定成员,T,False,complete,complete,1,1,1,1,0,True,True,TP,True,10,14,True,,e083548dfc24118f130d83966529b6a3ad8b2bc63bc4929fad7b7630d69784d8
+C01F,ctor,直接初始化按参数位置交叉绑定成员,F,False,complete,complete,1,1,1,1,0,True,False,TN,False,10,14,True,,17d07cd1287039db26d0b8a0b456cfef7526e8ad54a2afaf60908b6219fcfec2
+C02T,ctor,委托构造交换实参后初始化成员,T,False,complete,complete,2,1,1,1,0,True,True,TP,True,11,15,True,,845c21e88848cc174d306512db9af30743e28bc0a737e922dc688be904787260
+C02F,ctor,委托构造交换实参后初始化成员,F,False,complete,complete,2,1,1,1,0,True,False,TN,False,11,15,True,,8f97a3e6fe88f9f94988a15fd58bca64c275138e54ba9c27d571f39d90e00ca0
+C03T,ctor,从具名左值复制构造并交换字段,T,False,complete,complete,1,1,1,1,0,True,True,TP,True,11,16,True,,2834fba6de7cabd197c6625d45e3205e68890384b5a6900cbf63569623158ad6
+C03F,ctor,从具名左值复制构造并交换字段,F,False,complete,complete,1,1,1,1,0,True,False,TN,False,11,16,True,,71e7a5bada03ef367fc4a7b8c6b0feb52b0f69b613a7b68ea6695cde2c63f036
+C04T,ctor,默认成员初始化读取已经构造的前序字段,T,False,complete,complete,1,1,1,1,0,True,True,TP,True,11,15,True,,c15bb794d4fce3f76de0b810d9e860a00f1bca823dfb5fb4f16329b56a6a813a
+C04F,ctor,默认成员初始化读取已经构造的前序字段,F,False,complete,complete,1,1,1,1,0,True,False,TN,False,11,15,True,,d9c877aa879b6b46d370e660681e5879bf09b6ebb221b959da27c5eced1bcbfc
+C05T,ctor,整型精确匹配选择构造重载,T,False,complete,complete,2,1,1,1,0,True,True,TP,True,10,14,True,,9efeb649790dd29f9f5ee56050d51762bb37e0816bd29348bbe86fa58d4cf55a
+C05F,ctor,整型精确匹配选择构造重载,F,False,complete,complete,2,1,1,1,0,True,False,TN,False,10,14,True,,9ea1b68eb1752ea83f8a99053783d3b436997eb021e788bc7087677b5a7f251d
+C06T,ctor,后序基类构造读取已初始化的前序基类,T,False,partial,partial,1,1,1,1,0,True,False,FN,False,17,21,True,cpp_baseclass_semantics: 1 | base_or_delegating_constructor: 2,1fdc488389a69bce17693183497b38f9279e02430c19bee4ea0ac5e97bfd9a05
+C06F,ctor,后序基类构造读取已初始化的前序基类,F,False,partial,partial,1,1,1,1,0,True,False,TN,False,17,21,True,cpp_baseclass_semantics: 1 | base_or_delegating_constructor: 2,e7870b5b614d63e378bd65c313837acb1861215e13ae4fee80dd986cafbcb814
+C07T,ctor,从具名对象的右值引用移动构造,T,False,complete,complete,1,1,1,1,0,True,True,TP,True,11,16,True,,687a1eec9e5c8127e53e71ba679b566d4d8b5f179587fa7bbccdfb7891b686c9
+C07F,ctor,从具名对象的右值引用移动构造,F,False,complete,complete,1,1,1,1,0,True,False,TN,False,11,16,True,,a8ee5205a70748f046602c4fdae299e9f1f1a6212df718f49489253ed8da6db0
+C08T,ctor,列表初始化优先匹配初始化列表构造,T,False,partial,partial,2,1,1,1,0,True,True,TP,True,11,15,True,initializer_list_object_semantics: 1,fe7f141b1915e6ae151445310cea23ef5b66749ddaf18f1f59c3f4071d291f35
+C08F,ctor,列表初始化优先匹配初始化列表构造,F,False,partial,partial,2,1,1,1,0,True,True,FP,True,11,15,True,initializer_list_object_semantics: 1,b27932e8ad7cd9ccf93b0f33d65cdb93deb719afea37c03a160bf76144451537
+C09T,ctor,构造函数体通过引用参数复制指针值,T,False,complete,complete,1,1,1,1,0,True,True,TP,True,10,16,True,,257371992b3afd9547c2512bdb1430a63b5e1743f694becc0f4da2df78f43b0a
+C09F,ctor,构造函数体通过引用参数复制指针值,F,False,complete,complete,1,1,1,1,0,True,False,TN,False,10,16,True,,b88f8351bed40f1c24e79edf3d4acb0b4b7977ffbd7f30b02ffad5118fe49d71
+C10T,ctor,默认构造实参决定成员取值,T,False,complete,complete,1,1,1,1,0,True,True,TP,True,9,13,True,,82672ea5fb9f72c9da914b3bd851429b7e02518028068b7ecbca82cf7e619908
+C10F,ctor,默认构造实参决定成员取值,F,False,complete,complete,1,1,1,1,0,True,False,TN,False,9,13,True,,2f2c9a03d8f74bec1a045fff5438727735d457e44b58399679346145db8e75fe
+N01T,new,标量 new 的构造参数与成员初始化,T,False,partial,partial,1,1,1,1,0,True,True,TP,True,9,15,True,cpp_allocation_semantics: 1,3eb3c75d58bc21fb551f753037d2c8771deb52dc864ca12e47f5b4cfd56bc58e
+N01F,new,标量 new 的构造参数与成员初始化,F,False,partial,partial,1,1,1,1,0,True,False,TN,False,9,15,True,cpp_allocation_semantics: 1,9b1783948f087646519a84966001aa1f53de4c60454dc6f6a246f2834cd3028b
+N02T,new,数组列表初始化与下标选取,T,False,partial,partial,1,1,1,1,0,True,False,FN,False,11,18,True,cpp_allocation_semantics: 1 | cpp_delete_semantics: 1,39da8fdbf547f399c347d3b715fa4f15b5bf64de3ae748008d532362d9013326
+N02F,new,数组列表初始化与下标选取,F,False,partial,partial,1,1,1,1,0,True,False,TN,False,11,18,True,cpp_allocation_semantics: 1 | cpp_delete_semantics: 1,596dd9a184991edac41eeaacd912612c0b7ef54f59fae1f371061de3354752e3
+N03T,new,数组元素独立写入与指针偏移,T,False,partial,partial,1,1,1,1,0,True,False,FN,False,11,20,True,cpp_allocation_semantics: 1 | cpp_delete_semantics: 1,70a8cecc3b470cd54f47b4e88abb65c78baef20ff8581cba4181af2ef11fe05f
+N03F,new,数组元素独立写入与指针偏移,F,False,partial,partial,1,1,1,1,0,True,False,TN,False,11,20,True,cpp_allocation_semantics: 1 | cpp_delete_semantics: 1,76450294ed4ae48beaf5fe56a5694cd6061f4b9c7a47b8f571ca9e4e737d844a
+N04T,new,非抛出分配与 noexcept 构造,T,False,partial,partial,1,1,1,1,0,True,True,TP,True,12,19,True,cpp_allocation_semantics: 1,4f910453c737cf15ce7a0496798a87aa61b5eff1aa6482c7d60426548d1b74e7
+N04F,new,非抛出分配与 noexcept 构造,F,False,partial,partial,1,1,1,1,0,True,False,TN,False,12,19,True,cpp_allocation_semantics: 1,1e49898eabb7334219ad49458afed31ec3107d9d442a68bda87d87dd6d26e775
+N05T,new,二级指针别名修改堆对象字段,T,False,complete,complete,1,1,1,1,0,True,True,TP,True,11,19,True,,733d454638b9dcf46976c4388639a22148841beda2cbf7321494aa36f49f3a0f
+N05F,new,二级指针别名修改堆对象字段,F,False,complete,complete,1,1,1,1,0,True,False,TN,False,11,19,True,,0faee0fbea04be7ffc4fcee77d682414be69d2b7f342ae1f2e6326bf9fac3b04
+N06T,new,对齐字节存储上的放置构造与显式析构,T,False,partial,partial,1,1,1,1,0,True,True,TP,True,12,19,True,cpp_allocation_semantics: 1,d9145244ef52556818c0ca81ccb7419c352f0cff39b3d54f75342042c88c20ef
+N06F,new,对齐字节存储上的放置构造与显式析构,F,False,partial,partial,1,1,1,1,0,True,False,TN,False,12,19,True,cpp_allocation_semantics: 1,edb6f61862efcac962ffc488d7aa754a1885ca016a76cad160d4a43ba066b81a
+N07T,new,堆上复制构造保留原字段快照,T,False,partial,partial,1,1,1,1,0,True,True,TP,True,11,19,True,cpp_allocation_semantics: 1,bb7fee8ba3b9212c9199b8660cc5a1a9aa2b1b1d825ae347016e8141e15d1eb7
+N07F,new,堆上复制构造保留原字段快照,F,False,partial,partial,1,1,1,1,0,True,False,TN,False,11,19,True,cpp_allocation_semantics: 1,e5a1e2d53cfea2f3ba6f2ca4e7bb1c4dc09a95fb4378ade898638919cfa29663
+N08T,new,堆对象指针数组间接选取独立对象,T,False,complete,complete,1,1,1,1,0,True,True,TP,True,11,21,True,,849afabb5eedc88270683b72266b861b73e7b07ab910aa861e2cbd21af5afe6c
+N08F,new,堆对象指针数组间接选取独立对象,F,False,complete,complete,1,1,1,1,0,True,False,TN,False,11,21,True,,9dbedcd8570b8f5be0b21fc42e9ad383206f78004d01689370a235225f3291c0
+D01T,delete,非虚析构向引用绑定的槽写回,T,False,partial,partial,1,1,1,1,0,True,False,FN,False,10,17,True,cpp_allocation_semantics: 1,53c382141b9f6df1f89c8bf0fb3b4b6c83d1ffc0f94f7bb4482c892957f1acd3
+D01F,delete,非虚析构向引用绑定的槽写回,F,False,partial,partial,1,1,1,1,0,True,False,TN,False,10,17,True,cpp_allocation_semantics: 1,386f59546a5c1ec77ec76411a489ef91bf547ee55226975e9ea4b38c44e829c1
+D02T,delete,经基类指针释放并执行派生虚析构,T,False,partial,partial,3,1,0,0,0,True,False,FN,False,12,18,True,cpp_virtual_dispatch: 1 | cpp_allocation_semantics: 1 | cpp_delete_semantics: 1,aad3f2e50196570b2508f76e01d74eee3109146810367da70f7914e96248e569
+D02F,delete,经基类指针释放并执行派生虚析构,F,False,partial,partial,3,1,0,0,0,True,False,TN,False,12,18,True,cpp_virtual_dispatch: 1 | cpp_allocation_semantics: 1 | cpp_delete_semantics: 1,c94f2150a2af8f502a1993527e011142b22f30ec9c881c352919f32e2c59ecf7
+D03T,delete,数组逆序析构由首元素最后写回,T,False,partial,partial,2,1,0,0,0,True,False,FN,False,10,16,True,cpp_allocation_semantics: 1 | cpp_delete_semantics: 1,742d6eab348c279acc332788798f5db7f22ce3dd48d48ee3991d7056be376f89
+D03F,delete,数组逆序析构由首元素最后写回,F,False,partial,partial,2,1,0,0,0,True,False,TN,False,10,16,True,cpp_allocation_semantics: 1 | cpp_delete_semantics: 1,015eedbb157ba3ec469d44a9ce29f5dc83ffe97c06b7108ffc6ff5af19b807bf
+D04T,delete,数组析构分别写入独立输出槽,T,False,partial,partial,2,1,0,0,0,True,False,FN,False,10,17,True,cpp_allocation_semantics: 1 | cpp_delete_semantics: 1,ffedb697c689b85ed48d9f5f3327e76ca0c384c8e18f23dad259915e45243f2e
+D04F,delete,数组析构分别写入独立输出槽,F,False,partial,partial,2,1,0,0,0,True,False,TN,False,10,17,True,cpp_allocation_semantics: 1 | cpp_delete_semantics: 1,b2ad2c7b472f4f5981f15366111a57f9d50b6cf069c0df955b76e3fe395c2b4e
+D05T,delete,显式释放顺序决定最后写入值,T,False,partial,partial,1,1,1,1,0,True,False,FN,False,10,20,True,cpp_allocation_semantics: 2,610f0b8883909b17fc481790d8f265080845dee081220e87e12b4280dfca0455
+D05F,delete,显式释放顺序决定最后写入值,F,False,partial,partial,1,1,1,1,0,True,False,TN,False,10,20,True,cpp_allocation_semantics: 2,3b4e119a09fdad76214977c1de6f4c6047412bb1cf85cc11c057556ad78e1250
+D06T,delete,析构读取释放前经别名更新的值,T,False,partial,partial,1,1,1,1,0,True,False,FN,False,10,20,True,cpp_allocation_semantics: 1,8fde5db2a0b9c58c502f339afc552100452085f740e1c916dc6cb31e2505587b
+D06F,delete,析构读取释放前经别名更新的值,F,False,partial,partial,1,1,1,1,0,True,False,TN,False,10,20,True,cpp_allocation_semantics: 1,3ebbeb1024040d3c9955fbb804c77805a4edb7ad5b5ee7ef11c5987d01f87814
+D07T,delete,外层析构显式释放所拥有的成员指针,T,False,partial,partial,1,2,2,2,0,True,False,FN,False,17,25,True,cpp_allocation_semantics: 2,f829d35a11674327844a3efc2bc4f6103540df9ad2635f8cde5195730e5116eb
+D07F,delete,外层析构显式释放所拥有的成员指针,F,False,partial,partial,1,2,2,2,0,True,False,TN,False,17,25,True,cpp_allocation_semantics: 2,8c23e7d2e88c32a878c97719761cf9a0ad8e2cf3cbcfa2ffe202c3774067adaa
+D08T,delete,派生析构先暂存再由基类析构写回,T,False,partial,partial,2,1,1,1,0,True,False,FN,False,17,23,True,cpp_allocation_semantics: 1,57d323fe11cfa6226b530b4e56333a5fe3965f7c06232572055a2c71d665fe7f
+D08F,delete,派生析构先暂存再由基类析构写回,F,False,partial,partial,2,1,1,1,0,True,False,TN,False,17,23,True,cpp_allocation_semantics: 1,0938508c619511f9cdacf36396ca624921a145c8440d86f01a328e9de1c140ce
+S01T,smart,独占指针接管裸指针并解引用,T,False,complete,complete,1,1,1,1,0,True,True,TP,True,13,17,True,,8c3bc455f6c6fb2f5d79236e95cdde0ed7197898e271b72f9023ddcaa541a60c
+S01F,smart,独占指针接管裸指针并解引用,F,False,complete,complete,1,1,1,1,0,True,True,FP,True,13,17,True,,7aa38e74b770847dfb566fb0f97030a4e33484da1121f834fd6f26fbbd7bb1c4
+S02T,smart,独占工厂转发构造参数,T,False,partial,partial,2,1,1,1,0,True,True,TP,True,13,17,True,std::__1::make_unique,4dddcb4eb91656b93c737b7c60cff6de2eaa41831df0ca397f90e3c68822eb30
+S02F,smart,独占工厂转发构造参数,F,False,partial,partial,2,1,1,1,0,True,True,FP,True,13,17,True,std::__1::make_unique,e537c71f04a8dbda3568b27d0535123ee8639dccb3c02483e5d7f5a20a592d55
+S03T,smart,独占指针移动构造后读取新所有者,T,False,partial,partial,2,1,1,1,0,True,True,TP,True,13,18,True,std::__1::make_unique,2bbb744c21fdde1325e5d3e8dfc3b3a84a15889e47e0fed6c4774695917f8401
+S03F,smart,独占指针移动构造后读取新所有者,F,False,partial,partial,2,1,1,1,0,True,True,FP,True,13,18,True,std::__1::make_unique,f7e6368ae9bb30a0a3619673bca31ede3e171f3eb0b20348c69d6011910280dd
+S04T,smart,移动赋值替换原有独占对象,T,False,partial,partial,2,1,1,1,0,True,False,FN,False,13,19,True,std::__1::make_unique | std::__1::make_unique,e3a6667e2797b4851bb5c73d9ee5e92365cc16e4172789a4cae3e1222a3edc25
+S04F,smart,移动赋值替换原有独占对象,F,False,partial,partial,2,1,1,1,0,True,True,FP,True,13,19,True,std::__1::make_unique | std::__1::make_unique,36131159e59cd36ae36133320b556756e4004fc524acb99a77aeb1c9a791c005
+S05T,smart,重置独占指针切换管理对象,T,False,partial,partial,1,1,1,1,0,True,False,FN,False,13,18,True,std::__1::make_unique,c3728b7c9c0adc5a4baa2edca45e5174f0bc108ca2f52304046e0f923087c27f
+S05F,smart,重置独占指针切换管理对象,F,False,partial,partial,1,1,1,1,0,True,True,FP,True,13,18,True,std::__1::make_unique,95b8e4a234942115c405140542a57819b8e4c6fc342f83706aac4b2216b557cd
+S06T,smart,释放所有权后交给另一独占指针,T,False,partial,partial,2,1,1,1,0,True,True,TP,True,13,19,True,std::__1::make_unique,f4fcc1c674d48db67ebb77dcd6c69c3d7afe43c474edffcb4aea701c17e1758c
+S06F,smart,释放所有权后交给另一独占指针,F,False,partial,partial,2,1,1,1,0,True,True,FP,True,13,19,True,std::__1::make_unique,86f0e206bdb73b7b50a501e3f457a763edaf4f745e545ae1d4b223bd45e28294
+S07T,smart,独占数组指针的元素选择,T,False,partial,partial,1,1,1,1,0,True,True,TP,True,13,18,True,cpp_allocation_semantics: 1,39281294129b760d198bf3c619994568b835b00010cf9992c5d6820981e8d50f
+S07F,smart,独占数组指针的元素选择,F,False,partial,partial,1,1,1,1,0,True,True,FP,True,13,18,True,cpp_allocation_semantics: 1,9e461f3c61ab2ce911eb6772168ebf68b4f68e18bfdc71c39eaffe753630d054
+S08T,smart,独占基类指针的多候选虚派发,T,True,partial,partial,5,2,0,0,0,True,False,FN,False,21,27,True,std::__1::make_unique | std::__1::make_unique | cpp_virtual_dispatch: 1,560ccb6ab9038b87547f23beaba05ea90ae33c330887a4bc9ef47c1a14e3ec84
+S08F,smart,独占基类指针的多候选虚派发,F,True,partial,partial,5,2,0,0,0,True,False,TN,False,21,27,True,std::__1::make_unique | std::__1::make_unique | cpp_virtual_dispatch: 1,1daf3039440a13ca771674eff46e341914201fb484d638133b10ae7d62a3e8c1
+S09T,smart,有状态自定义删除器显式读取并写回,T,False,complete,complete,2,1,1,1,0,True,False,FN,False,20,27,True,,713cf809caa28fbb103790b0f112471ebd1311d4e8bc38e0c6ee199165ba0ec1
+S09F,smart,有状态自定义删除器显式读取并写回,F,False,complete,complete,2,1,1,1,0,True,False,TN,False,20,27,True,,feffba44709ae760c9d1992f21d7fe69e4c47b1710f32e99954705193fbc0f0f
+S10T,smart,共享所有权副本在原指针重置后仍有效,T,False,partial,partial,2,1,1,1,0,True,True,TP,True,13,19,True,std::__1::make_shared,7804e5aac0467ba8a6d3d743e8b75ea73f3c93c06ca424ace0542b2c2548f8e6
+S10F,smart,共享所有权副本在原指针重置后仍有效,F,False,partial,partial,2,1,1,1,0,True,True,FP,True,13,19,True,std::__1::make_shared,f3ad3afc7f1fb21768431ff6e070a31908399c09ffb4fe1d5c64c88db303bf32
+S11T,smart,弱指针锁定存活的共享对象,T,False,partial,partial,2,1,1,1,0,True,True,TP,True,13,19,True,std::__1::make_shared,1c5acafd097a749722b22219bbd97bbe829dc515d2d92e670a796d5d2f53a5f1
+S11F,smart,弱指针锁定存活的共享对象,F,False,partial,partial,2,1,1,1,0,True,True,FP,True,13,19,True,std::__1::make_shared,718c2a641006319c0603f26febfb458a8a31cfc913a7565e28336e78ae0757a2
+S12T,smart,共享指针别名构造绑定不同子对象,T,False,partial,partial,2,1,1,1,0,True,False,FN,False,18,25,True,std::__1::make_shared,f6513be8baa076f01704479c3a2e8853559b965e212451574e385489ceb9948f
+S12F,smart,共享指针别名构造绑定不同子对象,F,False,partial,partial,2,1,1,1,0,True,False,TN,False,18,25,True,std::__1::make_shared,4e09ef13a3d329af2b2ee9b4c9cda894d9f6f232af4c7c4d8ad836539f5286f8
+X01T,combo,裸基类工厂返回后虚调用与虚析构,T,False,partial,partial,4,4,2,3,1,True,False,FN,False,30,38,True,cpp_virtual_dispatch: 1 | cpp_allocation_semantics: 1 | cpp_delete_semantics: 1,2444d89292da34a522ffd101df3f388d6fa9a4e5ca52ef46497b4c15ed561043
+X01F,combo,裸基类工厂返回后虚调用与虚析构,F,False,partial,partial,4,4,2,3,1,True,False,TN,False,30,38,True,cpp_virtual_dispatch: 1 | cpp_allocation_semantics: 1 | cpp_delete_semantics: 1,766855a691261e7bc340c32b66ead930446ff93c2757e65494a11ce32c3f2053
+X02T,combo,持有者字段转发基类指针并释放,T,False,partial,partial,3,5,4,4,0,True,False,FN,False,35,43,True,cpp_virtual_dispatch: 1 | cpp_delete_semantics: 1 | cpp_allocation_semantics: 1,1b2b6ce87cec4e8e6c38c78f95933f860226f7664e1bab1027557f7fb10e005b
+X02F,combo,持有者字段转发基类指针并释放,F,False,partial,partial,3,5,4,4,0,True,False,TN,False,35,43,True,cpp_virtual_dispatch: 1 | cpp_delete_semantics: 1 | cpp_allocation_semantics: 1,51d19c6ba29049b8dcd5605203d0f5fff3da320b2f41433ced5107db21f972a4
+X03T,combo,派生对象字段在虚调用后修改不影响析构快照,T,False,partial,partial,3,4,3,3,0,True,False,FN,False,26,35,True,cpp_virtual_dispatch: 1 | cpp_allocation_semantics: 1 | cpp_delete_semantics: 1,89a9bcddad04e2b293b92a6902d9f21d2e5d4ece15f732f75fc5c7ac45f649a5
+X03F,combo,派生对象字段在虚调用后修改不影响析构快照,F,False,partial,partial,3,4,3,3,0,True,False,TN,False,26,35,True,cpp_virtual_dispatch: 1 | cpp_allocation_semantics: 1 | cpp_delete_semantics: 1,d826a0fd92de3067e9de8985c7a0f083ccac4f2176a3f13d8c70e15a8bfd5a6f
+X04T,combo,二级指针传出堆对象后基类引用派发,T,False,partial,partial,4,4,2,3,1,True,False,FN,False,30,39,True,cpp_virtual_dispatch: 1 | cpp_allocation_semantics: 1 | cpp_delete_semantics: 1,05106f3e051c192ee78e8dcee41a3b7881cd51913f0a6bc4f8c226efe9f7be0e
+X04F,combo,二级指针传出堆对象后基类引用派发,F,False,partial,partial,4,4,2,3,1,True,False,TN,False,30,39,True,cpp_virtual_dispatch: 1 | cpp_allocation_semantics: 1 | cpp_delete_semantics: 1,c7d25516e306a53a4013f3dfdc9d9eeee069fa7e3ebdd36ec4097601bdf9d69d
+X05T,combo,多候选工厂与同址虚析构派发,T,True,partial,partial,9,6,2,4,2,True,False,FN,False,43,51,True,cpp_virtual_dispatch: 1 | cpp_allocation_semantics: 2 | cpp_delete_semantics: 1,199161f6013b1dae0640bc4edea5714e8feb7b0b45518bc8f16d8c67abf06ee7
+X05F,combo,多候选工厂与同址虚析构派发,F,True,partial,partial,9,6,2,4,2,True,False,TN,False,43,51,True,cpp_virtual_dispatch: 1 | cpp_allocation_semantics: 2 | cpp_delete_semantics: 1,7cb8503476e0ee79986318096348ae3e06cbbad17494a7966589a5aeaee50c43
+X06T,combo,独占指针向上转换后重置触发虚析构,T,False,partial,partial,5,2,1,1,0,True,False,FN,False,28,35,True,std::__1::make_unique | cpp_virtual_dispatch: 1,fc3522cf069efadea40df20eb24203732022111e2d2607b2ac3335cd627d9ad4
+X06F,combo,独占指针向上转换后重置触发虚析构,F,False,partial,partial,5,2,1,1,0,True,False,TN,False,28,35,True,std::__1::make_unique | cpp_virtual_dispatch: 1,c77d60f8ec4fc9376d6ea641ea397dc4da373d7ecdb104cc9943b0d1f2b115e0
+X07T,combo,智能工厂多候选与作用域退出写回,T,True,partial,partial,9,3,1,1,0,True,False,FN,False,39,47,True,std::__1::make_unique | std::__1::make_unique | cpp_virtual_dispatch: 1,63e0d8e639456d43c01d105477dd13a84c5ad0d954cdb3882e41294a3aa83b0c
+X07F,combo,智能工厂多候选与作用域退出写回,F,True,partial,partial,9,3,1,1,0,True,False,TN,False,39,47,True,std::__1::make_unique | std::__1::make_unique | cpp_virtual_dispatch: 1,3609ac019e23829325e5d75aca083c9af1a388cbf17873c8337c32015975bd6c
+X08T,combo,共享基类指针最后一个所有者释放时写回,T,False,partial,partial,4,2,1,1,0,True,False,FN,False,28,39,True,cpp_virtual_dispatch: 1 | cpp_allocation_semantics: 1,78349de29e6bb4820a25a6435678706767cba3b2113b6aef25dfa758986adf3c
+X08F,combo,共享基类指针最后一个所有者释放时写回,F,False,partial,partial,4,2,1,1,0,True,False,TN,False,28,39,True,cpp_virtual_dispatch: 1 | cpp_allocation_semantics: 1,94e285b92c21cfe8947d67eaf387f3a3ffe7e70598050d397198634e63786d78
+X09T,combo,移动独占指针到成员后经成员虚派发,T,False,partial,partial,5,3,2,2,0,True,False,FN,False,35,44,True,std::__1::make_unique | cpp_virtual_dispatch: 1,21e8ff169ca1e49710e9f835944b7315b0aa9c122d32b7ccc8db45121e3f3d62
+X09F,combo,移动独占指针到成员后经成员虚派发,F,False,partial,partial,5,3,2,2,0,True,False,TN,False,35,44,True,std::__1::make_unique | cpp_virtual_dispatch: 1,50ac34ab4ab4b405f1d97702b062403748b6c245a85fad5c667a9839c6e9ffb1
+X10T,combo,双独占对象交换后按重置顺序覆盖析构结果,T,False,partial,partial,5,2,1,1,0,True,False,FN,False,28,41,True,std::__1::make_unique | std::__1::make_unique | cpp_virtual_dispatch: 1,259c9622d7c746556b6b201f814268920f924ef51fb3fae4183e64380f92392e
+X10F,combo,双独占对象交换后按重置顺序覆盖析构结果,F,False,partial,partial,5,2,1,1,0,True,False,TN,False,28,41,True,std::__1::make_unique | std::__1::make_unique | cpp_virtual_dispatch: 1,c533e0d9bfeff2e746f9462eb69740a5ecc9d1a561a2f49897a80c124cf8dba9

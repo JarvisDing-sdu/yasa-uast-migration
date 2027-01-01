@@ -1,0 +1,26 @@
+{
+  "variant": "T",
+  "exit": 0,
+  "observed": [
+    "jade-17",
+    "plain-control",
+    "jade-17",
+    "jade-17",
+    "jade-17"
+  ],
+  "manifest": "complete",
+  "unit": "analyzed",
+  "frontend": "native",
+  "entries": 1,
+  "observations": [
+    6,
+    7,
+    9,
+    11,
+    14
+  ],
+  "hits": [
+    6,
+    9
+  ]
+}

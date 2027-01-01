@@ -1,0 +1,391 @@
+{
+  "clang": [
+    {
+      "line": 2002,
+      "scope": "Json::parseFromStream",
+      "kind": "CXXConstructExpr",
+      "text": "reader(fact.newCharReader())",
+      "member": null,
+      "type": "const CharReaderPtr",
+      "receiver": "CharReader *",
+      "declaration_id_present": false
+    },
+    {
+      "line": 2002,
+      "scope": "Json::parseFromStream",
+      "kind": "CXXMemberCallExpr",
+      "text": "fact.newCharReader()",
+      "member": null,
+      "type": "CharReader *",
+      "receiver": "<bound member function type>",
+      "declaration_id_present": false
+    },
+    {
+      "line": 2002,
+      "scope": "Json::parseFromStream",
+      "kind": "MemberExpr",
+      "text": "fact.newCharReader",
+      "member": "newCharReader",
+      "type": "<bound member function type>",
+      "receiver": "const CharReader::Factory",
+      "declaration_id_present": true
+    },
+    {
+      "line": 2003,
+      "scope": "Json::parseFromStream",
+      "kind": "CXXMemberCallExpr",
+      "text": "reader->parse(begin, end, root, errs)",
+      "member": null,
+      "type": "bool",
+      "receiver": "<bound member function type>",
+      "declaration_id_present": false
+    },
+    {
+      "line": 2003,
+      "scope": "Json::parseFromStream",
+      "kind": "MemberExpr",
+      "text": "reader->parse",
+      "member": "parse",
+      "type": "<bound member function type>",
+      "receiver": "pointer",
+      "declaration_id_present": true
+    },
+    {
+      "line": 2003,
+      "scope": "Json::parseFromStream",
+      "kind": "CXXOperatorCallExpr",
+      "text": "reader->",
+      "member": null,
+      "type": "pointer",
+      "receiver": "pointer (*)() const noexcept",
+      "declaration_id_present": false
+    },
+    {
+      "line": 1988,
+      "scope": "Json::CharReader::parse",
+      "kind": "CXXMemberCallExpr",
+      "text": "_impl->parse(beginDoc, endDoc, root, errs)",
+      "member": null,
+      "type": "bool",
+      "receiver": "<bound member function type>",
+      "declaration_id_present": false
+    },
+    {
+      "line": 1988,
+      "scope": "Json::CharReader::parse",
+      "kind": "MemberExpr",
+      "text": "_impl->parse",
+      "member": "parse",
+      "type": "<bound member function type>",
+      "receiver": "pointer",
+      "declaration_id_present": true
+    },
+    {
+      "line": 1988,
+      "scope": "Json::CharReader::parse",
+      "kind": "CXXOperatorCallExpr",
+      "text": "_impl->",
+      "member": null,
+      "type": "pointer",
+      "receiver": "pointer (*)() const noexcept",
+      "declaration_id_present": false
+    },
+    {
+      "line": 1988,
+      "scope": "Json::CharReader::parse",
+      "kind": "MemberExpr",
+      "text": "_impl",
+      "member": "_impl",
+      "type": "std::unique_ptr<Impl>",
+      "receiver": "Json::CharReader *",
+      "declaration_id_present": true
+    },
+    {
+      "line": 1860,
+      "scope": "Json::OurCharReader",
+      "kind": "CXXMemberCallExpr",
+      "text": "reader_.parse(beginDoc, endDoc, *root, collectComments_)",
+      "member": null,
+      "type": "bool",
+      "receiver": "<bound member function type>",
+      "declaration_id_present": false
+    },
+    {
+      "line": 1860,
+      "scope": "Json::OurCharReader",
+      "kind": "MemberExpr",
+      "text": "reader_.parse",
+      "member": "parse",
+      "type": "<bound member function type>",
+      "receiver": "OurReader",
+      "declaration_id_present": true
+    },
+    {
+      "line": 1860,
+      "scope": "Json::OurCharReader",
+      "kind": "MemberExpr",
+      "text": "reader_",
+      "member": "reader_",
+      "type": "OurReader",
+      "receiver": "Json::OurCharReader::OurImpl *",
+      "declaration_id_present": true
+    },
+    {
+      "line": 1860,
+      "scope": "Json::OurCharReader",
+      "kind": "MemberExpr",
+      "text": "collectComments_",
+      "member": "collectComments_",
+      "type": "const bool",
+      "receiver": "Json::OurCharReader::OurImpl *",
+      "declaration_id_present": true
+    },
+    {
+      "line": 1898,
+      "scope": "Json::CharReaderBuilder::newCharReader",
+      "kind": "CXXNewExpr",
+      "text": "new OurCharReader(collectComments, features)",
+      "member": null,
+      "type": "OurCharReader *",
+      "receiver": "OurCharReader",
+      "declaration_id_present": false
+    },
+    {
+      "line": 1898,
+      "scope": "Json::CharReaderBuilder::newCharReader",
+      "kind": "CXXConstructExpr",
+      "text": "OurCharReader(collectComments, features)",
+      "member": null,
+      "type": "OurCharReader",
+      "receiver": "bool",
+      "declaration_id_present": false
+    },
+    {
+      "line": 2009,
+      "scope": "Json::operator>>",
+      "kind": "CallExpr",
+      "text": "parseFromStream(b, sin, &root, &errs)",
+      "member": null,
+      "type": "bool",
+      "receiver": "bool (*)(const CharReader::Factory &, IStream &, Value *, String *)",
+      "declaration_id_present": false
+    }
+  ],
+  "uast": [
+    {
+      "line": 2009,
+      "kind": "CallExpression",
+      "generated": 55965,
+      "callee_kind": "Identifier",
+      "target": "__cf_d934bcadfc02cf170807ff46",
+      "call_meta": [
+        "cFamily",
+        "clang",
+        "generatedRange",
+        "nodehash",
+        "originalColumnKnown",
+        "originalLocation"
+      ],
+      "callee_meta": [
+        "cFamily",
+        "cFamilySymbol",
+        "clang",
+        "clangDeclarationId",
+        "generatedRange",
+        "nodehash",
+        "originalColumnKnown",
+        "originalLocation"
+      ],
+      "property_meta": [],
+      "receiver_type": null
+    },
+    {
+      "line": 2003,
+      "kind": "CallExpression",
+      "generated": 55959,
+      "callee_kind": "MemberAccess",
+      "target": "parse",
+      "call_meta": [
+        "cFamily",
+        "clang",
+        "generatedRange",
+        "nodehash",
+        "originalColumnKnown",
+        "originalLocation"
+      ],
+      "callee_meta": [
+        "cFamily",
+        "clang",
+        "generatedRange",
+        "nodehash",
+        "originalColumnKnown",
+        "originalLocation",
+        "pointer"
+      ],
+      "property_meta": [
+        "cFamily",
+        "clang",
+        "clangDeclarationId",
+        "generatedRange",
+        "nodehash",
+        "originalColumnKnown",
+        "originalLocation"
+      ],
+      "receiver_type": "CallExpression"
+    },
+    {
+      "line": 2003,
+      "kind": "CallExpression",
+      "generated": 55959,
+      "callee_kind": "Identifier",
+      "target": "operator->",
+      "call_meta": [
+        "cFamily",
+        "clang",
+        "generatedRange",
+        "nodehash",
+        "originalColumnKnown",
+        "originalLocation"
+      ],
+      "callee_meta": [
+        "cFamily",
+        "clang",
+        "clangDeclarationId",
+        "generatedRange",
+        "nodehash",
+        "originalColumnKnown",
+        "originalLocation"
+      ],
+      "property_meta": [],
+      "receiver_type": null
+    },
+    {
+      "line": 2002,
+      "kind": "CallExpression",
+      "generated": 55958,
+      "callee_kind": "MemberAccess",
+      "target": "newCharReader",
+      "call_meta": [
+        "cFamily",
+        "clang",
+        "generatedRange",
+        "nodehash",
+        "originalColumnKnown",
+        "originalLocation"
+      ],
+      "callee_meta": [
+        "cFamily",
+        "clang",
+        "generatedRange",
+        "nodehash",
+        "originalColumnKnown",
+        "originalLocation"
+      ],
+      "property_meta": [
+        "cFamily",
+        "clang",
+        "clangDeclarationId",
+        "generatedRange",
+        "nodehash",
+        "originalColumnKnown",
+        "originalLocation"
+      ],
+      "receiver_type": "Identifier"
+    },
+    {
+      "line": 1860,
+      "kind": "CallExpression",
+      "generated": 55816,
+      "callee_kind": "MemberAccess",
+      "target": "parse",
+      "call_meta": [
+        "cFamily",
+        "clang",
+        "clangSameUnitMethod",
+        "generatedRange",
+        "nodehash",
+        "originalColumnKnown",
+        "originalLocation"
+      ],
+      "callee_meta": [
+        "cFamily",
+        "clang",
+        "clangDirectMethod",
+        "generatedRange",
+        "nodehash",
+        "originalColumnKnown",
+        "originalLocation"
+      ],
+      "property_meta": [
+        "cFamily",
+        "clang",
+        "clangDeclarationId",
+        "generatedRange",
+        "nodehash",
+        "originalColumnKnown",
+        "originalLocation"
+      ],
+      "receiver_type": "MemberAccess"
+    },
+    {
+      "line": 1988,
+      "kind": "CallExpression",
+      "generated": 55944,
+      "callee_kind": "MemberAccess",
+      "target": "parse",
+      "call_meta": [
+        "cFamily",
+        "clang",
+        "generatedRange",
+        "nodehash",
+        "originalColumnKnown",
+        "originalLocation"
+      ],
+      "callee_meta": [
+        "cFamily",
+        "clang",
+        "generatedRange",
+        "nodehash",
+        "originalColumnKnown",
+        "originalLocation",
+        "pointer"
+      ],
+      "property_meta": [
+        "cFamily",
+        "clang",
+        "clangDeclarationId",
+        "generatedRange",
+        "nodehash",
+        "originalColumnKnown",
+        "originalLocation"
+      ],
+      "receiver_type": "CallExpression"
+    },
+    {
+      "line": 1988,
+      "kind": "CallExpression",
+      "generated": 55944,
+      "callee_kind": "Identifier",
+      "target": "operator->",
+      "call_meta": [
+        "cFamily",
+        "clang",
+        "generatedRange",
+        "nodehash",
+        "originalColumnKnown",
+        "originalLocation"
+      ],
+      "callee_meta": [
+        "cFamily",
+        "clang",
+        "clangDeclarationId",
+        "generatedRange",
+        "nodehash",
+        "originalColumnKnown",
+        "originalLocation"
+      ],
+      "property_meta": [],
+      "receiver_type": null
+    }
+  ]
+}

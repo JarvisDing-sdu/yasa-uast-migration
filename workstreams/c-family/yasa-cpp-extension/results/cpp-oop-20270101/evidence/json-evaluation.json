@@ -1,0 +1,107 @@
+{
+  "positive": {
+    "default_status": "failed",
+    "exit": 2,
+    "worker_state": {
+      "exceptionCount": 186,
+      "timedOutEntryPoints": 0
+    },
+    "worker_entries": 292,
+    "worker_observations": [
+      "observe_value(marked)"
+    ],
+    "graph_status": "partial",
+    "graph_nodes": 1263,
+    "graph_edges": 2531,
+    "isolated_main": {
+      "original_entry_count": 293,
+      "observations": [
+        "observe_value(marked)"
+      ],
+      "worker_state": {
+        "timedOutEntryPoints": 0,
+        "exceptionCount": 0,
+        "exceptions": {
+          "parseErrors": 0,
+          "nodeErrors": 0,
+          "checkerErrors": 0,
+          "otherErrors": 0
+        }
+      }
+    },
+    "jsonfocus": {
+      "status": "failed",
+      "reason": "No analyzed entrypoints in selected link domain"
+    },
+    "json-entry": {
+      "status": "failed",
+      "reason": "No analyzed entrypoints in selected link domain"
+    }
+  },
+  "negative": {
+    "default_status": "failed",
+    "exit": 2,
+    "worker_state": {
+      "exceptionCount": 186,
+      "timedOutEntryPoints": 0
+    },
+    "worker_entries": 292,
+    "worker_observations": [
+      "observe_value(marked)"
+    ],
+    "graph_status": "partial",
+    "graph_nodes": 1263,
+    "graph_edges": 2531,
+    "isolated_main": {
+      "original_entry_count": 293,
+      "observations": [
+        "observe_value(marked)"
+      ],
+      "worker_state": {
+        "timedOutEntryPoints": 0,
+        "exceptionCount": 0,
+        "exceptions": {
+          "parseErrors": 0,
+          "nodeErrors": 0,
+          "checkerErrors": 0,
+          "otherErrors": 0
+        }
+      }
+    },
+    "jsonfocus": {
+      "status": "failed",
+      "reason": "No analyzed entrypoints in selected link domain"
+    },
+    "json-entry": {
+      "status": "failed",
+      "reason": "No analyzed entrypoints in selected link domain"
+    }
+  },
+  "stream": {
+    "isolated_main": {
+      "original_entry_count": 262,
+      "observations": [
+        "observe_value(input)",
+        "observe_value(direct.c_str())"
+      ],
+      "worker_state": {
+        "timedOutEntryPoints": 0,
+        "exceptionCount": 0,
+        "exceptions": {
+          "parseErrors": 0,
+          "nodeErrors": 0,
+          "checkerErrors": 0,
+          "otherErrors": 0
+        }
+      }
+    },
+    "jsonfocus": {
+      "status": "failed",
+      "reason": "No analyzed entrypoints in selected link domain"
+    },
+    "json-entry": {
+      "status": "failed",
+      "reason": "No analyzed entrypoints in selected link domain"
+    }
+  }
+}
