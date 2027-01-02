@@ -88,7 +88,8 @@ def emit_annotation(level: str, msg: str, file: str | None = None, line: int | N
     if os.environ.get("GITHUB_ACTIONS") == "true":
         parts = []
         if file:
-            parts.append(f"file={file}")
+            prop = file.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+            parts.append("file=" + prop.replace(":", "%3A").replace(",", "%2C"))
         if line is not None:
             parts.append(f"line={line}")
         meta = (" " + ",".join(parts)) if parts else ""
@@ -99,59 +100,47 @@ def emit_annotation(level: str, msg: str, file: str | None = None, line: int | N
         print(f"[{level.upper()}] {loc}{msg}", flush=True)
 
 
-def run_git(repo_root: pathlib.Path, args: Sequence[str], check: bool = True) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(
-        ["git", *args],
-        cwd=repo_root,
-        capture_output=True,
-        text=True,
-        check=check,
-    )
+def run_git(repo_root: pathlib.Path, args: Sequence[str], check: bool = True) -> subprocess.CompletedProcess[bytes]:
+    return subprocess.run(["git", *args], cwd=repo_root, capture_output=True, check=check)
+
+
+def git_records(repo_root: pathlib.Path, args: Sequence[str]) -> list[str]:
+    # Decode only after splitting: text mode would normalize CR/LF in paths.
+    return [os.fsdecode(raw) for raw in run_git(repo_root, args).stdout.split(b"\0") if raw]
+
+
+def read_tree(repo_root: pathlib.Path, ref: str) -> tuple[set[str], dict[str, str]]:
+    tracked: set[str] = set()
+    gitlinks: dict[str, str] = {}
+    for record in git_records(repo_root, ["ls-tree", "-rz", ref]):
+        meta, path = record.split("\t", 1)
+        tracked.add(path)
+        if meta.startswith("160000 commit "):
+            gitlinks[path] = meta.split()[2]
+    return tracked, gitlinks
 
 
 def get_changed_files(repo_root: pathlib.Path, base: str | None, head: str) -> list[str]:
     if not base or set(base) == {"0"}:
         return []
-    proc = run_git(
-        repo_root,
-        ["diff", "--name-only", "--diff-filter=ACMR", base, head],
-        check=True,
-    )
-    return [line.strip() for line in proc.stdout.splitlines() if line.strip()]
+    # Treat moves as deletion + addition so both directories are checked.
+    return git_records(repo_root, ["diff", "--name-only", "-z", "--no-renames", base, head, "--"])
 
 
-def parse_gitmodules(repo_root: pathlib.Path) -> list[dict[str, str]]:
-    gm = repo_root / ".gitmodules"
-    if not gm.exists():
-        return []
-    proc = run_git(
-        repo_root,
-        ["config", "--file", ".gitmodules", "--get-regexp", r"^submodule\..*\.(path|url|branch)$"],
-        check=False,
-    )
-    if proc.returncode != 0:
-        return []
+def parse_gitmodules(repo_root: pathlib.Path, ref: str) -> list[dict[str, str]]:
     modules: dict[str, dict[str, str]] = {}
-    for line in proc.stdout.splitlines():
-        key, _, value = line.partition(" ")
-        parts = key.split(".")
-        if len(parts) < 3:
+    for record in git_records(repo_root, ["config", "--blob", f"{ref}:.gitmodules", "-z", "--list"]):
+        key, _, value = record.partition("\n")
+        if not key.startswith("submodule."):
             continue
-        name = ".".join(parts[1:-1])
-        field_name = parts[-1]
-        modules.setdefault(name, {"name": name, "branch": "main"})[field_name] = value.strip()
-    return [m for m in modules.values() if "path" in m and "url" in m]
-
-
-def get_submodule_sha(repo_root: pathlib.Path, path: str, ref: str = "HEAD") -> str | None:
-    proc = run_git(repo_root, ["ls-tree", ref, "--", path], check=False)
-    if proc.returncode != 0:
-        return None
-    for line in proc.stdout.splitlines():
-        parts = line.split()
-        if len(parts) >= 4 and parts[0] == "160000" and parts[1] == "commit":
-            return parts[2]
-    return None
+        name, _, field_name = key[len("submodule."):].rpartition(".")
+        mod = modules.setdefault(name, {})
+        if field_name in ("path", "url", "branch"):
+            mod[field_name] = value
+    for name, mod in modules.items():
+        if not name or not mod.get("path") or not mod.get("url"):
+            raise ValueError(f"Submodule '{name}' requires a name, path and URL")
+    return list(modules.values())
 
 
 def default_api_get(url: str, token: str | None) -> tuple[int, dict]:
@@ -203,10 +192,25 @@ def check_submodules(
     ref: str = "HEAD",
     token: str | None = None,
     api_get: Callable[[str, str | None], tuple[int, dict]] = default_api_get,
+    tree: tuple[set[str], dict[str, str]] | None = None,
 ) -> CheckResult:
     res = CheckResult(name="Submodule pointers")
-    modules = parse_gitmodules(repo_root)
+    tracked, gitlinks = tree or read_tree(repo_root, ref)
     changed_set = set(changed_files)
+    check_all = check_all or ".gitmodules" in changed_set
+    try:
+        modules = parse_gitmodules(repo_root, ref) if ".gitmodules" in tracked else []
+    except (subprocess.CalledProcessError, ValueError) as exc:
+        res.add_error(f"Invalid .gitmodules: {exc}", file=".gitmodules")
+        return res
+    configured = {m["path"] for m in modules}
+    if len(configured) != len(modules):
+        res.add_error("Duplicate submodule path", file=".gitmodules")
+    for path in sorted(gitlinks.keys() - configured):
+        if check_all or path in changed_set:
+            res.add_error(f"Missing .gitmodules entry for gitlink '{path}'", file=path)
+    if res.errors:
+        return res
     targets = [m for m in modules if check_all or m["path"] in changed_set]
     if not targets:
         res.status = "SKIP"
@@ -218,7 +222,7 @@ def check_submodules(
         path = mod["path"]
         url = mod["url"]
         branch = mod.get("branch", "main")
-        sha = get_submodule_sha(repo_root, path, ref=ref)
+        sha = gitlinks.get(path)
         if not sha:
             res.add_error(f"Could not read gitlink commit for submodule '{path}' at {ref}", file=path)
             continue
@@ -447,13 +451,18 @@ def check_sha256sums(
     repo_root: pathlib.Path,
     changed_files: Iterable[str],
     check_all: bool = False,
+    tracked: set[str] | None = None,
 ) -> CheckResult:
     res = CheckResult(name="SHA256SUMS integrity")
     root_resolved = repo_root.resolve()
-    changed_resolved = {(root_resolved / rel).resolve() for rel in changed_files}
-
+    # Keep the original directory even if a file became a symlink.
+    changed_paths = {root_resolved / rel for rel in changed_files}
+    if tracked is None:
+        candidates = root_resolved.rglob("SHA256SUMS")
+    else:
+        candidates = (root_resolved / rel for rel in tracked if rel.rpartition("/")[2] == "SHA256SUMS")
     sum_files = sorted(
-        p for p in root_resolved.rglob("SHA256SUMS")
+        p for p in candidates
         if ".git" not in p.relative_to(root_resolved).parts and p.is_file()
     )
 
@@ -465,8 +474,8 @@ def check_sha256sums(
         entries, bad_lines = parse_sha256sums_file(sf)
         base_dir = resolve_sha256sums_base(sf, entries)
 
-        touched = check_all or sf in changed_resolved or any(
-            cp == base_dir or base_dir in cp.parents for cp in changed_resolved
+        touched = check_all or sf in changed_paths or any(
+            cp == base_dir or base_dir in cp.parents for cp in changed_paths
         )
         if not touched:
             continue
@@ -530,19 +539,19 @@ def check_large_files(
             )
 
     if flagged == 0:
-        res.summary = f"Checked {scanned} changed file(s), none exceed {warn_mib:.0f} MiB"
+        res.summary = f"Checked {scanned} file(s), none exceed {warn_mib:.0f} MiB"
     else:
         res.summary = f"{flagged} file(s) exceed {warn_mib:.0f} MiB (warning only)"
     return res
 
 
-def write_step_summary(results: list[CheckResult], event: str, changed_count: int) -> None:
+def write_step_summary(results: list[CheckResult], event: str, scope: str, path_count: int) -> None:
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     icon = {"PASS": "PASS", "WARN": "WARN", "FAIL": "FAIL", "SKIP": "SKIP"}
     lines = [
         "## Repository Checks Summary",
         "",
-        f"- **Event**: `{event}` | **Changed files scanned**: `{changed_count}`",
+        f"- **Event**: `{event}` | **Scope**: {scope} | **Paths**: `{path_count}`",
         "",
         "| Check | Status | Details |",
         "| --- | --- | --- |",
@@ -574,9 +583,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     repo_root = args.repo_root.resolve()
-    modules = parse_gitmodules(repo_root)
-    submodule_paths = {m["path"] for m in modules}
-    changed_files = get_changed_files(repo_root, args.base, args.head)
+    tree = read_tree(repo_root, args.head)
+    tracked, gitlinks = tree
+    submodule_paths = set(gitlinks)
+    full = args.event == "workflow_dispatch"
+    if args.event == "push":
+        full = not args.base or set(args.base) == {"0"} or run_git(
+            repo_root, ["rev-parse", "--verify", "--quiet", "--end-of-options", f"{args.base}^{{commit}}"],
+            check=False,
+        ).returncode != 0
+    touched = sorted(tracked) if full else get_changed_files(repo_root, args.base, args.head)
+    changed_files = [path for path in touched if path in tracked]
     token = os.environ.get("GITHUB_TOKEN")
 
     results: list[CheckResult] = []
@@ -589,7 +606,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         results.append(
             check_submodules(
                 repo_root,
-                changed_files=changed_files,
+                changed_files=touched,
+                tree=tree,
                 check_all=check_all_subs,
                 ref=args.head,
                 token=token,
@@ -598,10 +616,11 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     results.append(check_sanitization_and_json(repo_root, changed_files, submodule_paths))
     results.append(check_markdown_links(repo_root, changed_files, submodule_paths))
-    results.append(check_sha256sums(repo_root, changed_files, check_all=args.check_all_sha256))
+    results.append(check_sha256sums(repo_root, touched, check_all=full or args.check_all_sha256, tracked=tracked))
     results.append(check_large_files(repo_root, changed_files, submodule_paths))
 
-    write_step_summary(results, event=args.event, changed_count=len(changed_files))
+    scope = "Full (all tracked paths)" if full else "Incremental (changed paths)"
+    write_step_summary(results, args.event, scope, len(touched))
     return 1 if any(r.status == "FAIL" for r in results) else 0
 
 

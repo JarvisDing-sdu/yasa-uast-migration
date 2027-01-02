@@ -4,11 +4,10 @@ set -euo pipefail
 # Check the proposed tree/index, not history. This intentionally permits a
 # normal cleanup commit without rewriting collaborators' shared history.
 if [[ "${1:-}" == "--index" ]]; then
-  paths="$(git ls-files)"
+  git ls-files -z
 else
-  paths="$(git ls-tree -r --name-only "${1:?commit required}")"
-fi
-while IFS= read -r file; do
+  git ls-tree -r --name-only -z "${1:?commit required}"
+fi | while IFS= read -r -d '' file; do
   case "$file" in
     workstreams/dl-cross-language-research/*)
       echo 'Blocked: the public repository must not track the private research directory.' >&2
@@ -21,4 +20,4 @@ while IFS= read -r file; do
       echo 'Blocked: environment credentials or backup files must not be committed.' >&2
       exit 1 ;;
   esac
-done <<< "$paths"
+done
